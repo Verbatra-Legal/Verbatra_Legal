@@ -1,0 +1,391 @@
+{
+ "blogs": [
+  {
+   "slug": "dpdp-dpa-checklist",
+   "file": "blog-dpdp-dpa-checklist.html",
+   "title": "DPDP Act Compliance: The 10-Point Checklist Every DPA Should Pass",
+   "category": "Data Protection",
+   "date": "2026-05-28",
+   "keywords": [
+    "DPDP Act",
+    "DPDP DPA checklist",
+    "data processing agreement India",
+    "DPDP compliance",
+    "Data Fiduciary",
+    "Data Principal",
+    "DPDP rules",
+    "data protection India"
+   ],
+   "sections": [
+    "A 60-second refresher on the players",
+    "The 10-point checklist",
+    "Three common mistakes",
+    "The bottom line"
+   ],
+   "summary": "India's DPDP Act, 2023 changed what your Data Processing Agreement must say. The 10-point checklist most DPAs still fail, by a corporate lawyer.",
+   "ticker_title": "DPDP Act Compliance: The 10-Point Checklist Every DPA Should Pass",
+   "nav_label": "DPDP Act: DPA Checklist"
+  },
+  {
+   "slug": "legal-checklist-for-startups",
+   "file": "blog-legal-checklist-for-startups.html",
+   "title": "Legal-First Startup Setup: 10 Things to Get Right Before Your First Hire or First Customer",
+   "category": "Startup Foundations",
+   "date": "2026-05-28",
+   "keywords": [
+    "legal checklist for startups India",
+    "startup legal compliance India",
+    "startup founders agreement",
+    "what legal documents does a startup need",
+    "legal setup for new business India"
+   ],
+   "sections": [
+    "Why legal-first matters more than founders think",
+    "The 10-point checklist",
+    "What this costs if you do nothing",
+    "The bottom line"
+   ],
+   "summary": "The legal foundation every Indian startup should put in place before signing customers or hiring staff. A 10-point checklist by a corporate lawyer.",
+   "ticker_title": "Legal-First Startup Setup: 10 Things to Get Right Early",
+   "nav_label": "Startup Legal Checklist"
+  },
+  {
+   "slug": "legal-operations-without-a-team",
+   "file": "blog-legal-operations-without-a-team.html",
+   "title": "How to Run Legal Operations Without a Legal Team: A Founder's Playbook",
+   "category": "Legal Operations",
+   "date": "2026-05-28",
+   "keywords": [
+    "legal operations small business",
+    "in-house legal alternative",
+    "outsourced legal counsel India",
+    "fractional general counsel",
+    "how to manage legal without a lawyer",
+    "legal operations playbook"
+   ],
+   "sections": [
+    "Frame the function first",
+    "The foundation: do this once",
+    "The weekly rhythm: do this every week",
+    "The monthly rhythm",
+    "When to bring in external counsel",
+    "The honest case for a subscription model",
+    "The bottom line"
+   ],
+   "summary": "Practical playbook for handling legal yourself until you can hire counsel, by a corporate lawyer who does this for clients.",
+   "ticker_title": "How to Run Legal Operations Without a Legal Team",
+   "nav_label": "Legal Ops Without a Team"
+  },
+  {
+   "slug": "nda-india-guide",
+   "file": "blog-nda-india-guide.html",
+   "title": "How to Draft an NDA in India: A Corporate Lawyer's Practical Guide",
+   "category": "Contracts",
+   "date": "2026-05-28",
+   "keywords": [
+    "NDA India",
+    "non-disclosure agreement India",
+    "mutual NDA",
+    "one-way NDA",
+    "confidentiality agreement India",
+    "NDA format India",
+    "section 27 Contract Act"
+   ],
+   "sections": [
+    "When do you actually need an NDA",
+    "Mutual or one-way",
+    "The eight clauses that matter most",
+    "Two India-specific things to know",
+    "Three mistakes I see again and again",
+    "The bottom line"
+   ],
+   "summary": "When you need an NDA, which clauses matter, and how Indian law including section 27 of the Contract Act shapes what is enforceable.",
+   "ticker_title": "How to Draft an NDA in India: A Practical Guide",
+   "nav_label": "NDA India Guide"
+  },
+  {
+   "slug": "saas-msa-india-clauses",
+   "file": "blog-saas-msa-india-clauses.html",
+   "title": "Drafting a SaaS Master Service Agreement in India: What Every Clause Should Say",
+   "category": "Commercial Contracts",
+   "date": "2026-06-01",
+   "keywords": [
+    "SaaS MSA India",
+    "SaaS agreement India template",
+    "SaaS subscription agreement India",
+    "software as a service contract India",
+    "SaaS MSA clauses",
+    "B2B SaaS agreement India"
+   ],
+   "sections": [
+    "The architecture: MSA plus order form plus DPA plus SLA",
+    "Clause one: service description and uptime",
+    "Clause two: fees, taxes, GST, and TDS",
+    "Clause three: liability cap and exclusions",
+    "Clause four: intellectual property",
+    "Clause five: confidentiality and data protection",
+    "Clause six: termination",
+    "Clause seven: indemnity",
+    "Clause eight: limitation of warranties",
+    "Indian-context wrinkles often missed",
+    "What Verbatra does"
+   ],
+   "summary": "Indian SaaS MSAs aren't US templates. Stamp duty, GST, DPDP, Section 27, TDS each shape clauses. A corporate lawyer's walkthrough.",
+   "ticker_title": "SaaS MSAs in India: What Every Clause Should Say",
+   "nav_label": "SaaS MSA in India"
+  },
+  {
+   "slug": "section-138-notice-india",
+   "file": "blog-section-138-notice-india.html",
+   "title": "How to Send a Cheque Bounce Notice Under Section 138 That Doesn't Get Thrown Out",
+   "category": "Litigation",
+   "date": "2026-06-01",
+   "keywords": [
+    "section 138 notice format",
+    "cheque bounce notice India",
+    "section 138 NI Act",
+    "dishonour of cheque notice sample",
+    "section 138 timeline",
+    "cheque bounce demand notice"
+   ],
+   "sections": [
+    "What Section 138 actually does",
+    "The timelines, in days",
+    "What the notice must contain",
+    "How to send the notice",
+    "After the notice is sent",
+    "Common mistakes that kill Section 138 cases",
+    "If the drawer is a company",
+    "What happens if the drawer issues a fresh cheque after the notice",
+    "Closing thought"
+   ],
+   "summary": "Most Section 138 cases die because the notice was bad, not the cheque. What the notice must contain, the timelines, and what kills cases.",
+   "ticker_title": "How to Send a Section 138 Cheque Bounce Notice",
+   "nav_label": "Section 138 Notice Guide"
+  },
+  {
+   "slug": "why-startups-skip-legal",
+   "file": "blog-why-startups-skip-legal.html",
+   "title": "Why Legal Is the First Thing Founders Skip, and the First Thing That Bites Them Back",
+   "category": "Founder's Notes",
+   "date": "2026-05-28",
+   "keywords": [
+    "why startups need a lawyer",
+    "legal advice for startups India",
+    "importance of legal compliance for startups",
+    "startup legal mistakes",
+    "legal risk mitigation for startups"
+   ],
+   "sections": [
+    "What founders actually skip, and why",
+    "The four failure modes that actually kill companies",
+    "What legal-first actually means",
+    "The asymmetry that founders miss",
+    "The bottom line"
+   ],
+   "summary": "Founders treat legal as a cost centre. It is actually the cheapest insurance available. A corporate lawyer on why legal-first thinking decides who survives.",
+   "ticker_title": "Why Legal Is the First Thing Founders Skip — and It Bites Back",
+   "nav_label": "Why Startups Skip Legal"
+  }
+ ],
+ "courses": [
+  {
+   "id": "contract-law-essentials",
+   "title": "Indian Contract Law Essentials",
+   "eyebrow": "Foundational &middot; Beginner",
+   "cert_code": "CLE",
+   "items": [
+    "What a Contract Is, and Why It Matters",
+    "Offer and Acceptance",
+    "Consideration",
+    "Quiz 1 — Mid-Course",
+    "Capacity and Free Consent",
+    "Lawful Object and Public Policy",
+    "Performance, Breach, and Remedies",
+    "Quiz 2 — Final Assessment",
+    "Quiz 3 — Advanced (Optional)"
+   ],
+   "summary": "Free six-module course on Indian contract law. Offer, consideration, capacity, void agreements, breach, remedies. With three quizzes and a free certificate.",
+   "nav_label": "Indian Contract Law Essentials",
+   "number": 1
+  },
+  {
+   "id": "nda-drafting",
+   "title": "NDA Drafting Masterclass",
+   "eyebrow": "Course 2 — Drafting",
+   "cert_code": "ND",
+   "items": [
+    "What an NDA Actually Does",
+    "Defining Confidential Information",
+    "Core Obligations and Permitted Disclosures",
+    "Quiz 1 — Mid-Course",
+    "Term, Survival, and Termination",
+    "Remedies and Enforcement in India",
+    "Red Flags When Reviewing an NDA",
+    "Quiz 2 — Final Assessment",
+    "Quiz 3 — Advanced (Optional)"
+   ],
+   "summary": "Free six-module course on drafting and reviewing NDAs under Indian law. Three quizzes, downloadable certificate. By a corporate lawyer, for non-lawyers.",
+   "nav_label": "NDA Drafting Masterclass",
+   "number": 2
+  },
+  {
+   "id": "msa-india",
+   "title": "MSAs for Indian Businesses",
+   "eyebrow": "Course 3 &mdash; Drafting",
+   "cert_code": "MI",
+   "items": [
+    "What an MSA Does (and Why You Need One)",
+    "Scope of Services and Statements of Work",
+    "Liability Caps, Indemnity, and Consequential Loss",
+    "Quiz 1 &mdash; Mid-Course",
+    "IP Ownership: Background vs Foreground IP",
+    "GST, TDS, Payment Mechanics, and Commercial Terms",
+    "Termination, Warranties, and Governing Law",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Six modules on how Master Service Agreements work under Indian law — from drafting the scope and SOW structure to handling IP, GST/TDS, liability caps, and",
+   "nav_label": "MSAs for Indian Businesses",
+   "number": 3
+  },
+  {
+   "id": "dpdp-compliance",
+   "title": "DPDP Act 2023 Compliance",
+   "eyebrow": "Course 4 &mdash; Compliance",
+   "cert_code": "DC",
+   "items": [
+    "Digital Personal Data Protection Act 2023 — Overview",
+    "Data Fiduciary Obligations and Accountability",
+    "Consent: Mechanics, Withdrawal, and Deemed Consent",
+    "Quiz 1 &mdash; Mid-Course",
+    "Cross-Border Transfer and Data Localisation",
+    "Data Protection Board: Enforcement and Penalties",
+    "Significant Data Fiduciaries and Practical Compliance",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Six modules on the Digital Personal Data Protection Act, 2023 — from the basic structure of the Act to consent mechanics, cross-border transfer, the Data P",
+   "nav_label": "DPDP Act 2023 Compliance",
+   "number": 4
+  },
+  {
+   "id": "employment-law",
+   "title": "Indian Employment Law (Non-Lawyer)",
+   "eyebrow": "Course 5 &mdash; HR & Operations",
+   "cert_code": "EL",
+   "items": [
+    "Workman vs Non-Workman: The Distinction That Governs Everything",
+    "Contracts of Employment: Structure and Essential Clauses",
+    "Termination: Procedure, Payment, and Dispute Prevention",
+    "Quiz 1 &mdash; Mid-Course",
+    "Restrictive Covenants and Section 27",
+    "Statutory Protections: PF, Gratuity, Bonus, Leave",
+    "Women in the Workplace: POSH, Maternity, Equal Remuneration",
+    "Compliance, Records, and the Practical Employer",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Seven modules on Indian employment law for non-lawyer HR, operations, and founder audiences. Covers the workman/non-workman distinction, notice periods, gr",
+   "nav_label": "Indian Employment Law",
+   "number": 5
+  },
+  {
+   "id": "poa-drafting",
+   "title": "Power of Attorney — Drafting & Execution",
+   "eyebrow": "Course 6 &mdash; Drafting",
+   "cert_code": "PD",
+   "items": [
+    "General vs Special Power of Attorney",
+    "Registration Requirements and Admissibility",
+    "Quiz 1 &mdash; Mid-Course",
+    "Stamp Duty and the Post-Suraj Lamp Position",
+    "Revocation, Termination, and Practical Drafting",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Four modules on how Powers of Attorney work under Indian law — general versus special, registration requirements, stamp duty, the post-Suraj Lamp position ",
+   "nav_label": "Power of Attorney",
+   "number": 6
+  },
+  {
+   "id": "sale-deed",
+   "title": "Sale Deeds and Property Conveyance",
+   "eyebrow": "Course 7 &mdash; Real Estate",
+   "cert_code": "SD",
+   "items": [
+    "The Legal Framework for Property Transfer",
+    "Title Due Diligence: What to Investigate and Why",
+    "Drafting the Sale Deed: Essential Clauses",
+    "Quiz 1 &mdash; Mid-Course",
+    "Stamp Duty and Registration Across States",
+    "Encumbrance Certificates, Charges, and Prior Rights",
+    "Post-Sale Defects and Remedies",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Six modules on transferring immovable property in India — title due diligence, drafting the sale deed, state-wise stamp duty, registration procedure, encum",
+   "nav_label": "Sale Deeds &amp; Conveyance",
+   "number": 7
+  },
+  {
+   "id": "legal-notices",
+   "title": "Legal Notices and Pre-Litigation Strategy",
+   "eyebrow": "Course 8 &mdash; Dispute Resolution",
+   "cert_code": "LN",
+   "items": [
+    "The Strategic Role of Pre-Litigation Notices",
+    "Drafting Notices for Enforceability",
+    "Quiz 1 &mdash; Mid-Course",
+    "Section 138 Notices: The Cheque Dishonour Regime",
+    "Section 80 CPC and Statutory Government Notices",
+    "What Happens When Notice Is Ignored: Escalation Strategy",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Five modules on when legal notices are required, how they should be drafted for enforceability, the statutory notice provisions in Indian law, and what hap",
+   "nav_label": "Legal Notices &amp; Pre-Litigation",
+   "number": 8
+  },
+  {
+   "id": "section-138",
+   "title": "Negotiable Instruments Act &amp; Section 138",
+   "eyebrow": "Course 9 &mdash; Litigation",
+   "cert_code": "S1",
+   "items": [
+    "The Negotiable Instruments Act: Cheques and Dishonour",
+    "Section 138: Ingredients of the Offence",
+    "Quiz 1 &mdash; Mid-Course",
+    "The Demand Notice: Drafting, Service, and Timelines",
+    "Filing the Complaint: Jurisdiction, Form, and Evidence",
+    "Section 141, Compounding, and Recent Developments",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Five modules on cheque dishonour litigation in India — the NI Act framework, Section 138 ingredients, drafting the demand notice, filing the complaint, dir",
+   "nav_label": "Negotiable Instruments &amp; S.138",
+   "number": 9
+  },
+  {
+   "id": "founders-agreement",
+   "title": "Founders' Agreements and Startup Legal Setup",
+   "eyebrow": "Course 10 &mdash; Startup",
+   "cert_code": "FA",
+   "items": [
+    "Incorporation: Company vs LLP vs Partnership",
+    "Founders' Agreement: Equity, Roles, and Dispute Resolution",
+    "Vesting: Cliff, Schedule, and Acceleration",
+    "Quiz 1 &mdash; Mid-Course",
+    "IP Assignment: Who Owns What the Founders Built",
+    "ESOP Basics: Structure, Exercise Price, and Tax",
+    "Shareholder Rights, SHA Essentials, and Anti-Dilution",
+    "Quiz 2 &mdash; Final Assessment",
+    "Quiz 3 &mdash; Advanced"
+   ],
+   "summary": "Six modules on the legal architecture of an early-stage startup in India — choosing the right entity structure, drafting a founders' agreement, building a ",
+   "nav_label": "Founders&rsquo; Agreements",
+   "number": 10
+  }
+ ],
+ "linkedin": []
+}

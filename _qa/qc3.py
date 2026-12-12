@@ -147,7 +147,7 @@ with sync_playwright() as pw:
 
     # G. certificate auto-download on every final quiz
     finals = sorted(f for f in glob.glob(REPO + "/*.html") if '"isFinal":true' in open(f, encoding="utf-8").read())
-    t("G0. final quizzes found", len(finals) == 11, len(finals))
+    t("G0. final quizzes found (>= 11)", len(finals) >= 11, len(finals))
     dl_bad = []
     for f in finals:
         name = os.path.basename(f)
@@ -177,7 +177,7 @@ with sync_playwright() as pw:
         except Exception as e:
             dl_bad.append((name, "no download", str(e)[:80]))
         c.close()
-    t("G1. certificate auto-downloads (PDF, safe filename) x11", not dl_bad, dl_bad)
+    t("G1. certificate auto-downloads (PDF, safe filename) on every final quiz", not dl_bad, dl_bad)
 
     # G2. a certificate issued just now verifies
     if net["cert_posts"]:

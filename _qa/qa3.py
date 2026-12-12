@@ -205,6 +205,21 @@ try:
 except Exception as e: bad.append(str(e))
 check("22. sitemap entries exist", bad)
 
+# 23 site menus identical everywhere (Tools, Courses, Blog, About)
+import subprocess
+r_=subprocess.run([sys.executable, os.path.join(REPO,"_content","sync_nav.py"), "--check"], capture_output=True, text=True)
+check("23. site menus complete and identical on every page", [] if r_.returncode==0 else [r_.stdout.strip()])
+
+# 24 content registry covers every blog and course page
+try:
+    reg_=json.load(io.open(os.path.join(REPO,"_content","registry.json"),encoding="utf-8"))
+    have_b={b["file"] for b in reg_["blogs"]}; have_c={"course-%s.html"%c["id"] for c in reg_["courses"]}
+    files_b={rel(p) for p in html if rel(p).startswith("blog-")}
+    files_c={rel(p) for p in html if rel(p).startswith("course-") and not re.search(r"-(m|q)\d\.html$",rel(p)) and rel(p)!="course-verify.html"}
+    check("24. content registry lists every blog and course", sorted((files_b-have_b)|(files_c-have_c)))
+except Exception as e_:
+    check("24. content registry lists every blog and course", [str(e_)])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
