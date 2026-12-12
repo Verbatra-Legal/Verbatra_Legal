@@ -95,7 +95,7 @@ with sync_playwright() as pw:
     t("B1. 5 free exports download", all(oks), oks)
     p.wait_for_timeout(300)
     toast = p.evaluate("() => (document.querySelector('.vbb-toast')||{}).textContent || ''")
-    t("B2. counter toast after export", "free document" in toast.lower(), toast)
+    t("B2. counter toast after export", "free credit" in toast.lower(), toast)
     sixth = export_word(p)
     p.wait_for_timeout(500)
     t("B3. 6th export blocked (no download)", sixth is False)
@@ -118,7 +118,7 @@ with sync_playwright() as pw:
     c = ctx(); p = c.new_page(); errs = []
     p.on("pageerror", lambda ex: errs.append(str(ex)[:120]))
     p.goto(BASE + "/account.html#plans"); p.wait_for_timeout(1500)
-    t("B9. account shows usage 3 of 5 left", "3 of 5 free documents left" in p.inner_text("#billHead"), p.inner_text("#billHead"))
+    t("B9. account shows usage 3 of 5 left", "3 of 5 free credits left" in p.inner_text("#billHead"), p.inner_text("#billHead"))
     t("B10. plans visible on free plan", p.is_visible("#plans") and p.locator("#plansGrid button").count() == 4)
     state["fn_reply"] = (400, {"error": "coupon_used"})
     p.fill("#couponInput", "firstbuy"); p.click("button[data-plan='quarterly']"); p.wait_for_timeout(1200)

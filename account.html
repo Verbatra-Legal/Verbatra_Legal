@@ -60,6 +60,11 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
 .plan button{margin-top:auto;font-family:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--green);background:var(--green);color:#f4efe4;border-radius:8px;padding:10px 12px;cursor:pointer}
 .plan button:disabled{opacity:.55;cursor:not-allowed}
 .err{font-size:13px;color:var(--oxblood);margin-top:12px;min-height:18px}
+.cert-list{display:flex;flex-direction:column;gap:10px}
+.cert-row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cert-row b{font-size:14.5px;color:var(--ink)}
+.cert-row .meta{font-size:12.5px;color:var(--ink-soft)}
+.cert-row button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--green);background:var(--green);color:#f4efe4;border-radius:8px;padding:8px 12px;cursor:pointer}
 .linkbtn{background:none;border:none;color:var(--oxblood);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:0;margin-top:12px}
 </style>
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
@@ -100,9 +105,9 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     </div>
 
     <section id="plans" class="hidden" aria-labelledby="plansH">
-      <h2 class="plans-h" id="plansH">Upgrade for unlimited documents</h2>
-      <p class="plans-sub">Free accounts get 5 documents a month across every Verbatra tool. Subscribe for unlimited documents, reviews and playbooks. Cancel anytime; your plan stays active until the end of the paid cycle. Courses and certificates stay free.</p>
-      <div class="coupon"><label for="couponInput">Coupon code</label><input type="text" id="couponInput" placeholder="FIRSTBUY" maxlength="20" autocomplete="off"><span>FIRSTBUY: 30% off your first cycle (first subscription only)</span></div>
+      <h2 class="plans-h" id="plansH">Upgrade for unlimited credits</h2>
+      <p class="plans-sub">Free accounts get 5 credits a month across every Verbatra tool &mdash; one credit is one Word or PDF download, whether it is a document, a risk-review report or a playbook. Subscribe for unlimited credits and free verified certificates. Cancel anytime; your plan stays active until the end of the paid cycle.</p>
+      <div class="coupon"><label for="couponInput">Coupon code</label><input type="text" id="couponInput" placeholder="FIRSTBUY" maxlength="20" autocomplete="off"><span>FIRSTBUY: 30% off your first cycle (first purchase on Verbatra only)</span></div>
       <div class="plans" id="plansGrid">
         <div class="plan"><h3>Monthly</h3><div class="price">&#8377;999<small>/month</small></div><div class="save">&nbsp;</div><div class="first">First month &#8377;699 with FIRSTBUY</div><button type="button" data-plan="monthly">Subscribe</button></div>
         <div class="plan"><h3>Quarterly</h3><div class="price">&#8377;2,499<small>/3 months</small></div><div class="save">Save ~17%</div><div class="first">First cycle &#8377;1,749 with FIRSTBUY</div><button type="button" data-plan="quarterly">Subscribe</button></div>
@@ -111,6 +116,13 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
       </div>
       <div class="err" id="planErr" role="alert"></div>
       <p class="fine">Prices are in Indian rupees. Payments are processed securely by Razorpay; Verbatra never sees or stores your card details. Subscriptions renew automatically each cycle until cancelled. No refunds for a cycle already paid &mdash; see the <a href="/refund-policy.html">Cancellation &amp; Refund Policy</a> and <a href="/terms.html">Terms</a>.</p>
+    </section>
+
+    <section id="certificates" aria-labelledby="certH" style="margin-top:30px">
+      <h2 class="plans-h" id="certH">My certificates</h2>
+      <p class="plans-sub" id="certSub">Verified certificates issued to this account. Each one carries a unique ID that anyone can check on the <a href="/course-verify.html">verification page</a>.</p>
+      <div id="certList" class="cert-list"><p class="plans-sub">Loading&hellip;</p></div>
+      <div id="certIdOut"></div>
     </section>
 
     <div class="cta-row" style="margin-top:24px">
@@ -148,6 +160,8 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/verbatra-auth.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/verbatra-certificate.js"></script>
 <script>
 (function () {
   "use strict";
@@ -193,7 +207,7 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     $("footFine").innerHTML = 'Questions about your plan? Email <a href="mailto:verbatra.legal@gmail.com">verbatra.legal@gmail.com</a>';
     if (st.unlimited && st.plan !== "unknown") {
       $("billPill").textContent = (PLAN_NAME[st.plan] || "Paid") + " plan";
-      $("billHead").textContent = "Unlimited documents";
+      $("billHead").textContent = "Unlimited credits";
       if (st.status === "cancelled") {
         $("billSub").textContent = st.renews ? "Cancelled. Your plan stays active until " + fmtDate(st.renews) + "." : "Cancelled.";
       } else {
@@ -204,13 +218,13 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     }
     if (st.plan === "unknown") {
       $("billHead").textContent = "We couldn't load your plan right now";
-      $("billSub").textContent = "Your documents still work. Refresh the page in a moment.";
+      $("billSub").textContent = "Your downloads still work. Refresh the page in a moment.";
       return;
     }
     var used = st.used || 0, limit = st.limit || 5, left = Math.max(0, limit - used);
     $("billPill").textContent = "Free plan";
-    $("billHead").textContent = left === 0 ? "You've used all " + limit + " free documents this month" : left + " of " + limit + " free documents left this month";
-    $("billSub").textContent = "Your free allowance resets on the 1st of every month.";
+    $("billHead").textContent = left === 0 ? "You've used all " + limit + " free credits this month" : left + " of " + limit + " free credits left this month";
+    $("billSub").textContent = "Your free credits reset on the 1st of every month.";
     $("billBar").classList.remove("hidden");
     $("billFill").style.width = Math.min(100, used / limit * 100) + "%";
     $("plans").classList.remove("hidden");
@@ -252,6 +266,36 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     });
   }
 
+
+  function escH(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function loadCertificates(){
+    window.VBAuth.callFunction("certificate", { action: "mine" }).then(function (r) {
+      var box = $("certList");
+      if (!r.ok) { box.innerHTML = '<p class="plans-sub">Could not load your certificates right now. Refresh in a moment.</p>'; return; }
+      var certs = r.data.certificates || [], pend = r.data.pending_orders || [], html = "";
+      certs.forEach(function (c, i) {
+        html += '<div class="cert-row"><div><b>' + escH(c.course_title) + '</b><div class="meta">' + escH(c.name_on_certificate) + ' &middot; ID ' + escH(c.certificate_id) + ' &middot; ' + fmtDate(c.issued_at) + '</div></div>' +
+                '<div><button type="button" data-cert="' + i + '">Download PDF</button> <a href="/course-verify.html?id=' + encodeURIComponent(c.certificate_id) + '" style="font-size:13px;margin-left:8px">Verify</a></div></div>';
+      });
+      pend.forEach(function (o) {
+        html += '<div class="cert-row"><div><b>' + escH(o.course_title) + '</b><div class="meta">Payment started, certificate not issued yet</div></div>' +
+                '<div><button type="button" data-order="' + escH(o.order_id) + '">Get certificate</button></div></div>';
+      });
+      if (!html) html = '<p class="plans-sub">No verified certificates yet. Finish a course and pass its final assessment to get a free completion badge, then get your verified certificate for &#8377;499 (free with any plan). <a href="/courses.html">Browse courses</a></p>';
+      box.innerHTML = html;
+      box.querySelectorAll("button[data-cert]").forEach(function (b) {
+        b.addEventListener("click", function () { var c = certs[+b.getAttribute("data-cert")]; generateCertificatePDF(c.name_on_certificate, c.course_title, c.certificate_id, function () {}); });
+      });
+      box.querySelectorAll("button[data-order]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          b.disabled = true; b.textContent = "Checking…";
+          window.VBAuth.callFunction("certificate", { action: "claim", order_id: b.getAttribute("data-order") }).then(function (r2) {
+            if (r2.ok) { loadCertificates(); } else { b.disabled = false; b.textContent = r2.status === 402 ? "Not paid yet" : "Try again"; }
+          });
+        });
+      });
+    });
+  }
   var planBtns = Array.prototype.slice.call(document.querySelectorAll("#plansGrid button"));
   planBtns.forEach(function (b) { b.addEventListener("click", function () { subscribe(b.getAttribute("data-plan"), planBtns); }); });
 
@@ -272,6 +316,7 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     if (session && session.user) {
       $("emailLine").textContent = session.user.email || "your account";
       show("in");
+      loadCertificates();
       return window.VBAuth.getUsageStatus().then(renderBilling);
     } else {
       show("out");

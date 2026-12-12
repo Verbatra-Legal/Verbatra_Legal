@@ -41,9 +41,9 @@
     ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "vbbH");
     ov.innerHTML =
       '<div class="vbb-box">' +
-      '<h3 id="vbbH">You&rsquo;ve used your ' + (limit || 5) + ' free documents this month</h3>' +
-      '<p>Your free allowance resets on the 1st of next month. Subscribe for unlimited documents across every Verbatra tool &mdash; cancel anytime.</p>' +
-      '<div class="vbb-off">Plans from &#8377;999 a month. First-time subscribers save 30% on the first cycle with code <b>FIRSTBUY</b>.</div>' +
+      '<h3 id="vbbH">You&rsquo;ve used your ' + (limit || 5) + ' free credits this month</h3>' +
+      '<p>Your free credits reset on the 1st of next month. Subscribe for unlimited credits across every Verbatra tool, plus free verified certificates &mdash; cancel anytime.</p>' +
+      '<div class="vbb-off">Plans from &#8377;999 a month. Save 30% on your first cycle with code <b>FIRSTBUY</b> (first purchase only).</div>' +
       '<div class="vbb-row"><a class="vbb-btn vbb-pri" href="/account.html#plans">See plans</a>' +
       '<button type="button" class="vbb-btn vbb-sec" id="vbbClose">Not now</button></div></div>';
     document.body.appendChild(ov);
@@ -66,8 +66,8 @@
       fn();
       if (r && !r.unlimited && typeof r.used === "number" && typeof r.limit === "number") {
         var left = Math.max(0, r.limit - r.used);
-        toast(left === 0 ? "That was your last free document this month." :
-          left + " of " + r.limit + " free documents left this month.");
+        toast(left === 0 ? "That was your last free credit this month." :
+          left + " of " + r.limit + " free credits left this month.");
       }
     }).catch(function () { fn(); });
   };

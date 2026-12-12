@@ -14,7 +14,7 @@ def check(label, bad, sample=6):
         fails.append(label)
 
 # 1 payment code only where billing lives, no secrets, billing switch readable
-BILLING_OK = {"account.html","verbatra-auth.js","verbatra-billing.js","pricing.html","terms.html","refund-policy.html","contact.html","privacy.html"}
+BILLING_OK = {"account.html","verbatra-auth.js","verbatra-billing.js","pricing.html","terms.html","refund-policy.html","contact.html","privacy.html","verbatra-certificate.js"}
 PAY = re.compile(r"razorpay|consume_credit|get_usage_status|data-plan=", re.I)
 bad=[rel(p) for p in html+glob.glob(REPO+"/*.js") if rel(p) not in BILLING_OK and PAY.search(io.open(p,encoding="utf-8").read())]
 a_=io.open(REPO+"/verbatra-auth.js",encoding="utf-8").read()
@@ -137,15 +137,16 @@ check("12. VBAuth access guarded", bad)
 # 13 certificate generator registers certs
 bad=[]
 c=io.open(REPO+"/verbatra-certificate.js",encoding="utf-8").read()
-if "vbRecordCertificate" not in c: bad.append("recorder missing")
-if c.count("vbRecordCertificate")<2: bad.append("recorder defined but not called")
+if "vbRecordCertificate" in c: bad.append("old client-side certificate recorder is back (IDs must be server-issued)")
+for k in ("VBCertFlow","action: 'claim'","drawBadge","action: 'plan'"):
+    if k not in c: bad.append("cert flow missing: " + k)
 if "doc.save(filename)" not in c: bad.append("save broken")
 check("13. certificate generator intact", bad)
 
 # 14 courses onboarding present
 bad=[]
 s=io.open(REPO+"/courses.html",encoding="utf-8").read()
-for t in ("how-it-works","Pass the quiz","Download your certificate","Do I need to register"):
+for t in ("how-it-works","Pass the quiz","Get your badge &amp; certificate","Do I need to register"):
     if t not in s: bad.append("courses.html missing: "+t)
 check("14. course joining steps present", bad)
 

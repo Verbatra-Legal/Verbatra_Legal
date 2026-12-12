@@ -9,34 +9,6 @@
      generateCertificatePDF(studentName, courseTitle, certId, onDoneCallback);
    ============================================================ */
 
-/* ------------------------------------------------------------
-   Record an issued certificate in Verbatra's shared register so
-   it can be verified from ANY device — not just this browser.
-   Best-effort: never blocks the download, never throws.
-   ------------------------------------------------------------ */
-function vbRecordCertificate(certId, name, courseTitle){
-  try{
-    if(typeof fetch !== 'function') return;
-    var SUPABASE_URL = "https://cgjlfxyhyesxrqvcvlyh.supabase.co";
-    var SUPABASE_ANON_KEY = "sb_publishable_08MVwyP_KBAkcWQykYhEGA_YrbvSsM3";
-    fetch(SUPABASE_URL + "/rest/v1/certificates", {
-      method: "POST",
-      headers: {
-        "apikey": SUPABASE_ANON_KEY,
-        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal,resolution=ignore-duplicates"
-      },
-      body: JSON.stringify({
-        certificate_id: String(certId || "").trim().toUpperCase(),
-        name_on_certificate: name || "",
-        course_title: courseTitle || "",
-        issued_at: new Date().toISOString()
-      })
-    }).catch(function(){});
-  }catch(e){}
-}
-
 /* Show a short message under the certificate button (no blocking alerts). */
 function vbCertNotice(html){
   var out = document.getElementById('certIdOut');
@@ -261,9 +233,6 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
   doc.setTextColor.apply(doc, GOLD);
   vbCenterText('verbatra.com/course-verify.html?id=' + certId, cx, 187, 7.5, 0.2);
   
-  // Register the certificate so anyone can verify it, then save.
-  vbRecordCertificate(certId, name, courseTitle);
-
   const safeName = name.replace(/[^A-Za-z0-9\u00C0-\u024F\u0900-\u097F]+/g, '_').replace(/^_+|_+$/g, '') || 'Certificate';
   const filename = 'Verbatra_Certificate_' + safeName + '.pdf';
   const ok = vbDownloadPdf(doc, filename);
@@ -283,3 +252,274 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     if(again){ again.addEventListener('click', function(ev){ ev.preventDefault(); vbDownloadPdf(doc, filename); }); }
   }
 }
+
+/* ============================================================
+   VBCertFlow — what a learner gets after passing a final assessment
+     1. FREE completion badge (PNG, no name, no ID) + "Share on LinkedIn"
+     2. VERIFIED certificate (their name + a unique ID anyone can verify):
+        free with any paid plan, otherwise Rs 499 (Rs 349 with FIRSTBUY on
+        the first purchase). The ID is issued ONLY by the server
+        (Supabase Edge Function "certificate") after the plan check or a
+        paid Razorpay order, so it cannot be faked in the browser.
+   It replaces the old ".cert-prompt" box on every quiz page and also shows
+   on page load when the course was already passed (e.g. after signing in).
+   ============================================================ */
+(function(){
+  'use strict';
+  var SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  var PENDING = 'vb_cert_pending';
+  var cfg = null;
+
+  var CSS = '' +
+  '.vbc{text-align:left;max-width:720px;margin:0 auto}' +
+  '.vbc h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:23px;color:#1f3d30;text-align:center;margin-bottom:6px}' +
+  '.vbc .vbc-sub{text-align:center;font-size:14px;color:#5b574d;margin-bottom:18px}' +
+  '.vbc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}' +
+  '@media(max-width:720px){.vbc-grid{grid-template-columns:1fr}}' +
+  '.vbc-card{background:#fbf8f1;border:1px solid #d8cfbc;border-radius:14px;padding:18px}' +
+  '.vbc-card.pro{border:2px solid #1f3d30;box-shadow:0 8px 28px -12px rgba(31,61,48,.35)}' +
+  '.vbc-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:8px}' +
+  '.vbc-tag.free{background:rgba(168,132,63,.15);color:#7a5c22}.vbc-tag.pro{background:#1f3d30;color:#f4efe4}' +
+  '.vbc-card h4{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:18px;color:#23211c;margin-bottom:6px}' +
+  '.vbc-card p{font-size:13.5px;color:#5b574d;line-height:1.55;margin-bottom:10px}' +
+  '.vbc-card ul{font-size:13.5px;color:#3d3a33;margin:0 0 10px 18px;line-height:1.6}' +
+  '.vbc-badge-img{width:100%;max-width:260px;display:block;margin:4px auto 12px;border-radius:10px;border:1px solid #d8cfbc}' +
+  '.vbc-price{font-family:"Fraunces",Georgia,serif;font-size:26px;color:#23211c}.vbc-price small{font-family:inherit;font-size:13px;color:#5b574d}' +
+  '.vbc-note{font-size:12.5px;color:#1f3d30;background:rgba(31,61,48,.07);border-radius:8px;padding:7px 10px;margin:8px 0 12px}' +
+  '.vbc input{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid #d8cfbc;border-radius:9px;background:#fff;margin:4px 0 8px;text-align:left;max-width:none}' +
+  '.vbc label{font-size:12.5px;font-weight:600;color:#3d3a33}' +
+  '.vbc .vbc-btn{display:inline-block;width:100%;text-align:center;font:inherit;font-size:14.5px;font-weight:600;border-radius:9px;padding:11px 14px;cursor:pointer;text-decoration:none;border:1px solid #1f3d30;margin-top:6px;box-shadow:none}' +
+  '.vbc .vbc-btn.pri{background:#1f3d30;color:#f4efe4}.vbc .vbc-btn.sec{background:transparent;color:#1f3d30}' +
+  '.vbc .vbc-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}' +
+  '.vbc-msg{font-size:13px;margin-top:10px;min-height:18px;color:#7a2e26}.vbc-msg.ok{color:#1f3d30}' +
+  '.vbc .cert-id-display{font-size:13px}';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+  function plain(s){ var t = document.createElement('textarea'); t.innerHTML = String(s || ''); return t.value; }
+  function css(){ if($('vbc-css')) return; var st = document.createElement('style'); st.id = 'vbc-css'; st.textContent = CSS; document.head.appendChild(st); }
+  function loadScript(src){
+    return new Promise(function(res, rej){
+      var s = document.createElement('script'); s.src = src; s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error('load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function auth(){
+    if(window.VBAuth && window.VBAuth.callFunction) return Promise.resolve(window.VBAuth);
+    var p = (window.supabase && window.supabase.createClient) ? Promise.resolve() : loadScript(SDK);
+    return p.then(function(){ return loadScript('/verbatra-auth.js'); }).then(function(){
+      if(!window.VBAuth) throw new Error('auth'); return window.VBAuth;
+    });
+  }
+  function readConfig(){
+    var scripts = document.querySelectorAll('script:not([src])');
+    for(var i = 0; i < scripts.length; i++){
+      var t = scripts[i].textContent, k = t.indexOf('VBQuiz.init(');
+      if(k < 0) continue;
+      var s = t.slice(k + 12), depth = 0, end = -1, inStr = false, q = '', esc_ = false;
+      for(var j = 0; j < s.length; j++){
+        var ch = s[j];
+        if(inStr){ if(esc_){ esc_ = false; } else if(ch === '\\'){ esc_ = true; } else if(ch === q){ inStr = false; } continue; }
+        if(ch === '"' || ch === "'"){ inStr = true; q = ch; continue; }
+        if(ch === '{') depth++;
+        else if(ch === '}'){ depth--; if(depth === 0){ end = j; break; } }
+      }
+      if(end > 0){ try { return JSON.parse(s.slice(0, end + 1)); } catch(e){ return null; } }
+    }
+    return null;
+  }
+  function courseUrl(){ return location.origin + (cfg.returnHref || ('/course-' + cfg.courseId + '.html')); }
+  function title(){ return plain(cfg.courseTitle || 'Verbatra course'); }
+  function monthYear(){ return new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); }
+
+  /* ---------- free badge (canvas -> PNG, no name, no ID) ---------- */
+  function wrap(ctx, text, maxW){
+    var words = text.split(/\s+/), lines = [], line = '';
+    words.forEach(function(w){ var t = line ? line + ' ' + w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else { line = t; } });
+    if(line) lines.push(line); return lines;
+  }
+  function drawBadge(){
+    var S = 1200, c = document.createElement('canvas'); c.width = S; c.height = S;
+    var x = c.getContext('2d');
+    x.fillStyle = '#f4efe4'; x.fillRect(0, 0, S, S);
+    x.strokeStyle = '#1f3d30'; x.lineWidth = 18; x.strokeRect(40, 40, S - 80, S - 80);
+    x.strokeStyle = '#a8843f'; x.lineWidth = 3; x.strokeRect(78, 78, S - 156, S - 156);
+    // seal
+    x.beginPath(); x.arc(S / 2, 330, 150, 0, Math.PI * 2); x.fillStyle = '#1f3d30'; x.fill();
+    x.beginPath(); x.arc(S / 2, 330, 128, 0, Math.PI * 2); x.strokeStyle = '#a8843f'; x.lineWidth = 6; x.stroke();
+    x.fillStyle = '#f4efe4'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '600 34px Georgia, serif'; x.fillText('VERBATRA', S / 2, 300);
+    x.font = '700 22px Helvetica, Arial, sans-serif'; x.fillText('COURSE COMPLETED', S / 2, 360);
+    // check mark
+    x.strokeStyle = '#a8843f'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(S/2 - 34, 405); x.lineTo(S/2 - 8, 430); x.lineTo(S/2 + 40, 385); x.stroke();
+    x.fillStyle = '#7a2e26'; x.font = '700 26px Helvetica, Arial, sans-serif';
+    x.fillText('I COMPLETED', S / 2, 560);
+    x.fillStyle = '#23211c'; x.font = '500 66px Georgia, serif';
+    var lines = wrap(x, title(), S - 280).slice(0, 3), y0 = 650 - (lines.length - 1) * 40;
+    lines.forEach(function(l, i){ x.fillText(l, S / 2, y0 + i * 82); });
+    x.fillStyle = '#5b574d'; x.font = '400 32px Helvetica, Arial, sans-serif';
+    x.fillText('Completed on Verbatra · ' + monthYear(), S / 2, 900);
+    x.fillStyle = '#a8843f'; x.font = '600 28px Helvetica, Arial, sans-serif';
+    x.fillText('verbatra.com/courses', S / 2, 1030);
+    return c;
+  }
+  function downloadBadge(canvas){
+    var name = 'Verbatra_Badge_' + title().replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '.png';
+    canvas.toBlob(function(blob){
+      var url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 30000);
+    }, 'image/png');
+  }
+
+  /* ---------- verified certificate ---------- */
+  var ERR = {
+    coupon_invalid: 'That coupon code is not valid.',
+    coupon_used: 'FIRSTBUY works only on your first purchase on Verbatra.',
+    invalid_name: 'Please enter your full name (at least 2 characters).',
+    not_configured: 'Verified certificates are not available right now. Please try again later.',
+    invalid_session: 'Your session has expired. Please sign in again.',
+    missing_auth: 'Please sign in first.',
+    network: 'Network problem. Check your connection and try again.'
+  };
+  function msg(text, ok){ var m = $('vbcMsg'); if(m){ m.className = 'vbc-msg' + (ok ? ' ok' : ''); m.innerHTML = text; } }
+  function fn(body){
+    return auth().then(function(A){ return A.callFunction('certificate', body); });
+  }
+  function deliver(cert){
+    var box = $('vbcPro');
+    if(box) box.querySelectorAll('input,button.vbc-go').forEach(function(el){ el.disabled = true; });
+    msg('Your verified certificate is ready. ID <b>' + esc(cert.certificate_id) + '</b>.', true);
+    try { VBCourses.updateCourse(cfg.courseId, { certificate_id: cert.certificate_id, name_on_certificate: cert.name_on_certificate, completed_at: cert.issued_at }); } catch(e){}
+    try { sessionStorage.removeItem(PENDING); } catch(e){}
+    generateCertificatePDF(cert.name_on_certificate, cert.course_title || title(), cert.certificate_id, function(){});
+  }
+  function claim(orderId, tries){
+    return fn({ action: 'claim', order_id: orderId }).then(function(r){
+      if(r.ok && r.data.certificate){ deliver(r.data.certificate); return; }
+      if(r.status === 402 && tries < 6){ msg('Confirming your payment&hellip;', true); return new Promise(function(res){ setTimeout(res, 2000); }).then(function(){ return claim(orderId, tries + 1); }); }
+      msg('We could not confirm the payment yet. If money was debited, open <a href="/account.html#certificates">My Account</a> and press <b>Get certificate</b> next to the order, or email verbatra.legal@gmail.com with the order ID ' + esc(orderId) + '.');
+    });
+  }
+  function startVerified(){
+    var name = ($('certName').value || '').trim();
+    var coupon = (($('vbcCoupon') || {}).value || '').trim().toUpperCase();
+    if(name.length < 2){ msg(ERR.invalid_name); return; }
+    var btn = $('certGen'); btn.disabled = true; msg('Please wait&hellip;', true);
+    auth().then(function(A){ return A.getSession().then(function(s){ return { A: A, s: s }; }); }).then(function(o){
+      if(!o.s){
+        try { sessionStorage.setItem(PENDING, JSON.stringify({ course: cfg.courseId, name: name, coupon: coupon })); } catch(e){}
+        location.href = '/login.html?redirect=' + encodeURIComponent(location.pathname + '#certificate');
+        return;
+      }
+      return fn({ action: 'status', course_id: cfg.courseId }).then(function(st){
+        if(!st.ok) throw new Error((st.data && st.data.error) || 'server');
+        if(st.data.certificate){ deliver(st.data.certificate); return; }
+        if(st.data.subscriber){
+          return fn({ action: 'plan', course_id: cfg.courseId, course_title: title(), name: name }).then(function(r){
+            if(!r.ok) throw new Error((r.data && r.data.error) || 'server'); deliver(r.data.certificate);
+          });
+        }
+        return fn({ action: 'order', course_id: cfg.courseId, course_title: title(), name: name, coupon: coupon }).then(function(r){
+          if(r.status === 409 && r.data.certificate){ deliver(r.data.certificate); return; }
+          if(!r.ok) throw new Error((r.data && r.data.error) || 'server');
+          var d = r.data;
+          return (window.Razorpay ? Promise.resolve() : loadScript('https://checkout.razorpay.com/v1/checkout.js')).then(function(){
+            var rz = new window.Razorpay({
+              key: d.key_id, order_id: d.order_id, amount: d.amount, currency: d.currency || 'INR',
+              name: 'Verbatra', description: 'Verified certificate — ' + title(),
+              prefill: { email: d.email || '' }, notes: { course: cfg.courseId }, theme: { color: '#1f3d30' },
+              handler: function(){ msg('Payment received. Issuing your certificate&hellip;', true); claim(d.order_id, 0); },
+              modal: { ondismiss: function(){ btn.disabled = false; msg('Payment cancelled. You can try again anytime.'); } }
+            });
+            rz.open();
+          });
+        });
+      });
+    }).catch(function(e){
+      btn.disabled = false;
+      var code = e && e.message;
+      msg(ERR[code] || 'Something went wrong. Please try again, or email verbatra.legal@gmail.com.');
+    });
+  }
+
+  function priceInfo(){
+    // personalise the price line when signed in (subscriber / FIRSTBUY eligibility)
+    auth().then(function(A){ return A.getSession(); }).then(function(s){
+      if(!s) return;
+      return fn({ action: 'status', course_id: cfg.courseId }).then(function(st){
+        if(!st.ok) return;
+        var p = $('vbcPrice'), n = $('vbcPriceNote'), cp = $('vbcCouponWrap');
+        if(st.data.certificate){ if(p) p.innerHTML = 'Already issued'; if(n) n.textContent = 'You already have a verified certificate for this course. Press the button to download it again.'; if(cp) cp.style.display = 'none'; $('certGen').textContent = 'Download my certificate'; return; }
+        if(st.data.subscriber){ if(p) p.innerHTML = 'Free <small>with your plan</small>'; if(n) n.textContent = 'Included with your Verbatra plan.'; if(cp) cp.style.display = 'none'; $('certGen').textContent = 'Get my verified certificate'; return; }
+        if(!st.data.firstbuy_eligible && n) n.textContent = 'One-time payment. Free with any Verbatra plan.';
+      });
+    }).catch(function(){});
+  }
+
+  function render(target){
+    css();
+    var pending = null; try { pending = JSON.parse(sessionStorage.getItem(PENDING) || 'null'); } catch(e){}
+    if(pending && pending.course !== cfg.courseId) pending = null;
+    target.classList.add('vbc');
+    target.innerHTML =
+      '<h3>You&rsquo;ve completed ' + esc(title()) + '</h3>' +
+      '<p class="vbc-sub">Show it off for free, or get a verified certificate with your name that anyone can check.</p>' +
+      '<div class="vbc-grid">' +
+        '<div class="vbc-card"><span class="vbc-tag free">Free</span><h4>Completion badge</h4>' +
+          '<img class="vbc-badge-img" id="vbcBadgeImg" alt="Verbatra completion badge for ' + esc(title()) + '">' +
+          '<p>A shareable image for LinkedIn or your profile. It shows the course and the month you finished. It does not carry your name or a verification ID.</p>' +
+          '<button type="button" class="vbc-btn sec" id="vbcBadgeDl">Download badge</button>' +
+          '<a class="vbc-btn sec" id="vbcShare" target="_blank" rel="noopener">Share on LinkedIn</a>' +
+          '<p style="font-size:12px;margin-top:8px">Tip: attach the downloaded badge to your LinkedIn post.</p>' +
+        '</div>' +
+        '<div class="vbc-card pro" id="vbcPro"><span class="vbc-tag pro">Verified</span><h4>Verified certificate</h4>' +
+          '<ul><li>Your full name on a PDF certificate</li><li>A unique ID that employers can verify on verbatra.com</li><li>Kept in your account to download anytime</li></ul>' +
+          '<div class="vbc-price" id="vbcPrice">&#8377;499 <small>one-time</small></div>' +
+          '<div class="vbc-note" id="vbcPriceNote">&#8377;349 with code FIRSTBUY on your first purchase. Free with any Verbatra plan.</div>' +
+          '<label for="certName">Name on certificate</label><input type="text" id="certName" maxlength="80" autocomplete="name" placeholder="Your full name">' +
+          '<div id="vbcCouponWrap"><label for="vbcCoupon">Coupon (optional)</label><input type="text" id="vbcCoupon" maxlength="20" placeholder="FIRSTBUY" autocomplete="off" style="text-transform:uppercase"></div>' +
+          '<button type="button" class="vbc-btn pri vbc-go" id="certGen">Get verified certificate</button>' +
+          '<p style="font-size:12px;margin-top:8px">You sign in with your email first. Payments by Razorpay. See <a href="/refund-policy.html">refunds</a>.</p>' +
+          '<div class="vbc-msg" id="vbcMsg" role="status"></div><div id="certIdOut"></div>' +
+        '</div>' +
+      '</div>';
+    var canvas = drawBadge();
+    $('vbcBadgeImg').src = canvas.toDataURL('image/png');
+    $('vbcBadgeDl').addEventListener('click', function(){ downloadBadge(canvas); });
+    $('vbcShare').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(courseUrl());
+    if(pending){ $('certName').value = pending.name || ''; $('vbcCoupon').value = pending.coupon || ''; }
+    $('certGen').addEventListener('click', startVerified);
+    priceInfo();
+    if(pending){ try { sessionStorage.removeItem(PENDING); } catch(e){} setTimeout(startVerified, 300); }
+  }
+
+  function passedAlready(){
+    try { var c = VBCourses.getCourse(cfg.courseId); return !!(c.quizzes && c.quizzes[cfg.quizId] && c.quizzes[cfg.quizId].passed); } catch(e){ return false; }
+  }
+
+  function boot(){
+    cfg = readConfig();
+    if(!cfg || !cfg.isFinal) return;
+    // 1. replace the old certificate prompt whenever the quiz result shows it
+    var res = $('quizResult');
+    if(res && window.MutationObserver){
+      new MutationObserver(function(){
+        var old = res.querySelector('.cert-prompt:not(.vbc)');
+        if(!old) return;
+        var p = old.previousElementSibling;
+        if(p && p.tagName === 'P') p.innerHTML = 'You have passed the final assessment for <b>' + esc(title()) + '</b>.';
+        render(old);
+      }).observe(res, { childList: true, subtree: true });
+    }
+    // 2. course already passed (returning visitor, or back from sign-in): show it above the quiz
+    if(passedAlready()){
+      var host = document.createElement('section');
+      host.className = 'cert-prompt'; host.id = 'certificate'; host.style.margin = '24px auto';
+      var anchor = document.querySelector('.quiz-body') || document.querySelector('.quiz-head');
+      if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(host, anchor); render(host); if(location.hash === '#certificate') host.scrollIntoView(); }
+    }
+  }
+  window.VBCertFlow = { render: function(el, c){ cfg = c; render(el); }, drawBadge: drawBadge };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

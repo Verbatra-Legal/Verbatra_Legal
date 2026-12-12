@@ -25,12 +25,15 @@ JWT = b64({"alg":"HS256","typ":"JWT"}) + "." + b64({"sub":"11111111-1111-1111-11
 USER = {"id":"11111111-1111-1111-1111-111111111111","aud":"authenticated","role":"authenticated","email":"qa@verbatra.com","app_metadata":{"provider":"email"},"user_metadata":{},"created_at":"2026-12-12T00:00:00Z"}
 SESSION = {"access_token":JWT,"token_type":"bearer","expires_in":3600,"expires_at":EXP,"refresh_token":"rt-qa","user":USER}
 
-net = {"otp":[], "verify":[], "cert_posts":[], "logout":0}
+net = {"otp":[], "verify":[], "cert_posts":[], "cert_fn":[], "logout":0}
+CERTMODE = {"mode":"pay","claims":0,"name":None}
+FAKE_RZP = "window.Razorpay=function(o){this.open=function(){window.__rzp=o;setTimeout(function(){o.handler({razorpay_payment_id:'pay_QA',razorpay_order_id:o.order_id});},50);};};"
 def router(route):
     u = route.request.url; m = route.request.method
     if "supabase-js@2" in u: return route.fulfill(status=200, body=SBJS, content_type="application/javascript")
     if u.endswith("/verbatra-auth.js"): return route.fulfill(body=AUTH_OFF, content_type="application/javascript")
     if "jspdf.umd.min.js" in u: return route.fulfill(status=200, body=JSPDF, content_type="application/javascript")
+    if "checkout.razorpay.com/v1/checkout.js" in u: return route.fulfill(status=200, body=FAKE_RZP, content_type="application/javascript")
     if REF + ".supabase.co" in u:
         cors = {"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"}
         if m == "OPTIONS": return route.fulfill(status=200, headers=cors, body="")
@@ -40,8 +43,30 @@ def router(route):
         if "/auth/v1/logout" in u: net["logout"] += 1; return route.fulfill(status=204, headers=cors, body="")
         if "/auth/v1/token" in u: return route.fulfill(status=200, headers=cors, json=SESSION)
         if "/rest/v1/certificates" in u:
-            if m == "POST": net["cert_posts"].append(route.request.post_data); return route.fulfill(status=201, headers=cors, body="")
-            return route.fulfill(status=200, headers=cors, json=[])
+            net["cert_posts"].append(route.request.post_data)  # old client-side registry: must never be called now
+            return route.fulfill(status=401, headers=cors, json={})
+        if "/rest/v1/rpc/verify_certificate" in u:
+            pid = (json.loads(route.request.post_data or "{}").get("p_id") or "")
+            if pid == "VBT-2026-QA-RPC123":
+                return route.fulfill(status=200, headers=cors, json={"found":True,"id":pid,"name":"Rpc Learner","course":"MSA Drafting","issued":"2026-12-12T00:00:00Z"})
+            return route.fulfill(status=200, headers=cors, json={"found":False})
+        if "/functions/v1/certificate" in u:
+            body = json.loads(route.request.post_data or "{}"); net["cert_fn"].append(body)
+            a = body.get("action"); mode = CERTMODE["mode"]
+            cert = {"certificate_id":"VBT-2026-AB-QA1234","name_on_certificate":body.get("name") or "Anusha Ajith","course_title":body.get("course_title") or "Course","issued_at":"2026-12-12T00:00:00Z"}
+            if a == "status":
+                return route.fulfill(status=200, headers=cors, json={"certificate":None,"subscriber":mode=="plan","firstbuy_eligible":True,"price":49900,"price_firstbuy":34900,"email":"qa@verbatra.com"})
+            if a == "plan": return route.fulfill(status=200, headers=cors, json={"certificate":cert})
+            if a == "order":
+                amt = 34900 if (body.get("coupon") or "") == "FIRSTBUY" else 49900
+                CERTMODE["name"] = body.get("name")
+                return route.fulfill(status=200, headers=cors, json={"order_id":"order_QA1","key_id":"rzp_test_x","amount":amt,"currency":"INR","email":"qa@verbatra.com"})
+            if a == "claim":
+                CERTMODE["claims"] += 1
+                if mode == "slow" and CERTMODE["claims"] == 1: return route.fulfill(status=402, headers=cors, json={"error":"not_paid"})
+                cert["name_on_certificate"] = CERTMODE.get("name") or cert["name_on_certificate"]
+                return route.fulfill(status=200, headers=cors, json={"certificate":cert})
+            return route.fulfill(status=400, headers=cors, json={"error":"bad_action"})
         return route.fulfill(status=404, headers=cors, body="")
     if u.startswith(BASE): return route.continue_()
     return route.abort()
@@ -126,6 +151,8 @@ with sync_playwright() as pw:
     p.goto(BASE + "/course-verify.html?id=VBT-2026-S1-ABC123"); p.wait_for_timeout(1500)
     st = p.evaluate("() => window.VBVerify.lookup('VBT-2026-S1-ABC123').then(r=>r.status)")
     t("E5. Section 138 style id (digit in code) accepted", st == "notfound", st)
+    p.goto(BASE + "/course-verify.html?id=VBT-2026-QA-RPC123"); p.wait_for_timeout(1500)
+    t("E6. server-issued certificate verifies via RPC", "Rpc Learner" in p.inner_text("body"))
     c.close()
 
     # F. generators: escaping of user input in the document preview
@@ -145,44 +172,87 @@ with sync_playwright() as pw:
     t("F2. typed text shown literally in documents", not badlit, badlit)
     c.close()
 
-    # G. certificate auto-download on every final quiz
+    # G. certificate flow on every final quiz: free badge + paid verified certificate (server-issued ID)
     finals = sorted(f for f in glob.glob(REPO + "/*.html") if '"isFinal":true' in open(f, encoding="utf-8").read())
     t("G0. final quizzes found (>= 11)", len(finals) >= 11, len(finals))
-    dl_bad = []
-    for f in finals:
-        name = os.path.basename(f)
-        src = open(f, encoding="utf-8").read()
+    def pass_quiz(p, name):
+        src = open(REPO + "/" + name, encoding="utf-8").read()
         i = src.find("VBQuiz.init(") + len("VBQuiz.init(")
         cfg, _ = json.JSONDecoder().raw_decode(src[i:])
-        c = ctx(); p = c.new_page()
         p.goto(BASE + "/" + name); p.wait_for_timeout(700)
         for qi, q in enumerate(cfg["questions"]):
             p.locator('[data-q-idx="%d"] .quiz-opt' % qi).nth(q["correct"]).click()
-        p.click("#quizSubmit"); p.wait_for_timeout(500)
-        before = len(net["cert_posts"])
-        p.fill("#certName", "Anusha <b>Ajith</b> & Co")
+        p.click("#quizSubmit"); p.wait_for_timeout(700)
+        return cfg
+    badge_bad, pay_bad = [], []
+    for f in finals:
+        name = os.path.basename(f)
+        CERTMODE.update(mode="pay", claims=0, name=None)
+        c = ctx(signed=True); p = c.new_page()
         try:
-            with p.expect_download(timeout=8000) as dl:
-                p.press("#certName", "Enter")
+            cfg = pass_quiz(p, name)
+            src_ok = (p.get_attribute("#vbcBadgeImg", "src") or "").startswith("data:image/png")
+            share = p.get_attribute("#vbcShare", "href") or ""
+            with p.expect_download(timeout=6000) as dl:
+                p.click("#vbcBadgeDl")
+            bp = "/tmp/badge_%s.png" % name; dl.value.save_as(bp)
+            png = open(bp, "rb").read(8) == b"\x89PNG\r\n\x1a\n"
+            if not (src_ok and png and share.startswith("https://www.linkedin.com/sharing/share-offsite/?url=") and dl.value.suggested_filename.startswith("Verbatra_Badge_")):
+                badge_bad.append((name, src_ok, png, share[:60], dl.value.suggested_filename))
+            p.fill("#certName", "Anusha <b>Ajith</b> & Co"); p.fill("#vbcCoupon", "firstbuy")
+            with p.expect_download(timeout=12000) as dl:
+                p.click("#certGen")
             d = dl.value; path = "/tmp/cert_%s.pdf" % name; d.save_as(path)
             head = open(path, "rb").read(5); size = os.path.getsize(path)
-            ok = head == b"%PDF-" and size > 5000 and d.suggested_filename == "Verbatra_Certificate_Anusha_b_Ajith_b_Co.pdf"
             p.wait_for_timeout(400)
-            again = p.locator("#certAgain").count() == 1
-            vlink = p.locator("#certIdOut a[href^='/course-verify.html?id=VBT-']").count() == 1
-            posted = len(net["cert_posts"]) > before and re.search(r'"certificate_id":"VBT-\d{4}-[A-Z0-9]{1,8}-[A-Z0-9]{4,12}"', net["cert_posts"][-1] or "")
-            with p.expect_download(timeout=5000) as dl2:
-                p.click("#certAgain")
-            if not (ok and again and vlink and posted and dl2.value): dl_bad.append((name, head, size, d.suggested_filename, again, vlink, bool(posted)))
+            orders = [x for x in net["cert_fn"] if x.get("action") == "order"]
+            o = orders[-1] if orders else {}
+            ok = (head == b"%PDF-" and size > 5000 and d.suggested_filename == "Verbatra_Certificate_Anusha_b_Ajith_b_Co.pdf"
+                  and o.get("coupon") == "FIRSTBUY" and o.get("course_id") == cfg.get("courseId")
+                  and p.evaluate("() => window.__rzp && window.__rzp.amount") == 34900
+                  and p.locator("#certIdOut a[href='/course-verify.html?id=VBT-2026-AB-QA1234']").count() == 1
+                  and "VBT-2026-AB-QA1234" in p.inner_text("#vbcMsg"))
+            if not ok: pay_bad.append((name, head, size, d.suggested_filename, o))
         except Exception as e:
-            dl_bad.append((name, "no download", str(e)[:80]))
+            pay_bad.append((name, "error", str(e)[:100]))
         c.close()
-    t("G1. certificate auto-downloads (PDF, safe filename) on every final quiz", not dl_bad, dl_bad)
+    t("G1. free badge renders, downloads as PNG, LinkedIn share link", not badge_bad, badge_bad)
+    t("G2. paid verified certificate: FIRSTBUY order -> checkout -> server ID -> PDF", not pay_bad, pay_bad)
+    t("G3. old client-side certificate registry never called", not net["cert_posts"], net["cert_posts"][:2])
 
-    # G2. a certificate issued just now verifies
-    if net["cert_posts"]:
-        last = json.loads(net["cert_posts"][-1])
-        t("G2. registry payload has name and course", last.get("name_on_certificate") and last.get("course_title"), last)
+    one = os.path.basename(finals[0])
+    # G4. subscriber gets it free via the plan action (no checkout)
+    CERTMODE.update(mode="plan", claims=0, name=None)
+    c = ctx(signed=True); p = c.new_page(); pass_quiz(p, one); p.wait_for_timeout(800)
+    price = p.inner_text("#vbcPrice")
+    p.fill("#certName", "Plan Holder")
+    try:
+        with p.expect_download(timeout=10000) as dl:
+            p.click("#certGen")
+        okp = dl.value.suggested_filename == "Verbatra_Certificate_Plan_Holder.pdf" and p.evaluate("() => !window.__rzp")
+    except Exception as e: okp = False
+    t("G4. subscriber: shown free and issued without payment", okp and "Free" in price, price)
+    c.close()
+
+    # G5. payment confirmation delayed (402 then paid) still delivers
+    CERTMODE.update(mode="slow", claims=0, name=None)
+    c = ctx(signed=True); p = c.new_page(); pass_quiz(p, one)
+    p.fill("#certName", "Slow Payer")
+    try:
+        with p.expect_download(timeout=15000) as dl:
+            p.click("#certGen")
+        oks = dl.value.suggested_filename == "Verbatra_Certificate_Slow_Payer.pdf" and CERTMODE["claims"] >= 2
+    except Exception: oks = False
+    t("G5. delayed payment confirmation retried and delivered", oks, CERTMODE)
+    c.close()
+
+    # G6. signed out: name kept, sent to login, comes back to the certificate
+    c = ctx(); p = c.new_page(); pass_quiz(p, one)
+    p.fill("#certName", "Later Learner"); p.click("#certGen")
+    try: p.wait_for_url("**/login.html**", timeout=7000)
+    except Exception: pass
+    t("G6. signed-out learner sent to sign-in and back to #certificate", "/login.html?redirect=" in p.url and "certificate" in p.url, p.url)
+    c.close()
 
     # H. JS errors on every page (signed in so tools render)
     c = ctx(signed=True)

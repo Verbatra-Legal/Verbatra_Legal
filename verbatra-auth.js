@@ -11,7 +11,7 @@
    - BILLING SWITCH: BILLING_LIVE below. While false, Verbatra is on
      complimentary access (no usage limit, no checkout). Set it to true
      once Razorpay keys, plan IDs and the webhook are configured in
-     Supabase; then free accounts get FREE_LIMIT exports a month and
+     Supabase; then free accounts get FREE_LIMIT credits (downloads) a month and
      subscribers are unlimited (see /account.html and /pricing.html).
    - window.VBAuth is ALWAYS defined, even if the Supabase SDK fails
      to load. In that case VBAuth.available === false and the site
@@ -168,7 +168,7 @@
   /* ---------------- access & credits ----------------
      BILLING_LIVE false -> everyone unlimited (complimentary access).
      BILLING_LIVE true  -> Supabase RPCs get_usage_status / consume_credit
-     (5 exports a month free, subscribers unlimited). If the RPC cannot be
+     (5 credits a month free, subscribers unlimited). If the RPC cannot be
      reached we fail OPEN so a backend hiccup never blocks a download.
   ---------------------------------------------------- */
 
@@ -204,7 +204,7 @@
     return chargeExport().then(function (r) {
       if (r.allowed) return true;
       if (r.reason === "not_signed_in") goToLogin();
-      else goToUpgrade("You've used your " + FREE_LIMIT + " free documents this month. Upgrade for unlimited documents.");
+      else goToUpgrade("You've used your " + FREE_LIMIT + " free credits this month. Upgrade for unlimited credits.");
       return false;
     });
   }
