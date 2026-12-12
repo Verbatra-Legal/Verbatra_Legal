@@ -209,6 +209,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Quiz","name":"Quiz 1 &mdash; MSAs for Indian Businesses","description":"Quiz 1 for the Verbatra MSAs for Indian Businesses. 5 questions, 70% to pass.","url":"https://www.verbatra.com/course-msa-india-q1.html","inLanguage":"en-IN","isPartOf":{"@type":"Course","name":"MSAs for Indian Businesses","url":"https://www.verbatra.com/course-msa-india.html"},"isAccessibleForFree":true,"educationalLevel":"Intermediate","learningResourceType":"Assessment","numberOfQuestions":5,"provider":{"@type":"Organization","name":"Verbatra","url":"https://www.verbatra.com"}}
 </script>
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
 <body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
@@ -285,7 +286,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
         <a href="/privacy.html">Privacy Policy</a>
       </div>
     </div>
-    <a class="nav-cta" href="/#tools">Free Tools</a>
+    <a class="nav-cta" href="/#tools">All Tools</a>
   </div>
 </nav>
 <div class="nav-overlay" aria-hidden="true"></div>
@@ -414,7 +415,7 @@ window.VBQuiz={
       const icon=passed?'&#10003;':'&times;';const title=passed?'Quiz passed':'Not yet';
       let nextStep='';
       if(passed&&config.isFinal){
-        nextStep='<p>You have passed the final assessment for <b>'+(config.courseTitle||'this course')+'</b>. Enter your name to generate your free certificate of completion.</p>'+buildCertPrompt();
+        nextStep='<p>You have passed the final assessment for <b>'+(config.courseTitle||'this course')+'</b>. Enter your name to generate your certificate of completion.</p>'+buildCertPrompt();
       }else if(passed){
         nextStep='<p>Good work. Continue through the course to complete remaining modules.</p><a class="mod-nav-btn primary" href="'+(config.returnHref||'/courses.html')+'" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
       }else{
@@ -423,7 +424,7 @@ window.VBQuiz={
       res.innerHTML='<div class="res-icon">'+icon+'</div><h2>'+title+'</h2><div class="res-score"><b>'+score+' / '+total+'</b><br>'+pct+'% &middot; passing mark '+config.passingPercent+'%</div>'+nextStep;
       if(passed&&config.isFinal)wireCertPrompt(config);
     }
-    function buildCertPrompt(){return '<div class="cert-prompt"><h3>Your free certificate</h3><p>Enter the full name to appear on your certificate. This will be generated as a downloadable PDF.</p><input type="text" id="certName" placeholder="Your full name" maxlength="80" autocomplete="name"><br><button id="certGen" disabled>Generate certificate</button><div id="certIdOut"></div></div>';}
+    function buildCertPrompt(){return '<div class="cert-prompt"><h3>Your certificate</h3><p>Enter the full name to appear on your certificate. This will be generated as a downloadable PDF.</p><input type="text" id="certName" placeholder="Your full name" maxlength="80" autocomplete="name"><br><button id="certGen" disabled>Generate certificate</button><div id="certIdOut"></div></div>';}
     function wireCertPrompt(config){
       const input=document.getElementById('certName');const btn=document.getElementById('certGen');if(!input||!btn)return;
       input.addEventListener('input',function(){btn.disabled=input.value.trim().length<2;});
@@ -457,7 +458,7 @@ window.VBQuiz={
     <a href="/privacy.html">Privacy</a>
   </div>
   <p class="fdisclaim">
-    Verbatra is a free legal-documents and education platform built by a corporate lawyer.
+    Verbatra is a legal-documents and education platform built by a corporate lawyer.
     Course content is for educational purposes only and is not legal advice. Reading a Verbatra course does not create a lawyer-client relationship.
     For advice on your specific situation, consult a qualified lawyer admitted in the relevant jurisdiction.
   </p>

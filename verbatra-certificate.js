@@ -37,11 +37,47 @@ function vbRecordCertificate(certId, name, courseTitle){
   }catch(e){}
 }
 
+/* Show a short message under the certificate button (no blocking alerts). */
+function vbCertNotice(html){
+  var out = document.getElementById('certIdOut');
+  if(out){ out.innerHTML = '<div class="cert-id-display">' + html + '</div>'; }
+}
+
+/* Save the PDF straight to the device. jsPDF's save() starts the download
+   on desktop and Android; iOS Safari ignores the download attribute, so
+   there we open the PDF in the same tab where Share > Save to Files works. */
+function vbDownloadPdf(doc, filename){
+  var ua = navigator.userAgent || '';
+  var iOS = /iP(hone|od|ad)/.test(ua) || (ua.indexOf('Macintosh') > -1 && 'ontouchend' in document);
+  try{
+    if(iOS){
+      var url = URL.createObjectURL(doc.output('blob'));
+      window.location.href = url;
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    } else {
+      doc.save(filename);
+    }
+    return true;
+  }catch(e){
+    try{ window.open(doc.output('bloburl'), '_blank', 'noopener'); return true; }catch(e2){ return false; }
+  }
+}
+
+/* Press Enter in the name box to generate. */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && e.target && e.target.id === 'certName'){
+    var b = document.getElementById('certGen');
+    if(b && !b.disabled){ e.preventDefault(); b.click(); }
+  }
+});
+
 function generateCertificatePDF(name, courseTitle, certId, onDone){
   if(typeof window.jspdf === 'undefined'){
-    alert('Certificate generator is still loading. Please wait a moment and try again.');
+    vbCertNotice('The certificate generator is still loading. Please wait a few seconds and press the button again.');
     return;
   }
+  courseTitle = (function(t){ var el = document.createElement('textarea'); el.innerHTML = String(t || ''); return el.value; })(courseTitle);
+  name = String(name || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
   const jsPDF = window.jspdf.jsPDF;
   const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' });
   const W = 297, H = 210;
@@ -228,7 +264,22 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
   // Register the certificate so anyone can verify it, then save.
   vbRecordCertificate(certId, name, courseTitle);
 
-  const filename = 'Verbatra_Certificate_' + name.replace(/\s+/g, '_') + '.pdf';
-  doc.save(filename);
+  const safeName = name.replace(/[^A-Za-z0-9\u00C0-\u024F\u0900-\u097F]+/g, '_').replace(/^_+|_+$/g, '') || 'Certificate';
+  const filename = 'Verbatra_Certificate_' + safeName + '.pdf';
+  const ok = vbDownloadPdf(doc, filename);
   if(onDone) onDone();
+
+  // Under the button: confirmation, a re-download button and the public verification link.
+  var out = document.getElementById('certIdOut');
+  if(out){
+    var verifyUrl = '/course-verify.html?id=' + encodeURIComponent(certId);
+    var box = document.createElement('div');
+    box.className = 'cert-id-display';
+    box.style.marginTop = '10px';
+    box.innerHTML = (ok ? 'Your certificate has been downloaded. ' : 'Your browser blocked the download. ')
+      + '<a href="#" id="certAgain">Download again</a> &middot; <a href="' + verifyUrl + '">Verification page</a>';
+    out.appendChild(box);
+    var again = document.getElementById('certAgain');
+    if(again){ again.addEventListener('click', function(ev){ ev.preventDefault(); vbDownloadPdf(doc, filename); }); }
+  }
 }

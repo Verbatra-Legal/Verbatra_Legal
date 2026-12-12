@@ -204,6 +204,7 @@ input:focus,select:focus{outline:none;border-color:var(--green-2);box-shadow:0 0
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/verbatra-auth.js"></script>
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
 <body>
 <nav class="vb-toolnav">
@@ -249,7 +250,7 @@ input:focus,select:focus{outline:none;border-color:var(--green-2);box-shadow:0 0
         <a href="/#contact">Contact</a>
       </div>
     </div>
-    <a class="nav-cta" href="/#tools">Free Tools</a>
+    <a class="nav-cta" href="/#tools">All Tools</a>
     <a class="nav-account" id="navAccountLink" href="/login.html">Log In</a>
   </div>
 </nav>
@@ -351,7 +352,7 @@ input:focus,select:focus{outline:none;border-color:var(--green-2);box-shadow:0 0
     </details>
     <details>
       <summary>Is Verbatra actually free?</summary>
-      <div class="faq-answer">Yes, every tool on Verbatra is free to use, with no payment or credit card required. Verbatra makes money by offering paid contract negotiation and legal-operations services to businesses who want a lawyer to take things further.</div>
+      <div class="faq-answer">Verbatra is on complimentary access right now, with no payment or credit card required. It is moving soon to a subscription. Verbatra makes money by offering paid contract negotiation and legal-operations services to businesses who want a lawyer to take things further.</div>
     </details>
   </div>
 </section>
@@ -720,7 +721,7 @@ function fmtDate(iso){
   const m=["January","February","March","April","May","June","July","August","September","October","November","December"];
   return ordn(d.getDate())+" "+m[d.getMonth()]+" "+d.getFullYear();
 }
-function v(id){const el=$(id);return el?el.value.trim():"";}
+function v(id){const el=$(id);return el?el.value.trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"):"";}
 
 const S = { ctype:"nda", dir:"ext", jur:"india", ind:"generic", rigor:"standard" };
 

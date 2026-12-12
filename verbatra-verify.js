@@ -25,7 +25,7 @@
   var SUPABASE_URL = "https://cgjlfxyhyesxrqvcvlyh.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_08MVwyP_KBAkcWQykYhEGA_YrbvSsM3";
 
-  var ID_PATTERN = /^VBT-\d{4}-[A-Z]{1,8}-[A-Z0-9]{4,12}$/;
+  var ID_PATTERN = /^VBT-\d{4}-[A-Z0-9]{1,8}-[A-Z0-9]{4,12}$/;
 
   var COURSE_TITLES = {
     "contract-law-essentials": "Indian Contract Law Essentials",

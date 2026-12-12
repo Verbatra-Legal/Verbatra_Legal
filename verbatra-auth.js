@@ -8,7 +8,7 @@
    <script src="/verbatra-auth.js"></script>
 
    NOTES
-   - Verbatra is free. There is NO payment, NO subscription and NO
+   - Verbatra is on complimentary access: there is NO payment step and NO
      usage limit. The credit helpers below are kept only so older
      pages that still call them keep working; they always allow.
    - window.VBAuth is ALWAYS defined, even if the Supabase SDK fails
@@ -160,7 +160,7 @@
     });
   }
 
-  /* ---------------- access (free for everyone) ----------------
+  /* ---------------- access (complimentary for now) ----------------
      Verbatra has no paid tier and no usage cap. These resolve
      permissively so any page still calling them works unchanged.
   ------------------------------------------------------------- */

@@ -42,7 +42,7 @@ create policy "anyone may register a certificate"
   for insert
   to anon, authenticated
   with check (
-    certificate_id ~ '^VBT-[0-9]{4}-[A-Z]{1,8}-[A-Z0-9]{4,12}$'
+    certificate_id ~ '^VBT-[0-9]{4}-[A-Z0-9]{1,8}-[A-Z0-9]{4,12}$'
     and length(coalesce(name_on_certificate, '')) <= 120
     and length(coalesce(course_title, '')) <= 200
   );

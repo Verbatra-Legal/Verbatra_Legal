@@ -239,9 +239,11 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 }
 
 </style>
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
 <body><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" 
  onerror="(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';document.head.appendChild(s);})()"></script>
+<script src="/verbatra-certificate.js"></script>
 <nav class="course-nav">
  <a href="/" class="logo">Verbatra<span>.</span></a>
  <div class="nav-links">
@@ -556,7 +558,7 @@ window.VBQuiz = {
 // ============================================================================
 // Certificate PDF generator (uses jsPDF)
 // ============================================================================
-function generateCertificatePDF(name, courseTitle, certId, onDone){
+function _legacyGenerateCertificatePDF(name, courseTitle, certId, onDone){
  if(typeof window.jspdf === 'undefined'){
  alert('Certificate generator is still loading. Please wait a moment and try again.');
  return;

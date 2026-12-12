@@ -295,6 +295,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
   .nav-toggle{z-index:2 !important}
 }
 </style>
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
 <body><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" 
   onerror="(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';document.head.appendChild(s);})()"></script>
@@ -380,7 +381,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 <section class="quiz-head">
   <span class="eyebrow">Indian Contract Law Essentials</span>
   <h1>Quiz 2 — Final Assessment</h1>
-  <p>Tests the full course material. Pass at 70% to earn your free certificate of completion.</p>
+  <p>Tests the full course material. Pass at 70% to earn your certificate of completion.</p>
   <div class="quiz-stats">
     <div><b>10</b>Questions</div>
     <div><b>70%</b>Pass mark</div>
@@ -670,7 +671,7 @@ window.VBQuiz = {
       const title = passed ? 'Quiz passed' : 'Not yet';
       let nextStep = '';
       if(passed && config.isFinal){
-        nextStep = '<p>You have passed the final assessment for <b>' + (config.courseTitle || 'this course') + '</b>. Enter your name to generate your free certificate of completion.</p>';
+        nextStep = '<p>You have passed the final assessment for <b>' + (config.courseTitle || 'this course') + '</b>. Enter your name to generate your certificate of completion.</p>';
         nextStep += buildCertPrompt();
       } else if(passed){
         nextStep = '<p>Strong work. Continue to the next module to keep moving through the course.</p>';
@@ -692,7 +693,7 @@ window.VBQuiz = {
     
     function buildCertPrompt(){
       return '<div class="cert-prompt">' +
-        '<h3>Your free certificate</h3>' +
+        '<h3>Your certificate</h3>' +
         '<p>Enter the full name to appear on your certificate. This will be generated as a downloadable PDF.</p>' +
         '<input type="text" id="certName" placeholder="Your full name" maxlength="80" autocomplete="name">' +
         '<br><button id="certGen" disabled>Generate certificate</button>' +
@@ -753,7 +754,7 @@ window.VBQuiz = {
     <a href="/privacy.html">Privacy</a>
   </div>
   <p class="fdisclaim">
-    Verbatra is a free legal-documents and education platform built by a corporate lawyer.
+    Verbatra is a legal-documents and education platform built by a corporate lawyer.
     Course content is for educational purposes only and is not legal advice. Reading a Verbatra course does not create a lawyer-client relationship.
     For advice on your specific situation, consult a qualified lawyer admitted in the relevant jurisdiction.
   </p>
