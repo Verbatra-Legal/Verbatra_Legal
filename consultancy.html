@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/verbatra-gate.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Free Consultancy Agreement Generator (India) | Verbatra</title>
@@ -456,7 +457,7 @@ function fmtDate(iso){
   const m=["January","February","March","April","May","June","July","August","September","October","November","December"];
   return ordn(d.getDate())+" day of "+m[d.getMonth()]+" "+d.getFullYear();
 }
-function v(id){const el=$(id);return el?el.value.trim():"";}
+function v(id){const el=$(id);return el?el.value.trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"):"";}
 function chk(id){const el=$(id);return el?el.checked:false;}
 function or(val, ph){return val ? val : '<span style="color:#b89;font-style:italic">'+ph+'</span>';}
 function money(code, amt){return code+" "+Number(amt||0).toLocaleString("en-US");}

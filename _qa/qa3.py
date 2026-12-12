@@ -19,7 +19,7 @@ check("1. payment code removed", [rel(p) for p in html+glob.glob(REPO+"/*.js")
       if PAY.search(io.open(p,encoding="utf-8").read())])
 
 # 2 gating
-TOOLS="dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
+TOOLS="consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
 bad=[]
 for p in html:
     s_=io.open(p,encoding="utf-8").read(); n=rel(p)[:-5]
@@ -28,7 +28,7 @@ for p in html:
     if n not in TOOLS and g: bad.append(n+" gated but public page")
     if n in TOOLS and s_.find("verbatra-gate.js") > s_.find("<script",s_.find("<head")+5) and s_.find("verbatra-gate.js")>s_.find("<script"): pass
     if re.search(r"requireCreditAndProceed\(", s_): bad.append(n+" credit gate call")
-check("2. tool gate on exactly 13 tools", bad)
+check("2. tool gate on exactly 14 tools", bad)
 
 # 3 links (skip JS-built strings)
 def exists(u):

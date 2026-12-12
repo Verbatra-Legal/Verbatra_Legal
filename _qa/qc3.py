@@ -16,7 +16,7 @@ BASE = "http://127.0.0.1:%d" % PORT
 SBJS = open("/tmp/vendor/sb/package/dist/umd/supabase.js", "rb").read()
 JSPDF = open("/tmp/vendor/package/dist/jspdf.umd.min.js", "rb").read()
 REF = "cgjlfxyhyesxrqvcvlyh"
-TOOLS = "dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
+TOOLS = "consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
 
 def b64(d): return base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")
 EXP = int(time.time()) + 3600
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     for tl in TOOLS:
         p.goto(BASE + "/%s.html" % tl); p.wait_for_load_state("domcontentloaded"); p.wait_for_timeout(250)
         if "/login.html?redirect=%2F" + tl + ".html" not in p.url: bad.append((tl, p.url))
-    t("A. all 13 tools redirect to login when signed out", not bad, bad)
+    t("A. all 14 tools redirect to login when signed out", not bad, bad)
     c.close()
 
     # B. full round trip with the REAL supabase SDK: tool -> login -> OTP -> back to tool

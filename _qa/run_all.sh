@@ -15,6 +15,13 @@ fi
 if [ ! -f "$VENDOR/sb/package/dist/umd/supabase.js" ]; then
   (cd "$VENDOR" && npm pack @supabase/supabase-js@2 -q >/dev/null 2>&1 && mkdir -p sb && tar xzf supabase-supabase-js-*.tgz -C sb) || echo "WARN: could not fetch supabase-js"
 fi
+if [ ! -f "$VENDOR/at/package/dist/jspdf.plugin.autotable.min.js" ]; then
+  (cd "$VENDOR" && npm pack jspdf-autotable@3.8.0 -q >/dev/null 2>&1 && mkdir -p at && tar xzf jspdf-autotable-3.8.0.tgz -C at) || echo "WARN: could not fetch jspdf-autotable"
+fi
+if [ ! -f "$VENDOR/ch/package/dist/chart.umd.js" ]; then
+  (cd "$VENDOR" && npm pack chart.js@4.4.0 -q >/dev/null 2>&1 && mkdir -p ch && tar xzf chart.js-4.4.0.tgz -C ch) || echo "WARN: could not fetch chart.js"
+fi
+python3 -c "import PIL" 2>/dev/null || pip install -q --break-system-packages pillow >/dev/null 2>&1
 python3 -c "import playwright" 2>/dev/null || pip install -q --break-system-packages playwright >/dev/null 2>&1
 if [ ! -x /usr/bin/google-chrome ]; then echo "WARN: /usr/bin/google-chrome missing; browser rounds will fail"; fi
 
@@ -40,10 +47,17 @@ echo; echo "== QC: browser functional tests"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc3.py") > /tmp/vb_qc.log 2>&1 || FAIL=1
 grep -E "PASS|FAIL|QC:|Error|Traceback" /tmp/vb_qc.log
 
+echo; echo "== QC: exports (Word, PDF, lead form, risk review)"
+(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_exports.py") > /tmp/vb_exp.log 2>&1 || FAIL=1
+grep -E "PASS|FAIL|EXPORTS:|Error|Traceback" /tmp/vb_exp.log
+
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log
 grep -q "NO HORIZONTAL OVERFLOW" /tmp/vb_layout.log || FAIL=1
+
+echo; echo "== Visual review: contact sheets of every page (mobile + desktop)"
+(cd /tmp && timeout 1200 python3 -I "$QA_DIR/qc_layout.py" sheets) 2>&1 | grep -E "contact sheets|Error|Traceback"
 
 echo; echo "== RESULT: $([ $FAIL = 0 ] && echo ALL PASSED || echo FAILURES FOUND)"
 exit $FAIL

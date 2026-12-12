@@ -52,6 +52,35 @@ with sync_playwright() as pw:
             print("==", tag, len(bad[tag]), "pages with overflow")
             for n, r in list(bad[tag].items())[:40]: print("  ", n, r)
         if not bad: print("NO HORIZONTAL OVERFLOW ON ANY PAGE (mobile 390 + desktop 1366)")
+    elif mode == "sheets":
+        # Contact sheets of EVERY page (first screen) at mobile and desktop, for visual review.
+        from PIL import Image
+        out = "/tmp/vb_sheets"; os.makedirs(out, exist_ok=True)
+        pages = sorted(os.path.basename(f) for f in glob.glob(REPO + "/*.html"))
+        for vw, vh, tag, tw in ((390, 844, "mobile", 195), (1366, 900, "desktop", 455)):
+            c = b.new_context(viewport={"width":vw,"height":vh}, device_scale_factor=1, is_mobile=(tag=="mobile"), has_touch=(tag=="mobile"))
+            c.route("**/*", router); c.add_init_script(SIGNED)
+            thumbs = []
+            for n in pages:
+                p = c.new_page()
+                try:
+                    p.goto(BASE + "/" + n, wait_until="load", timeout=15000); p.wait_for_timeout(250)
+                    path = "/tmp/vb_tmp_shot.png"; p.screenshot(path=path)
+                    im = Image.open(path).convert("RGB"); im = im.resize((tw, int(im.height * tw / im.width)))
+                    thumbs.append((n, im))
+                except Exception: pass
+                p.close()
+            c.close()
+            per = 8 if tag == "mobile" else 4
+            for i in range(0, len(thumbs), per):
+                chunk = thumbs[i:i+per]; h = max(im.height for _, im in chunk) + 18
+                sheet = Image.new("RGB", (per * (tw + 6), h), "white")
+                from PIL import ImageDraw
+                d = ImageDraw.Draw(sheet)
+                for k, (n, im) in enumerate(chunk):
+                    sheet.paste(im, (k * (tw + 6), 18)); d.text((k * (tw + 6) + 2, 3), n[:32], fill="black")
+                sheet.save("%s/%s_%02d.png" % (out, tag, i // per + 1))
+        print("contact sheets in", out, len(os.listdir(out)), "files")
     else:
         os.makedirs("/tmp/shots", exist_ok=True)
         pages = sys.argv[2].split(",")
