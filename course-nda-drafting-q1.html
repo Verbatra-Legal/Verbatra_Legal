@@ -619,11 +619,11 @@ window.VBQuiz = {
         nextStep += buildCertPrompt();
       } else if(passed){
         nextStep = '<p>Strong work. Continue to the next module to keep moving through the course.</p>';
-        nextStep += '<a class="mod-nav-btn primary" href="' + (config.returnHref || '../') + '" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
+        nextStep += '<a class="mod-nav-btn primary" href="' + (config.returnHref || '/') + '" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
       } else {
         nextStep = '<p>You need ' + config.passingPercent + '% to pass. Review the highlighted answers above and try again when you are ready.</p>';
         nextStep += '<button class="quiz-submit quiz-retake" onclick="location.reload()">Retake quiz</button>';
-        nextStep += '<a class="mod-nav-btn" href="' + (config.returnHref || '../') + '" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
+        nextStep += '<a class="mod-nav-btn" href="' + (config.returnHref || '/') + '" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
       }
       res.innerHTML = '<div class="res-icon">' + icon + '</div>' +
                       '<h2>' + title + '</h2>' +

@@ -1,0 +1,12 @@
+{
+  "_readme": "Public Verbatra certificate registry. Any certificate listed here can be verified by anyone, on any device, at /course-verify.html. To issue or honour a certificate, add an entry to the 'certificates' array below and commit the file. Fields: id (the certificate ID exactly as printed on the PDF), name (name on the certificate), course (course title), issued (YYYY-MM-DD).",
+  "updated": "2026-12-12",
+  "certificates": [
+    {
+      "id": "VBT-2026-DC-I7S85N",
+      "name": "Anusha Ajith",
+      "course": "DPDP Act 2023 Compliance",
+      "issued": "2026-12-08"
+    }
+  ]
+}

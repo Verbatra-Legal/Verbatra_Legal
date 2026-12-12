@@ -7,9 +7,9 @@
 <meta name="description" content="Quiz 1 — Mid-Course for the Verbatra course on Indian Contract Law Essentials. 5 questions. Pass at 70%.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#1f3d30">
-<link rel="canonical" href="https://verbatra.com/courses/contract-law-essentials/quiz-1.html">
+<link rel="canonical" href="https://verbatra.com/course-contract-law-essentials-q1.html">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://verbatra.com/courses/contract-law-essentials/quiz-1.html">
+<meta property="og:url" content="https://verbatra.com/course-contract-law-essentials-q1.html">
 <meta property="og:title" content="Quiz 1 — Mid-Course — Indian Contract Law Essentials | Verbatra">
 <meta property="og:description" content="Quiz 1 — Mid-Course for the Verbatra course on Indian Contract Law Essentials. 5 questions. Pass at 70%.">
 <meta property="og:image" content="https://verbatra.com/og-image.png">
@@ -245,7 +245,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 <nav class="course-nav">
  <a href="/" class="logo">Verbatra<span>.</span></a>
  <div class="nav-links">
- <a href="/courses/">All Courses</a>
+ <a href="/courses.html">All Courses</a>
  <a href="/blog.html">Blog</a>
  <a href="/redline.html">Risk Review</a>
  <a href="/" class="nav-cta">Legal Documents</a>
@@ -493,11 +493,11 @@ window.VBQuiz = {
  nextStep += buildCertPrompt();
  } else if(passed){
  nextStep = '<p>Strong work. Continue to the next module to keep moving through the course.</p>';
- nextStep += '<a class="mod-nav-btn primary" href="' + (config.returnHref || '../') + '" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
+ nextStep += '<a class="mod-nav-btn primary" href="' + (config.returnHref || '/') + '" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
  } else {
  nextStep = '<p>You need ' + config.passingPercent + '% to pass. Review the highlighted answers above and try again when you are ready.</p>';
  nextStep += '<button class="quiz-submit quiz-retake" onclick="location.reload()">Retake quiz</button>';
- nextStep += '<a class="mod-nav-btn" href="' + (config.returnHref || '../') + '" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
+ nextStep += '<a class="mod-nav-btn" href="' + (config.returnHref || '/') + '" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
  }
  res.innerHTML = '<div class="res-icon">' + icon + '</div>' +
  '<h2>' + title + '</h2>' +
@@ -669,7 +669,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
  // Verification URL
  doc.setFontSize(7);
  doc.setTextColor.apply(doc, GOLD);
- doc.text('verbatra.com/courses/verify.html?id=' + certId, W/2, H - 16, { align: 'center', charSpace: 0.2 });
+ doc.text('verbatra.com/courses.htmlverify.html?id=' + certId, W/2, H - 16, { align: 'center', charSpace: 0.2 });
  
  // Save
  const filename = 'Verbatra_Certificate_' + name.replace(/\s+/g, '_') + '.pdf';
@@ -680,13 +680,13 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
 })();
 </script><script>
 (function(){
- VBQuiz.init({"courseId":"contract-law-essentials","quizId":"quiz-1","questions":[{"correct":2,"explain":" The Contract Act distinguishes between the two terms in sections 2(e) and 2(h). An agreement is any set of promises; a contract is an agreement that satisfies all five elements of section 10 and is therefore enforceable."},{"correct":2,"explain":" A price tag is an invitation to offer, not an offer. The customer makes the offer by indicating willingness to buy at the displayed price. The shopkeeper is free to accept or refuse."},{"correct":1,"explain":" This is the headline Indian-law difference from English common law. Indian consideration can move from a third party, not only from the promisee."},{"correct":1,"explain":" Under section 7, acceptance must be absolute and unqualified. An acceptance with new terms is a counter-offer that destroys the original offer."},{"correct":2,"explain":" Section 2(d) accepts past consideration as valid, provided the original act was done at the desire of the promisor."}],"passingPercent":70,"isFinal":false,"courseTitle":"Indian Contract Law Essentials","returnHref":"/courses/contract-law-essentials/"});
+ VBQuiz.init({"courseId":"contract-law-essentials","quizId":"quiz-1","questions":[{"correct":2,"explain":" The Contract Act distinguishes between the two terms in sections 2(e) and 2(h). An agreement is any set of promises; a contract is an agreement that satisfies all five elements of section 10 and is therefore enforceable."},{"correct":2,"explain":" A price tag is an invitation to offer, not an offer. The customer makes the offer by indicating willingness to buy at the displayed price. The shopkeeper is free to accept or refuse."},{"correct":1,"explain":" This is the headline Indian-law difference from English common law. Indian consideration can move from a third party, not only from the promisee."},{"correct":1,"explain":" Under section 7, acceptance must be absolute and unqualified. An acceptance with new terms is a counter-offer that destroys the original offer."},{"correct":2,"explain":" Section 2(d) accepts past consideration as valid, provided the original act was done at the desire of the promisor."}],"passingPercent":70,"isFinal":false,"courseTitle":"Indian Contract Law Essentials","returnHref":"/course-contract-law-essentials.html"});
 })();
 </script>
 <footer class="course-footer">
  <div>
  <a href="/">Home</a> ·
- <a href="/courses/">All Courses</a> ·
+ <a href="/courses.html">All Courses</a> ·
  <a href="/blog.html">Blog</a> ·
  <a href="/founder.html">Founder</a> ·
  <a href="/privacy.html">Privacy</a>

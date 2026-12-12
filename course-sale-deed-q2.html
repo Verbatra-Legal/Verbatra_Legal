@@ -471,9 +471,9 @@ window.VBQuiz={
       if(passed&&config.isFinal){
         nextStep='<p>You have passed the final assessment for <b>'+(config.courseTitle||'this course')+'</b>. Enter your name to generate your free certificate of completion.</p>'+buildCertPrompt();
       }else if(passed){
-        nextStep='<p>Good work. Continue through the course to complete remaining modules.</p><a class="mod-nav-btn primary" href="'+(config.returnHref||'../courses.html')+'" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
+        nextStep='<p>Good work. Continue through the course to complete remaining modules.</p><a class="mod-nav-btn primary" href="'+(config.returnHref||'/courses.html')+'" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
       }else{
-        nextStep='<p>You need '+config.passingPercent+'% to pass. Review the highlighted answers and try again.</p><button class="quiz-submit quiz-retake" onclick="location.reload()">Retake quiz</button><a class="mod-nav-btn" href="'+(config.returnHref||'../courses.html')+'" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
+        nextStep='<p>You need '+config.passingPercent+'% to pass. Review the highlighted answers and try again.</p><button class="quiz-submit quiz-retake" onclick="location.reload()">Retake quiz</button><a class="mod-nav-btn" href="'+(config.returnHref||'/courses.html')+'" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
       }
       res.innerHTML='<div class="res-icon">'+icon+'</div><h2>'+title+'</h2><div class="res-score"><b>'+score+' / '+total+'</b><br>'+pct+'% &middot; passing mark '+config.passingPercent+'%</div>'+nextStep;
       if(passed&&config.isFinal)wireCertPrompt(config);

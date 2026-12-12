@@ -203,10 +203,6 @@ input:focus,select:focus{outline:none;border-color:var(--green-2);box-shadow:0 0
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/verbatra-auth.js"></script>
-<script>
-/* Require login before this tool can be used at all */
-(function(){ if(window.VBAuth){ window.VBAuth.requireLoginGate(); } })();
-</script>
 </head>
 <body>
 <nav class="vb-toolnav">
@@ -854,10 +850,6 @@ function _wireModal(){
     if(LEAD_ENDPOINT && LEAD_ENDPOINT.indexOf("http")===0){ try{ await fetch(LEAD_ENDPOINT, {method:"POST", mode:"no-cors", body:fd}); }catch(err){} }
     const which = _pendingExport;
     _closeLead();
-    if(window.VBAuth){
-      const ok = await window.VBAuth.requireCreditAndProceed();
-      if(!ok) return;
-    }
     if(which==="word") _exportWord();
     else if(which==="pdf") window.print();
   });

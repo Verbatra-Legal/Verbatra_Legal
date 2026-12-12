@@ -7,9 +7,9 @@
 <meta name="description" content="Verify a Verbatra course completion certificate by ID.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#1f3d30">
-<link rel="canonical" href="https://verbatra.com/courses/verify.html">
+<link rel="canonical" href="https://verbatra.com/courses.htmlverify.html">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://verbatra.com/courses/verify.html">
+<meta property="og:url" content="https://verbatra.com/courses.htmlverify.html">
 <meta property="og:title" content="Certificate Verification | Verbatra">
 <meta property="og:description" content="Verify a Verbatra course completion certificate by ID.">
 <meta property="og:image" content="https://verbatra.com/og-image.png">
@@ -243,7 +243,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 <body><meta name="robots" content="noindex, follow"><nav class="course-nav">
  <a href="/" class="logo">Verbatra<span>.</span></a>
  <div class="nav-links">
- <a href="/courses/">All Courses</a>
+ <a href="/courses.html">All Courses</a>
  <a href="/blog.html">Blog</a>
  <a href="/redline.html">Risk Review</a>
  <a href="/" class="nav-cta">Legal Documents</a>
@@ -252,7 +252,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 <section class="course-head" style="text-align:center;max-width:680px">
  <span class="eyebrow">Verbatra Certificate</span>
  <h1>Verify a Verbatra certificate</h1>
- <p class="lede" style="margin-left:auto;margin-right:auto">Enter a certificate ID below to check whether it exists in this device's records. Verbatra certificates are self-issued and verifiable on the device that generated them.</p>
+ <p class="lede" style="margin-left:auto;margin-right:auto">Enter a certificate ID to confirm it was issued by Verbatra. Certificates can be verified by anyone, from any device.</p>
 </section>
 <section class="course-body" style="max-width:520px;text-align:center">
  <input type="text" id="certIdInput" placeholder="VBT-2026-CL-XXXXXX" style="width:100%;padding:14px 18px;border:1.5px solid #d9d3c0;border-radius:10px;background:#fffdf7;font-family:'Source Code Pro',monospace;font-size:15px;text-align:center;letter-spacing:.04em;margin-bottom:14px">
@@ -260,61 +260,94 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
  <div id="verifyResult" style="margin-top:24px;padding:24px;border-radius:12px;text-align:center;display:none"></div>
  <div style="margin-top:34px;padding:20px;background:rgba(168,132,63,.06);border:1px solid rgba(168,132,63,.25);border-radius:10px;font-size:13px;color:#5a564c;line-height:1.6;text-align:left">
  <b style="font-family:'Fraunces',serif;font-weight:600;color:#23211c;display:block;margin-bottom:6px">About Verbatra certificates</b>
- Verbatra certificates are self-issued. The verification system reads from the browser's local storage on the device that generated the certificate, so it works for the recipient. For third-party verification, the recipient can show their downloaded PDF certificate which includes a unique ID. Verbatra does not currently maintain a server-side certificate registry; the device-local design is by intention to keep the courses fully private.
+ Verbatra courses and certificates are free. Every certificate carries a unique ID, printed at the bottom of the PDF. Verification checks that ID against Verbatra&rsquo;s certificate register, so an employer or anyone else can confirm it independently &mdash; from any device, not just the one used to take the course. If a certificate you hold isn&rsquo;t found, email verbatra.legal@gmail.com with the ID and we&rsquo;ll confirm it and add it to the register.
  </div>
 </section>
+<script src="/verbatra-verify.js"></script>
 <script>
-function verifyCert(){
- var id = document.getElementById("certIdInput").value.trim();
- var out = document.getElementById("verifyResult");
- out.style.display = "block";
- if(!id){
- out.innerHTML = "<b>Please enter a certificate ID.</b>";
- out.style.background = "rgba(122,46,38,.08)";
- out.style.borderLeft = "3px solid #7a2e26";
- out.style.color = "#5a221c";
- return;
- }
- try {
- var state = JSON.parse(localStorage.getItem("verbatra_courses") || "{}");
- var found = null;
- Object.keys(state).forEach(function(courseId){
- if(state[courseId].certificate_id === id){
- found = { courseId: courseId, name: state[courseId].name_on_certificate, completed_at: state[courseId].completed_at };
- }
- });
- if(found){
- var dt = found.completed_at ? new Date(found.completed_at).toLocaleDateString("en-IN", {day:"numeric",month:"long",year:"numeric"}) : "—";
- out.innerHTML = "<div style=\"font-size:36px;margin-bottom:8px\">&#10003;</div><b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#1f3d30;display:block;margin-bottom:10px\">Verified</b><div style=\"font-size:14px;color:#23211c;line-height:1.6\">Certificate <b>" + id + "</b> was issued to <b>" + found.name + "</b> on " + dt + ".</div>";
- out.style.background = "rgba(61,138,94,.08)";
- out.style.borderLeft = "3px solid #3d8a5e";
- out.style.color = "#1a4a2e";
- } else {
- out.innerHTML = "<div style=\"font-size:36px;margin-bottom:8px\">?</div><b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#23211c;display:block;margin-bottom:10px\">Not found on this device</b><div style=\"font-size:13.5px;color:#5a564c;line-height:1.6\">The certificate ID was not found in this device's records. The certificate may have been issued on a different device or browser. Ask the holder to verify using the device or browser where they completed the course.</div>";
- out.style.background = "rgba(168,132,63,.07)";
- out.style.borderLeft = "3px solid #a8843f";
- out.style.color = "#5a564c";
- }
- } catch(e){
- out.innerHTML = "<b>Verification error: " + e.message + "</b>";
- out.style.background = "rgba(122,46,38,.08)";
- out.style.borderLeft = "3px solid #7a2e26";
- }
-}
-// Pre-fill from URL if ?id= present
 (function(){
- var params = new URLSearchParams(window.location.search);
- var id = params.get("id");
- if(id){
- document.getElementById("certIdInput").value = id;
- verifyCert();
- }
+  var out, input;
+  function el(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function paint(html, bg, bar, color){
+    out = out || el("verifyResult");
+    out.style.display = "block";
+    out.innerHTML = html;
+    out.style.background = bg;
+    out.style.borderLeft = "3px solid " + bar;
+    out.style.color = color;
+  }
+
+  window.verifyCert = function(){
+    input = input || el("certIdInput");
+    out = out || el("verifyResult");
+    var raw = input ? input.value : "";
+
+    if(!raw || !raw.trim()){
+      paint("<b>Please enter a certificate ID.</b>", "rgba(122,46,38,.08)", "#7a2e26", "#5a221c");
+      return;
+    }
+    paint("<div style=\"font-size:14px;color:#5a564c\">Checking the certificate register&hellip;</div>",
+          "rgba(31,61,48,.05)", "#a8843f", "#5a564c");
+
+    window.VBVerify.lookup(raw).then(function(res){
+      if(res.status === "malformed"){
+        paint("<div style=\"font-size:34px;margin-bottom:8px\">!</div>"
+            + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#23211c;display:block;margin-bottom:10px\">That doesn&rsquo;t look like a certificate ID</b>"
+            + "<div style=\"font-size:13.5px;color:#5a564c;line-height:1.6\">Verbatra IDs look like <b>VBT-2026-DC-I7S85N</b>. Copy it exactly as printed at the bottom of the certificate PDF.</div>",
+          "rgba(122,46,38,.07)", "#7a2e26", "#5a221c");
+        return;
+      }
+
+      if(res.status === "verified"){
+        var r = res.record;
+        var dt = window.VBVerify.formatDate(r.issued);
+        var note = (res.source === "device")
+          ? "<div style=\"margin-top:14px;font-size:12.5px;color:#5a564c;line-height:1.55\">Found in this browser&rsquo;s own records. To have it confirmed independently by anyone else, email <a href=\"mailto:verbatra.legal@gmail.com\" style=\"color:#1f3d30;font-weight:600\">verbatra.legal@gmail.com</a> with the ID.</div>"
+          : "<div style=\"margin-top:14px;font-size:12.5px;color:#5a564c\">Checked against Verbatra&rsquo;s certificate register.</div>";
+
+        paint("<div style=\"font-size:36px;margin-bottom:8px\">&#10003;</div>"
+            + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#1f3d30;display:block;margin-bottom:10px\">Verified</b>"
+            + "<div style=\"font-size:14px;color:#23211c;line-height:1.65\">Certificate <b>" + esc(r.id) + "</b> was issued to <b>"
+            + esc(r.name) + "</b>" + (dt ? " on " + esc(dt) : "") + " for the <b>" + esc(r.course) + "</b> course.</div>"
+            + note,
+          "rgba(61,138,94,.08)", "#3d8a5e", "#1a4a2e");
+        return;
+      }
+
+      paint("<div style=\"font-size:34px;margin-bottom:8px\">?</div>"
+          + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#23211c;display:block;margin-bottom:10px\">Not found in the register</b>"
+          + "<div style=\"font-size:13.5px;color:#5a564c;line-height:1.6\">We couldn&rsquo;t find <b>" + esc(res.id || "") + "</b>. Check the ID against the PDF &mdash; it&rsquo;s printed at the bottom of the certificate. "
+          + "If it is correct, email <a href=\"mailto:verbatra.legal@gmail.com\" style=\"color:#1f3d30;font-weight:600\">verbatra.legal@gmail.com</a> with the ID and we&rsquo;ll confirm it and add it to the register.</div>",
+        "rgba(168,132,63,.07)", "#a8843f", "#5a564c");
+    }).catch(function(){
+      paint("<b>Verification is temporarily unavailable. Please try again shortly.</b>",
+            "rgba(122,46,38,.08)", "#7a2e26", "#5a221c");
+    });
+  };
+
+  document.addEventListener("DOMContentLoaded", function(){
+    input = el("certIdInput");
+    out = el("verifyResult");
+    if(input){
+      input.addEventListener("keydown", function(e){
+        if(e.key === "Enter"){ e.preventDefault(); window.verifyCert(); }
+      });
+    }
+    var id = null;
+    try { id = new URLSearchParams(window.location.search).get("id"); } catch(e){}
+    if(id && input){ input.value = id; window.verifyCert(); }
+  });
 })();
 </script>
 <footer class="course-footer">
  <div>
  <a href="/">Home</a> ·
- <a href="/courses/">All Courses</a> ·
+ <a href="/courses.html">All Courses</a> ·
  <a href="/blog.html">Blog</a> ·
  <a href="/founder.html">Founder</a> ·
  <a href="/privacy.html">Privacy</a>

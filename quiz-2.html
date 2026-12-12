@@ -7,9 +7,9 @@
 <meta name="description" content="Quiz 2 — Final Assessment for the Verbatra course on Indian Contract Law Essentials. 10 questions. Pass at 70%.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#1f3d30">
-<link rel="canonical" href="https://verbatra.com/courses/contract-law-essentials/quiz-2.html">
+<link rel="canonical" href="https://verbatra.com/course-contract-law-essentials-q2.html">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://verbatra.com/courses/contract-law-essentials/quiz-2.html">
+<meta property="og:url" content="https://verbatra.com/course-contract-law-essentials-q2.html">
 <meta property="og:title" content="Quiz 2 — Final Assessment — Indian Contract Law Essentials | Verbatra">
 <meta property="og:description" content="Quiz 2 — Final Assessment for the Verbatra course on Indian Contract Law Essentials. 10 questions. Pass at 70%.">
 <meta property="og:image" content="https://verbatra.com/og-image.png">
@@ -245,7 +245,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 <nav class="course-nav">
  <a href="/" class="logo">Verbatra<span>.</span></a>
  <div class="nav-links">
- <a href="/courses/">All Courses</a>
+ <a href="/courses.html">All Courses</a>
  <a href="/blog.html">Blog</a>
  <a href="/redline.html">Risk Review</a>
  <a href="/" class="nav-cta">Legal Documents</a>
@@ -548,11 +548,11 @@ window.VBQuiz = {
  nextStep += buildCertPrompt();
  } else if(passed){
  nextStep = '<p>Strong work. Continue to the next module to keep moving through the course.</p>';
- nextStep += '<a class="mod-nav-btn primary" href="' + (config.returnHref || '../') + '" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
+ nextStep += '<a class="mod-nav-btn primary" href="' + (config.returnHref || '/') + '" style="margin-top:14px;display:inline-flex"><span class="label">Continue<small>back to course</small></span><span class="ico">&rarr;</span></a>';
  } else {
  nextStep = '<p>You need ' + config.passingPercent + '% to pass. Review the highlighted answers above and try again when you are ready.</p>';
  nextStep += '<button class="quiz-submit quiz-retake" onclick="location.reload()">Retake quiz</button>';
- nextStep += '<a class="mod-nav-btn" href="' + (config.returnHref || '../') + '" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
+ nextStep += '<a class="mod-nav-btn" href="' + (config.returnHref || '/') + '" style="margin-left:10px"><span class="ico">&larr;</span><span class="label">Back to course<small>review modules</small></span></a>';
  }
  res.innerHTML = '<div class="res-icon">' + icon + '</div>' +
  '<h2>' + title + '</h2>' +
@@ -724,7 +724,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
  // Verification URL
  doc.setFontSize(7);
  doc.setTextColor.apply(doc, GOLD);
- doc.text('verbatra.com/courses/verify.html?id=' + certId, W/2, H - 16, { align: 'center', charSpace: 0.2 });
+ doc.text('verbatra.com/courses.htmlverify.html?id=' + certId, W/2, H - 16, { align: 'center', charSpace: 0.2 });
  
  // Save
  const filename = 'Verbatra_Certificate_' + name.replace(/\s+/g, '_') + '.pdf';
@@ -735,13 +735,13 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
 })();
 </script><script>
 (function(){
- VBQuiz.init({"courseId":"contract-law-essentials","quizId":"quiz-2","questions":[{"correct":3,"explain":" Section 11 does not require Indian citizenship. The three requirements are age of majority (18 under the Majority Act), soundness of mind, and not being legally disqualified."},{"correct":1,"explain":" A minor's contract is void from the start under Mohori Bibee v Dharmodas Ghose (1903). The minor cannot ratify on reaching majority. Section 68 allows limited recovery for necessaries from the minor's property, but a smartphone is unlikely to qualify."},{"correct":1,"explain":" Undue influence applies where one party is in a dominant position and uses that position to obtain an unfair advantage. The senior-junior relationship within a firm involves implicit dominance; the burden of proving free consent shifts to the senior."},{"correct":2,"explain":" Section 27 voids agreements in restraint of trade. Post-employment non-compete clauses are the classic example and are generally unenforceable in India. Confidentiality, non-solicit, and garden leave are not restraints of trade in the Section 27 sense."},{"correct":2,"explain":" Mutual mistake of essential fact about the existence of the subject matter renders the contract void under Section 20. There is no enforceable contract because the parties were not in agreement about something that actually existed."},{"correct":1,"explain":" Section 73 imposes a duty to mitigate. The aggrieved party must take reasonable steps to minimise loss; avoidable loss is not recoverable."},{"correct":2,"explain":" The 2018 amendment made specific performance the default remedy, reversing the earlier position where it was discretionary. Specified categories remain where damages are appropriate, including personal service contracts."},{"correct":2,"explain":" Frustration requires substantial impossibility, not mere increase in cost. Indian courts have repeatedly held that commercial inconvenience or increased expense does not amount to frustration."},{"correct":1,"explain":" Section 28's express carve-out for arbitration is what makes commercial arbitration possible in India. Without this exception, arbitration agreements would be void as agreements restricting legal proceedings."},{"correct":1,"explain":" Section 74 caps recovery at either the liquidated amount or actual damages, whichever is lower. A grossly disproportionate liquidated damages clause is treated as penal and will be reduced by Indian courts to compensate actual loss."}],"passingPercent":70,"isFinal":true,"courseTitle":"Indian Contract Law Essentials","returnHref":"/courses/contract-law-essentials/"});
+ VBQuiz.init({"courseId":"contract-law-essentials","quizId":"quiz-2","questions":[{"correct":3,"explain":" Section 11 does not require Indian citizenship. The three requirements are age of majority (18 under the Majority Act), soundness of mind, and not being legally disqualified."},{"correct":1,"explain":" A minor's contract is void from the start under Mohori Bibee v Dharmodas Ghose (1903). The minor cannot ratify on reaching majority. Section 68 allows limited recovery for necessaries from the minor's property, but a smartphone is unlikely to qualify."},{"correct":1,"explain":" Undue influence applies where one party is in a dominant position and uses that position to obtain an unfair advantage. The senior-junior relationship within a firm involves implicit dominance; the burden of proving free consent shifts to the senior."},{"correct":2,"explain":" Section 27 voids agreements in restraint of trade. Post-employment non-compete clauses are the classic example and are generally unenforceable in India. Confidentiality, non-solicit, and garden leave are not restraints of trade in the Section 27 sense."},{"correct":2,"explain":" Mutual mistake of essential fact about the existence of the subject matter renders the contract void under Section 20. There is no enforceable contract because the parties were not in agreement about something that actually existed."},{"correct":1,"explain":" Section 73 imposes a duty to mitigate. The aggrieved party must take reasonable steps to minimise loss; avoidable loss is not recoverable."},{"correct":2,"explain":" The 2018 amendment made specific performance the default remedy, reversing the earlier position where it was discretionary. Specified categories remain where damages are appropriate, including personal service contracts."},{"correct":2,"explain":" Frustration requires substantial impossibility, not mere increase in cost. Indian courts have repeatedly held that commercial inconvenience or increased expense does not amount to frustration."},{"correct":1,"explain":" Section 28's express carve-out for arbitration is what makes commercial arbitration possible in India. Without this exception, arbitration agreements would be void as agreements restricting legal proceedings."},{"correct":1,"explain":" Section 74 caps recovery at either the liquidated amount or actual damages, whichever is lower. A grossly disproportionate liquidated damages clause is treated as penal and will be reduced by Indian courts to compensate actual loss."}],"passingPercent":70,"isFinal":true,"courseTitle":"Indian Contract Law Essentials","returnHref":"/course-contract-law-essentials.html"});
 })();
 </script>
 <footer class="course-footer">
  <div>
  <a href="/">Home</a> ·
- <a href="/courses/">All Courses</a> ·
+ <a href="/courses.html">All Courses</a> ·
  <a href="/blog.html">Blog</a> ·
  <a href="/founder.html">Founder</a> ·
  <a href="/privacy.html">Privacy</a>

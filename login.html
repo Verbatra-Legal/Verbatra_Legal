@@ -20,17 +20,19 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(-
 .card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -24px rgba(26,26,23,.35);padding:36px 34px 30px}
 .mark{font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:var(--green);text-align:center;margin-bottom:4px}
 .mark span{color:var(--oxblood)}
-.sub{text-align:center;font-size:13px;color:var(--ink-soft);margin-bottom:26px;line-height:1.5}
+.sub{text-align:center;font-size:13px;color:var(--ink-soft);margin-bottom:24px;line-height:1.55}
+.freepill{display:block;width:fit-content;margin:0 auto 16px;background:rgba(31,61,48,.08);border:1px solid rgba(31,61,48,.2);color:var(--green);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:20px}
 .field{margin-bottom:14px}
 label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;letter-spacing:.02em}
 input{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:10px 12px}
 input:focus{outline:none;border-color:var(--green-2);box-shadow:0 0 0 3px rgba(31,61,48,.1)}
-input.otp-input{letter-spacing:4px;font-size:18px;text-align:center;font-weight:600;font-family:'Hanken Grotesk',sans-serif}
+input.otp-input{letter-spacing:6px;font-size:20px;text-align:center;font-weight:700}
 .btn{width:100%;font-family:inherit;font-size:14px;font-weight:600;border:1px solid var(--green);background:var(--green);color:#f4efe4;border-radius:8px;padding:11px 16px;cursor:pointer;transition:.15s;margin-top:4px}
 .btn:hover{background:var(--green-2)}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.link{display:block;text-align:center;font-size:12.5px;color:var(--green);text-decoration:none;margin-top:14px;font-weight:600;background:none;border:none;cursor:pointer;width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.link{display:block;text-align:center;font-size:12.5px;color:var(--green);text-decoration:none;margin-top:13px;font-weight:600;background:none;border:none;cursor:pointer;width:100%;font-family:inherit}
 .link:hover{color:var(--oxblood)}
+.link:disabled{opacity:.5;cursor:not-allowed}
 .msg{font-size:12.5px;padding:9px 12px;border-radius:7px;margin-bottom:14px;display:none;line-height:1.5}
 .msg.err{display:block;background:rgba(122,46,38,.08);border:1px solid rgba(122,46,38,.2);color:var(--oxblood)}
 .msg.ok{display:block;background:rgba(31,61,48,.08);border:1px solid rgba(31,61,48,.2);color:var(--green)}
@@ -38,108 +40,227 @@ input.otp-input{letter-spacing:4px;font-size:18px;text-align:center;font-weight:
 .pane.on{display:block}
 .back{display:inline-flex;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;margin-bottom:18px}
 .back:hover{color:var(--green)}
-.email-chip{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;display:inline-block}
+.email-chip{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;display:inline-block;word-break:break-all}
 .center{text-align:center}
+.hint{font-size:11.5px;color:var(--ink-soft);text-align:center;line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(244,239,228,.35);border-top-color:#f4efe4;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <div class="card">
   <a class="back" href="/">&larr; Back to Verbatra</a>
   <div class="mark">Verb<span>atra</span></div>
-  <div class="sub">5 free documents every month.<br>No password — we'll email you a one-time code.</div>
+  <span class="freepill">Always free</span>
+  <div class="sub">Sign in with your email. No password &mdash; we&rsquo;ll send you a one-time code.</div>
 
   <div id="msgBox" class="msg"></div>
 
+  <!-- Step 1: email -->
   <div id="paneEmail" class="pane on">
-    <form id="emailForm">
-      <div class="field"><label>Email</label><input type="email" id="emailInput" required autocomplete="email" placeholder="you@company.com"></div>
+    <form id="emailForm" novalidate>
+      <div class="field">
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" required autocomplete="email" placeholder="you@company.com">
+      </div>
       <button class="btn" type="submit" id="sendBtn">Send me a code</button>
     </form>
   </div>
 
+  <!-- Step 2: code -->
   <div id="paneCode" class="pane">
-    <div class="center email-chip" id="emailChip"></div>
-    <form id="codeForm">
-      <div class="field"><label>Verification code</label><input type="text" id="codeInput" class="otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="10" minlength="6" required placeholder="Enter code from email" autocomplete="one-time-code"></div>
-      <button class="btn" type="submit" id="verifyBtn">Verify &amp; Log In</button>
+    <div class="center"><span class="email-chip" id="emailChip"></span></div>
+    <form id="codeForm" novalidate>
+      <div class="field">
+        <label for="codeInput">Verification code</label>
+        <input type="text" id="codeInput" class="otp-input" inputmode="numeric" autocomplete="one-time-code"
+               maxlength="8" placeholder="______">
+      </div>
+      <button class="btn" type="submit" id="verifyBtn">Verify &amp; sign in</button>
     </form>
-    <button class="link" id="resendBtn">Resend code</button>
-    <button class="link" id="changeEmailBtn">Use a different email</button>
+    <button class="link" id="resendBtn" type="button">Resend code</button>
+    <button class="link" id="changeEmailBtn" type="button">Use a different email</button>
+    <div class="hint">If the email contains a <b>sign-in link</b> instead of a code, just click the link &mdash; it signs you in automatically.</div>
+  </div>
+
+  <!-- Step 3: working / done -->
+  <div id="paneBusy" class="pane">
+    <p class="center" style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;padding:12px 0 4px">
+      <span class="spin" style="border-color:rgba(31,61,48,.25);border-top-color:var(--green)"></span>
+      Signing you in&hellip;
+    </p>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/verbatra-auth.js"></script>
 <script>
-const $ = id => document.getElementById(id);
-const sb = window.VBAuth.supabase;
-let currentEmail = "";
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var currentEmail = "";
+  var cooldown = 0, cooldownTimer = null;
 
-function showMsg(text, type){
-  const box = $("msgBox");
-  box.textContent = text;
-  box.className = "msg " + (type === "err" ? "err" : "ok");
-}
-function clearMsg(){ $("msgBox").className = "msg"; $("msgBox").textContent = ""; }
+  /* ---------- helpers ---------- */
+  function showMsg(text, type) {
+    var box = $("msgBox");
+    box.textContent = text;
+    box.className = "msg " + (type === "err" ? "err" : "ok");
+  }
+  function clearMsg() { $("msgBox").className = "msg"; $("msgBox").textContent = ""; }
 
-function showPane(name){
-  ["Email","Code"].forEach(p=>{ $("pane"+p).classList.toggle("on", p===name); });
-  clearMsg();
-}
+  function showPane(name) {
+    ["Email", "Code", "Busy"].forEach(function (p) {
+      $("pane" + p).classList.toggle("on", p === name);
+    });
+  }
 
-function redirectAfterAuth(){
-  const params = new URLSearchParams(window.location.search);
-  const redirect = params.get("redirect");
-  window.location.href = redirect ? decodeURIComponent(redirect) : "/account.html";
-}
+  /* Only ever redirect to a same-site path. */
+  function safeRedirect() {
+    var dest = "/account.html";
+    try {
+      var r = new URLSearchParams(window.location.search).get("redirect");
+      if (r) {
+        var d = decodeURIComponent(r);
+        if (/^\/(?!\/)/.test(d)) dest = d;
+      }
+    } catch (e) {}
+    return dest;
+  }
 
-async function sendCode(email){
-  const { error } = await sb.auth.signInWithOtp({
-    email,
-    options: { shouldCreateUser: true }
+  function finishLogin() {
+    showPane("Busy");
+    window.location.replace(safeRedirect());
+  }
+
+  function startCooldown(sec) {
+    cooldown = sec;
+    var btn = $("resendBtn");
+    if (cooldownTimer) clearInterval(cooldownTimer);
+    function tick() {
+      if (cooldown <= 0) {
+        clearInterval(cooldownTimer); cooldownTimer = null;
+        btn.disabled = false; btn.textContent = "Resend code";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Resend code in " + cooldown + "s";
+      cooldown--;
+    }
+    tick();
+    cooldownTimer = setInterval(tick, 1000);
+  }
+
+  /* ---------- guard: auth module must exist ---------- */
+  if (!window.VBAuth) {
+    showMsg("Sign-in couldn't load. Please refresh the page. Everything else on Verbatra works without signing in.", "err");
+    $("sendBtn").disabled = true;
+    return;
+  }
+  if (!window.VBAuth.available) {
+    showMsg("Sign-in is temporarily unavailable (the authentication service didn't load). Everything on Verbatra is free to use without an account.", "err");
+    $("sendBtn").disabled = true;
+  }
+
+  /* ---------- already signed in, or arriving from a magic link ---------- */
+  var urlHasToken = /access_token=|type=magiclink|type=recovery|code=/.test(window.location.hash + window.location.search);
+  if (urlHasToken) showPane("Busy");
+
+  window.VBAuth.getSession().then(function (session) {
+    if (session) { finishLogin(); return; }
+    if (urlHasToken) {
+      // The SDK may still be exchanging the token from the URL.
+      window.VBAuth.onAuthChange(function (s) { if (s) finishLogin(); });
+      setTimeout(function () {
+        window.VBAuth.getSession().then(function (s2) {
+          if (s2) { finishLogin(); return; }
+          showPane("Email");
+          showMsg("That sign-in link has expired or was already used. Enter your email to get a new one.", "err");
+        });
+      }, 2500);
+    }
   });
-  return error;
-}
 
-$("emailForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  const email = $("emailInput").value.trim();
-  $("sendBtn").disabled = true; clearMsg();
-  const error = await sendCode(email);
-  $("sendBtn").disabled = false;
-  if (error) { showMsg(error.message, "err"); return; }
-  currentEmail = email;
-  $("emailChip").textContent = email;
-  showPane("Code");
-  showMsg("Code sent — check your inbox (and spam folder).", "ok");
-});
+  /* ---------- step 1: send the code ---------- */
+  $("emailForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("emailInput").value.trim();
+    if (!email || email.indexOf("@") < 1) {
+      showMsg("Please enter a valid email address.", "err");
+      return;
+    }
+    clearMsg();
+    var btn = $("sendBtn");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>Sending&hellip;';
 
-$("codeForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  const token = $("codeInput").value.trim();
-  $("verifyBtn").disabled = true; clearMsg();
-  const { error } = await sb.auth.verifyOtp({ email: currentEmail, token, type: "email" });
-  $("verifyBtn").disabled = false;
-  if (error) { showMsg("That code didn't work — check it and try again, or resend.", "err"); return; }
-  redirectAfterAuth();
-});
+    var redirectPath = null;
+    try {
+      var r = new URLSearchParams(window.location.search).get("redirect");
+      if (r) redirectPath = decodeURIComponent(r);
+    } catch (err) {}
 
-$("resendBtn").addEventListener("click", async ()=>{
-  clearMsg();
-  const error = await sendCode(currentEmail);
-  if (error) { showMsg(error.message, "err"); return; }
-  showMsg("New code sent.", "ok");
-});
+    window.VBAuth.sendEmailOtp(email, redirectPath).then(function (res) {
+      btn.disabled = false;
+      btn.textContent = "Send me a code";
+      if (!res.ok) { showMsg(res.message, "err"); return; }
+      currentEmail = email;
+      $("emailChip").textContent = email;
+      showPane("Code");
+      showMsg("Check your inbox (and spam). Enter the code, or click the link in the email.", "ok");
+      startCooldown(45);
+      setTimeout(function () { $("codeInput").focus(); }, 60);
+    });
+  });
 
-$("changeEmailBtn").addEventListener("click", ()=>{
-  $("codeInput").value = "";
-  showPane("Email");
-});
+  /* ---------- step 2: verify the code ---------- */
+  $("codeForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var token = $("codeInput").value.replace(/\s+/g, "");
+    if (token.length < 6) {
+      showMsg("Enter the 6-digit code from your email.", "err");
+      return;
+    }
+    clearMsg();
+    var btn = $("verifyBtn");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>Verifying&hellip;';
 
-/* If already logged in, skip straight through */
-(async ()=>{
-  const session = await window.VBAuth.getSession();
-  if (session) redirectAfterAuth();
+    window.VBAuth.verifyEmailOtp(currentEmail, token).then(function (res) {
+      if (res.ok) { finishLogin(); return; }
+      btn.disabled = false;
+      btn.innerHTML = "Verify &amp; sign in";
+      showMsg(res.message, "err");
+      $("codeInput").select();
+    });
+  });
+
+  /* Strip spaces/letters as the user types or pastes. */
+  $("codeInput").addEventListener("input", function () {
+    var v = this.value.replace(/[^0-9]/g, "");
+    if (v !== this.value) this.value = v;
+  });
+
+  /* ---------- resend ---------- */
+  $("resendBtn").addEventListener("click", function () {
+    if (!currentEmail || cooldown > 0) return;
+    clearMsg();
+    window.VBAuth.sendEmailOtp(currentEmail).then(function (res) {
+      if (!res.ok) { showMsg(res.message, "err"); return; }
+      showMsg("New code sent.", "ok");
+      startCooldown(45);
+    });
+  });
+
+  /* ---------- change email ---------- */
+  $("changeEmailBtn").addEventListener("click", function () {
+    $("codeInput").value = "";
+    currentEmail = "";
+    if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
+    clearMsg();
+    showPane("Email");
+    $("emailInput").focus();
+  });
 })();
 </script>
 </body>

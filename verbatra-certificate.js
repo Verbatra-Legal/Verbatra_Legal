@@ -9,6 +9,34 @@
      generateCertificatePDF(studentName, courseTitle, certId, onDoneCallback);
    ============================================================ */
 
+/* ------------------------------------------------------------
+   Record an issued certificate in Verbatra's shared register so
+   it can be verified from ANY device — not just this browser.
+   Best-effort: never blocks the download, never throws.
+   ------------------------------------------------------------ */
+function vbRecordCertificate(certId, name, courseTitle){
+  try{
+    if(typeof fetch !== 'function') return;
+    var SUPABASE_URL = "https://cgjlfxyhyesxrqvcvlyh.supabase.co";
+    var SUPABASE_ANON_KEY = "sb_publishable_08MVwyP_KBAkcWQykYhEGA_YrbvSsM3";
+    fetch(SUPABASE_URL + "/rest/v1/certificates", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal,resolution=ignore-duplicates"
+      },
+      body: JSON.stringify({
+        certificate_id: String(certId || "").trim().toUpperCase(),
+        name_on_certificate: name || "",
+        course_title: courseTitle || "",
+        issued_at: new Date().toISOString()
+      })
+    }).catch(function(){});
+  }catch(e){}
+}
+
 function generateCertificatePDF(name, courseTitle, certId, onDone){
   if(typeof window.jspdf === 'undefined'){
     alert('Certificate generator is still loading. Please wait a moment and try again.');
@@ -197,7 +225,9 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
   doc.setTextColor.apply(doc, GOLD);
   vbCenterText('verbatra.com/course-verify.html?id=' + certId, cx, 187, 7.5, 0.2);
   
-  // Save
+  // Register the certificate so anyone can verify it, then save.
+  vbRecordCertificate(certId, name, courseTitle);
+
   const filename = 'Verbatra_Certificate_' + name.replace(/\s+/g, '_') + '.pdf';
   doc.save(filename);
   if(onDone) onDone();
