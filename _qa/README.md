@@ -6,7 +6,11 @@ Run `bash _qa/run_all.sh` from the repo root. It runs:
 - JavaScript syntax for every `.js` file and every inline script
 - `qc3.py`: headless Chrome with the real supabase-js SDK and mocked Supabase network: login gate, email OTP, magic link, logout, open-redirect attempts, XSS, certificate verify, certificate auto-download on all final quizzes, JS errors on every page
 - `qc_exports.py`: every generator's Word download and Save-as-PDF, the download (lead) form, email pre-fill, and the Contract Risk Review upload -> scan -> Word/PDF report
+- `qc_billing.py`: billing with the BILLING_LIVE switch forced on (served copy only) against mocked Supabase RPCs, Edge Functions and Razorpay Checkout: 5 free exports then upgrade box, subscriber unlimited, account plans, checkout, coupon errors, cancel; and with the switch off, exports are never blocked
 - `qc_layout.py sheets`: contact sheets of every page at mobile and desktop in /tmp/vb_sheets, to look at
 - `qc_layout.py scan`: horizontal overflow on every page at 390px (mobile) and 1366px (desktop)
 
 This folder starts with `_`, so GitHub Pages does not publish it.
+
+## Billing switch
+`var BILLING_LIVE` in `verbatra-auth.js`. Turn it on only after the Razorpay secrets (key id/secret, 4 plan ids, 4 FIRSTBUY offer ids, webhook secret, service role key) are set in Supabase and the webhook is configured in Razorpay. When it is on, also change the homepage copy from "moving soon to subscription" to the live pricing message (QA check 15 enforces this).

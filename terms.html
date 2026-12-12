@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terms of Use | Verbatra</title>
+<meta name="description" content="The terms that govern use of Verbatra's document tools, review tools, courses and paid plans." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://www.verbatra.com/terms.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+ :root{--ink:#1a1a17;--ink-soft:#4a4a42;--paper:#f4efe4;--paper-2:#ece5d6;--card:#fbf8f0;--green:#1f3d30;--green-2:#2c5443;--oxblood:#7a2e26;--line:#d8cfbc;--gold:#a8843f}
+ *{box-sizing:border-box;margin:0;padding:0}
+ html{scroll-behavior:smooth}
+ body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(circle at 8% 6%,rgba(31,61,48,.05),transparent 40%)}
+ ::selection{background:var(--green);color:var(--paper)}
+ nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7vw;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(244,239,228,.85);backdrop-filter:blur(10px)}
+ .logo{font-family:'Fraunces',serif;font-weight:600;font-size:23px;color:var(--green);text-decoration:none}
+ .logo .dot{color:var(--oxblood)}
+ .back{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none}
+ .back:hover{color:var(--green)}
+ .head{max-width:800px;margin:0 auto;padding:70px 7vw 18px}
+ .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);display:flex;align-items:center;gap:0;margin-bottom:22px}
+ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(32px,5vw,52px);letter-spacing:-.02em;margin-bottom:10px}
+ .updated{font-size:13px;color:var(--ink-soft)}
+ .body{max-width:800px;margin:0 auto;padding:20px 7vw 40px}
+ .body h2{font-family:'Fraunces',serif;font-weight:500;font-size:21px;color:var(--green);margin:34px 0 10px}
+ .body p.body li{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.7;color:var(--ink);margin-bottom:12px}
+ .body ul{margin:0 0 14px 22px}
+ .body li{margin-bottom:7px}
+ .body b{color:var(--green-2)}
+ .body a{color:var(--green);font-weight:600}
+ .callout{background:rgba(31,61,48,.05);border:1px solid rgba(31,61,48,.14);border-radius:12px;padding:20px 24px;margin:22px 0}
+ .callout p{margin:0;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--ink-soft)}
+ .contact-line{font-family:'Hanken Grotesk',sans-serif;font-size:14.5px;line-height:1.9}
+ .contact-line b{color:var(--green)}
+ footer{border-top:1px solid var(--line);padding:34px 7vw;background:var(--paper-2);text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:40px}
+ footer a{color:var(--ink-soft);text-decoration:none;margin:0 8px}
+ footer a:hover{color:var(--green)}
+
+
+
+/* === Verbatra nav dropdowns (themed, single nav) === */
+.vbdd{position:relative;display:inline-block}
+.vbdd-trigger{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft,#5a5a52);background:none;border:none;cursor:pointer;letter-spacing:.02em;padding:6px 2px;display:inline-flex;align-items:center;gap:5px;transition:color .15s}
+.vbdd-trigger::after{content:"\25BE";font-size:8px;opacity:.5;transition:transform .2s,opacity .2s}
+.vbdd-trigger:hover,.vbdd-trigger[aria-expanded="true"]{color:var(--green,#1f3d30)}
+.vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg);opacity:1}
+.vbdd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:248px;background:var(--cream,#f4efe4);border:1px solid var(--line,#d8cfbc);border-radius:13px;box-shadow:0 18px 44px -12px rgba(26,26,23,.26);padding:13px 15px 15px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s;z-index:300}
+.vbdd-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.vbdd-panel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--cream,#f4efe4);border-left:1px solid var(--line,#d8cfbc);border-top:1px solid var(--line,#d8cfbc)}
+.vbdd-h{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:10px;color:var(--oxblood,#7a2e26);letter-spacing:.16em;text-transform:uppercase;margin:11px 0 5px;padding-bottom:5px;border-bottom:1px solid var(--line,#d8cfbc)}
+.vbdd-h:first-child{margin-top:0}
+.vbdd-panel a{display:block;padding:6px 0;color:var(--ink,#1a1a17);text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:500;line-height:1.35;transition:color .12s,padding-left .12s;letter-spacing:0;text-transform:none}
+.vbdd-panel a:hover{color:var(--green,#1f3d30);padding-left:4px}
+.vbdd-panel a::after{display:none}
+
+
+.nav-links{display:flex;gap:24px;align-items:center}
+nav{display:flex;justify-content:space-between;align-items:center}
+
+/* === Mobile hamburger nav (added 2026-06-04) === */
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink,#1a1a17);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+@media (max-width:860px){
+ .nav-toggle{display:flex;align-items:center;justify-content:center}
+ .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#f4efe4) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
+ .nav-links.open{transform:translateX(0) !important}
+ .vbdd{display:block !important;border-bottom:1px solid var(--line,#d8cfbc);padding:14px 0;width:100%}
+ .vbdd:last-child{border-bottom:none}
+ .vbdd-trigger{font-size:14px !important;color:var(--oxblood,#7a2e26) !important;font-weight:600 !important;letter-spacing:.08em !important;text-transform:uppercase !important;cursor:default !important;padding:4px 0 8px !important;pointer-events:none !important;width:auto !important;background:none !important;display:block !important}
+ .vbdd-trigger::after{display:none !important}
+ .vbdd-panel{position:static !important;display:block !important;transform:none !important;opacity:1 !important;visibility:visible !important;pointer-events:auto !important;background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;min-width:0 !important;width:auto !important;max-height:none !important;overflow:visible !important;margin:0 !important;left:auto !important;right:auto !important;top:auto !important}
+ .vbdd-panel::before{display:none !important}
+ .vbdd-h{font-size:9.5px !important;color:var(--ink-soft,#5a5a52) !important;margin:10px 0 2px !important;border-bottom:none !important;padding:0 !important;letter-spacing:.14em !important;font-weight:600 !important;opacity:.8 !important}
+ .vbdd-h:first-child{margin-top:4px !important}
+ .vbdd-panel a{padding:9px 0 !important;font-size:15px !important;color:var(--ink,#1a1a17) !important;background:transparent !important;display:block !important}
+ .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#1f3d30) !important}
+ .nav-overlay{display:block}
+ .nav-overlay.open{opacity:1;visibility:visible}
+ body.nav-locked{overflow:hidden}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta name="theme-color" content="#1f3d30">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.verbatra.com/terms.html">
+<meta property="og:title" content="Terms of Use | Verbatra">
+<meta property="og:description" content="The terms that govern use of Verbatra's document tools, review tools, courses and paid plans.">
+<meta property="og:image" content="https://www.verbatra.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Verbatra — legal documents drafted by a corporate lawyer.">
+<meta property="og:site_name" content="Verbatra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms of Use | Verbatra">
+<meta name="twitter:description" content="The terms that govern use of Verbatra's document tools, review tools, courses and paid plans.">
+<meta name="twitter:image" content="https://www.verbatra.com/og-image.png">
+<meta name="twitter:image:alt" content="Verbatra &mdash; legal document generator for Indian businesses">
+
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
+<style id="vb-policy-css">
+ .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 8px}
+ .plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;font-family:'Hanken Grotesk',sans-serif;position:relative}
+ .plan.featured{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+ .plan .badge{position:absolute;top:-10px;left:14px;background:var(--green);color:#f4efe4;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+ .plan h3{font-size:15px;font-weight:700;color:var(--green);margin-bottom:4px}
+ .plan .price{font-family:'Fraunces',serif;font-size:26px;color:var(--ink)}
+ .plan .price small{font-size:12px;color:var(--ink-soft);font-family:'Hanken Grotesk',sans-serif}
+ .plan .save{font-size:12px;color:var(--oxblood);font-weight:700;min-height:16px;margin-top:2px}
+ .plan .first{font-size:12px;color:var(--green);background:rgba(31,61,48,.07);border-radius:6px;padding:5px 8px;margin-top:8px}
+ .free-card{background:rgba(31,61,48,.05);border:1px solid rgba(31,61,48,.14);border-radius:12px;padding:18px 20px;margin:16px 0;font-family:'Hanken Grotesk',sans-serif;font-size:14.5px;line-height:1.7}
+ .free-card b{color:var(--green)}
+ .cta{display:inline-block;margin-top:14px;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:600;background:var(--green);color:#f4efe4 !important;border-radius:9px;padding:12px 22px;text-decoration:none}
+ .status-note{font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;background:rgba(168,132,63,.12);border:1px solid rgba(168,132,63,.3);color:#6b5222;border-radius:8px;padding:10px 14px;margin:6px 0 14px}
+ .body p,.body li{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.7;color:var(--ink);margin-bottom:12px}
+</style>
+</head>
+<body>
+<nav>
+ <a href="/" class="logo">Verbatra<span class="dot">.</span></a>
+ <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <div class="nav-links" id="vb-nav-links">
+ <div class="vbdd" data-vbdd="vbdd-tools">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Tools</button>
+ <div class="vbdd-panel" id="vbdd-tools">
+ <span class="vbdd-h">Contracts</span>
+ <a href="/nda.html">NDA — Non-Disclosure</a>
+ <a href="/msa.html">Master Service Agreement</a>
+ <a href="/dpa.html">Data Processing Agreement</a>
+ <a href="/consultancy.html">Consultancy Agreement</a>
+ <a href="/employment.html">Employment Contract</a>
+ <a href="/rent.html">Rent / Lease Agreement</a>
+ <a href="/saledeed.html">Sale Deed</a>
+ <a href="/poa.html">Power of Attorney</a>
+ <span class="vbdd-h">Notices & Pre-Litigation</span>
+ <a href="/legal-warning.html">Legal Warning</a>
+ <a href="/legal-notice.html">Legal Notice</a>
+ <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
+ <a href="/trademark-cease-desist.html">Trademark Cease & Desist</a>
+ <span class="vbdd-h">Review</span>
+ <a href="/redline.html">Contract Risk Review</a>
+ </div>
+ </div>
+ <div class="vbdd" data-vbdd="vbdd-courses">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Courses</button>
+ <div class="vbdd-panel" id="vbdd-courses">
+ <span class="vbdd-h">Browse</span>
+ <a href="/courses.html">All Courses</a>
+ <a href="/course-verify.html">Verify a Certificate</a>
+ <span class="vbdd-h">Available Now</span>
+ <a href="/course-contract-law-essentials.html">Indian Contract Law Essentials</a>
+ <a href="/course-nda-drafting.html">NDA Drafting Masterclass</a>
+ </div>
+ </div>
+ <div class="vbdd" data-vbdd="vbdd-blog">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Blog</button>
+ <div class="vbdd-panel" id="vbdd-blog">
+ <span class="vbdd-h">Latest Guides</span>
+ <a href="/blog-section-138-notice-india.html">Section 138 Notice Guide</a>
+ <a href="/blog-saas-msa-india-clauses.html">SaaS MSA in India</a>
+ <a href="/blog-dpdp-dpa-checklist.html">DPDP Act: DPA Checklist</a>
+ <a href="/blog-nda-india-guide.html">NDA India Guide</a>
+ <span class="vbdd-h">Founder Series</span>
+ <a href="/blog-legal-checklist-for-startups.html">Startup Legal Checklist</a>
+ <a href="/blog-why-startups-skip-legal.html">Why Startups Skip Legal</a>
+ <a href="/blog-legal-operations-without-a-team.html">Legal Ops Without a Team</a>
+ <span class="vbdd-h">More</span>
+ <a href="/blog.html">All Blog Posts</a>
+ </div>
+ </div>
+ <div class="vbdd" data-vbdd="vbdd-about">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">About</button>
+ <div class="vbdd-panel" id="vbdd-about">
+ <span class="vbdd-h">Verbatra</span>
+ <a href="/">Home</a>
+ <a href="/founder.html">Founder — Arnav Bhardwaj</a>
+ <a href="/#contact">Contact</a>
+ <span class="vbdd-h">Policies</span>
+ <a href="/privacy.html">Privacy Policy</a>
+          <a href="/pricing.html">Pricing</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/refund-policy.html">Cancellation &amp; Refunds</a>
+          <a href="/contact.html">Contact Us</a>
+ </div>
+ </div>
+ </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+</div>
+
+
+<section class="head">
+ <div class="eyebrow">Terms of Use</div>
+ <h1>Terms of Use.</h1>
+ <p class="updated">Last updated: 12 December 2026</p>
+</section>
+
+<section class="body">
+ <p>These Terms of Use (the <b>"Terms"</b>) govern your use of the Verbatra website at www.verbatra.com and the document tools, review tools, courses and paid plans offered on it (together, the <b>"Service"</b>). By creating an account or using the Service you agree to these Terms. If you do not agree, please do not use the Service.</p>
+
+ <div class="callout"><p><b>Verbatra is not a law firm and does not give legal advice.</b> The Service produces first drafts and general information. Using it does not create a lawyer&ndash;client relationship. Have every document reviewed by a qualified lawyer admitted in the relevant jurisdiction before you sign or send it.</p></div>
+
+ <h2>1. Who can use Verbatra</h2>
+ <p>You must be at least 18 years old and able to enter into a binding contract under Indian law. If you use the Service for an organisation, you confirm that you are authorised to accept these Terms on its behalf.</p>
+
+ <h2>2. Your account</h2>
+ <p>You sign in with your email address and a one-time code. Keep access to your email secure; anyone who can read your email can sign in to your account. You are responsible for activity on your account. Tell us promptly at <a href="mailto:verbatra.legal@gmail.com">verbatra.legal@gmail.com</a> if you think your account has been misused.</p>
+
+ <h2>3. The Service</h2>
+ <ul>
+ <li><b>Document tools</b> generate draft agreements, notices and other documents from the information you enter. The text you type is processed in your browser.</li>
+ <li><b>Review tools</b> (Contract Risk Review and the Contract Review Playbook) flag common risk patterns. They cannot catch every issue and are not a substitute for a lawyer's review.</li>
+ <li><b>Courses</b> are educational. Certificates confirm completion of a Verbatra course only; they are not a professional qualification.</li>
+ </ul>
+ <p>We may change, add or remove features at any time. We try to keep the Service available but do not promise that it will be uninterrupted or error-free.</p>
+
+ <h2>4. Plans, payment and renewal</h2>
+ <ul>
+ <li>The free plan includes a monthly number of document exports, shown on the <a href="/pricing.html">Pricing</a> page. Unused exports do not carry over.</li>
+ <li>Paid plans are billed in advance for the cycle you choose (monthly, quarterly, six-monthly or annual) and <b>renew automatically</b> at the then-current price until cancelled.</li>
+ <li>Payments are processed by Razorpay under its own terms. By subscribing you authorise recurring charges to your chosen payment method.</li>
+ <li>We may change prices for future cycles. We will tell you by email at least 7 days before a change applies to your subscription; you can cancel before it takes effect.</li>
+ <li>Promotional codes such as FIRSTBUY apply only on the stated conditions and may be withdrawn at any time for new subscriptions.</li>
+ </ul>
+
+ <h2>5. Cancellation and refunds</h2>
+ <p>You can cancel at any time from your account page or by emailing us. Cancellation stops future renewals; your plan stays active until the end of the current paid cycle. Payments already made are non-refundable, except as set out in our <a href="/refund-policy.html">Cancellation &amp; Refund Policy</a>.</p>
+
+ <h2>6. Acceptable use</h2>
+ <p>You agree not to: use the Service for anything unlawful, fraudulent or misleading; impersonate anyone; attempt to bypass sign-in, usage limits or payment; scrape, copy or resell the Service or its templates in bulk; interfere with its security or performance; or upload anything that infringes another person's rights or contains malware. We may suspend or close accounts that break these rules.</p>
+
+ <h2>7. Your content and documents</h2>
+ <p>You own the documents you generate and the information you enter. You are responsible for the accuracy of what you enter and for how you use the output. If you choose to submit details through a form on the site, our <a href="/privacy.html">Privacy Policy</a> explains how we handle them.</p>
+
+ <h2>8. Our intellectual property</h2>
+ <p>The Service, including its templates, clause libraries, course material, software and branding, belongs to Verbatra. You may use the documents you generate for your own or your organisation's legal needs. You may not copy the templates, courses or tools to build or offer a competing product.</p>
+
+ <h2>9. Disclaimers</h2>
+ <p>The Service is provided "as is" and "as available". To the fullest extent permitted by law, we disclaim all warranties, express or implied, including fitness for a particular purpose and that any document will be enforceable, complete or suitable for your situation. Laws change and vary by jurisdiction; it is your responsibility to have documents reviewed before use.</p>
+
+ <h2>10. Limitation of liability</h2>
+ <p>To the fullest extent permitted by law, Verbatra will not be liable for any indirect, incidental, special or consequential loss, or for loss of profits, revenue, data or goodwill, arising from your use of the Service or any document produced with it. Our total liability for any claim relating to the Service is limited to the amount you paid us in the 12 months before the claim arose (or &#8377;1,000 if you have not paid us anything). Nothing in these Terms limits liability that cannot be limited by law.</p>
+
+ <h2>11. Indemnity</h2>
+ <p>You agree to indemnify Verbatra against claims, losses and costs arising from your breach of these Terms or your misuse of the Service or of documents produced with it.</p>
+
+ <h2>12. Suspension and termination</h2>
+ <p>You may stop using the Service and close your account at any time by emailing us. We may suspend or end your access if you breach these Terms or if we are required to by law. Sections 7 to 14 survive termination.</p>
+
+ <h2>13. Governing law and disputes</h2>
+ <p>These Terms are governed by the laws of India. Subject to any mandatory consumer protections that apply to you, the courts at New Delhi, India have exclusive jurisdiction over any dispute arising from them or the Service. We encourage you to contact us first so that we can try to resolve the matter informally.</p>
+
+ <h2>14. Changes to these Terms</h2>
+ <p>We may update these Terms. The date at the top shows the latest version. For material changes affecting paid plans we will give notice by email or on the site. Continuing to use the Service after changes take effect means you accept them.</p>
+
+ <h2>15. Contact and grievances</h2>
+ <p>Questions, complaints or grievances about the Service can be sent to our Grievance Officer, Arnav Bhardwaj, at <a href="mailto:verbatra.legal@gmail.com">verbatra.legal@gmail.com</a>. We aim to acknowledge complaints within 48 hours and resolve them within 15 days.</p>
+ <p class="contact-line">
+ <b>Email:</b> <a href="mailto:verbatra.legal@gmail.com">verbatra.legal@gmail.com</a><br>
+ <b>Phone / WhatsApp:</b> +91&nbsp;93687&nbsp;30710<br>
+ <b>Location:</b> Gurugram, Haryana, India<br>
+ <b>LinkedIn:</b> <a href="https://www.linkedin.com/company/verbatra/" target="_blank" rel="noopener">/company/verbatra</a>
+ </p>
+</section>
+
+<footer>
+ <span>&copy; <span id="yr"></span> Verbatra. Not a substitute for legal advice.</span><br><br>
+ <a href="/">Home</a> <a href="founder.html">Founder</a> <a href="privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund-policy.html">Refunds</a> <a href="/pricing.html">Pricing</a>
+</footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+
+<script>
+/* Verbatra nav dropdown controller */
+(function(){
+ var dds = document.querySelectorAll('.vbdd');
+ if(!dds.length) return;
+ function closeAll(except){
+ dds.forEach(function(d){
+ var panel = d.querySelector('.vbdd-panel');
+ var trig = d.querySelector('.vbdd-trigger');
+ if(d !== except){ panel.classList.remove('open'); trig.setAttribute('aria-expanded','false'); }
+ });
+ }
+ dds.forEach(function(d){
+ var trig = d.querySelector('.vbdd-trigger');
+ var panel = d.querySelector('.vbdd-panel');
+ trig.addEventListener('click', function(e){
+ e.preventDefault(); e.stopPropagation();
+ var isOpen = panel.classList.contains('open');
+ closeAll(d);
+ if(isOpen){ panel.classList.remove('open'); trig.setAttribute('aria-expanded','false'); }
+ else { panel.classList.add('open'); trig.setAttribute('aria-expanded','true'); }
+ });
+ });
+ document.addEventListener('click', function(e){
+ var inside = false;
+ dds.forEach(function(d){ if(d.contains(e.target)) inside = true; });
+ if(!inside) closeAll(null);
+ });
+ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(null); });
+})();
+</script>
+<script>
+/* Verbatra hamburger nav controller */
+(function(){
+ var toggle = document.querySelector('.nav-toggle');
+ var navLinks = document.querySelector('.nav-links');
+ var overlay = document.querySelector('.nav-overlay');
+ if(!toggle || !navLinks || !overlay) return;
+ function setOpen(open){
+ navLinks.classList.toggle('open', open);
+ overlay.classList.toggle('open', open);
+ toggle.setAttribute('aria-expanded', String(open));
+ document.body.classList.toggle('nav-locked', open);
+ toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+ var svg = toggle.querySelector('svg');
+ if(svg){ svg.innerHTML = open ? '<path d="M6 6l12 12M6 18L18 6"/>' : '<path d="M3 6h18M3 12h18M3 18h18"/>'; }
+ }
+ toggle.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setOpen(!navLinks.classList.contains('open')); });
+ overlay.addEventListener('click', function(){ setOpen(false); });
+ navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
+ document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false); });
+ // Close drawer when resizing to desktop
+ if(typeof window.matchMedia === 'function'){
+ var mq = window.matchMedia('(min-width:861px)');
+ function onResize(){ if(mq.matches) setOpen(false); }
+ if(mq.addEventListener) mq.addEventListener('change', onResize);
+ else if(mq.addListener) mq.addListener(onResize);
+ }
+})();
+</script>
+</body>
+</html>

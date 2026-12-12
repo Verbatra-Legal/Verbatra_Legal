@@ -42,6 +42,25 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
 .fine{font-size:12px;color:var(--ink-soft);margin-top:26px;line-height:1.65}
 .fine a{color:var(--green);font-weight:600}
 .hidden{display:none}
+.bar{height:8px;background:rgba(31,61,48,.1);border-radius:6px;overflow:hidden;margin-top:14px}
+.bar-fill{height:100%;background:var(--green);border-radius:6px;width:0}
+.plans-h{font-family:'Fraunces',serif;font-weight:500;font-size:22px;margin:30px 0 6px}
+.plans-sub{font-size:14px;color:var(--ink-soft);line-height:1.6;margin-bottom:16px}
+.coupon{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:var(--ink-soft)}
+.coupon input{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;text-transform:uppercase;width:160px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.featured{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.plan .badge{position:absolute;top:-10px;left:14px;background:var(--green);color:#f4efe4;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.plan h3{font-size:15px;font-weight:700;color:var(--green)}
+.plan .price{font-family:'Fraunces',serif;font-size:25px;color:var(--ink)}
+.plan .price small{font-size:12px;color:var(--ink-soft);font-family:'Hanken Grotesk',sans-serif;font-weight:500}
+.plan .save{font-size:11.5px;color:var(--oxblood);font-weight:700;min-height:15px}
+.plan .first{font-size:11.5px;color:var(--green);background:rgba(31,61,48,.07);border-radius:6px;padding:5px 8px}
+.plan button{margin-top:auto;font-family:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--green);background:var(--green);color:#f4efe4;border-radius:8px;padding:10px 12px;cursor:pointer}
+.plan button:disabled{opacity:.55;cursor:not-allowed}
+.err{font-size:13px;color:var(--oxblood);margin-top:12px;min-height:18px}
+.linkbtn{background:none;border:none;color:var(--oxblood);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:0;margin-top:12px}
 </style>
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
@@ -59,7 +78,7 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     <h1>Your account</h1>
     <div class="email">Signed in as <b id="emailLine">&nbsp;</b></div>
 
-    <div class="status-card">
+    <div class="status-card" id="compCard">
       <span class="pill">Complimentary access</span>
       <div class="status-h">All tools and courses unlocked</div>
       <div class="status-sub">Every tool, course and certificate on Verbatra is open to you right now. Verbatra is moving soon to a subscription.</div>
@@ -71,7 +90,30 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
       </div>
     </div>
 
-    <div class="cta-row">
+    <div class="status-card hidden" id="billCard">
+      <span class="pill" id="billPill">Free plan</span>
+      <div class="status-h" id="billHead">&nbsp;</div>
+      <div class="status-sub" id="billSub"></div>
+      <div class="bar hidden" id="billBar"><div class="bar-fill" id="billFill"></div></div>
+      <button type="button" class="linkbtn hidden" id="cancelBtn">Cancel subscription</button>
+      <div class="err" id="cancelMsg" role="status"></div>
+    </div>
+
+    <section id="plans" class="hidden" aria-labelledby="plansH">
+      <h2 class="plans-h" id="plansH">Upgrade for unlimited documents</h2>
+      <p class="plans-sub">Free accounts get 5 documents a month across every Verbatra tool. Subscribe for unlimited documents, reviews and playbooks. Cancel anytime; your plan stays active until the end of the paid cycle. Courses and certificates stay free.</p>
+      <div class="coupon"><label for="couponInput">Coupon code</label><input type="text" id="couponInput" placeholder="FIRSTBUY" maxlength="20" autocomplete="off"><span>FIRSTBUY: 30% off your first cycle (first subscription only)</span></div>
+      <div class="plans" id="plansGrid">
+        <div class="plan"><h3>Monthly</h3><div class="price">&#8377;999<small>/month</small></div><div class="save">&nbsp;</div><div class="first">First month &#8377;699 with FIRSTBUY</div><button type="button" data-plan="monthly">Subscribe</button></div>
+        <div class="plan"><h3>Quarterly</h3><div class="price">&#8377;2,499<small>/3 months</small></div><div class="save">Save ~17%</div><div class="first">First cycle &#8377;1,749 with FIRSTBUY</div><button type="button" data-plan="quarterly">Subscribe</button></div>
+        <div class="plan featured"><span class="badge">Best value</span><h3>6-Month</h3><div class="price">&#8377;4,499<small>/6 months</small></div><div class="save">Save ~25%</div><div class="first">First cycle &#8377;3,149 with FIRSTBUY</div><button type="button" data-plan="half_yearly">Subscribe</button></div>
+        <div class="plan"><h3>Annual</h3><div class="price">&#8377;7,999<small>/year</small></div><div class="save">Save ~33%</div><div class="first">First cycle &#8377;5,599 with FIRSTBUY</div><button type="button" data-plan="annual">Subscribe</button></div>
+      </div>
+      <div class="err" id="planErr" role="alert"></div>
+      <p class="fine">Prices are in Indian rupees. Payments are processed securely by Razorpay; Verbatra never sees or stores your card details. Subscriptions renew automatically each cycle until cancelled. No refunds for a cycle already paid &mdash; see the <a href="/refund-policy.html">Cancellation &amp; Refund Policy</a> and <a href="/terms.html">Terms</a>.</p>
+    </section>
+
+    <div class="cta-row" style="margin-top:24px">
       <a class="btn" href="/#tools">Browse the tools</a>
       <a class="btn ghost" href="/courses.html">Browse the courses</a>
     </div>
@@ -100,7 +142,8 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     <div class="email">Loading&hellip;</div>
   </div>
 
-  <p class="fine">Complimentary access. Moving soon to subscription. Questions? Email <a href="mailto:verbatra.legal@gmail.com">verbatra.legal@gmail.com</a></p>
+  <p class="fine" id="footFine">Complimentary access. Moving soon to subscription. Questions? Email <a href="mailto:verbatra.legal@gmail.com">verbatra.legal@gmail.com</a></p>
+  <p class="fine"><a href="/pricing.html">Pricing</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/refund-policy.html">Cancellation &amp; Refunds</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/contact.html">Contact</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -127,10 +170,109 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
 
   $("signOutBtn").addEventListener("click", function () { window.VBAuth.signOut(); });
 
+  var ERR = {
+    already_subscribed: "You already have an active subscription.",
+    coupon_invalid: "That coupon code isn't valid.",
+    coupon_used: "FIRSTBUY works only on your first-ever subscription.",
+    billing_not_configured: "Subscriptions are not open yet. Please try again soon.",
+    plan_not_configured: "This plan is not open yet. Please try again soon.",
+    offer_not_configured: "The FIRSTBUY offer isn't available for this plan right now.",
+    invalid_session: "Your session has expired. Please sign in again.",
+    missing_auth: "Please sign in again.",
+    network: "Network problem. Check your connection and try again."
+  };
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; }
+  }
+  var PLAN_NAME = { monthly: "Monthly", quarterly: "Quarterly", half_yearly: "6-Month", annual: "Annual" };
+
+  function renderBilling(st) {
+    if (!st || !st.billingLive) return;
+    $("compCard").classList.add("hidden");
+    $("billCard").classList.remove("hidden");
+    $("footFine").innerHTML = 'Questions about your plan? Email <a href="mailto:verbatra.legal@gmail.com">verbatra.legal@gmail.com</a>';
+    if (st.unlimited && st.plan !== "unknown") {
+      $("billPill").textContent = (PLAN_NAME[st.plan] || "Paid") + " plan";
+      $("billHead").textContent = "Unlimited documents";
+      if (st.status === "cancelled") {
+        $("billSub").textContent = st.renews ? "Cancelled. Your plan stays active until " + fmtDate(st.renews) + "." : "Cancelled.";
+      } else {
+        $("billSub").textContent = st.renews ? "Renews on " + fmtDate(st.renews) + "." : "Active.";
+        $("cancelBtn").classList.remove("hidden");
+      }
+      return;
+    }
+    if (st.plan === "unknown") {
+      $("billHead").textContent = "We couldn't load your plan right now";
+      $("billSub").textContent = "Your documents still work. Refresh the page in a moment.";
+      return;
+    }
+    var used = st.used || 0, limit = st.limit || 5, left = Math.max(0, limit - used);
+    $("billPill").textContent = "Free plan";
+    $("billHead").textContent = left === 0 ? "You've used all " + limit + " free documents this month" : left + " of " + limit + " free documents left this month";
+    $("billSub").textContent = "Your free allowance resets on the 1st of every month.";
+    $("billBar").classList.remove("hidden");
+    $("billFill").style.width = Math.min(100, used / limit * 100) + "%";
+    $("plans").classList.remove("hidden");
+    if (location.hash === "#plans") setTimeout(function () { $("plans").scrollIntoView({ behavior: "smooth" }); }, 200);
+  }
+
+  function loadCheckout() {
+    return new Promise(function (res, rej) {
+      if (window.Razorpay) return res();
+      var sc = document.createElement("script"); sc.src = "https://checkout.razorpay.com/v1/checkout.js";
+      sc.onload = function () { res(); }; sc.onerror = function () { rej(new Error("checkout")); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function subscribe(plan, btns) {
+    $("planErr").textContent = "";
+    btns.forEach(function (b) { b.disabled = true; });
+    var coupon = ($("couponInput").value || "").trim().toUpperCase();
+    window.VBAuth.callFunction("create-razorpay-subscription", { plan: plan, coupon: coupon }).then(function (r) {
+      if (!r.ok) throw new Error((r.data && r.data.error) || "server_error");
+      return loadCheckout().then(function () {
+        var rzp = new window.Razorpay({
+          key: r.data.key_id,
+          subscription_id: r.data.subscription_id,
+          name: "Verbatra",
+          description: (PLAN_NAME[plan] || "") + " subscription",
+          prefill: { email: r.data.email || "" },
+          theme: { color: "#1f3d30" },
+          handler: function () { location.href = "/account.html?msg=" + encodeURIComponent("Payment received. Your plan will be active within a minute; refresh if it isn't."); },
+          modal: { ondismiss: function () { btns.forEach(function (b) { b.disabled = false; }); } }
+        });
+        rzp.open();
+      });
+    }).catch(function (e) {
+      var code = e && e.message;
+      $("planErr").textContent = ERR[code] || (code === "checkout" ? "Couldn't load the payment window. Check your connection and try again." : "Couldn't start checkout. Please try again, or email verbatra.legal@gmail.com.");
+      btns.forEach(function (b) { b.disabled = false; });
+    });
+  }
+
+  var planBtns = Array.prototype.slice.call(document.querySelectorAll("#plansGrid button"));
+  planBtns.forEach(function (b) { b.addEventListener("click", function () { subscribe(b.getAttribute("data-plan"), planBtns); }); });
+
+  $("cancelBtn").addEventListener("click", function () {
+    if (!window.confirm("Cancel your subscription? You keep unlimited access until the end of the current paid cycle. No refund is issued for the current cycle.")) return;
+    $("cancelBtn").disabled = true;
+    window.VBAuth.callFunction("cancel-razorpay-subscription", {}).then(function (r) {
+      if (!r.ok) throw new Error((r.data && r.data.error) || "server_error");
+      $("cancelMsg").textContent = "Cancelled. Your plan stays active until " + (r.data.access_until ? fmtDate(r.data.access_until) : "the end of this cycle") + ".";
+      $("cancelBtn").classList.add("hidden");
+    }).catch(function (e) {
+      $("cancelMsg").textContent = ERR[e && e.message] || "Couldn't cancel right now. Please try again or email verbatra.legal@gmail.com.";
+      $("cancelBtn").disabled = false;
+    });
+  });
+
   window.VBAuth.getSession().then(function (session) {
     if (session && session.user) {
       $("emailLine").textContent = session.user.email || "your account";
       show("in");
+      return window.VBAuth.getUsageStatus().then(renderBilling);
     } else {
       show("out");
     }

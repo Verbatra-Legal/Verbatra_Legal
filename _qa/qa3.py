@@ -13,10 +13,16 @@ def check(label, bad, sample=6):
         for b in list(bad)[:sample]: print("       -", b)
         fails.append(label)
 
-# 1 payment
-PAY = re.compile(r"razorpay|FIRSTBUY|consume_credit|get_usage_status|data-plan=", re.I)
-check("1. payment code removed", [rel(p) for p in html+glob.glob(REPO+"/*.js")
-      if PAY.search(io.open(p,encoding="utf-8").read())])
+# 1 payment code only where billing lives, no secrets, billing switch readable
+BILLING_OK = {"account.html","verbatra-auth.js","verbatra-billing.js","pricing.html","terms.html","refund-policy.html","contact.html","privacy.html"}
+PAY = re.compile(r"razorpay|consume_credit|get_usage_status|data-plan=", re.I)
+bad=[rel(p) for p in html+glob.glob(REPO+"/*.js") if rel(p) not in BILLING_OK and PAY.search(io.open(p,encoding="utf-8").read())]
+a_=io.open(REPO+"/verbatra-auth.js",encoding="utf-8").read()
+m_=re.search(r"var BILLING_LIVE = (true|false);", a_)
+if not m_: bad.append("BILLING_LIVE switch missing in verbatra-auth.js")
+else: print("   (billing switch BILLING_LIVE = %s)" % m_.group(1))
+if re.search(r"rzp_live_|rzp_test_", "".join(io.open(p,encoding="utf-8").read() for p in html+glob.glob(REPO+"/*.js"))): bad.append("Razorpay key hard-coded in client")
+check("1. payment code only in billing files", bad)
 
 # 2 gating
 TOOLS="consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
@@ -27,8 +33,8 @@ for p in html:
     if n in TOOLS and not g: bad.append(n+" NOT gated")
     if n not in TOOLS and g: bad.append(n+" gated but public page")
     if n in TOOLS and s_.find("verbatra-gate.js") > s_.find("<script",s_.find("<head")+5) and s_.find("verbatra-gate.js")>s_.find("<script"): pass
-    if re.search(r"requireCreditAndProceed\(", s_): bad.append(n+" credit gate call")
-check("2. tool gate on exactly 14 tools", bad)
+    if n in TOOLS and ("verbatra-billing.js" not in s_ or "VBCharge" not in s_): bad.append(n+" export not wired to VBCharge")
+check("2. login gate + export billing hook on 14 tools", bad)
 
 # 3 links (skip JS-built strings)
 def exists(u):
@@ -113,6 +119,8 @@ for fn in ("sendEmailOtp","verifyEmailOtp","getSession","signOut","paintNavAccou
            "requireLoginGate","requireCreditAndProceed","getUsageStatus","goToLogin","goToUpgrade"):
     if (fn+":") not in a: bad.append("VBAuth missing export "+fn)
 if "window.VBAuth =" not in a: bad.append("VBAuth not assigned")
+for fn in ("chargeExport","callFunction","billingLive","freeLimit"):
+    if (fn+":") not in a: bad.append("VBAuth missing export "+fn)
 check("11. auth API back-compatible", bad)
 
 # 12 every VBAuth consumer guards it
@@ -144,8 +152,12 @@ check("14. course joining steps present", bad)
 # 15 homepage free messaging
 bad=[]
 s=io.open(REPO+"/index.html",encoding="utf-8").read()
-if "Verbatra moves to a subscription soon" not in s: bad.append("launch banner missing")
-if s.count("Complimentary access. Moving soon to subscription.")!=4: bad.append("copy count != 4")
+_live = "var BILLING_LIVE = true;" in io.open(REPO+"/verbatra-auth.js",encoding="utf-8").read()
+if not _live:
+    if "Verbatra moves to a subscription soon" not in s: bad.append("launch banner missing")
+    if s.count("Complimentary access. Moving soon to subscription.")!=4: bad.append("copy count != 4")
+else:
+    if "moves to a subscription soon" in s or "Moving soon to subscription" in s: bad.append("billing is live but homepage still says subscription is coming")
 if re.search(r"no login|completely free|one-time email code", s, re.I): bad.append("contradicting copy")
 check("15. homepage messaging correct", bad)
 

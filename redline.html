@@ -761,6 +761,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
  <a href="/#contact">Contact</a>
  <span class="vbdd-h">Policies</span>
  <a href="/privacy.html">Privacy Policy</a>
+          <a href="/pricing.html">Pricing</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/refund-policy.html">Cancellation &amp; Refunds</a>
+          <a href="/contact.html">Contact Us</a>
  </div>
  </div>
  </div>
@@ -2917,7 +2921,7 @@ function _gateDownload(action){
  // Check if user has already submitted lead this session
  if(window._verbatraLeadCaptured){
  console.log('[Verbatra] Lead already captured this session, running download directly.');
- action();
+ (window.VBCharge ? window.VBCharge(action) : action());
  return;
  }
  S._pendingDownload = action;
@@ -2941,7 +2945,7 @@ function _completePendingDownload(){
  window._verbatraLeadCaptured = true;
  if(S._pendingDownload){
  var fn = S._pendingDownload; S._pendingDownload = null;
- setTimeout(fn, 250);
+ setTimeout(function(){ (window.VBCharge ? window.VBCharge(fn) : fn()); }, 250);
  }
 }
 
@@ -3051,5 +3055,8 @@ renderReport();
  }
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/verbatra-auth.js"></script>
+<script src="/verbatra-billing.js"></script>
 </body>
 </html>

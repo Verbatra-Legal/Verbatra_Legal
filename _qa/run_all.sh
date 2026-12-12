@@ -51,6 +51,10 @@ echo; echo "== QC: exports (Word, PDF, lead form, risk review)"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_exports.py") > /tmp/vb_exp.log 2>&1 || FAIL=1
 grep -E "PASS|FAIL|EXPORTS:|Error|Traceback" /tmp/vb_exp.log
 
+echo; echo "== QC: billing (switch forced on against mocks, and off)"
+(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_billing.py") > /tmp/vb_bill.log 2>&1 || FAIL=1
+grep -E "PASS|FAIL|BILLING:|Error|Traceback" /tmp/vb_bill.log
+
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log
