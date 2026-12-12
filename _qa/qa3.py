@@ -1,0 +1,199 @@
+# -*- coding: utf-8 -*-
+import io, os, re, glob, json, sys
+import xml.etree.ElementTree as ET
+
+REPO = os.environ.get("REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+html = sorted(glob.glob(os.path.join(REPO, "*.html")))
+def rel(p): return os.path.basename(p)
+fails = []
+def check(label, bad, sample=6):
+    ok = not bad
+    print("%-42s %s" % (label, "PASS" if ok else "FAIL (%d)" % len(bad)))
+    if not ok:
+        for b in list(bad)[:sample]: print("       -", b)
+        fails.append(label)
+
+# 1 payment
+PAY = re.compile(r"razorpay|FIRSTBUY|consume_credit|get_usage_status|data-plan=", re.I)
+check("1. payment code removed", [rel(p) for p in html+glob.glob(REPO+"/*.js")
+      if PAY.search(io.open(p,encoding="utf-8").read())])
+
+# 2 gating
+TOOLS="dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
+bad=[]
+for p in html:
+    s_=io.open(p,encoding="utf-8").read(); n=rel(p)[:-5]
+    g='<script src="/verbatra-gate.js"></script>' in s_
+    if n in TOOLS and not g: bad.append(n+" NOT gated")
+    if n not in TOOLS and g: bad.append(n+" gated but public page")
+    if n in TOOLS and s_.find("verbatra-gate.js") > s_.find("<script",s_.find("<head")+5) and s_.find("verbatra-gate.js")>s_.find("<script"): pass
+    if re.search(r"requireCreditAndProceed\(", s_): bad.append(n+" credit gate call")
+check("2. tool gate on exactly 13 tools", bad)
+
+# 3 links (skip JS-built strings)
+def exists(u):
+    u = u.split("?")[0].split("#")[0]
+    if not u: return True
+    if u.startswith("/"): u = u[1:]
+    if u == "": return True
+    full = os.path.join(REPO, u)
+    if u.endswith("/"): return os.path.isfile(os.path.join(full,"index.html"))
+    return os.path.exists(full)
+LINK = re.compile(r'(?:href|src)="([^"]*)"')
+broken = {}
+for p in html:
+    for u in set(LINK.findall(io.open(p,encoding="utf-8").read())):
+        if re.match(r"^(https?:|mailto:|tel:|data:|javascript:|#)", u): continue
+        if "'" in u or '"' in u or "+" in u or "${" in u: continue   # JS-built
+        if not u.strip(): continue
+        if not exists(u): broken.setdefault(u, []).append(rel(p))
+check("3. internal links resolve", ["%s (in %s)" % (u, v[0]) for u, v in broken.items()])
+
+# 4 dead refs
+DEAD = re.compile(r"__1_\.html|__2_\.html|_v2\.html|_preview_mobile|verbatra-deidentified")
+check("4. no refs to deleted files", [rel(p) for p in html+glob.glob(REPO+"/*.xml")+glob.glob(REPO+"/*.json")
+      if DEAD.search(io.open(p,encoding="utf-8").read())])
+
+# 5 script srcs
+miss=set()
+for p in html:
+    for u in re.findall(r'<script[^>]+src="([^"]+)"', io.open(p,encoding="utf-8").read()):
+        if not u.startswith("http") and not exists(u): miss.add(u)
+check("5. script sources exist", sorted(miss))
+
+# 6 data files
+bad=[]
+try:
+    cj=json.load(io.open(REPO+"/certificates.json",encoding="utf-8"))
+    ids=[c["id"] for c in cj["certificates"]]
+    if "VBT-2026-DC-I7S85N" not in ids: bad.append("Anusha cert missing from registry")
+except Exception as e: bad.append("certificates.json: %s"%e)
+for f,fn in (("manifest.json",json.load),("sitemap.xml",None)):
+    try:
+        if fn: fn(io.open(REPO+"/"+f,encoding="utf-8"))
+        else: ET.parse(REPO+"/"+f)
+    except Exception as e: bad.append("%s: %s"%(f,e))
+check("6. data files valid", bad)
+
+# 7 structure
+bad=[]
+for p in html:
+    s=io.open(p,encoding="utf-8").read()
+    if len(re.findall(r"<script\b",s,re.I)) != len(re.findall(r"</script\s*>",s,re.I)): bad.append(rel(p)+" script tags")
+    if "<html" not in s.lower(): bad.append(rel(p)+" no <html>")
+    if "</body>" not in s.lower(): bad.append(rel(p)+" no </body>")
+    if "<title" not in s.lower(): bad.append(rel(p)+" no <title>")
+check("7. html structure intact", bad)
+
+# 8 stale certificate claims
+check("8. device-only cert claims gone", [rel(p) for p in html
+      if re.search(r"this device's records|verifiable on the device|server-side certificate registry", io.open(p,encoding="utf-8").read())])
+
+# 9 verify pages wired
+bad=[]
+for n in ("course-verify.html","verify.html"):
+    s=io.open(REPO+"/"+n,encoding="utf-8").read()
+    if "/verbatra-verify.js" not in s: bad.append(n+" missing module")
+    if "VBVerify.lookup" not in s: bad.append(n+" no lookup call")
+    if "certIdInput" not in s: bad.append(n+" no input")
+    if s.count("function verifyCert")>0 and "window.verifyCert" not in s: bad.append(n+" verifyCert not global")
+check("9. verification pages wired", bad)
+
+# 10 login wired
+bad=[]
+s=io.open(REPO+"/login.html",encoding="utf-8").read()
+for t in ("sendEmailOtp","verifyEmailOtp","/verbatra-auth.js","supabase-js@2","if (!window.VBAuth)"):
+    if t not in s: bad.append("login.html missing "+t)
+check("10. login page wired", bad)
+
+# 11 auth module API complete
+bad=[]
+a=io.open(REPO+"/verbatra-auth.js",encoding="utf-8").read()
+for fn in ("sendEmailOtp","verifyEmailOtp","getSession","signOut","paintNavAccountLink",
+           "requireLoginGate","requireCreditAndProceed","getUsageStatus","goToLogin","goToUpgrade"):
+    if (fn+":") not in a: bad.append("VBAuth missing export "+fn)
+if "window.VBAuth =" not in a: bad.append("VBAuth not assigned")
+check("11. auth API back-compatible", bad)
+
+# 12 every VBAuth consumer guards it
+bad=[]
+for p in html:
+    s=io.open(p,encoding="utf-8").read()
+    if "VBAuth" not in s: continue
+    for m in re.finditer(r"(?<!window\.)(?<!\.)\bVBAuth\.", s):
+        seg = s[max(0,m.start()-120):m.start()]
+        if "window.VBAuth" not in seg and "!window.VBAuth" not in seg:
+            bad.append("%s: unguarded VBAuth near col %d" % (rel(p), m.start())); break
+check("12. VBAuth access guarded", bad)
+
+# 13 certificate generator registers certs
+bad=[]
+c=io.open(REPO+"/verbatra-certificate.js",encoding="utf-8").read()
+if "vbRecordCertificate" not in c: bad.append("recorder missing")
+if c.count("vbRecordCertificate")<2: bad.append("recorder defined but not called")
+if "doc.save(filename)" not in c: bad.append("save broken")
+check("13. certificate generator intact", bad)
+
+# 14 courses onboarding present
+bad=[]
+s=io.open(REPO+"/courses.html",encoding="utf-8").read()
+for t in ("how-it-works","Pass the quiz","Download your certificate","Do I need to register"):
+    if t not in s: bad.append("courses.html missing: "+t)
+check("14. course joining steps present", bad)
+
+# 15 homepage free messaging
+bad=[]
+s=io.open(REPO+"/index.html",encoding="utf-8").read()
+if "Verbatra moves to a subscription soon" not in s: bad.append("launch banner missing")
+if s.count("Complimentary access. Moving soon to subscription.")!=4: bad.append("copy count != 4")
+if re.search(r"no login|completely free|one-time email code", s, re.I): bad.append("contradicting copy")
+check("15. homepage messaging correct", bad)
+
+# 16 no secrets / service keys shipped
+bad=[]
+for p in html+glob.glob(REPO+"/*.js")+glob.glob(REPO+"/*.json"):
+    t=io.open(p,encoding="utf-8").read()
+    if re.search(r"sb_secret_|service_role|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6[^.]+\.[^\"']*service", t): bad.append(rel(p))
+check("16. no secret keys in client code", bad)
+
+# 17 viewport meta + lang everywhere
+check("17. viewport meta + lang attr", [rel(p) for p in html
+      if 'name="viewport"' not in io.open(p,encoding="utf-8").read() or not re.search(r'<html[^>]+lang=', io.open(p,encoding="utf-8").read())])
+
+# 18 mixed content
+check("18. no http:// assets", sorted({rel(p) for p in html
+      for u in re.findall(r'(?:src|href)="(http://[^"]+)"', io.open(p,encoding="utf-8").read())
+      if "www.w3.org" not in u}))
+
+# 19 target=_blank has rel=noopener
+bad=[]
+for p in html:
+    for tag in re.findall(r"<a\b[^>]*target=\"_blank\"[^>]*>", io.open(p,encoding="utf-8").read()):
+        if "noopener" not in tag and "noreferrer" not in tag: bad.append(rel(p)); break
+check("19. target=_blank uses rel=noopener", bad)
+
+# 20 duplicate ids
+bad=[]
+for p in html:
+    t=re.sub(r"<script\b.*?</script>","",io.open(p,encoding="utf-8").read(),flags=re.S)
+    ids=re.findall(r'\sid="([^"]+)"',t); d={i for i in ids if ids.count(i)>1}
+    if d: bad.append("%s: %s"%(rel(p),",".join(sorted(d))[:80]))
+check("20. no duplicate element ids", bad)
+
+# 21 imgs have alt
+check("21. images have alt text", sorted({rel(p) for p in html
+      for tag in re.findall(r"<img\b[^>]*>", io.open(p,encoding="utf-8").read()) if "alt=" not in tag}))
+
+# 22 sitemap lists live pages only
+bad=[]
+try:
+    sm=io.open(REPO+"/sitemap.xml",encoding="utf-8").read()
+    for loc in re.findall(r"<loc>https://www\.verbatra\.com/([^<]*)</loc>",sm):
+        if not exists(loc or "index.html"): bad.append("sitemap -> missing "+loc)
+except Exception as e: bad.append(str(e))
+check("22. sitemap entries exist", bad)
+
+print()
+print("="*60)
+print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
+sys.exit(1 if fails else 0)
