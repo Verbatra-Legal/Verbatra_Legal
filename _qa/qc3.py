@@ -147,7 +147,7 @@ with sync_playwright() as pw:
     p.fill("#certIdInput", XSS); p.click("button:text-is('Verify')"); p.wait_for_timeout(1200)
     t("E3. XSS typed in box not executed", p.evaluate("() => window.__x") is None)
     p.goto(BASE + "/verify.html?id=VBT-2026-DC-I7S85N"); p.wait_for_timeout(1500)
-    t("E4. legacy verify page works", "Anusha Ajith" in p.inner_text("body"))
+    t("E4. legacy verify URL redirects and verifies", "Anusha Ajith" in p.inner_text("body") and "/course-verify.html?id=VBT-2026-DC-I7S85N" in p.url, p.url)
     p.goto(BASE + "/course-verify.html?id=VBT-2026-S1-ABC123"); p.wait_for_timeout(1500)
     st = p.evaluate("() => window.VBVerify.lookup('VBT-2026-S1-ABC123').then(r=>r.status)")
     t("E5. Section 138 style id (digit in code) accepted", st == "notfound", st)
@@ -174,7 +174,8 @@ with sync_playwright() as pw:
 
     # G. certificate flow on every final quiz: free badge + paid verified certificate (server-issued ID)
     finals = sorted(f for f in glob.glob(REPO + "/*.html") if '"isFinal":true' in open(f, encoding="utf-8").read())
-    t("G0. final quizzes found (>= 11)", len(finals) >= 11, len(finals))
+    _ncourses = len(json.load(open(REPO + "/_content/registry.json", encoding="utf-8"))["courses"])
+    t("G0. one final quiz per course (%d)" % _ncourses, len(finals) == _ncourses and _ncourses >= 10, len(finals))
     def pass_quiz(p, name):
         src = open(REPO + "/" + name, encoding="utf-8").read()
         i = src.find("VBQuiz.init(") + len("VBQuiz.init(")

@@ -97,7 +97,7 @@ check("8. device-only cert claims gone", [rel(p) for p in html
 
 # 9 verify pages wired
 bad=[]
-for n in ("course-verify.html","verify.html"):
+for n in ("course-verify.html",):
     s=io.open(REPO+"/"+n,encoding="utf-8").read()
     if "/verbatra-verify.js" not in s: bad.append(n+" missing module")
     if "VBVerify.lookup" not in s: bad.append(n+" no lookup call")
@@ -241,6 +241,20 @@ check("25. no stale pricing/certificate copy; STATE.md present", bad)
 check("26. closed mobile menu casts no shadow", sorted({rel(p) for p in html
       if "box-shadow:-20px 0 50px -10px" in io.open(p,encoding="utf-8").read()
       and ".nav-links:not(.open){box-shadow:none" not in io.open(p,encoding="utf-8").read()}))
+
+# 27 legacy duplicate URLs (old contract-law course + verify) redirect to the live pages
+bad=[]
+LEGACY={"module-%d.html"%i:"course-contract-law-essentials-m%d.html"%i for i in range(1,7)}
+LEGACY.update({"quiz-%d.html"%i:"course-contract-law-essentials-q%d.html"%i for i in range(1,4)})
+LEGACY["verify.html"]="course-verify.html"
+for old,new in LEGACY.items():
+    if not exists(old): continue
+    s_=io.open(REPO+"/"+old,encoding="utf-8").read()
+    if not exists(new): bad.append("%s -> %s missing" % (old,new)); continue
+    for t_ in ('location.replace("/%s"+location.search+location.hash)' % new, 'url=/%s"' % new,
+               'rel="canonical" href="https://www.verbatra.com/%s"' % new, 'href="/%s"' % new):
+        if t_ not in s_: bad.append("%s: missing %s" % (old,t_[:40]))
+check("27. legacy duplicate pages redirect to live pages", bad)
 
 print()
 print("="*60)

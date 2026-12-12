@@ -14,7 +14,7 @@ Last updated: 2026-12-13
 - Blogs and courses: listed in `_content/registry.json`. Pages are built only with
   `_content/build_blog.py` / `_content/build_course.py`. Nav menus on every page come from
   `_content/sync_nav.py` (QA check 23 fails if any page is out of sync).
-- Final quizzes = every page with `"isFinal":true` (one per course + legacy quiz-3). New courses add more.
+- Final quizzes = every page with `"isFinal":true` (one per course). New courses add more.
 - Homepage: "Start here" = Contract Risk Review only; Playbook in "05 · For in-house teams";
   `#certificates` section "Learn it free. Prove it with a verified certificate."
 
@@ -49,6 +49,7 @@ Last updated: 2026-12-13
 - LinkedIn daily post: pending (needs Typefully/Ordinal connector).
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13: legacy module-1..6, quiz-1..3, verify.html are now redirects to course-contract-law-essentials-m*/q* and course-verify.html (query string kept; QA check 27).
 - 2026-12-13: mobile menu drawer casts no shadow while closed (QA check 26).
 - 2026-12-13: _qa/STATE.md introduced; QA task self-updates from it.
 - 2026-12-12: verified certificates (₹499) + free badge; "credits" wording; homepage certificate section.
