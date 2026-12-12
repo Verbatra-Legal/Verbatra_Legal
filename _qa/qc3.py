@@ -14,6 +14,7 @@ httpd = S(("127.0.0.1", PORT), Handler)
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
 BASE = "http://127.0.0.1:%d" % PORT
 SBJS = open("/tmp/vendor/sb/package/dist/umd/supabase.js", "rb").read()
+AUTH_OFF = open(os.path.join(REPO, "verbatra-auth.js"), encoding="utf-8").read().replace("var BILLING_LIVE = true;", "var BILLING_LIVE = false;")
 JSPDF = open("/tmp/vendor/package/dist/jspdf.umd.min.js", "rb").read()
 REF = "cgjlfxyhyesxrqvcvlyh"
 TOOLS = "consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
@@ -28,6 +29,7 @@ net = {"otp":[], "verify":[], "cert_posts":[], "logout":0}
 def router(route):
     u = route.request.url; m = route.request.method
     if "supabase-js@2" in u: return route.fulfill(status=200, body=SBJS, content_type="application/javascript")
+    if u.endswith("/verbatra-auth.js"): return route.fulfill(body=AUTH_OFF, content_type="application/javascript")
     if "jspdf.umd.min.js" in u: return route.fulfill(status=200, body=JSPDF, content_type="application/javascript")
     if REF + ".supabase.co" in u:
         cors = {"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"}

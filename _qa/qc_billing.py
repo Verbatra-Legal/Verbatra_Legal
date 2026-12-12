@@ -18,6 +18,7 @@ V = "/tmp/vendor"
 SBJS = open(V + "/sb/package/dist/umd/supabase.js", "rb").read()
 AUTH = open(os.path.join(REPO, "verbatra-auth.js"), encoding="utf-8").read()
 AUTH_ON = AUTH.replace("var BILLING_LIVE = false;", "var BILLING_LIVE = true;")
+AUTH_OFF = AUTH.replace("var BILLING_LIVE = true;", "var BILLING_LIVE = false;")
 REF = "cgjlfxyhyesxrqvcvlyh"
 SIGNED = ("localStorage.setItem('sb-%s-auth-token', JSON.stringify({access_token:'a',refresh_token:'b',token_type:'bearer',"
           "expires_in:3600,expires_at:%d,user:{id:'u1',email:'qa@verbatra.com',aud:'authenticated',role:'authenticated'}}));"
@@ -29,7 +30,7 @@ def router(route):
     u = route.request.url; m = route.request.method
     cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"}
     if "supabase-js@2" in u: return route.fulfill(body=SBJS, content_type="application/javascript")
-    if u.endswith("/verbatra-auth.js") and state.get("live", True): return route.fulfill(body=AUTH_ON, content_type="application/javascript")
+    if u.endswith("/verbatra-auth.js"): return route.fulfill(body=(AUTH_ON if state.get("live", True) else AUTH_OFF), content_type="application/javascript")
     if "checkout.razorpay.com" in u: return route.fulfill(body=RZP, content_type="application/javascript")
     if "script.google.com" in u: return route.fulfill(status=200, body="ok")
     if REF + ".supabase.co" in u:

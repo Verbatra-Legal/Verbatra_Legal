@@ -20,9 +20,11 @@ LIBS = {
     "chart.umd": V + "/ch/package/dist/chart.umd.js",
 }
 LIBS = {k: open(p, "rb").read() for k, p in LIBS.items() if os.path.exists(p)}
+AUTH_OFF = open(os.path.join(REPO, "verbatra-auth.js"), encoding="utf-8").read().replace("var BILLING_LIVE = true;", "var BILLING_LIVE = false;")
 leads = []
 def router(r):
     u = r.request.url
+    if u.endswith("/verbatra-auth.js"): return r.fulfill(body=AUTH_OFF, content_type="application/javascript")
     for k, body in LIBS.items():
         if k in u: return r.fulfill(body=body, content_type="application/javascript")
     if "script.google.com" in u:

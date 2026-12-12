@@ -27,7 +27,7 @@
   var SUPABASE_ANON_KEY = "sb_publishable_08MVwyP_KBAkcWQykYhEGA_YrbvSsM3";
 
   /* ---- Billing switch (see NOTES above) ---- */
-  var BILLING_LIVE = false;
+  var BILLING_LIVE = true;
   var FREE_LIMIT = 5;
 
   var sdkReady = !!(window.supabase && window.supabase.createClient);
