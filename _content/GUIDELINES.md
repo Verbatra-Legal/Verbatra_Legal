@@ -57,3 +57,6 @@ Every legal statement must be checked against a primary or official source **on 
 
 ## 9. Before every push
 Run `bash _qa/run_all.sh`. Push only if it ends with `ALL PASSED`.
+
+## Keep the state file current
+After publishing a blog or course, add one line to the change log in `_qa/STATE.md` (date + what was added) in the same commit.

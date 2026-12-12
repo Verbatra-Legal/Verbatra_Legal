@@ -1,5 +1,8 @@
 # Verbatra QA/QC
 
+**Read `_qa/STATE.md` first** — it is the current product state every automated run follows. Update it in the same commit as any product or structure change.
+
+
 Run `bash _qa/run_all.sh` from the repo root. It runs:
 
 - `qa3.py`: static checks (payment code gone, tool gate on the 13 tools, links, scripts, JSON, structure, copy, secrets, sitemap)

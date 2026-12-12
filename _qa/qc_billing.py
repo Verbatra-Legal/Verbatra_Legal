@@ -151,7 +151,7 @@ with sync_playwright() as pw:
     c.close()
     state["live"] = False
     c = ctx(); p = c.new_page(); p.goto(BASE + "/pricing.html"); p.wait_for_timeout(800)
-    t("B19. pricing: note shown while switch off", p.locator("#billingNote").count() == 1)
+    t("B19. pricing: no old complimentary note in the page", "complimentary" not in p.content().lower())
     # B20. switch OFF: never blocked even past 5
     state.update(plan="free", used=5)
     p.goto(BASE + "/nda.html"); p.wait_for_timeout(1200)

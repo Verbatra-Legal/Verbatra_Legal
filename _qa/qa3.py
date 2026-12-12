@@ -221,6 +221,22 @@ try:
 except Exception as e_:
     check("24. content registry lists every blog and course", [str(e_)])
 
+# 25 stale copy from old models + state file
+bad=[]
+if not os.path.exists(REPO+"/_qa/STATE.md"): bad.append("_qa/STATE.md missing (source of truth for automated runs)")
+STALE=re.compile(r"complimentary access|moving soon to (a )?subscription|5 documents|free documents|unlimited documents|free certificate\b|certificate included|always free|completely free|free forever", re.I)
+for p in html:
+    s_=io.open(p,encoding="utf-8").read()
+    if rel(p)=="account.html":  # compCard is the billing-off fallback, hidden while billing is live
+        s_=re.sub(r'<div class="status-card" id="compCard">.*?</div>\s*</div>', "", s_, flags=re.S)
+    m=STALE.search(s_)
+    if m: bad.append("%s: '%s'" % (rel(p), m.group(0)))
+for p in glob.glob(REPO+"/verbatra-*.js"):
+    s_=re.sub(r"/\*.*?\*/|//[^\n]*", "", io.open(p,encoding="utf-8").read(), flags=re.S)
+    m=re.search(r"5 documents|free documents|unlimited documents|always free", s_, re.I)
+    if m: bad.append("%s: '%s'" % (rel(p), m.group(0)))
+check("25. no stale pricing/certificate copy; STATE.md present", bad)
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
