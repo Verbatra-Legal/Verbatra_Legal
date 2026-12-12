@@ -237,6 +237,11 @@ for p in glob.glob(REPO+"/verbatra-*.js"):
     if m: bad.append("%s: '%s'" % (rel(p), m.group(0)))
 check("25. no stale pricing/certificate copy; STATE.md present", bad)
 
+# 26 closed mobile menu drawer casts no shadow into the page
+check("26. closed mobile menu casts no shadow", sorted({rel(p) for p in html
+      if "box-shadow:-20px 0 50px -10px" in io.open(p,encoding="utf-8").read()
+      and ".nav-links:not(.open){box-shadow:none" not in io.open(p,encoding="utf-8").read()}))
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

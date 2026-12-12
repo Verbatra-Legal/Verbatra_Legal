@@ -49,6 +49,7 @@ Last updated: 2026-12-13
 - LinkedIn daily post: pending (needs Typefully/Ordinal connector).
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13: mobile menu drawer casts no shadow while closed (QA check 26).
 - 2026-12-13: _qa/STATE.md introduced; QA task self-updates from it.
 - 2026-12-12: verified certificates (₹499) + free badge; "credits" wording; homepage certificate section.
 - 2026-12-12: billing live; Playbook moved to "05 · For in-house teams"; nav sync for all pages.
