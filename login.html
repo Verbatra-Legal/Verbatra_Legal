@@ -158,7 +158,7 @@ input.otp-input{letter-spacing:6px;font-size:20px;text-align:center;font-weight:
     return;
   }
   if (!window.VBAuth.available) {
-    showMsg("Sign-in is temporarily unavailable (the authentication service didn't load). Everything on Verbatra is free to use without an account.", "err");
+    showMsg("Sign-in is temporarily unavailable (the authentication service didn't load). Please try again in a few minutes.", "err");
     $("sendBtn").disabled = true;
   }
 
