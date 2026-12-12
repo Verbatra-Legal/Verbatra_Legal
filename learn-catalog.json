@@ -1,0 +1,185 @@
+{
+ "courses": [
+  {
+   "id": "contract-law-essentials",
+   "title": "Indian Contract Law Essentials",
+   "url": "/course-contract-law-essentials.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5",
+    "module-6"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "nda-drafting",
+   "title": "NDA Drafting Masterclass",
+   "url": "/course-nda-drafting.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5",
+    "module-6"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "msa-india",
+   "title": "MSAs for Indian Businesses",
+   "url": "/course-msa-india.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5",
+    "module-6"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "dpdp-compliance",
+   "title": "DPDP Act 2023 Compliance",
+   "url": "/course-dpdp-compliance.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5",
+    "module-6"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "employment-law",
+   "title": "Indian Employment Law (Non-Lawyer)",
+   "url": "/course-employment-law.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5",
+    "module-6",
+    "module-7"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "poa-drafting",
+   "title": "Power of Attorney — Drafting & Execution",
+   "url": "/course-poa-drafting.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "sale-deed",
+   "title": "Sale Deeds and Property Conveyance",
+   "url": "/course-sale-deed.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5",
+    "module-6"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "legal-notices",
+   "title": "Legal Notices and Pre-Litigation Strategy",
+   "url": "/course-legal-notices.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "section-138",
+   "title": "Negotiable Instruments Act & Section 138",
+   "url": "/course-section-138.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5"
+   ],
+   "final_quiz": "quiz-2"
+  },
+  {
+   "id": "founders-agreement",
+   "title": "Founders' Agreements and Startup Legal Setup",
+   "url": "/course-founders-agreement.html",
+   "modules": [
+    "module-1",
+    "module-2",
+    "module-3",
+    "module-4",
+    "module-5",
+    "module-6"
+   ],
+   "final_quiz": "quiz-2"
+  }
+ ],
+ "blogs": [
+  {
+   "slug": "saas-msa-india-clauses",
+   "title": "Drafting a SaaS Master Service Agreement in India: What Every Clause Should Say",
+   "url": "/blog-saas-msa-india-clauses.html",
+   "date": "2026-06-01"
+  },
+  {
+   "slug": "section-138-notice-india",
+   "title": "How to Send a Cheque Bounce Notice Under Section 138 That Doesn't Get Thrown Out",
+   "url": "/blog-section-138-notice-india.html",
+   "date": "2026-06-01"
+  },
+  {
+   "slug": "dpdp-dpa-checklist",
+   "title": "DPDP Act Compliance: The 10-Point Checklist Every DPA Should Pass",
+   "url": "/blog-dpdp-dpa-checklist.html",
+   "date": "2026-05-28"
+  },
+  {
+   "slug": "legal-checklist-for-startups",
+   "title": "Legal-First Startup Setup: 10 Things to Get Right Before Your First Hire or First Customer",
+   "url": "/blog-legal-checklist-for-startups.html",
+   "date": "2026-05-28"
+  },
+  {
+   "slug": "legal-operations-without-a-team",
+   "title": "How to Run Legal Operations Without a Legal Team: A Founder's Playbook",
+   "url": "/blog-legal-operations-without-a-team.html",
+   "date": "2026-05-28"
+  },
+  {
+   "slug": "nda-india-guide",
+   "title": "How to Draft an NDA in India: A Corporate Lawyer's Practical Guide",
+   "url": "/blog-nda-india-guide.html",
+   "date": "2026-05-28"
+  },
+  {
+   "slug": "why-startups-skip-legal",
+   "title": "Why Legal Is the First Thing Founders Skip, and the First Thing That Bites Them Back",
+   "url": "/blog-why-startups-skip-legal.html",
+   "date": "2026-05-28"
+  }
+ ]
+}

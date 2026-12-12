@@ -27,6 +27,7 @@ SESSION = {"access_token":JWT,"token_type":"bearer","expires_in":3600,"expires_a
 
 net = {"otp":[], "verify":[], "cert_posts":[], "cert_fn":[], "logout":0}
 CERTMODE = {"mode":"pay","claims":0,"name":None}
+LP = {"row":{"courses":{},"blogs_read":[]}, "writes":[], "profile_writes":[]}
 FAKE_RZP = "window.Razorpay=function(o){this.open=function(){window.__rzp=o;setTimeout(function(){o.handler({razorpay_payment_id:'pay_QA',razorpay_order_id:o.order_id});},50);};};"
 def router(route):
     u = route.request.url; m = route.request.method
@@ -45,6 +46,12 @@ def router(route):
         if "/rest/v1/certificates" in u:
             net["cert_posts"].append(route.request.post_data)  # old client-side registry: must never be called now
             return route.fulfill(status=401, headers=cors, json={})
+        if "/rest/v1/learning_progress" in u:
+            if m == "GET": return route.fulfill(status=200, headers=cors, json=LP["row"])
+            _b = json.loads(route.request.post_data or "{}"); LP["writes"].append(_b[0] if isinstance(_b, list) else _b); return route.fulfill(status=201, headers=cors, body="")
+        if "/rest/v1/profiles" in u:
+            if m == "GET": return route.fulfill(status=200, headers=cors, json={"full_name":"Anusha Ajith","org_name":"Acme","job_title":None,"city":None,"phone":None,"created_at":"2026-12-01T00:00:00Z"})
+            LP["profile_writes"].append(json.loads(route.request.post_data or "{}")); return route.fulfill(status=204, headers=cors, body="")
         if "/rest/v1/rpc/verify_certificate" in u:
             pid = (json.loads(route.request.post_data or "{}").get("p_id") or "")
             if pid == "VBT-2026-QA-RPC123":
@@ -247,12 +254,76 @@ with sync_playwright() as pw:
     t("G5. delayed payment confirmation retried and delivered", oks, CERTMODE)
     c.close()
 
-    # G6. signed out: name kept, sent to login, comes back to the certificate
-    c = ctx(); p = c.new_page(); pass_quiz(p, one)
-    p.fill("#certName", "Later Learner"); p.click("#certGen")
+    # G6. signed out: final quiz (badge + certificate) needs sign-in, and comes back to it
+    c = ctx(); p = c.new_page(); p.goto(BASE + "/" + one)
     try: p.wait_for_url("**/login.html**", timeout=7000)
     except Exception: pass
-    t("G6. signed-out learner sent to sign-in and back to #certificate", "/login.html?redirect=" in p.url and "certificate" in p.url, p.url)
+    t("G6. signed-out learner sent to sign-in from a quiz and back to it", "/login.html?redirect=%2F" + one.replace(".html","") in p.url, p.url)
+    c.close()
+
+    # L. learning: sign-in, progress only when signed in, account sync, reading history
+    land = "course-nda-drafting.html"
+    c = ctx(); p = c.new_page()
+    p.goto(BASE + "/" + land); p.wait_for_timeout(900)
+    nud = p.locator("#vbNudge").count() == 1 and "Log in to save your progress" in p.inner_text("#vbNudge")
+    bar_hidden = p.evaluate("() => { var w=document.querySelector('.progress-bar-wrap'); return !w || getComputedStyle(w).display=='none'; }")
+    p.click("#vbnLater"); p.wait_for_timeout(200); gone = p.locator("#vbNudge").count() == 0
+    p.reload(); p.wait_for_timeout(700); once = p.locator("#vbNudge").count() == 0
+    t("L1. signed out: sign-in pop-up on course start, progress hidden, dismiss once per session", nud and bar_hidden and gone and once, (nud, bar_hidden, gone, once))
+    p.goto(BASE + "/course-nda-drafting-m1.html"); p.wait_for_timeout(700)
+    m1 = p.url.endswith("-m1.html") and p.locator("#vbNudge").count() == 1
+    bad = []
+    for g in ("course-nda-drafting-m2.html", "course-nda-drafting-q1.html", "course-contract-law-essentials-m3.html", "course-contract-law-essentials-q1.html"):
+        p.goto(BASE + "/" + g)
+        try: p.wait_for_url("**/login.html**", timeout=5000)
+        except Exception: pass
+        if "/login.html?redirect=%2F" + g.replace(".html","") not in p.url: bad.append((g, p.url))
+    t("L2. Module 1 open with pop-up; Module 2+, quizzes need sign-in", m1 and not bad, (m1, bad))
+    c.close()
+    c = ctx(); c.add_init_script("localStorage.setItem('verbatra_courses', JSON.stringify({'dpdp-compliance':{modules_completed:['module-1'],quizzes:{'quiz-2':{passed:true,best_score:10,attempts:1}}}}));")
+    p = c.new_page(); p.goto(BASE + "/courses.html"); p.wait_for_timeout(900)
+    txt = p.inner_text("body").upper(); left = p.evaluate("() => localStorage.getItem('verbatra_courses')")
+    t("L3. signed out: no 'Completed' shown and leftover progress cleared", "COMPLETED" not in txt and left in (None, "{}"), (left,))
+    links = p.locator("#navAccountLink").count() == 1 and "Log in" in p.inner_text("#navAccountLink")
+    c.close()
+    # signed in: progress from another device shows up; new progress is saved to the account
+    LP["row"] = {"courses":{"dpdp-compliance":{"modules_completed":["module-1","module-2"],"quizzes":{"quiz-2":{"passed":True,"best_score":10,"attempts":1}},"completed_at":"2026-12-10T00:00:00Z"}},"blogs_read":[]}
+    LP["writes"].clear()
+    c = ctx(signed=True); p = c.new_page(); p.goto(BASE + "/courses.html"); p.wait_for_timeout(2500)
+    shown = "COMPLETED" in p.inner_text("body").upper()
+    acct = p.locator("#navAccountLink").count() == 1 and "My account" in p.inner_text("#navAccountLink")
+    t("L4. signed in: progress from the account shows on any device; menu has Log in / My account", shown and acct and links, (shown, acct, links))
+    p.goto(BASE + "/course-nda-drafting-m2.html"); p.wait_for_timeout(5600)
+    p.evaluate("() => window.scrollTo(0, document.body.scrollHeight)"); p.wait_for_timeout(2500)
+    saved = any("module-2" in json.dumps(w.get("courses",{}).get("nda-drafting",{})) for w in LP["writes"])
+    t("L5. signed in: module progress saved to the account (learning_progress)", saved, LP["writes"][-1:] )
+    blog = sorted(os.path.basename(f) for f in glob.glob(REPO + "/blog-*.html"))[0]
+    p.goto(BASE + "/" + blog); p.wait_for_timeout(4500)
+    p.evaluate("() => window.scrollTo(0, document.body.scrollHeight)"); p.wait_for_timeout(2500)
+    read = any(blog[5:-5] in json.dumps(w.get("blogs_read",[])) for w in LP["writes"])
+    t("L6. signed in: blog read recorded to the account", read, blog)
+    # account page tabs
+    LP["row"] = {"courses":LP["row"]["courses"],"blogs_read":[{"slug":blog[5:-5],"title":"A blog","read_at":"2026-12-12T00:00:00Z"}]}
+    p.goto(BASE + "/account.html#learning"); p.wait_for_timeout(3000)
+    tabs = p.locator(".tab-btn").count() == 5 and p.is_visible("#tab-learning") and not p.is_visible("#tab-profile")
+    courses_ok = "COMPLETED" in p.inner_text("#courseList").upper() and "DPDP" in p.inner_text("#courseList")
+    p.click("#tb-profile"); p.wait_for_timeout(300)
+    prof = p.input_value("#pf_full_name") == "Anusha Ajith" and p.input_value("#pf_email") == "qa@verbatra.com"
+    p.fill("#pf_city", "Gurugram"); p.fill("#pf_phone", "abc"); p.click("#pfSave"); p.wait_for_timeout(300)
+    phone_err = "valid phone" in p.inner_text("#pfMsg")
+    p.fill("#pf_phone", "+91 98100 00000"); p.click("#pfSave"); p.wait_for_timeout(1200)
+    pw_ = LP["profile_writes"][-1] if LP["profile_writes"] else {}
+    saved_p = pw_.get("city") == "Gurugram" and pw_.get("phone") == "+91 98100 00000" and "id" not in pw_
+    p.click("#tb-certificates"); p.wait_for_timeout(300)
+    try:
+        with p.expect_download(timeout=6000) as dl:
+            p.click("#badgeList button[data-badge]")
+        badge = dl.value.suggested_filename.startswith("Verbatra_Badge_DPDP")
+    except Exception: badge = False
+    p.click("#tb-reading"); p.wait_for_timeout(300)
+    blogs_ok = "Read on" in p.inner_text("#blogList")
+    t("L7. account: 5 tabs, courses, profile save + phone check, badge download, blogs read",
+      tabs and courses_ok and prof and phone_err and saved_p and badge and blogs_ok, (tabs, courses_ok, prof, phone_err, saved_p, badge, blogs_ok))
     c.close()
 
     # H. JS errors on every page (signed in so tools render)

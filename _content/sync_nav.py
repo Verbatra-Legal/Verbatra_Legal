@@ -63,6 +63,12 @@ def sync(check=False):
         if s != o:
             changed.append(p)
             if not check: io.open(fp, "w", encoding="utf-8").write(s)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import build_catalog
+        if build_catalog.write(check=check): changed.append("learn-catalog.json")
+    except Exception as e:
+        changed.append("learn-catalog.json (error: %s)" % e)
     return changed
 
 

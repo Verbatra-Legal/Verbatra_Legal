@@ -306,6 +306,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
   }
   function auth(){
     if(window.VBAuth && window.VBAuth.callFunction) return Promise.resolve(window.VBAuth);
+    if(window.VBLoadAuth) return window.VBLoadAuth();
     var p = (window.supabase && window.supabase.createClient) ? Promise.resolve() : loadScript(SDK);
     return p.then(function(){ return loadScript('/verbatra-auth.js'); }).then(function(){
       if(!window.VBAuth) throw new Error('auth'); return window.VBAuth;
@@ -338,7 +339,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     words.forEach(function(w){ var t = line ? line + ' ' + w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else { line = t; } });
     if(line) lines.push(line); return lines;
   }
-  function drawBadge(){
+  function drawBadge(t, when){
     var S = 1200, c = document.createElement('canvas'); c.width = S; c.height = S;
     var x = c.getContext('2d');
     x.fillStyle = '#f4efe4'; x.fillRect(0, 0, S, S);
@@ -355,16 +356,16 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     x.fillStyle = '#7a2e26'; x.font = '700 26px Helvetica, Arial, sans-serif';
     x.fillText('I COMPLETED', S / 2, 560);
     x.fillStyle = '#23211c'; x.font = '500 66px Georgia, serif';
-    var lines = wrap(x, title(), S - 280).slice(0, 3), y0 = 650 - (lines.length - 1) * 40;
+    var lines = wrap(x, t || title(), S - 280).slice(0, 3), y0 = 650 - (lines.length - 1) * 40;
     lines.forEach(function(l, i){ x.fillText(l, S / 2, y0 + i * 82); });
     x.fillStyle = '#5b574d'; x.font = '400 32px Helvetica, Arial, sans-serif';
-    x.fillText('Completed on Verbatra · ' + monthYear(), S / 2, 900);
+    x.fillText('Completed on Verbatra · ' + (when || monthYear()), S / 2, 900);
     x.fillStyle = '#a8843f'; x.font = '600 28px Helvetica, Arial, sans-serif';
     x.fillText('verbatra.com/courses', S / 2, 1030);
     return c;
   }
-  function downloadBadge(canvas){
-    var name = 'Verbatra_Badge_' + title().replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '.png';
+  function downloadBadge(canvas, t){
+    var name = 'Verbatra_Badge_' + (t || title()).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '.png';
     canvas.toBlob(function(blob){
       var url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -507,6 +508,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
       new MutationObserver(function(){
         var old = res.querySelector('.cert-prompt:not(.vbc)');
         if(!old) return;
+        try { var cc = VBCourses.getCourse(cfg.courseId); if(!cc.completed_at) VBCourses.updateCourse(cfg.courseId, { completed_at: new Date().toISOString() }); } catch(e){}
         var p = old.previousElementSibling;
         if(p && p.tagName === 'P') p.innerHTML = 'You have passed the final assessment for <b>' + esc(title()) + '</b>.';
         render(old);
@@ -520,6 +522,6 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
       if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(host, anchor); render(host); if(location.hash === '#certificate') host.scrollIntoView(); }
     }
   }
-  window.VBCertFlow = { render: function(el, c){ cfg = c; render(el); }, drawBadge: drawBadge };
+  window.VBCertFlow = { render: function(el, c){ cfg = c; render(el); }, drawBadge: drawBadge, downloadBadge: downloadBadge };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

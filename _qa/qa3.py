@@ -256,6 +256,21 @@ for old,new in LEGACY.items():
         if t_ not in s_: bad.append("%s: missing %s" % (old,t_[:40]))
 check("27. legacy duplicate pages redirect to live pages", bad)
 
+# 28 learning: sign-in script on every course/blog page (before any inline script), catalog current
+bad=[]
+TAG='<script src="/verbatra-learn.js"></script>'
+for p in html:
+    n=rel(p)
+    if not re.match(r"(courses|account|course-(?!verify)[a-z0-9-]+|blog-[a-z0-9-]+)\.html$", n): continue
+    s_=io.open(p,encoding="utf-8").read(); i=s_.find(TAG)
+    if i<0: bad.append(n+": verbatra-learn.js missing"); continue
+    j=s_.find("<script",s_.find("<head"))
+    if j < i: bad.append(n+": verbatra-learn.js must be the first script in <head>")
+import subprocess
+r=subprocess.run([sys.executable, REPO+"/_content/build_catalog.py","--check"],capture_output=True,text=True)
+if r.returncode: bad.append("learn-catalog.json stale: run python3 _content/sync_nav.py")
+check("28. course sign-in + progress script on every learning page; catalog current", bad)
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

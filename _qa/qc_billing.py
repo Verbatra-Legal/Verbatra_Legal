@@ -138,7 +138,7 @@ with sync_playwright() as pw:
     state["fn_reply"] = (200, {"cancelled_at_cycle_end": True, "access_until": "2027-01-12T00:00:00Z"})
     c = ctx(); p = c.new_page()
     p.on("dialog", lambda d: d.accept())
-    p.goto(BASE + "/account.html"); p.wait_for_timeout(1500)
+    p.goto(BASE + "/account.html#plan"); p.wait_for_timeout(1500)
     t("B15. subscriber sees plan and renewal", "6-month plan" in p.inner_text("#billPill").lower() and "Renews" in p.inner_text("#billSub"))
     t("B16. plans hidden for subscriber", not p.is_visible("#plans"))
     p.click("#cancelBtn"); p.wait_for_timeout(1200)

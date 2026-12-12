@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script src="/verbatra-learn.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Your Account | Verbatra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,6 +67,32 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
 .cert-row .meta{font-size:12.5px;color:var(--ink-soft)}
 .cert-row button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--green);background:var(--green);color:#f4efe4;border-radius:8px;padding:8px 12px;cursor:pointer}
 .linkbtn{background:none;border:none;color:var(--oxblood);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:0;margin-top:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:6px 0 22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font:inherit;font-size:14px;font-weight:600;color:var(--ink-soft);background:none;border:none;border-bottom:2.5px solid transparent;padding:11px 12px;cursor:pointer;white-space:nowrap}
+.tab-btn[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green)}
+.pform{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.pform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.pform label small{font-weight:500;color:var(--ink-soft)}
+.pform input{font:inherit;font-size:15px;font-weight:400;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.pform input:disabled{background:rgba(31,61,48,.05);color:var(--ink-soft)}
+.pform-foot{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pform-foot .err{margin:0}
+.pform-foot .err.ok{color:var(--green)}
+@media(max-width:600px){.pform{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--green);font-weight:500}
+.stat span{font-size:12px;color:var(--ink-soft)}
+.crow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.crow-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.crow b{font-size:15px;color:var(--ink)}
+.crow .meta{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+.crow .tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:rgba(168,132,63,.15);color:#7a5c22;white-space:nowrap}
+.crow .tag.done{background:var(--green);color:#f4efe4}
+.crow .tag.new{background:rgba(31,61,48,.08);color:var(--ink-soft)}
+.crow .bar{margin-top:10px}
+.crow a.go{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--green)}
 </style>
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
@@ -80,9 +107,59 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
 
   <!-- Signed in -->
   <div id="signedIn" class="hidden">
-    <h1>Your account</h1>
+    <h1>Hi<span id="hiName"></span></h1>
     <div class="email">Signed in as <b id="emailLine">&nbsp;</b></div>
 
+    <div class="tabs" role="tablist" aria-label="Account sections">
+      <button type="button" role="tab" class="tab-btn" data-tab="profile" id="tb-profile">Profile</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="learning" id="tb-learning">My courses</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="certificates" id="tb-certificates">Certificates &amp; badges</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="reading" id="tb-reading">Blogs read</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="plan" id="tb-plan">Plan &amp; billing</button>
+    </div>
+
+    <section class="tab-pane" id="tab-profile" role="tabpanel" aria-labelledby="tb-profile">
+      <h2 class="plans-h">Your details</h2>
+      <p class="plans-sub">Only you and Verbatra can see these. You can change or clear them anytime.</p>
+      <form id="profileForm" class="pform" novalidate>
+        <label>Full name<input type="text" id="pf_full_name" maxlength="120" autocomplete="name"></label>
+        <label>Organisation<input type="text" id="pf_org_name" maxlength="160" autocomplete="organization"></label>
+        <label>Designation<input type="text" id="pf_job_title" maxlength="120" autocomplete="organization-title" placeholder="e.g. Founder, Legal Associate"></label>
+        <label>City<input type="text" id="pf_city" maxlength="80" autocomplete="address-level2"></label>
+        <label>Phone <small>(optional)</small><input type="tel" id="pf_phone" maxlength="20" autocomplete="tel" placeholder="+91"></label>
+        <label>Email<input type="email" id="pf_email" disabled></label>
+        <div class="pform-foot"><button type="submit" class="btn" id="pfSave">Save details</button><span class="err" id="pfMsg" role="status"></span></div>
+      </form>
+      <p class="fine" id="memberSince"></p>
+    </section>
+
+    <section class="tab-pane hidden" id="tab-learning" role="tabpanel" aria-labelledby="tb-learning">
+      <h2 class="plans-h">My courses</h2>
+      <div class="stats" id="learnStats"></div>
+      <div id="courseList" class="cert-list"><p class="plans-sub">Loading&hellip;</p></div>
+    </section>
+
+    <section class="tab-pane hidden" id="tab-certificates" role="tabpanel" aria-labelledby="tb-certificates">
+      <div id="certificates">
+      <h2 class="plans-h" id="certH">Verified certificates</h2>
+      <p class="plans-sub" id="certSub">Issued to this account. Each one carries a unique ID that anyone can check on the <a href="/course-verify.html">verification page</a>.</p>
+      <div id="certList" class="cert-list"><p class="plans-sub">Loading&hellip;</p></div>
+      <div id="certIdOut"></div>
+      </div>
+      <h2 class="plans-h">Completion badges</h2>
+      <p class="plans-sub">Free badges for every course you have passed. Download one and add it to your LinkedIn post.</p>
+      <div id="badgeList" class="cert-list"><p class="plans-sub">Loading&hellip;</p></div>
+    </section>
+
+    <section class="tab-pane hidden" id="tab-reading" role="tabpanel" aria-labelledby="tb-reading">
+      <h2 class="plans-h">Blogs you&rsquo;ve read</h2>
+      <p class="plans-sub">Articles you read while signed in.</p>
+      <div id="blogList" class="cert-list"><p class="plans-sub">Loading&hellip;</p></div>
+      <h2 class="plans-h" id="unreadH">Not read yet</h2>
+      <div id="unreadList" class="cert-list"></div>
+    </section>
+
+    <section class="tab-pane hidden" id="tab-plan" role="tabpanel" aria-labelledby="tb-plan">
     <div class="status-card" id="compCard">
       <span class="pill">Complimentary access</span>
       <div class="status-h">All tools and courses unlocked</div>
@@ -118,14 +195,9 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
       <p class="fine">Prices are in Indian rupees. Payments are processed securely by Razorpay; Verbatra never sees or stores your card details. Subscriptions renew automatically each cycle until cancelled. No refunds for a cycle already paid &mdash; see the <a href="/refund-policy.html">Cancellation &amp; Refund Policy</a> and <a href="/terms.html">Terms</a>.</p>
     </section>
 
-    <section id="certificates" aria-labelledby="certH" style="margin-top:30px">
-      <h2 class="plans-h" id="certH">My certificates</h2>
-      <p class="plans-sub" id="certSub">Verified certificates issued to this account. Each one carries a unique ID that anyone can check on the <a href="/course-verify.html">verification page</a>.</p>
-      <div id="certList" class="cert-list"><p class="plans-sub">Loading&hellip;</p></div>
-      <div id="certIdOut"></div>
     </section>
 
-    <div class="cta-row" style="margin-top:24px">
+    <div class="cta-row" style="margin-top:28px">
       <a class="btn" href="/#tools">Browse the tools</a>
       <a class="btn ghost" href="/courses.html">Browse the courses</a>
     </div>
@@ -134,12 +206,12 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
   <!-- Signed out -->
   <div id="signedOut" class="hidden">
     <h1>You&rsquo;re not signed in</h1>
-    <div class="email">Sign in with your email to use Verbatra&rsquo;s document tools.</div>
+    <div class="email">Sign in with your email to use Verbatra&rsquo;s tools and save your course progress.</div>
 
     <div class="status-card">
-      <span class="pill">Required for tools</span>
-      <div class="status-h">Sign in to use the tools</div>
-      <div class="status-sub">Enter your email and a one-time code to unlock every generator and review tool. No password needed. Courses and certificate verification stay open to everyone.</div>
+      <span class="pill">Free to sign in</span>
+      <div class="status-h">One account for tools and courses</div>
+      <div class="status-sub">Enter your email and a one-time code &mdash; no password. You get 5 free credits a month on every tool, and your course progress, badges, certificates and reading history are saved to your account on any device.</div>
     </div>
 
     <div class="cta-row">
@@ -254,7 +326,7 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
           description: (PLAN_NAME[plan] || "") + " subscription",
           prefill: { email: r.data.email || "" },
           theme: { color: "#1f3d30" },
-          handler: function () { location.href = "/account.html?msg=" + encodeURIComponent("Payment received. Your plan will be active within a minute; refresh if it isn't."); },
+          handler: function () { location.href = "/account.html?msg=" + encodeURIComponent("Payment received. Your plan will be active within a minute; refresh if it isn't.") + "#plan"; },
           modal: { ondismiss: function () { btns.forEach(function (b) { b.disabled = false; }); } }
         });
         rzp.open();
@@ -296,6 +368,123 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
       });
     });
   }
+
+  /* ---------- tabs ---------- */
+  var TABS = ["profile", "learning", "certificates", "reading", "plan"];
+  var ALIAS = { plans: "plan", billing: "plan", courses: "learning", progress: "learning", blogs: "reading", badges: "certificates" };
+  function openTab(name, push) {
+    name = ALIAS[name] || name; if (TABS.indexOf(name) < 0) name = "profile";
+    TABS.forEach(function (t) {
+      $("tab-" + t).classList.toggle("hidden", t !== name);
+      $("tb-" + t).setAttribute("aria-selected", t === name ? "true" : "false");
+    });
+    if (push) { try { history.replaceState(null, "", "#" + name); } catch (e) {} }
+  }
+  TABS.forEach(function (t) { $("tb-" + t).addEventListener("click", function () { openTab(t, true); }); });
+  window.addEventListener("hashchange", function () { openTab(location.hash.slice(1)); });
+
+  /* ---------- profile ---------- */
+  var PF = ["full_name", "org_name", "job_title", "city", "phone"], profileUid = null;
+  function loadProfile(user) {
+    profileUid = user.id;
+    $("pf_email").value = user.email || "";
+    var sb = window.VBAuth.supabase; if (!sb) return;
+    sb.from("profiles").select("full_name,org_name,job_title,city,phone,created_at").eq("id", user.id).maybeSingle().then(function (r) {
+      var d = (r && r.data) || {};
+      PF.forEach(function (k) { $("pf_" + k).value = d[k] || ""; });
+      if (d.full_name) $("hiName").textContent = ", " + d.full_name.split(" ")[0];
+      if (d.created_at) $("memberSince").textContent = "Member since " + fmtDate(d.created_at) + ".";
+    });
+  }
+  $("profileForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = $("pfMsg"), upd = {};
+    PF.forEach(function (k) { upd[k] = ($("pf_" + k).value || "").trim().replace(/\s+/g, " ") || null; });
+    if (upd.phone && !/^\+?[0-9 ()-]{7,20}$/.test(upd.phone)) { msg.className = "err"; msg.textContent = "Please enter a valid phone number, or leave it blank."; return; }
+    upd.updated_at = new Date().toISOString();
+    $("pfSave").disabled = true; msg.className = "err ok"; msg.textContent = "Saving…";
+    window.VBAuth.supabase.from("profiles").update(upd).eq("id", profileUid).then(function (r) {
+      $("pfSave").disabled = false;
+      if (r.error) { msg.className = "err"; msg.textContent = "Could not save right now. Please try again."; return; }
+      msg.className = "err ok"; msg.textContent = "Saved.";
+      $("hiName").textContent = upd.full_name ? ", " + upd.full_name.split(" ")[0] : "";
+    });
+  });
+
+  /* ---------- courses, badges, blogs ---------- */
+  function monthYear(iso) { try { return new Date(iso || Date.now()).toLocaleDateString("en-IN", { month: "long", year: "numeric" }); } catch (e) { return ""; } }
+  function loadLearning(user) {
+    var sb = window.VBAuth.supabase;
+    var cat = fetch("/learn-catalog.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return { courses: [], blogs: [] }; });
+    var syncP = (window.VBLearn && window.VBLearn.sync) ? window.VBLearn.sync() : Promise.resolve();
+    Promise.all([cat, syncP.then(function () {
+      return sb.from("learning_progress").select("courses,blogs_read").eq("user_id", user.id).maybeSingle();
+    })]).then(function (res) {
+      var catalog = res[0] || { courses: [], blogs: [] }, row = (res[1] && res[1].data) || {};
+      var prog = row.courses || {}, read = row.blogs_read || [];
+      renderCourses(catalog, prog); renderBadges(catalog, prog); renderBlogs(catalog, read);
+    }).catch(function () {
+      $("courseList").innerHTML = '<p class="plans-sub">Could not load your progress right now. Refresh in a moment.</p>';
+    });
+  }
+  function courseState(c, p) {
+    p = p || {}; var done = {}; (p.modules_completed || []).forEach(function (m) { done[m] = 1; });
+    var mods = c.modules.filter(function (m) { return done[m]; }).length;
+    var q = p.quizzes || {}, passed = !!(c.final_quiz && q[c.final_quiz] && q[c.final_quiz].passed);
+    var quizPassed = Object.keys(q).filter(function (k) { return q[k].passed; }).length;
+    var started = mods > 0 || Object.keys(q).length > 0;
+    var pct = passed ? 100 : Math.round(100 * mods / (c.modules.length + 1));
+    return { mods: mods, passed: passed, quizPassed: quizPassed, started: started, pct: pct, when: p.completed_at };
+  }
+  function renderCourses(catalog, prog) {
+    var html = "", started = 0, completed = 0, modsDone = 0, rows = [];
+    catalog.courses.forEach(function (c) {
+      var st = courseState(c, prog[c.id]); modsDone += st.mods;
+      if (st.passed) completed++; else if (st.started) started++;
+      rows.push({ c: c, st: st, order: st.passed ? 1 : st.started ? 0 : 2 });
+    });
+    rows.sort(function (a, b) { return a.order - b.order; });
+    rows.forEach(function (r) {
+      var c = r.c, st = r.st;
+      var tag = st.passed ? '<span class="tag done">Completed</span>' : st.started ? '<span class="tag">In progress</span>' : '<span class="tag new">Not started</span>';
+      var meta = st.mods + " of " + c.modules.length + " modules read" + (st.quizPassed ? " · " + st.quizPassed + " quiz" + (st.quizPassed > 1 ? "zes" : "") + " passed" : "");
+      var next = c.modules.length && !st.passed ? (st.started ? "Continue" : "Start course") : "Review course";
+      html += '<div class="crow"><div class="crow-top"><div><b>' + escH(c.title) + '</b><div class="meta">' + meta + '</div></div>' + tag + '</div>' +
+              (st.started || st.passed ? '<div class="bar"><div class="bar-fill" style="width:' + st.pct + '%"></div></div>' : '') +
+              '<a class="go" href="' + escH(c.url) + '">' + next + ' &rarr;</a></div>';
+    });
+    $("learnStats").innerHTML = '<div class="stat"><b>' + completed + '</b><span>completed</span></div><div class="stat"><b>' + started + '</b><span>in progress</span></div><div class="stat"><b>' + modsDone + '</b><span>modules read</span></div>';
+    $("courseList").innerHTML = html || '<p class="plans-sub">No courses yet.</p>';
+  }
+  function renderBadges(catalog, prog) {
+    var list = catalog.courses.filter(function (c) { return courseState(c, prog[c.id]).passed; });
+    if (!list.length) { $("badgeList").innerHTML = '<p class="plans-sub">Pass a course&rsquo;s final assessment to earn its badge. <a href="/courses.html">Browse courses</a></p>'; return; }
+    $("badgeList").innerHTML = list.map(function (c, i) {
+      return '<div class="cert-row"><div><b>' + escH(c.title) + '</b><div class="meta">Completed on Verbatra &middot; ' + escH(monthYear((prog[c.id] || {}).completed_at)) + '</div></div>' +
+             '<div><button type="button" data-badge="' + i + '">Download badge</button> <a href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(location.origin + c.url) + '" target="_blank" rel="noopener" style="font-size:13px;margin-left:8px">Share on LinkedIn</a></div></div>';
+    }).join("");
+    $("badgeList").querySelectorAll("button[data-badge]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var c = list[+b.getAttribute("data-badge")];
+        if (!window.VBCertFlow || !window.VBCertFlow.drawBadge) return;
+        window.VBCertFlow.downloadBadge(window.VBCertFlow.drawBadge(c.title, monthYear((prog[c.id] || {}).completed_at)), c.title);
+      });
+    });
+  }
+  function renderBlogs(catalog, read) {
+    var bySlug = {}; catalog.blogs.forEach(function (b) { bySlug[b.slug] = b; });
+    var seen = {};
+    var html = read.map(function (r) {
+      seen[r.slug] = 1; var b = bySlug[r.slug] || { title: r.title, url: "/blog-" + r.slug + ".html" };
+      return '<div class="cert-row"><div><b>' + escH(b.title) + '</b><div class="meta">Read on ' + escH(fmtDate(r.read_at)) + '</div></div><div><a href="' + escH(b.url) + '" style="font-size:13px;font-weight:600">Read again &rarr;</a></div></div>';
+    }).join("");
+    $("blogList").innerHTML = html || '<p class="plans-sub">Nothing yet. Articles you read while signed in will show here. <a href="/blog.html">Go to the blog</a></p>';
+    var unread = catalog.blogs.filter(function (b) { return !seen[b.slug]; }).slice(0, 4);
+    $("unreadH").classList.toggle("hidden", !unread.length);
+    $("unreadList").innerHTML = unread.map(function (b) {
+      return '<div class="cert-row"><div><b>' + escH(b.title) + '</b></div><div><a href="' + escH(b.url) + '" style="font-size:13px;font-weight:600">Read &rarr;</a></div></div>';
+    }).join("");
+  }
   var planBtns = Array.prototype.slice.call(document.querySelectorAll("#plansGrid button"));
   planBtns.forEach(function (b) { b.addEventListener("click", function () { subscribe(b.getAttribute("data-plan"), planBtns); }); });
 
@@ -316,6 +505,9 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     if (session && session.user) {
       $("emailLine").textContent = session.user.email || "your account";
       show("in");
+      openTab(location.hash.slice(1));
+      loadProfile(session.user);
+      loadLearning(session.user);
       loadCertificates();
       return window.VBAuth.getUsageStatus().then(renderBilling);
     } else {
