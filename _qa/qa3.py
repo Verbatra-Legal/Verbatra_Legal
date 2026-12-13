@@ -293,6 +293,15 @@ for p in html:
     g_=_G(); g_.feed(s_); bad += [rel(p)+": "+b for b in g_.bad]
 check("29. course grids contain only course cards", bad[:8])
 
+# 30 header wordmark reads "Verbatra." everywhere (NDA Drafting course pages, the course-builder template, had "Verb<span>a</span>tra")
+bad=[]
+for p in html:
+    s_=io.open(p,encoding="utf-8").read()
+    for m_ in re.finditer(r'<a\b[^>]*class="logo"[^>]*>(.*?)</a>', s_, re.S):
+        t_=re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',m_.group(1))).strip()
+        if t_!="Verbatra.": bad.append("%s: logo reads %r" % (rel(p), t_))
+check("30. header wordmark is 'Verbatra.' on every page", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

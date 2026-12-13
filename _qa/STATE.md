@@ -71,6 +71,7 @@ Last updated: 2026-12-13 (Playbook Creator / Contract Intelligence)
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13 (QA run 23:43): NDA Drafting course pages (hub + m1–m6, also the course-builder template) showed the header logo as "Verbatra" without the dot; now "Verbatra." like every page; QA check 30 enforces it.
 - 2026-12-13: Playbook Creator (negotiation playbook) replaces the Contract Review Playbook; redline tool renamed Contract Risk Review Report; nav group "Contract Intelligence" now also in sync_nav.py (blog/course builds would have reverted it); homepage Contract Intelligence group replaces Start here + 05; stale "no charge / paid plans in future" FAQ removed from redline; QA check 25 also flags those phrases; QC F2/X1-X3 tick a contract type on the Playbook Creator; rebuilt playbook.html had lost the closed-drawer no-shadow rule (check 26), restored.
 - 2026-12-13: account tabs wrap onto two rows on phones (Blogs read / Plan & billing were hidden in a sideways scroller with no scrollbar); layout scan flags any off-screen tab; QC G2 checks the paid certificate PDF prints the course title sent with the order.
 - 2026-12-13: homepage mobile nav: hamburger moved to the right corner after Log In (was in the middle); style id vb-home-navorder.
