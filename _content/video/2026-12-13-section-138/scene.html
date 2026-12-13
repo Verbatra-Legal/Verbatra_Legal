@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:F;font-weight:500;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-500-normal.woff2)}
+@font-face{font-family:F;font-weight:600;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:F;font-weight:500;font-style:italic;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-500-italic.woff2)}
+@font-face{font-family:F;font-weight:600;font-style:italic;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-600-italic.woff2)}
+@font-face{font-family:H;font-weight:500;src:url(file:///tmp/fonts/fontsource-hanken-grotesk-5.3.1/files/hanken-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:H;font-weight:600;src:url(file:///tmp/fonts/fontsource-hanken-grotesk-5.3.1/files/hanken-grotesk-latin-600-normal.woff2)}
+@font-face{font-family:H;font-weight:700;src:url(file:///tmp/fonts/fontsource-hanken-grotesk-5.3.1/files/hanken-grotesk-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#14291f;font-family:H;color:#f4efe4;position:relative}
+#bg{position:absolute;inset:0;background:linear-gradient(165deg,#24483a 0%,#173126 55%,#0f2219 100%)}
+#glow{position:absolute;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(215,185,121,.20),rgba(215,185,121,0) 60%);left:-160px;top:-300px}
+#grid{position:absolute;inset:0;opacity:.05;background-image:linear-gradient(#d7b979 1px,transparent 1px),linear-gradient(90deg,#d7b979 1px,transparent 1px);background-size:60px 60px}
+.brand{position:absolute;left:70px;top:62px;font-family:F;font-weight:500;font-size:40px;color:#fff}.brand i{color:#d7b979;font-style:normal}
+.tag{position:absolute;right:70px;top:66px;font-weight:700;font-size:20px;letter-spacing:.16em;color:#d7b979;border:1.5px solid rgba(215,185,121,.55);border-radius:99px;padding:9px 18px}
+.bar{position:absolute;left:70px;right:70px;bottom:60px;height:5px;background:rgba(244,239,228,.12);border-radius:3px}.bar b{display:block;height:100%;background:#d7b979;border-radius:3px;width:0}
+.scene{position:absolute;inset:0;opacity:0}
+.big{font-family:F;font-weight:600;color:#fff;letter-spacing:-.02em}
+.gold{color:#d7b979}.it{font-style:italic;font-weight:500}
+.center{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%)}
+.sub{font-size:38px;line-height:1.4;color:rgba(244,239,228,.86);font-weight:500}
+.cheque{position:absolute;left:140px;top:250px;width:800px;height:360px;background:#fbf8f1;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.45);color:#23211c;font-family:H}
+.cheque .bk{position:absolute;left:36px;top:30px;font-weight:700;font-size:24px;color:#1f3d30;letter-spacing:.04em}
+.cheque .dt{position:absolute;right:36px;top:30px;font-size:22px;color:#5b574d}
+.cheque .py{position:absolute;left:36px;top:110px;font-size:24px;color:#5b574d}.cheque .py b{color:#23211c;font-family:F;font-weight:500;font-size:30px;border-bottom:1.5px solid #c9c1ad;padding:0 10px 4px}
+.cheque .amt{position:absolute;right:36px;top:190px;border:2px solid #1f3d30;border-radius:8px;padding:8px 18px;font-family:F;font-size:36px;font-weight:600}
+.cheque .sig{position:absolute;right:50px;bottom:34px;font-family:F;font-style:italic;font-size:30px;color:#1f3d30}
+.cheque .mc{position:absolute;left:36px;bottom:34px;font-family:'Courier New',monospace;font-size:22px;letter-spacing:4px;color:#5b574d}
+.stamp{position:absolute;left:250px;top:420px;white-space:nowrap;transform:rotate(-10deg);border:7px solid #b33a2e;color:#b33a2e;font-weight:700;font-size:56px;letter-spacing:.06em;padding:8px 26px;border-radius:12px;background:rgba(251,248,241,.6)}
+.step{position:absolute;left:70px;right:70px;top:230px}
+.daypill{display:inline-block;background:#d7b979;color:#1f3d30;font-weight:700;font-size:26px;letter-spacing:.08em;border-radius:99px;padding:10px 22px}
+.stepn{font-family:F;font-size:30px;color:#d7b979;margin-bottom:18px}
+.steph{font-family:F;font-weight:600;font-size:80px;line-height:1.04;color:#fff;margin:30px 0 28px;letter-spacing:-.02em}
+.stepb{font-size:38px;line-height:1.45;color:rgba(244,239,228,.88)}
+.stepb b{color:#fff}
+.big-num{position:absolute;left:70px;top:790px;display:flex;align-items:baseline;gap:22px}.big-num b{font-family:F;font-weight:600;font-size:200px;line-height:1;color:#d7b979;letter-spacing:-.03em}.big-num span{font-size:44px;font-weight:600;color:rgba(244,239,228,.8);max-width:560px;line-height:1.2}
+.tl{position:absolute;left:110px;right:110px;bottom:170px;height:150px}
+.tl .ln0{position:absolute;left:0;right:0;top:40px;height:4px;background:rgba(244,239,228,.18)}
+.tl .ln1{position:absolute;left:0;top:40px;height:4px;background:#d7b979;width:0}
+.tl .nd{position:absolute;top:22px;width:40px;height:40px;margin-left:-20px;border-radius:50%;border:4px solid rgba(244,239,228,.35);background:#173126}
+.tl .nd.on{border-color:#d7b979;background:#d7b979;box-shadow:0 0 0 8px rgba(215,185,121,.18)}
+.tl .lb{position:absolute;top:82px;width:180px;margin-left:-90px;text-align:center;font-size:22px;font-weight:600;color:rgba(244,239,228,.5);line-height:1.25}
+.tl .lb.on{color:#f4efe4}
+.mist{display:flex;gap:26px;align-items:flex-start;background:rgba(251,248,241,.06);border:1.5px solid rgba(215,185,121,.25);border-radius:18px;padding:30px 32px;margin-bottom:24px}
+.mist .x{flex:0 0 58px;height:58px;border-radius:50%;background:#7a2e26;color:#fff;font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center}
+.mist h3{font-family:F;font-weight:600;font-size:40px;color:#fff;margin-bottom:8px}
+.mist p{font-size:28px;line-height:1.4;color:rgba(244,239,228,.8)}
+.cta{position:absolute;left:70px;right:70px;top:240px}
+.btn{display:inline-block;background:#d7b979;color:#1f3d30;font-weight:700;font-size:34px;border-radius:14px;padding:24px 36px;margin-top:44px}
+.url{font-family:F;font-size:44px;color:#fff;margin-top:34px}.url i{color:#d7b979;font-style:normal}
+.fine{position:absolute;left:70px;right:70px;bottom:100px;font-size:22px;color:rgba(244,239,228,.55);line-height:1.4}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div><div id="grid"></div>
+<div class="brand">Verbatra<i>.</i></div><div class="tag" id="tag">SECTION 138 · NI ACT</div>
+
+<div class="scene" id="s1">
+  <div class="cheque" id="chq"><div class="bk">YOUR BANK · CURRENT ACCOUNT</div><div class="dt">Date: 02 / 12 / 2026</div>
+  <div class="py">Pay <b>Your Business Pvt. Ltd.</b></div><div class="amt">₹ 4,80,000</div><div class="mc">⑈004512⑈ 110002033⑆</div><div class="sig">A. Client</div></div>
+  <div class="stamp" id="stamp">RETURNED UNPAID</div>
+  <div style="position:absolute;left:70px;right:70px;top:790px">
+    <div class="big" style="font-size:98px;line-height:1.02" id="h1">Your client's cheque</div>
+    <div class="big gold it" style="font-size:98px;line-height:1.12" id="h2">just bounced.</div>
+    <div class="sub" style="margin-top:26px" id="h3">Here's exactly what to do next.</div>
+  </div>
+</div>
+
+<div class="scene" id="s2"><div class="center">
+  <div class="sub" id="s2a">The law gives you a strong remedy.</div>
+  <div class="big" style="font-size:120px;line-height:1;margin:28px 0 34px" id="s2b">But the clock<br><span class="gold it">starts today.</span></div>
+  <div class="sub" id="s2c">Section 138 of the Negotiable Instruments Act, in 60 seconds.</div>
+</div></div>
+
+<div class="scene" id="s3">
+  <div class="big-num" id="bignum">1</div>
+  <div class="step" id="stepbox"></div>
+  <div class="tl" id="tl"><div class="ln0"></div><div class="ln1" id="tlfill"></div></div>
+</div>
+
+<div class="scene" id="s4"><div style="position:absolute;left:70px;right:70px;top:200px">
+  <div class="stepn">Where most cases fall apart</div>
+  <div class="big" style="font-size:80px;line-height:1.04;margin-bottom:46px">3 mistakes that can<br><span class="gold it">sink your case</span></div>
+  <div class="mist" id="m1"><div class="x">1</div><div><h3>Notice on day 31</h3><p>The 30-day window is strict. Count from the day you receive the bank's return memo.</p></div></div>
+  <div class="mist" id="m2"><div class="x">2</div><div><h3>Wrong amount demanded</h3><p>Demand the cheque amount. A notice asking for a different sum can fail.</p></div></div>
+  <div class="mist" id="m3"><div class="x">3</div><div><h3>Filing too early</h3><p>A complaint filed before the 15 days run out is premature. Wait, then file.</p></div></div>
+</div></div>
+
+<div class="scene" id="s5"><div class="cta">
+  <div class="stepn">Don't lose your remedy to a deadline</div>
+  <div class="big" style="font-size:94px;line-height:1.03" id="c1">Draft your<br>Section 138 notice<br><span class="gold it">in minutes.</span></div>
+  <div class="btn" id="btn">Start free · 5 credits every month</div>
+  <div class="url" id="c2">verbatra.com/<i>section-138-notice</i></div>
+  <div class="sub" style="margin-top:22px;font-size:30px" id="c3">Plus a free course on cheque bounce law.</div>
+</div><div class="fine">General legal information, not legal advice. Deadlines run from the dates in your own case.</div></div>
+
+<div class="bar"><b id="prog"></b></div>
+<script>
+var TOTAL=62;
+var STEPS=[
+ {st:"3",u:"months to present the cheque",n:"Step 1",day:"WITHIN 3 MONTHS",h:"Present the cheque in time",b:"A cheque is valid for <b>3 months</b> from its date. If it bounces, your bank gives you a <b>return memo</b>. That memo starts the clock.",lb:"Bounce"},
+ {st:"30",u:"days to send the notice",n:"Step 2",day:"WITHIN 30 DAYS",h:"Send a demand notice",b:"Send a written notice to the drawer within <b>30 days</b> of receiving the return memo, demanding the <b>cheque amount</b>.",lb:"Notice"},
+ {st:"15",u:"days for the drawer to pay",n:"Step 3",day:"15 DAYS TO PAY",h:"Give them 15 days",b:"The drawer gets <b>15 days</b> from receiving your notice to pay. If they pay, the matter ends here.",lb:"15 days"},
+ {st:"1",u:"month to file the complaint",n:"Step 4",day:"WITHIN 1 MONTH",h:"File the complaint",b:"Still unpaid? File a complaint before the Magistrate within <b>1 month</b> after those 15 days end.",lb:"Complaint"},
+ {st:"2",u:"years in jail, or a fine up to twice the cheque, or both",n:"Step 5",day:"THE STAKES",h:"What the drawer faces",b:"Up to <b>2 years</b> in jail, or a fine up to <b>twice the cheque amount</b>, or both.",lb:"Penalty"}
+];
+var tl=document.getElementById('tl');
+STEPS.forEach(function(s,i){var x=(i/(STEPS.length-1)*100);tl.insertAdjacentHTML('beforeend','<div class="nd" id="nd'+i+'" style="left:'+x+'%"></div><div class="lb" id="lb'+i+'" style="left:'+x+'%">'+s.lb+'</div>');});
+function cl(v){return Math.max(0,Math.min(1,v))}
+function ease(v){v=cl(v);return 1-Math.pow(1-v,3)}
+function win(t,a,b,f){f=f||.45;return cl((t-a)/f)*cl((b-t)/f)}
+function g(i){return document.getElementById(i)}
+function rise(el,t0,t){var e=ease((t-t0)/.7);el.style.opacity=e;el.style.transform='translateY('+(40*(1-e))+'px)'}
+var lastStep=-1;
+function render(t){
+  g('prog').style.width=(t/TOTAL*100)+'%';
+  g('glow').style.transform='translate('+(Math.sin(t*.25)*60)+'px,'+(Math.cos(t*.2)*40)+'px)';
+  g('s1').style.opacity=t<5.8?1:cl((6.2-t)/.4);
+  var e=ease((t-.1)/.9); g('chq').style.transform='translateY('+(-60*(1-e))+'px) rotate('+(-3+2*e)+'deg)'; g('chq').style.opacity=e;
+  var st=ease((t-1.4)/.3); g('stamp').style.opacity=st; g('stamp').style.transform='rotate(-10deg) scale('+(1.9-0.9*st)+')';
+  rise(g('h1'),2.2,t); rise(g('h2'),2.8,t); rise(g('h3'),3.8,t);
+  g('s2').style.opacity=win(t,6.0,12.2);
+  rise(g('s2a'),6.3,t); rise(g('s2b'),6.9,t); rise(g('s2c'),8.4,t);
+  g('s3').style.opacity=win(t,12.0,47.2);
+  var k=Math.min(4,Math.max(0,Math.floor((t-12)/7)));
+  if(k!==lastStep){var s=STEPS[k];g('stepbox').innerHTML='<div class="stepn">'+s.n+' of 5</div><span class="daypill">'+s.day+'</span><div class="steph">'+s.h+'</div><div class="stepb">'+s.b+'</div>';g('bignum').innerHTML='<b>'+s.st+'</b><span>'+s.u+'</span>';lastStep=k;}
+  var lt=t-12-k*7, inE=ease(lt/.7), outE=(k===4)?1:cl((7-lt)/.4);
+  g('stepbox').style.opacity=inE*outE; g('stepbox').style.transform='translateX('+(60*(1-inE))+'px)';
+  var ie2=ease((lt-.35)/.7);g('bignum').style.opacity=ie2*outE;g('bignum').style.transform='translateY('+(40*(1-ie2))+'px)';
+  g('tlfill').style.width=(cl((t-12.3)/28)*100)+'%';
+  for(var i=0;i<5;i++){var on=(t-12)>=i*7+.3;g('nd'+i).className='nd'+(on?' on':'');g('lb'+i).className='lb'+(on?' on':'');}
+  g('s4').style.opacity=win(t,47.0,55.2);
+  rise(g('m1'),48.0,t); rise(g('m2'),49.8,t); rise(g('m3'),51.6,t);
+  g('s5').style.opacity=cl((t-55)/.45);
+  rise(g('c1'),55.2,t); rise(g('c2'),56.6,t); rise(g('c3'),57.2,t);
+  var b=ease((t-56.0)/.6); g('btn').style.transform='scale('+(0.9+0.1*b)+')'; g('btn').style.opacity=b;
+}
+render(0);
+</script></body></html>
