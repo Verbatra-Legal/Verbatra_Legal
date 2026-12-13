@@ -65,6 +65,7 @@ Last updated: 2026-12-13 (learning accounts)
 - LinkedIn daily post: 8:23 IST via Zapier (LinkedIn create_company_update, Verbatra page id 123094237), photo posts only; log in _content/social_log.json, images in /social/.
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13: homepage mobile nav: hamburger moved to the right corner after Log In (was in the middle); style id vb-home-navorder.
 - 2026-12-13: homepage "What is Verbatra" section (all services in one para: business tools + courses/certificates for emerging legal professionals); blog team-box copy fixed (no "free courses with certificates", no "Indian businesses") in build_blog.py.
 - 2026-12-13: blog added: blog-msme-delayed-payment-45-day-rule (MSME 45-day rule + MSMED Amendment Act 2026 commencement status); specs now kept in _content/specs/.
 - 2026-12-13: courses.html Coming Soon block moved out of the live-course grid (was squeezed/cut off); Coming Soon menu item now on every page via registry `coming_soon_nav`; layout scan flags clipped (cut-off) text; QA check 29 (grids hold only cards).

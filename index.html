@@ -466,6 +466,10 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/verbatra-auth.js"></script>
+<style id="vb-home-navorder">
+/* Homepage mobile: hamburger sits in the right corner after Log In (was stuck in the middle) */
+@media (max-width:860px){nav[role="navigation"] .logo{margin-right:auto}nav[role="navigation"] #navAccountLink{order:2;margin-right:12px}nav[role="navigation"] .nav-toggle{order:3}}
+</style>
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
 <body>
