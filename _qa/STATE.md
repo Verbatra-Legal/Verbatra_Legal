@@ -62,9 +62,10 @@ Last updated: 2026-12-13 (learning accounts)
 ## Scheduled tasks
 - QA/QC + auto-fix + Supabase keep-alive: 11:43 & 23:43 IST.
 - New blog: every 3 days, 10:17 IST. New course: 1st of every month, 10:23 IST.
-- LinkedIn daily post: pending (needs Typefully/Ordinal connector).
+- LinkedIn daily post: 8:23 IST via Zapier (LinkedIn create_company_update, Verbatra page id 123094237), photo posts only; log in _content/social_log.json, images in /social/.
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13: free badge redesigned as a rosette medal (transparent PNG); daily LinkedIn posting live via Zapier.
 - 2026-12-13: sign-in required from Module 2 / quizzes; progress only when signed in, synced to account; account tabs (profile, courses, certificates & badges, blogs read, plan); sign-in pop-up.
 - 2026-12-13: legacy module-1..6, quiz-1..3, verify.html are now redirects to course-contract-law-essentials-m*/q* and course-verify.html (query string kept; QA check 27).
 - 2026-12-13: mobile menu drawer casts no shadow while closed (QA check 26).
