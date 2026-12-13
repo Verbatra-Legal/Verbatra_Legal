@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-13 (learning accounts)
+Last updated: 2026-12-13 (account tabs on phones)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -63,8 +63,10 @@ Last updated: 2026-12-13 (learning accounts)
 - QA/QC + auto-fix + Supabase keep-alive: 11:43 & 23:43 IST.
 - New blog: every 3 days, 10:17 IST. New course: 1st of every month, 10:23 IST.
 - LinkedIn daily post: 8:23 IST via Zapier (LinkedIn create_company_update, Verbatra page id 123094237), photo posts only; log in _content/social_log.json, images in /social/.
+- Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13: account tabs wrap onto two rows on phones (Blogs read / Plan & billing were hidden in a sideways scroller with no scrollbar); layout scan flags any off-screen tab; QC G2 checks the paid certificate PDF prints the course title sent with the order.
 - 2026-12-13: homepage mobile nav: hamburger moved to the right corner after Log In (was in the middle); style id vb-home-navorder.
 - 2026-12-13: homepage "What is Verbatra" section (all services in one para: business tools + courses/certificates for emerging legal professionals); blog team-box copy fixed (no "free courses with certificates", no "Indian businesses") in build_blog.py.
 - 2026-12-13: blog added: blog-msme-delayed-payment-45-day-rule (MSME 45-day rule + MSMED Amendment Act 2026 commencement status); specs now kept in _content/specs/.

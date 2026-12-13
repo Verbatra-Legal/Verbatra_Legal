@@ -2,7 +2,7 @@
 """QC round: real supabase-js SDK + mocked Supabase network, gate/login round trip,
 magic link, open-redirect, verify XSS, generator XSS, certificate auto-download,
 JS errors on every page."""
-import os, sys, re, json, glob, time, base64, threading, functools, http.server, socketserver
+import os, sys, re, json, shutil, subprocess, glob, time, base64, threading, functools, http.server, socketserver
 from playwright.sync_api import sync_playwright
 
 REPO = os.environ.get("REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8091
@@ -66,12 +66,13 @@ def router(route):
             if a == "plan": return route.fulfill(status=200, headers=cors, json={"certificate":cert})
             if a == "order":
                 amt = 34900 if (body.get("coupon") or "") == "FIRSTBUY" else 49900
-                CERTMODE["name"] = body.get("name")
+                CERTMODE["name"] = body.get("name"); CERTMODE["title"] = body.get("course_title")
                 return route.fulfill(status=200, headers=cors, json={"order_id":"order_QA1","key_id":"rzp_test_x","amount":amt,"currency":"INR","email":"qa@verbatra.com"})
             if a == "claim":
                 CERTMODE["claims"] += 1
                 if mode == "slow" and CERTMODE["claims"] == 1: return route.fulfill(status=402, headers=cors, json={"error":"not_paid"})
                 cert["name_on_certificate"] = CERTMODE.get("name") or cert["name_on_certificate"]
+                cert["course_title"] = CERTMODE.get("title") or cert["course_title"]  # server issues for the course on the order
                 return route.fulfill(status=200, headers=cors, json={"certificate":cert})
             return route.fulfill(status=400, headers=cors, json={"error":"bad_action"})
         return route.fulfill(status=404, headers=cors, body="")
@@ -195,7 +196,7 @@ with sync_playwright() as pw:
     badge_bad, pay_bad = [], []
     for f in finals:
         name = os.path.basename(f)
-        CERTMODE.update(mode="pay", claims=0, name=None)
+        CERTMODE.update(mode="pay", claims=0, name=None, title=None)
         c = ctx(signed=True); p = c.new_page()
         try:
             cfg = pass_quiz(p, name)
@@ -220,6 +221,13 @@ with sync_playwright() as pw:
                   and p.evaluate("() => window.__rzp && window.__rzp.amount") == 34900
                   and p.locator("#certIdOut a[href='/course-verify.html?id=VBT-2026-AB-QA1234']").count() == 1
                   and "VBT-2026-AB-QA1234" in p.inner_text("#vbcMsg"))
+            # the course title sent with the order must be printed on the PDF (not a placeholder)
+            ctitle = (o.get("course_title") or "").strip()
+            if ok and shutil.which("pdftotext"):
+                norm = lambda x: re.sub(r"[^a-z0-9]+", " ", x.lower()).split()
+                txt = " ".join(norm(subprocess.run(["pdftotext", path, "-"], capture_output=True, text=True).stdout))
+                words = norm(ctitle)
+                ok = len(words) >= 2 and " ".join(words[:3]) in txt
             if not ok: pay_bad.append((name, head, size, d.suggested_filename, o))
         except Exception as e:
             pay_bad.append((name, "error", str(e)[:100]))

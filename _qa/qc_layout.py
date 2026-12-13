@@ -34,6 +34,13 @@ OVER = """() => {
       if (!clipped || (ownText && !scroller)) out.push((el.id?'#'+el.id:el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:''))+'@'+Math.round(r.right)+(clipped?' (cut off)':''));
     }
   });
+  // every tab of a tab bar must be on screen: a tab hidden in a sideways scroller with no scrollbar is never found
+  document.querySelectorAll('[role="tab"]').forEach(t => {
+    const cs = getComputedStyle(t); if (cs.display==='none'||cs.visibility==='hidden') return;
+    const r = t.getBoundingClientRect(); if (!r.width) return;
+    const bar = t.closest('[role="tablist"]'); const br = bar ? bar.getBoundingClientRect() : {left:0, right:W};
+    if (r.right > Math.min(W, br.right) + 2 || r.left < Math.max(0, br.left) - 2) out.push('tab "' + t.textContent.trim().slice(0,24) + '" off-screen');
+  });
   return {sw, W, out: [...new Set(out)].slice(0,6)};
 }"""
 mode = sys.argv[1] if len(sys.argv) > 1 else "scan"
