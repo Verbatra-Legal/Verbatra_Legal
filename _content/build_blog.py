@@ -155,7 +155,7 @@ def build(spec, reg):
     <div class="pic"><span style="display:flex">V</span></div>
     <div class="who">
       <h4>Verbatra team</h4>
-      <p>Verbatra builds jurisdiction-aware legal document tools, contract review tools and free courses with verifiable certificates for Indian businesses. Our articles explain how the law works in practice so you can draft and sign with confidence.</p>
+      <p>Verbatra builds jurisdiction-aware legal document and contract review tools for businesses, and courses with verifiable certificates for emerging legal professionals. Our articles explain how the law works in practice so you can draft and sign with confidence.</p>
       <a href="/#tools">Explore the tools &rarr;</a>
     </div>
   </div>
