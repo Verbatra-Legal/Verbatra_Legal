@@ -467,7 +467,7 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
       b.addEventListener("click", function () {
         var c = list[+b.getAttribute("data-badge")];
         if (!window.VBCertFlow || !window.VBCertFlow.drawBadge) return;
-        window.VBCertFlow.downloadBadge(window.VBCertFlow.drawBadge(c.title, monthYear((prog[c.id] || {}).completed_at)), c.title);
+        (window.VBCertFlow.badgeReady ? window.VBCertFlow.badgeReady() : Promise.resolve()).then(function () { window.VBCertFlow.downloadBadge(window.VBCertFlow.drawBadge(c.title, monthYear((prog[c.id] || {}).completed_at)), c.title); });
       });
     });
   }

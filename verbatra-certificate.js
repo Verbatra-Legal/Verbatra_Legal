@@ -340,29 +340,95 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     if(line) lines.push(line); return lines;
   }
   function drawBadge(t, when){
+    // A medal-shaped badge (rosette + ribbon tails) on a transparent background.
     var S = 1200, c = document.createElement('canvas'); c.width = S; c.height = S;
-    var x = c.getContext('2d');
-    x.fillStyle = '#f4efe4'; x.fillRect(0, 0, S, S);
-    x.strokeStyle = '#1f3d30'; x.lineWidth = 18; x.strokeRect(40, 40, S - 80, S - 80);
-    x.strokeStyle = '#a8843f'; x.lineWidth = 3; x.strokeRect(78, 78, S - 156, S - 156);
-    // seal
-    x.beginPath(); x.arc(S / 2, 330, 150, 0, Math.PI * 2); x.fillStyle = '#1f3d30'; x.fill();
-    x.beginPath(); x.arc(S / 2, 330, 128, 0, Math.PI * 2); x.strokeStyle = '#a8843f'; x.lineWidth = 6; x.stroke();
-    x.fillStyle = '#f4efe4'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = '600 34px Georgia, serif'; x.fillText('VERBATRA', S / 2, 300);
-    x.font = '700 22px Helvetica, Arial, sans-serif'; x.fillText('COURSE COMPLETED', S / 2, 360);
-    // check mark
-    x.strokeStyle = '#a8843f'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(S/2 - 34, 405); x.lineTo(S/2 - 8, 430); x.lineTo(S/2 + 40, 385); x.stroke();
-    x.fillStyle = '#7a2e26'; x.font = '700 26px Helvetica, Arial, sans-serif';
-    x.fillText('I COMPLETED', S / 2, 560);
-    x.fillStyle = '#23211c'; x.font = '500 66px Georgia, serif';
-    var lines = wrap(x, t || title(), S - 280).slice(0, 3), y0 = 650 - (lines.length - 1) * 40;
-    lines.forEach(function(l, i){ x.fillText(l, S / 2, y0 + i * 82); });
-    x.fillStyle = '#5b574d'; x.font = '400 32px Helvetica, Arial, sans-serif';
-    x.fillText('Completed on Verbatra · ' + (when || monthYear()), S / 2, 900);
-    x.fillStyle = '#a8843f'; x.font = '600 28px Helvetica, Arial, sans-serif';
-    x.fillText('verbatra.com/courses', S / 2, 1030);
+    var x = c.getContext('2d'), cx = S / 2, cy = 500;
+    var SERIF = "Fraunces, 'Playfair Display', Georgia, serif", SANS = "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif";
+    function gold(y0, y1){ var g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#f6e4ad'); g.addColorStop(.35, '#dcbf7e'); g.addColorStop(.6, '#b38a3a'); g.addColorStop(1, '#7d5f24'); return g; }
+    function arcText(txt, r, mid, top, gap){
+      // characters along a circle; top=true reads left-to-right over the top
+      var widths = [], tot = 0, i;
+      for(i = 0; i < txt.length; i++){ var w = x.measureText(txt[i]).width + gap; widths.push(w); tot += w; }
+      var ang = mid - (top ? 1 : -1) * tot / r / 2;
+      for(i = 0; i < txt.length; i++){
+        var half = widths[i] / 2 / r; ang += (top ? 1 : -1) * half;
+        x.save(); x.translate(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
+        x.rotate(ang + (top ? Math.PI / 2 : -Math.PI / 2)); x.fillText(txt[i], 0, 0); x.restore();
+        ang += (top ? 1 : -1) * half;
+      }
+    }
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+
+    // ribbon tails (behind the medal)
+    function tail(sd){
+      var x0 = cx + sd * 120, g = x.createLinearGradient(x0, 760, x0 + sd * 140, 1150);
+      g.addColorStop(0, '#9c3d33'); g.addColorStop(1, '#5e1f19');
+      x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 24; x.shadowOffsetY = 10;
+      x.beginPath(); x.moveTo(x0 - sd * 95, 760); x.lineTo(x0 + sd * 95, 760);
+      x.lineTo(x0 + sd * 215, 1150); x.lineTo(x0 + sd * 140, 1095); x.lineTo(x0 + sd * 60, 1170); x.closePath();
+      x.fillStyle = g; x.fill(); x.restore();
+      x.strokeStyle = 'rgba(246,228,173,.75)'; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(x0 - sd * 70, 770); x.lineTo(x0 + sd * 74, 1140); x.moveTo(x0 + sd * 70, 770); x.lineTo(x0 + sd * 190, 1125); x.stroke();
+    }
+    tail(-1); tail(1);
+
+    // scalloped rosette edge
+    x.save(); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 50; x.shadowOffsetY = 18;
+    x.beginPath();
+    var N = 36, R1 = 440, R2 = 412;
+    for(var k = 0; k <= N * 2; k++){
+      var a = k / (N * 2) * Math.PI * 2 - Math.PI / 2, rr = k % 2 ? R2 : R1;
+      if(k === 0) x.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      else x.quadraticCurveTo(cx + Math.cos(a - Math.PI / (N * 2)) * (rr + (k % 2 ? 18 : -6)), cy + Math.sin(a - Math.PI / (N * 2)) * (rr + (k % 2 ? 18 : -6)), cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    }
+    x.closePath(); x.fillStyle = gold(cy - 440, cy + 440); x.fill(); x.restore();
+    // fine ridges on the gold edge
+    x.strokeStyle = 'rgba(125,95,36,.35)'; x.lineWidth = 1.5;
+    for(k = 0; k < 144; k++){ var aa = k / 144 * Math.PI * 2; x.beginPath(); x.moveTo(cx + Math.cos(aa) * 392, cy + Math.sin(aa) * 392); x.lineTo(cx + Math.cos(aa) * 408, cy + Math.sin(aa) * 408); x.stroke(); }
+
+    // outer green ring with arc lettering
+    var ring = x.createRadialGradient(cx, cy - 120, 40, cx, cy, 390); ring.addColorStop(0, '#2c5644'); ring.addColorStop(1, '#14291f');
+    x.beginPath(); x.arc(cx, cy, 385, 0, Math.PI * 2); x.fillStyle = ring; x.fill();
+    x.beginPath(); x.arc(cx, cy, 372, 0, Math.PI * 2); x.strokeStyle = gold(cy - 372, cy + 372); x.lineWidth = 3; x.stroke();
+    x.beginPath(); x.arc(cx, cy, 300, 0, Math.PI * 2); x.strokeStyle = gold(cy - 300, cy + 300); x.lineWidth = 5; x.stroke();
+    x.fillStyle = '#f3dfa6'; x.font = '700 34px ' + SANS;
+    arcText('VERBATRA · COURSE COMPLETED', 336, -Math.PI / 2, true, 9);
+    x.font = '700 28px ' + SANS;
+    arcText(('COMPLETED ' + (when || monthYear())).toUpperCase(), 336, Math.PI / 2, false, 8);
+    [Math.PI, 0].forEach(function(a2){ x.save(); x.translate(cx + Math.cos(a2) * 336, cy + Math.sin(a2) * 336); x.rotate(Math.PI / 4); x.fillStyle = '#d7b979'; x.fillRect(-9, -9, 18, 18); x.restore(); });
+
+    // inner disc
+    var inner = x.createRadialGradient(cx, cy - 140, 30, cx, cy, 300); inner.addColorStop(0, '#2f5b48'); inner.addColorStop(1, '#173126');
+    x.beginPath(); x.arc(cx, cy, 296, 0, Math.PI * 2); x.fillStyle = inner; x.fill();
+    x.save(); x.globalAlpha = .08; x.strokeStyle = '#d7b979'; x.lineWidth = 1;
+    for(var r = 40; r < 296; r += 12){ x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke(); }
+    x.restore();
+
+    // star + wordmark
+    x.fillStyle = gold(cy - 230, cy - 170);
+    x.beginPath();
+    for(k = 0; k < 10; k++){ var sa = -Math.PI / 2 + k * Math.PI / 5, sr = k % 2 ? 13 : 32; x.lineTo(cx + Math.cos(sa) * sr, cy - 200 + Math.sin(sa) * sr); }
+    x.closePath(); x.fill();
+
+    // course title, sized to fit the disc
+    var T = t || title(), size = 64, lines;
+    do { x.font = '600 ' + size + 'px ' + SERIF; lines = wrap(x, T, 440); size -= 4; } while((lines.length > 3 || lines.some(function(l){ return x.measureText(l).width > 470; })) && size > 34);
+    size += 4; var lh = size * 1.12, ty = cy + 10 - (lines.length - 1) * lh / 2;
+    x.fillStyle = '#ffffff';
+    lines.slice(0, 3).forEach(function(l, i){ x.fillText(l, cx, ty + i * lh); });
+
+    // divider + tagline
+    var yb = ty + (Math.min(lines.length, 3) - 1) * lh + size * 0.95;
+    x.strokeStyle = 'rgba(215,185,121,.85)'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(cx - 110, yb); x.lineTo(cx - 16, yb); x.moveTo(cx + 16, yb); x.lineTo(cx + 110, yb); x.stroke();
+    x.save(); x.translate(cx, yb); x.rotate(Math.PI / 4); x.fillStyle = '#d7b979'; x.fillRect(-6, -6, 12, 12); x.restore();
+    x.fillStyle = 'rgba(244,239,228,.85)'; x.font = '600 24px ' + SANS;
+    x.fillText('verbatra.com', cx, yb + 44);
     return c;
+  }
+  function badgeReady(){
+    try { if(document.fonts && document.fonts.load) return Promise.all([document.fonts.load("500 68px Fraunces"), document.fonts.load("700 27px 'Hanken Grotesk'"), document.fonts.load("500 30px 'Hanken Grotesk'")]).catch(function(){}); } catch(e){}
+    return Promise.resolve();
   }
   function downloadBadge(canvas, t){
     var name = 'Verbatra_Badge_' + (t || title()).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '.png';
@@ -487,6 +553,8 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
       '</div>';
     var canvas = drawBadge();
     $('vbcBadgeImg').src = canvas.toDataURL('image/png');
+    // redraw once the brand fonts are ready, so the badge never falls back to system fonts
+    try { badgeReady().then(function(){ canvas = drawBadge(); $('vbcBadgeImg').src = canvas.toDataURL('image/png'); }).catch(function(){}); } catch(e){}
     $('vbcBadgeDl').addEventListener('click', function(){ downloadBadge(canvas); });
     $('vbcShare').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(courseUrl());
     if(pending){ $('certName').value = pending.name || ''; $('vbcCoupon').value = pending.coupon || ''; }
@@ -522,6 +590,6 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
       if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(host, anchor); render(host); if(location.hash === '#certificate') host.scrollIntoView(); }
     }
   }
-  window.VBCertFlow = { render: function(el, c){ cfg = c; render(el); }, drawBadge: drawBadge, downloadBadge: downloadBadge };
+  window.VBCertFlow = { render: function(el, c){ cfg = c; render(el); }, drawBadge: drawBadge, downloadBadge: downloadBadge, badgeReady: badgeReady };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
