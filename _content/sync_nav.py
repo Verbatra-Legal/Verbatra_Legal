@@ -46,6 +46,8 @@ def menus():
     c = ('\n          <span class="vbdd-h">Browse</span>\n          <a href="/courses.html">All Courses</a>\n'
          '          <a href="/course-verify.html">Verify a Certificate</a>\n          <span class="vbdd-h">Available Now</span>')
     c += "".join('\n          <a href="/course-%s.html">%s</a>' % (x["id"], x.get("nav_label") or x["title"]) for x in courses)
+    if reg.get("coming_soon_nav"):
+        c += '\n          <span class="vbdd-h">Coming Soon</span>\n          <a href="/courses.html#coming-soon">%s</a>' % reg["coming_soon_nav"]
     blogs = sorted(reg["blogs"], key=lambda b: (b["date"], b["slug"]), reverse=True)
     b = '\n          <span class="vbdd-h">Latest Guides</span>'
     b += "".join('\n          <a href="/blog-%s.html">%s</a>' % (x["slug"], x.get("nav_label") or x["title"]) for x in blogs[:BLOG_LIMIT])

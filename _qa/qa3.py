@@ -271,6 +271,28 @@ r=subprocess.run([sys.executable, REPO+"/_content/build_catalog.py","--check"],c
 if r.returncode: bad.append("learn-catalog.json stale: run python3 _content/sync_nav.py")
 check("28. course sign-in + progress script on every learning page; catalog current", bad)
 
+# 29 card grids hold only cards (a section dropped inside a grid breaks the layout)
+from html.parser import HTMLParser
+class _G(HTMLParser):
+    def __init__(s): super().__init__(); s.stack=[]; s.bad=[]
+    VOID={"br","img","input","meta","link","hr","source","area","col","embed","wbr","path","circle","polyline","polygon","line","rect"}
+    def handle_starttag(s,tag,attrs):
+        if tag in s.VOID: return
+        cls=dict(attrs).get("class","") or ""
+        if s.stack and "courses-grid" in s.stack[-1][1].split() and "course-card" not in cls.split():
+            s.bad.append("<%s class='%s'> inside .courses-grid" % (tag, cls))
+        s.stack.append((tag,cls))
+    def handle_endtag(s,tag):
+        if tag in s.VOID: return
+        for i in range(len(s.stack)-1,-1,-1):
+            if s.stack[i][0]==tag: del s.stack[i:]; break
+bad=[]
+for p in html:
+    s_=io.open(p,encoding="utf-8").read()
+    if "courses-grid" not in s_: continue
+    g_=_G(); g_.feed(s_); bad += [rel(p)+": "+b for b in g_.bad]
+check("29. course grids contain only course cards", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

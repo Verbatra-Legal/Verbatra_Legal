@@ -26,7 +26,12 @@ OVER = """() => {
     if (r.right > W + 2 && r.left < W) {
       let p = el.parentElement, clipped = false;
       while (p && p !== document.body) { const o = getComputedStyle(p).overflowX; if (o==='hidden'||o==='auto'||o==='scroll'||o==='clip') { clipped = true; break; } p = p.parentElement; }
-      if (!clipped) out.push((el.id?'#'+el.id:el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:''))+'@'+Math.round(r.right));
+      // text that runs past the screen edge is a bug even when an ancestor clips it (it is cut off, not scrollable),
+      // unless it sits in a real horizontal scroller (carousel, table wrapper)
+      let scroller = false, q = el.parentElement;
+      while (q && q !== document.body) { const o = getComputedStyle(q).overflowX; if (o==='auto'||o==='scroll') { scroller = true; break; } q = q.parentElement; }
+      const ownText = [...el.childNodes].some(nd => nd.nodeType === 3 && nd.textContent.trim().length > 1);
+      if (!clipped || (ownText && !scroller)) out.push((el.id?'#'+el.id:el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:''))+'@'+Math.round(r.right)+(clipped?' (cut off)':''));
     }
   });
   return {sw, W, out: [...new Set(out)].slice(0,6)};

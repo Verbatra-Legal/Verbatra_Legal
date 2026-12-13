@@ -65,6 +65,7 @@ Last updated: 2026-12-13 (learning accounts)
 - LinkedIn daily post: 8:23 IST via Zapier (LinkedIn create_company_update, Verbatra page id 123094237), photo posts only; log in _content/social_log.json, images in /social/.
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13: courses.html Coming Soon block moved out of the live-course grid (was squeezed/cut off); Coming Soon menu item now on every page via registry `coming_soon_nav`; layout scan flags clipped (cut-off) text; QA check 29 (grids hold only cards).
 - 2026-12-13: free badge redesigned as a rosette medal (transparent PNG); daily LinkedIn posting live via Zapier.
 - 2026-12-13: sign-in required from Module 2 / quizzes; progress only when signed in, synced to account; account tabs (profile, courses, certificates & badges, blogs read, plan); sign-in pop-up.
 - 2026-12-13: legacy module-1..6, quiz-1..3, verify.html are now redirects to course-contract-law-essentials-m*/q* and course-verify.html (query string kept; QA check 27).
