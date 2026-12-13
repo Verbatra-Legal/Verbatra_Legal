@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-13 (account tabs on phones)
+Last updated: 2026-12-13 (Playbook Creator / Contract Intelligence)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -15,7 +15,12 @@ Last updated: 2026-12-13 (account tabs on phones)
   `_content/build_blog.py` / `_content/build_course.py`. Nav menus on every page come from
   `_content/sync_nav.py` (QA check 23 fails if any page is out of sync).
 - Final quizzes = every page with `"isFinal":true` (one per course). New courses add more.
-- Homepage: "Start here" = Contract Risk Review only; Playbook in "05 · For in-house teams";
+- Tool names: "Contract Risk Review Report" (redline.html) and "Playbook Creator" (playbook.html, a negotiation
+  playbook: Preferred / Fallback 1 / Fallback 2 / Walk-away per clause). Nav group heading "Contract Intelligence"
+  (in `_content/sync_nav.py`). Playbook Creator builds a document only after a contract type is ticked; its PDF
+  button is `#pdfBtn` (other tools `#printBtn`) — QC ticks the first type via PICK_TYPE.
+- Homepage: first tool group "Contract Intelligence" (Contract Risk Review Report + Playbook Creator); no
+  "05 · For in-house teams" section any more; "What is Verbatra" section;
   `#certificates` section "Learn it free. Prove it with a verified certificate."
 
 ## Learning, sign-in and progress (13 Dec 2026)
@@ -66,6 +71,7 @@ Last updated: 2026-12-13 (account tabs on phones)
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-13: Playbook Creator (negotiation playbook) replaces the Contract Review Playbook; redline tool renamed Contract Risk Review Report; nav group "Contract Intelligence" now also in sync_nav.py (blog/course builds would have reverted it); homepage Contract Intelligence group replaces Start here + 05; stale "no charge / paid plans in future" FAQ removed from redline; QA check 25 also flags those phrases; QC F2/X1-X3 tick a contract type on the Playbook Creator; rebuilt playbook.html had lost the closed-drawer no-shadow rule (check 26), restored.
 - 2026-12-13: account tabs wrap onto two rows on phones (Blogs read / Plan & billing were hidden in a sideways scroller with no scrollbar); layout scan flags any off-screen tab; QC G2 checks the paid certificate PDF prints the course title sent with the order.
 - 2026-12-13: homepage mobile nav: hamburger moved to the right corner after Log In (was in the middle); style id vb-home-navorder.
 - 2026-12-13: homepage "What is Verbatra" section (all services in one para: business tools + courses/certificates for emerging legal professionals); blog team-box copy fixed (no "free courses with certificates", no "Indian businesses") in build_blog.py.

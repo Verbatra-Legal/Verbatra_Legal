@@ -80,6 +80,13 @@ def router(route):
     return route.abort()
 
 results = []
+
+def PICK_TYPE(p):
+    """Playbook Creator builds nothing until a contract type is ticked: tick the first one."""
+    p.evaluate("""() => { const b = document.querySelector('#ctypeList input[type=checkbox]');
+        if (b && !b.checked) { b.checked = true; b.dispatchEvent(new Event('change', {bubbles:true})); } }""")
+    p.wait_for_timeout(200)
+
 def t(name, cond, detail=""):
     results.append((name, bool(cond)))
     print("%-58s %s %s" % (name, "PASS" if cond else "FAIL", "" if cond else str(detail)[:160]))
@@ -163,11 +170,13 @@ with sync_playwright() as pw:
     t("E6. server-issued certificate verifies via RPC", "Rpc Learner" in p.inner_text("body"))
     c.close()
 
+    # tools that build a document only after a contract type is ticked (Playbook Creator)
     # F. generators: escaping of user input in the document preview
     c = ctx(signed=True)
     badx, badlit = [], []
     for tl in [x for x in TOOLS if x != "redline"]:
         p = c.new_page(); p.goto(BASE + "/%s.html" % tl); p.wait_for_timeout(700)
+        PICK_TYPE(p)
         n = p.evaluate("""(x) => { let n=0; document.querySelectorAll('input[type=text],input:not([type]),textarea').forEach(el=>{
               if(el.offsetParent===null) return; el.value = x + ' & Co'; el.dispatchEvent(new Event('input',{bubbles:true}));
               el.dispatchEvent(new Event('change',{bubbles:true})); n++; }); return n; }""", XSS)

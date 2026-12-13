@@ -38,6 +38,13 @@ GENS = "consultancy dpa employment legal-notice legal-warning msa nda playbook p
 MARK = "QAMARK Acme & Sons"
 
 results = []
+
+def PICK_TYPE(p):
+    """Playbook Creator builds nothing until a contract type is ticked: tick the first one."""
+    p.evaluate("""() => { const b = document.querySelector('#ctypeList input[type=checkbox]');
+        if (b && !b.checked) { b.checked = true; b.dispatchEvent(new Event('change', {bubbles:true})); } }""")
+    p.wait_for_timeout(200)
+
 def t(name, cond, detail=""):
     results.append((name, bool(cond)))
     print("%-58s %s %s" % (name, "PASS" if cond else "FAIL", "" if cond else str(detail)[:200]))
@@ -67,6 +74,7 @@ with sync_playwright() as pw:
         p = c.new_page(); e = []
         p.on("pageerror", lambda ex, e=e: e.append(str(ex)[:100]))
         p.goto(BASE + "/%s.html" % g); p.wait_for_timeout(700)
+        PICK_TYPE(p)
         p.evaluate("""(x) => { document.querySelectorAll('input[type=text],input:not([type]),textarea').forEach(el => {
             if (el.offsetParent === null || el.closest('#leadForm')) return;
             el.value = x; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); }); }""", MARK)
@@ -87,7 +95,7 @@ with sync_playwright() as pw:
         if len(leads) == n0: bad_lead.append(g)
         try:
             p.wait_for_timeout(300)
-            p.click("#printBtn"); fill_lead(p); p.click("#leadSubmit"); p.wait_for_timeout(500)
+            p.click("#printBtn, #pdfBtn"); fill_lead(p); p.click("#leadSubmit"); p.wait_for_timeout(500)
             if p.evaluate("() => window.__printed") < 1: bad_pdf.append(g)
         except Exception as ex:
             bad_pdf.append((g, str(ex)[:90]))

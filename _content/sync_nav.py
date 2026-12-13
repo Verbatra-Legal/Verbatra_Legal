@@ -10,9 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG_LIMIT = 10   # newest N posts in the Blog menu; the full list is on /blog.html
 
 TOOLS = """
-          <span class="vbdd-h">Review</span>
-          <a href="/redline.html">Contract Risk Review</a>
-          <a href="/playbook.html">Contract Review Playbook</a>
+          <span class="vbdd-h">Contract Intelligence</span>
+          <a href="/redline.html">Contract Risk Review Report</a>
+          <a href="/playbook.html">Playbook Creator</a>
           <span class="vbdd-h">Contracts</span>
           <a href="/nda.html">NDA — Non-Disclosure</a>
           <a href="/msa.html">Master Service Agreement</a>
