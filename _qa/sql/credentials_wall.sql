@@ -7,6 +7,7 @@ create or replace function public.vb_mask_name(p_name text)
 returns text
 language sql
 immutable
+set search_path = ''
 as $$
   select case
     when p_name is null or btrim(p_name) = '' then 'A Verbatra learner'

@@ -334,7 +334,7 @@ with sync_playwright() as pw:
     p.click("#tb-certificates"); p.wait_for_timeout(300)
     try:
         with p.expect_download(timeout=6000) as dl:
-            p.click("#badgeList button[data-badge]")
+            p.click("#badgeList button[data-bact=\"dl\"]")
         badge = dl.value.suggested_filename.startswith("Verbatra_Badge_DPDP")
     except Exception: badge = False
     p.click("#tb-reading"); p.wait_for_timeout(300)

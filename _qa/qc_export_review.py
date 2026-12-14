@@ -191,6 +191,13 @@ with sync_playwright() as pw:
                 lines = [l for l in pg.splitlines() if l.strip()]
                 if lines and HEADING_LINE.match(lines[-1]) and len(lines[-1].strip()) < 70:
                     flag(g, "PDF p%d: heading %r stranded at page bottom" % (k + 1, lines[-1].strip()[:50]))
+            # page margins: the print stylesheet must set its own @page margin (Playwright, and some phone
+            # browsers, print with zero margin otherwise and the text runs to the paper edge)
+            bb = subprocess.run(["pdftotext", "-bbox", "-f", "1", "-l", "1", pdf, "-"], capture_output=True, text=True).stdout
+            xs = [float(m) for m in re.findall(r'<word xMin="([\d.]+)"', bb)]
+            ys = [float(m) for m in re.findall(r'<word xMin="[\d.]+" yMin="([\d.]+)"', bb)]
+            if xs and (min(xs) < 36 or min(ys) < 36):
+                flag(g, "PDF: text starts %.0fpt from the left / %.0fpt from the top edge (no page margin)" % (min(xs), min(ys)))
             fonts = subprocess.run(["pdffonts", pdf], capture_output=True, text=True).stdout
             if re.search(r"Type 3", fonts): rep["type3_fonts"] = True
         except Exception as ex:
