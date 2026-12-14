@@ -2705,9 +2705,13 @@ function downloadReportPdf(){
  y += 12;
  var priorities = flags.filter(function(f){return f.severity==='critical';}).concat(flags.filter(function(f){return f.severity==='high';})).slice(0,3);
  priorities.forEach(function(p, i){
- var titleLines = doc.splitTextToSize(p.title.replace(/\?$/, ''), maxW - 16);
- var whyLines = doc.splitTextToSize(p.why, maxW - 16);
- var redlineLines = doc.splitTextToSize(p.redline, maxW - 22);
+ // measure each block in the font it is drawn in; text starts at margin+22, keep 6mm right padding
+ doc.setFont('helvetica','bold'); doc.setFontSize(12);
+ var titleLines = doc.splitTextToSize(p.title.replace(/\?$/, ''), maxW - 28);
+ doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
+ var whyLines = doc.splitTextToSize(p.why, maxW - 28);
+ doc.setFontSize(9);
+ var redlineLines = doc.splitTextToSize(p.redline, maxW - 28);
  var boxH = 14 + titleLines.length*5.5 + whyLines.length*5 + redlineLines.length*5 + 14;
  if(y + boxH > pageH - 25){ doc.addPage(); pdfPageHeader(doc, 'Negotiation Priorities', '02', pageW, margin, COL_OXBLOOD, COL_GREEN); y = 50; }
  doc.setFillColor.apply(doc, COL_BG); doc.roundedRect(margin, y, maxW, boxH, 2, 2, 'F');
@@ -2737,7 +2741,9 @@ function downloadReportPdf(){
  var sevRank = { critical:0, high:1, medium:2 };
  Object.keys(groupedReg).forEach(function(cn){
  var items = groupedReg[cn].slice().sort(function(a,b){return (sevRank[a.severity]||9) - (sevRank[b.severity]||9);});
- if(y > pageH - 40){ doc.addPage(); pdfPageHeader(doc, 'Detailed Risk Register', '03', pageW, margin, COL_OXBLOOD, COL_GREEN); y = 50; }
+ // the group heading is drawn together with its first card, so it never sits alone at a page bottom
+ var hdrPending = true;
+ var drawGroupHdr = function(){
  doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor.apply(doc, COL_GREEN);
  doc.text(cn, margin, y);
  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, COL_OXBLOOD);
@@ -2745,14 +2751,22 @@ function downloadReportPdf(){
  y += 3;
  doc.setDrawColor.apply(doc, COL_BORDER); doc.setLineWidth(0.3); doc.line(margin, y, pageW-margin, y);
  y += 6;
+ };
  items.forEach(function(f){
  var sc = getSeverityContent(f.severity);
+ // measure each block in the font it is drawn in (title 11pt bold, bodies 8-8.5pt)
+ doc.setFont('helvetica','bold'); doc.setFontSize(11);
  var titleLines = doc.splitTextToSize(f.title.replace(/\?$/, ''), maxW - 32);
+ doc.setFont('helvetica','normal'); doc.setFontSize(8.5);
  var findingLines = f.finding ? doc.splitTextToSize(f.finding, maxW - 12) : [];
+ doc.setFont('helvetica','italic');
  var whyLines = doc.splitTextToSize(f.why, maxW - 12);
+ doc.setFont('helvetica','normal'); doc.setFontSize(8);
  var impactLines = doc.splitTextToSize(sc.impact, maxW - 12);
  var postureLines = doc.splitTextToSize(sc.posture, maxW - 12);
+ doc.setFontSize(8.5);
  var redlineLines = doc.splitTextToSize(f.redline, maxW - 14);
+ doc.setFont('helvetica','italic'); doc.setFontSize(8);
  var evLines = f.evidence ? doc.splitTextToSize('"' + f.evidence + '"', maxW - 14) : [];
  // Compute box height (label adds ~4mm per section, body adds ~4mm per line)
  var boxH = 10 + titleLines.length*5 +
@@ -2762,7 +2776,8 @@ function downloadReportPdf(){
  4 + postureLines.length*4.5 + 2 +
  4 + redlineLines.length*4.5 + 2 +
  (evLines.length ? 4 + evLines.length*4.5 + 2 : 0) + 4;
- if(y + boxH > pageH - 25){ doc.addPage(); pdfPageHeader(doc, 'Detailed Risk Register', '03', pageW, margin, COL_OXBLOOD, COL_GREEN); y = 50; }
+ if(y + boxH + (hdrPending ? 9 : 0) > pageH - 25){ doc.addPage(); pdfPageHeader(doc, 'Detailed Risk Register', '03', pageW, margin, COL_OXBLOOD, COL_GREEN); y = 50; }
+ if(hdrPending){ drawGroupHdr(); hdrPending = false; }
  var sevColor = f.severity==='critical' ? COL_CRIT : f.severity==='high' ? COL_HIGH : COL_MED;
  doc.setFillColor(255,253,247); doc.setDrawColor.apply(doc, COL_BORDER); doc.setLineWidth(0.2);
  doc.roundedRect(margin, y, maxW, boxH, 1.5, 1.5, 'FD');

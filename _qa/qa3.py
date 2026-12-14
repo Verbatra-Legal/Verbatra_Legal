@@ -297,8 +297,10 @@ check("29. course grids contain only course cards", bad[:8])
 bad=[]
 for p in html:
     s_=io.open(p,encoding="utf-8").read()
-    for m_ in re.finditer(r'<a\b[^>]*class="logo"[^>]*>(.*?)</a>', s_, re.S):
-        t_=re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',m_.group(1))).strip()
+    # also the tool-page top bar (.vb-tn-logo), tool/login/account wordmark (.mark) — login, account and
+    # Playbook Creator still had "Verb<span>atra</span>" (no dot) until 14 Dec 2026
+    for m_ in re.finditer(r'<(a|div)\b[^>]*class="(?:logo|mark|vb-tn-logo)"[^>]*>(.*?)</\1>', s_, re.S):
+        t_=re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',m_.group(2))).strip()
         if t_!="Verbatra.": bad.append("%s: logo reads %r" % (rel(p), t_))
 check("30. header wordmark is 'Verbatra.' on every page", bad[:8])
 

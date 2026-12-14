@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-13 (Playbook Creator / Contract Intelligence)
+Last updated: 2026-12-14 (print stylesheet fix on 12 tools; export review script)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -71,6 +71,7 @@ Last updated: 2026-12-13 (Playbook Creator / Contract Intelligence)
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-14 (QA run 11:43): "Save as PDF" on 12 generator tools printed the whole page (nav, form, buttons, FAQ) before the document — the print rule was `header.form-panel.preview-tools.modal` (commas missing, matched nothing) since July; now hides header/form/tools/nav/FAQ/lawyer note/billing pop-ups, keeps clause headings with their text. Contract Risk Review PDF: priority-card and register text was measured in the wrong font and ran past the card edge; register group headings no longer sit alone at a page bottom. Login, account and Playbook Creator wordmarks now "Verbatra." (QA check 30 also covers .mark / .vb-tn-logo). New `_qa/qc_export_review.py` (run by the QA task, not run_all): fills every tool with realistic data, saves Word + print-PDF to /tmp/vb_exports, checks placeholders, filenames, page chrome in PDFs, stranded headings, right-margin overflow, and makes contact sheets.
 - 2026-12-13 (QA run 23:43): NDA Drafting course pages (hub + m1–m6, also the course-builder template) showed the header logo as "Verbatra" without the dot; now "Verbatra." like every page; QA check 30 enforces it.
 - 2026-12-13: Playbook Creator (negotiation playbook) replaces the Contract Review Playbook; redline tool renamed Contract Risk Review Report; nav group "Contract Intelligence" now also in sync_nav.py (blog/course builds would have reverted it); homepage Contract Intelligence group replaces Start here + 05; stale "no charge / paid plans in future" FAQ removed from redline; QA check 25 also flags those phrases; QC F2/X1-X3 tick a contract type on the Playbook Creator; rebuilt playbook.html had lost the closed-drawer no-shadow rule (check 26), restored.
 - 2026-12-13: account tabs wrap onto two rows on phones (Blogs read / Plan & billing were hidden in a sideways scroller with no scrollbar); layout scan flags any off-screen tab; QC G2 checks the paid certificate PDF prints the course title sent with the order.
