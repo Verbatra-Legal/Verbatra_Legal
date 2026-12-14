@@ -26,5 +26,20 @@
   "headline": "Your client's cheque just bounced.",
   "link": "https://www.verbatra.com/section-138-notice.html",
   "status": "delivered to Arnav for manual posting"
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "msme-45-day-rule",
+  "angle": "new blog: MSME 45-day payment rule, buyer vs supplier, timeline graphic",
+  "headline": "Your PO says 60 days. The law says 45.",
+  "first_line": "Your PO says \"payment in 60 days.\" The law says 45.",
+  "link": "https://www.verbatra.com/blog-msme-delayed-payment-45-day-rule.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "MSME",
+   "SmallBusiness",
+   "Startups"
+  ]
  }
 ]
