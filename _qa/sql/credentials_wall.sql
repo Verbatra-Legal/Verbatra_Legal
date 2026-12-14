@@ -58,3 +58,25 @@ revoke all on function public.vb_mask_name(text) from public;
 grant execute on function public.recent_credentials(int) to anon, authenticated;
 grant execute on function public.credential_stats() to anon, authenticated;
 grant execute on function public.vb_mask_name(text) to anon, authenticated;
+
+-- Top-learners leaderboard (ranked by verified certificates per user, masked).
+-- Legacy certificates have null user_id and are excluded, so this returns rows
+-- only once certificates are issued under the user-linked model.
+drop function if exists public.top_learners(int);
+create or replace function public.top_learners(p_limit int default 5)
+returns table(display_name text, credentials int)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public.vb_mask_name((array_agg(c.name_on_certificate order by c.issued_at desc))[1]) as display_name,
+         count(*)::int as credentials
+  from public.certificates c
+  where c.user_id is not null
+  group by c.user_id
+  order by count(*) desc, min(c.issued_at) asc
+  limit greatest(1, least(coalesce(p_limit, 5), 20))
+$$;
+revoke all on function public.top_learners(int) from public;
+grant execute on function public.top_learners(int) to anon, authenticated;

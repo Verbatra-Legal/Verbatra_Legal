@@ -803,6 +803,17 @@
       <a class="a1" href="/courses.html">Browse the courses &rarr;</a>
       <a class="a2" href="/course-verify.html">Verify a certificate</a>
     </div>
+    <p class="vb-cert-stats" id="homeCertStats" hidden style="margin-top:18px;font-size:13.5px;color:#d7b979;line-height:1.6"></p>
+    <script>
+    (function(){ if(typeof fetch!=="function")return; var K="sb_publishable_08MVwyP_KBAkcWQykYhEGA_YrbvSsM3";
+      fetch("https://cgjlfxyhyesxrqvcvlyh.supabase.co/rest/v1/rpc/credential_stats",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:"{}"})
+      .then(function(r){return r.ok?r.json():null;}).then(function(d){ if(!d)return; var el=document.getElementById("homeCertStats"); if(!el)return;
+        var ci=d.certificates_issued||0, ln=d.learners||0; if(ci<1&&ln<1)return;
+        el.innerHTML="Already <b>"+ln+"</b> learners on Verbatra, with <b>"+ci+"</b> verified certificate"+(ci===1?"":"s")+" in the register. <a href=\"/courses.html#wall\" style=\"color:#d7b979;font-weight:600;text-decoration:underline\">See recent completions &rarr;</a>";
+        el.hidden=false;
+      }).catch(function(){});
+    })();
+    </script>
   </div>
   <figure>
     <svg viewBox="0 0 640 460" role="img" aria-labelledby="vbcertT">
