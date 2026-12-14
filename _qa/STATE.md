@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-14 (print stylesheet fix on 12 tools; export review script)
+Last updated: 2026-12-14 (credentials growth push: badge share loop, verify page indexable + register stats, course free-Offer schema, public credentials wall on courses.html)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -50,6 +50,9 @@ Last updated: 2026-12-14 (print stylesheet fix on 12 tools; export review script
 - IDs issued ONLY by Edge Function `certificate` (status/plan/order/claim/mine). Verification:
   /certificates.json, then RPC `verify_certificate`. No localStorage fallback. No `vbRecordCertificate`.
 - Legacy certificates from the old free model stay valid.
+- Credentials wall: courses.html `#wall` section + the course-verify.html register line read public
+  counts and recent completions via `credential_stats()` and `recent_credentials()` (masked names, no PII).
+  Both areas stay hidden if the fetch returns nothing, so an empty/failed read never leaves a blank box.
 
 ## Supabase (project cgjlfxyhyesxrqvcvlyh) — expected protections
 - RLS on profiles, certificates, certificate_orders, subscriptions, credits_usage, learning_progress.
@@ -57,6 +60,8 @@ Last updated: 2026-12-14 (print stylesheet fix on 12 tools; export review script
   job_title, city, phone, updated_at); learning_progress SELECT/INSERT/UPDATE own row only (no delete).
 - certificates: NO public insert / select policy (service role only, via the `certificate` function).
 - RPCs: get_usage_status, consume_credit → authenticated only; verify_certificate → anon + authenticated;
+  recent_credentials, credential_stats, vb_mask_name → anon + authenticated (PII-safe credentials-wall read
+  path: masked names + aggregate counts only; the certificates table stays private — see _qa/sql/credentials_wall.sql);
   firstbuy_eligible, handle_new_user, rls_auto_enable → not executable by anon/authenticated.
 - Edge Functions: create-razorpay-subscription, razorpay-webhook, cancel-razorpay-subscription, certificate.
 
@@ -71,6 +76,7 @@ Last updated: 2026-12-14 (print stylesheet fix on 12 tools; export review script
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-14: credentials growth push. (1) Badge share overhauled in verbatra-certificate.js — "Share my badge" uses the Web Share API (badge PNG + caption) on mobile, and on desktop downloads the badge, copies a ready LinkedIn caption and opens the LinkedIn composer; added a "Copy LinkedIn caption" button; the rosette medal art is unchanged; caption carries no banned copy phrases. (2) All 10 course landing pages' Course JSON-LD gained a free Offer (price 0, category Free) for the Google course rich result. (3) course-verify.html is now indexable (removed the body-level noindex; head stays index,follow), stronger title/description for credential-verification intent, and a live register-stats line linking to the wall. (4) New `#wall` on courses.html — a 3-tile stat strip (certificates issued, learners, course completions) + a recent-completions feed with masked names, fed by new SECURITY DEFINER RPCs recent_credentials()/credential_stats() + helper vb_mask_name(), granted anon+authenticated; certificates table stays private. SQL saved at _qa/sql/credentials_wall.sql.
 - 2026-12-14 (QA run 11:43): "Save as PDF" on 12 generator tools printed the whole page (nav, form, buttons, FAQ) before the document — the print rule was `header.form-panel.preview-tools.modal` (commas missing, matched nothing) since July; now hides header/form/tools/nav/FAQ/lawyer note/billing pop-ups, keeps clause headings with their text. Contract Risk Review PDF: priority-card and register text was measured in the wrong font and ran past the card edge; register group headings no longer sit alone at a page bottom. Login, account and Playbook Creator wordmarks now "Verbatra." (QA check 30 also covers .mark / .vb-tn-logo). New `_qa/qc_export_review.py` (run by the QA task, not run_all): fills every tool with realistic data, saves Word + print-PDF to /tmp/vb_exports, checks placeholders, filenames, page chrome in PDFs, stranded headings, right-margin overflow, and makes contact sheets.
 - 2026-12-13 (QA run 23:43): NDA Drafting course pages (hub + m1–m6, also the course-builder template) showed the header logo as "Verbatra" without the dot; now "Verbatra." like every page; QA check 30 enforces it.
 - 2026-12-13: Playbook Creator (negotiation playbook) replaces the Contract Review Playbook; redline tool renamed Contract Risk Review Report; nav group "Contract Intelligence" now also in sync_nav.py (blog/course builds would have reverted it); homepage Contract Intelligence group replaces Start here + 05; stale "no charge / paid plans in future" FAQ removed from redline; QA check 25 also flags those phrases; QC F2/X1-X3 tick a contract type on the Playbook Creator; rebuilt playbook.html had lost the closed-drawer no-shadow rule (check 26), restored.

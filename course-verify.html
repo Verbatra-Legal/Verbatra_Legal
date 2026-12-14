@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Certificate Verification | Verbatra</title>
-<meta name="description" content="Verify a Verbatra verified certificate of course completion by certificate ID.">
+<title>Verify a Verbatra Certificate — Credential Verification</title>
+<meta name="description" content="Check a Verbatra course-completion certificate by its ID. Every Verbatra credential is issued only after a learner passes the final assessment, so an employer or client can verify it from any device.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#1f3d30">
 <link rel="canonical" href="https://www.verbatra.com/course-verify.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.verbatra.com/course-verify.html">
-<meta property="og:title" content="Certificate Verification | Verbatra">
-<meta property="og:description" content="Verify a Verbatra verified certificate of course completion by certificate ID.">
+<meta property="og:title" content="Verify a Verbatra Certificate — Credential Verification">
+<meta property="og:description" content="Check a Verbatra course-completion certificate by its ID. Every Verbatra credential is issued only after a learner passes the final assessment, so an employer or client can verify it from any device.">
 <meta property="og:image" content="https://www.verbatra.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Verbatra">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Certificate Verification | Verbatra">
-<meta name="twitter:description" content="Verify a Verbatra verified certificate of course completion by certificate ID.">
+<meta name="twitter:title" content="Verify a Verbatra Certificate — Credential Verification">
+<meta name="twitter:description" content="Check a Verbatra course-completion certificate by its ID. Every Verbatra credential is issued only after a learner passes the final assessment, so an employer or client can verify it from any device.">
 <meta name="twitter:image" content="https://www.verbatra.com/og-image.png">
 <meta name="twitter:image:alt" content="Verbatra &mdash; Free legal document generator for Indian businesses">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -297,7 +297,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 </style>
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
 </head>
-<body><meta name="robots" content="noindex, follow"><nav class="course-nav">
+<body><nav class="course-nav">
   <a href="/" class="logo">Verbatra<span>.</span></a>
   <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <div class="nav-links" id="vb-nav-links">
@@ -385,6 +385,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
   <h1>Verify a Verbatra certificate</h1>
   <p class="lede" style="margin-left:auto;margin-right:auto">Enter a certificate ID to confirm it was issued by Verbatra. Certificates can be verified by anyone, from any device.</p>
   <div style="margin-top:18px;font-size:12.5px;color:#5a564c;line-height:1.6">Certificates are issued for all ten Verbatra courses. IDs look like <span style="font-family:'Source Code Pro',monospace;background:rgba(31,61,48,.06);border:1px solid #d9d3c0;border-radius:30px;padding:4px 11px;font-size:11.5px;white-space:nowrap;display:inline-block"><b style="color:#1f3d30">VBT-2026-DC-I7S85N</b></span></div>
+  <div id="vbVerifyStats" style="margin-top:20px;font-size:13px;color:#5a564c;line-height:1.6" hidden></div>
 </section>
 <section class="course-body" style="max-width:520px;text-align:center">
   <input type="text" id="certIdInput" placeholder="VBT-2026-XX-XXXXXX" style="width:100%;padding:14px 18px;border:1.5px solid #d9d3c0;border-radius:10px;background:#fffdf7;font-family:'Source Code Pro',monospace;font-size:15px;text-align:center;letter-spacing:.04em;margin-bottom:14px">
@@ -474,6 +475,26 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
     try { id = new URLSearchParams(window.location.search).get("id"); } catch(e){}
     if(id && input){ input.value = id; window.verifyCert(); }
   });
+})();
+</script>
+<script>
+/* Live register stats — social proof, read via public PII-safe RPC */
+(function(){
+  if(typeof fetch !== "function") return;
+  var U = "https://cgjlfxyhyesxrqvcvlyh.supabase.co/rest/v1/rpc/credential_stats";
+  var K = "sb_publishable_08MVwyP_KBAkcWQykYhEGA_YrbvSsM3";
+  fetch(U, { method:"POST", headers:{ apikey:K, Authorization:"Bearer "+K, "Content-Type":"application/json" }, body:"{}" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d) return;
+      var el = document.getElementById("vbVerifyStats"); if(!el) return;
+      var ci = d.certificates_issued || 0, ln = d.learners || 0;
+      el.innerHTML = "Verbatra&rsquo;s register currently holds <b>" + ci + "</b> verified certificate" + (ci === 1 ? "" : "s") +
+        ", issued to learners among <b>" + ln + "</b> members. " +
+        "<a href=\"/courses.html#wall\" style=\"color:#1f3d30;font-weight:600;white-space:nowrap\">See recent completions &rarr;</a>";
+      el.hidden = false;
+    })
+    .catch(function(){});
 })();
 </script>
 <footer class="course-footer">
