@@ -394,8 +394,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     x.beginPath(); x.moveTo(cx - 120, yb); x.lineTo(cx - 18, yb); x.moveTo(cx + 18, yb); x.lineTo(cx + 120, yb); x.stroke();
     x.fillStyle = GOLD; x.beginPath(); x.moveTo(cx, yb - 7); x.lineTo(cx + 7, yb); x.lineTo(cx, yb + 7); x.lineTo(cx - 7, yb); x.closePath(); x.fill();
     x.fillStyle = INK; x.font = '600 27px ' + SANS; x.fillText('Completed · ' + (when || monthYear()), cx, yb + 24);
-    x.fillStyle = GOLD; x.font = '600 25px ' + SANS; x.fillText('verbatra.com', cx, S - 150);
-    x.fillStyle = MUTE; x.font = '500 20px ' + SANS; x.fillText('Free completion badge — carries no name or ID', cx, S - 112);
+    x.fillStyle = GOLD; x.font = '600 26px ' + SANS; x.fillText('verbatra.com', cx, S - 128);
     return c;
   }
 
