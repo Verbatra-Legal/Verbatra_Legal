@@ -379,21 +379,27 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     var wmW = tracked('VERBATRA', 452, '600 46px ' + SERIF, GREEN, 2);
     x.fillStyle = OX; x.beginPath(); x.arc(cx + wmW / 2 + 15, 470, 6, 0, Math.PI * 2); x.fill();
     tracked('COMPLETION BADGE', 520, '700 23px ' + SANS, OX, 6);
-    x.textAlign = 'center'; x.fillStyle = MUTE; x.font = '500 24px ' + SANS;
-    x.fillText('This badge certifies the completion of', cx, 566);
     // title sized to fit
     var T = t || title(), size = 76, lines, mw = S - 230;
     do { x.font = '600 ' + size + 'px ' + SERIF; lines = wrap(x, T, mw); size -= 4; }
     while((lines.length > 3 || lines.some(function(l){ return x.measureText(l).width > mw; })) && size > 44);
-    size += 4; x.font = '600 ' + size + 'px ' + SERIF;
-    var lh = size * 1.18, topY = 640;
-    x.textAlign = 'center'; x.fillStyle = GREEN;
+    size += 4;
+    var n = Math.min(lines.length, 3), lh = size * 1.18;
+    // vertically centre the [intro + title + divider + completed] group below the brand cluster, so 1-line and 3-line badges stay balanced
+    var INTRO_GAP = 50, DIV_GAP = 22, COMP_GAP = 24, INTRO_H = 30, COMP_H = 34;
+    var gH = INTRO_H + INTRO_GAP + n * lh + DIV_GAP + COMP_GAP + COMP_H;
+    var gTop = Math.max(574, Math.round(805 - gH / 2));
+    x.textAlign = 'center';
+    x.fillStyle = MUTE; x.font = '500 24px ' + SANS;
+    x.fillText('This badge certifies the completion of', cx, gTop);
+    var topY = gTop + INTRO_H + INTRO_GAP;
+    x.fillStyle = GREEN; x.font = '600 ' + size + 'px ' + SERIF;
     lines.slice(0, 3).forEach(function(l, i){ x.fillText(l, cx, topY + i * lh); });
-    var yb = topY + Math.min(lines.length, 3) * lh + 20;
+    var yb = topY + n * lh + DIV_GAP;
     x.strokeStyle = GOLD; x.lineWidth = 2;
     x.beginPath(); x.moveTo(cx - 120, yb); x.lineTo(cx - 18, yb); x.moveTo(cx + 18, yb); x.lineTo(cx + 120, yb); x.stroke();
     x.fillStyle = GOLD; x.beginPath(); x.moveTo(cx, yb - 7); x.lineTo(cx + 7, yb); x.lineTo(cx, yb + 7); x.lineTo(cx - 7, yb); x.closePath(); x.fill();
-    x.fillStyle = INK; x.font = '600 27px ' + SANS; x.fillText('Completed · ' + (when || monthYear()), cx, yb + 24);
+    x.fillStyle = INK; x.font = '600 27px ' + SANS; x.fillText('Completed · ' + (when || monthYear()), cx, yb + COMP_GAP);
     x.fillStyle = GOLD; x.font = '600 26px ' + SANS; x.fillText('verbatra.com', cx, S - 128);
     return c;
   }
