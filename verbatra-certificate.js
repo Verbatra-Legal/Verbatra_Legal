@@ -332,10 +332,11 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
   function courseUrl(){ return location.origin + (cfg.returnHref || ('/course-' + cfg.courseId + '.html')); }
   function title(){ return plain(cfg.courseTitle || 'Verbatra course'); }
   function monthYear(){ return new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); }
-  function shareCaption(){
-    return 'I just completed the "' + title() + '" course on Verbatra and earned my completion badge.\n\n' +
+  function shareCaption(t, url){
+    t = t || title(); url = url || courseUrl();
+    return 'I just completed the "' + t + '" course on Verbatra and earned my completion badge.\n\n' +
       'Short, practical law & compliance courses you can finish in one sitting — each with a shareable badge and a verifiable certificate.\n\n' +
-      courseUrl() + '\n\n#Law #LegalTech #ContractLaw #Compliance #ContinuingEducation';
+      url + '\n\n#Law #LegalTech #ContractLaw #Compliance #ContinuingEducation';
   }
 
   /* ---------- free badge (canvas -> PNG, no name, no ID) ---------- */
@@ -442,6 +443,28 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
       a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 30000);
     }, 'image/png');
+  }
+
+  /* ---------- reusable badge share helpers (used by the quiz flow and by account.html) ---------- */
+  function vbFlash(btn, txt){ if(!btn) return; var o = btn.getAttribute('data-label') || btn.textContent; btn.setAttribute('data-label', o); btn.textContent = txt; setTimeout(function(){ btn.textContent = o; }, 1800); }
+  function vbLegacyCopy(t){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.focus(); ta.select(); try { document.execCommand('copy'); } catch(e){} ta.remove(); }
+  function vbCopyCaption(btn, t, url){
+    var cap = shareCaption(t, url);
+    function done(){ vbFlash(btn, 'Caption copied ✓'); }
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(cap).then(done, function(){ vbLegacyCopy(cap); done(); }); }
+      else { vbLegacyCopy(cap); done(); }
+    } catch(e){ vbLegacyCopy(cap); done(); }
+  }
+  function vbBadgeFile(canvas, cb){ try { canvas.toBlob(function(b){ cb(b ? new File([b], 'Verbatra_Badge.png', { type: 'image/png' }) : null); }, 'image/png'); } catch(e){ cb(null); } }
+  function vbLinkedIn(url){ return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url); }
+  function vbShareBadge(canvas, t, url, tipEl){
+    function desktop(){ downloadBadge(canvas, t); vbCopyCaption(null, t, url); window.open(vbLinkedIn(url), '_blank', 'noopener'); if(tipEl) tipEl.innerHTML = 'Badge downloaded and caption copied. In the LinkedIn box that opened, paste the caption and attach the badge image.'; }
+    vbBadgeFile(canvas, function(file){
+      if(file && navigator.canShare && navigator.canShare({ files: [file] })){ navigator.share({ files: [file], text: shareCaption(t, url) }).catch(function(){}); }
+      else if(navigator.share){ navigator.share({ title: 'Verbatra — ' + (t || title()), text: shareCaption(t, url), url: url }).catch(function(){ desktop(); }); }
+      else { desktop(); }
+    });
   }
 
   /* ---------- verified certificate ---------- */
@@ -562,36 +585,10 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     $('vbcBadgeImg').src = canvas.toDataURL('image/png');
     // redraw once the brand fonts are ready, so the badge never falls back to system fonts
     try { badgeReady().then(function(){ canvas = drawBadge(); $('vbcBadgeImg').src = canvas.toDataURL('image/png'); }).catch(function(){}); } catch(e){}
-    var LI = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(courseUrl());
-    $('vbcShare').href = LI;
+    $('vbcShare').href = vbLinkedIn(courseUrl());
     $('vbcBadgeDl').addEventListener('click', function(){ downloadBadge(canvas); });
-
-    function flash(btn, txt){ if(!btn) return; var o = btn.getAttribute('data-label') || btn.textContent; btn.setAttribute('data-label', o); btn.textContent = txt; setTimeout(function(){ btn.textContent = o; }, 1800); }
-    function legacyCopy(t){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.focus(); ta.select(); try { document.execCommand('copy'); } catch(e){} ta.remove(); }
-    function copyCaption(btn){
-      var cap = shareCaption();
-      function done(){ flash(btn, 'Caption copied ✓'); }
-      try {
-        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(cap).then(done, function(){ legacyCopy(cap); done(); }); }
-        else { legacyCopy(cap); done(); }
-      } catch(e){ legacyCopy(cap); done(); }
-    }
-    function badgeFile(cb){ try { canvas.toBlob(function(b){ cb(b ? new File([b], 'Verbatra_Badge.png', { type: 'image/png' }) : null); }, 'image/png'); } catch(e){ cb(null); } }
-    function desktopShare(){
-      downloadBadge(canvas); copyCaption(null);
-      window.open(LI, '_blank', 'noopener');
-      var tip = $('vbcShareTip'); if(tip) tip.innerHTML = 'Badge downloaded and caption copied. In the LinkedIn box that opened, paste the caption and attach the badge image.';
-    }
-    $('vbcCopyCap').addEventListener('click', function(){ copyCaption(this); });
-    $('vbcShareBtn').addEventListener('click', function(){
-      badgeFile(function(file){
-        if(file && navigator.canShare && navigator.canShare({ files: [file] })){
-          navigator.share({ files: [file], text: shareCaption() }).catch(function(){});
-        } else if(navigator.share){
-          navigator.share({ title: 'Verbatra — ' + title(), text: shareCaption(), url: courseUrl() }).catch(function(){ desktopShare(); });
-        } else { desktopShare(); }
-      });
-    });
+    $('vbcCopyCap').addEventListener('click', function(){ vbCopyCaption(this, title(), courseUrl()); });
+    $('vbcShareBtn').addEventListener('click', function(){ vbShareBadge(canvas, title(), courseUrl(), $('vbcShareTip')); });
     if(pending){ $('certName').value = pending.name || ''; $('vbcCoupon').value = pending.coupon || ''; }
     $('certGen').addEventListener('click', startVerified);
     priceInfo();
@@ -625,6 +622,6 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
       if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(host, anchor); render(host); if(location.hash === '#certificate') host.scrollIntoView(); }
     }
   }
-  window.VBCertFlow = { render: function(el, c){ cfg = c; render(el); }, drawBadge: drawBadge, downloadBadge: downloadBadge, badgeReady: badgeReady };
+  window.VBCertFlow = { render: function(el, c){ cfg = c; render(el); }, drawBadge: drawBadge, downloadBadge: downloadBadge, badgeReady: badgeReady, shareBadge: vbShareBadge, copyCaption: vbCopyCaption, shareCaption: shareCaption, linkedinUrl: vbLinkedIn };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

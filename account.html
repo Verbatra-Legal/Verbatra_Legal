@@ -462,13 +462,25 @@ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px)
     if (!list.length) { $("badgeList").innerHTML = '<p class="plans-sub">Pass a course&rsquo;s final assessment to earn its badge. <a href="/courses.html">Browse courses</a></p>'; return; }
     $("badgeList").innerHTML = list.map(function (c, i) {
       return '<div class="cert-row"><div><b>' + escH(c.title) + '</b><div class="meta">Completed on Verbatra &middot; ' + escH(monthYear((prog[c.id] || {}).completed_at)) + '</div></div>' +
-             '<div><button type="button" data-badge="' + i + '">Download badge</button> <a href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(location.origin + c.url) + '" target="_blank" rel="noopener" style="font-size:13px;margin-left:8px">Share on LinkedIn</a></div></div>';
+             '<div class="badge-acts">' +
+               '<button type="button" data-bact="share" data-i="' + i + '">Share badge</button> ' +
+               '<button type="button" data-bact="dl" data-i="' + i + '">Download</button> ' +
+               '<button type="button" data-bact="cap" data-i="' + i + '">Copy caption</button>' +
+             '</div></div>';
     }).join("");
-    $("badgeList").querySelectorAll("button[data-badge]").forEach(function (b) {
+    function badgeFor(c, cb) {
+      if (!window.VBCertFlow || !window.VBCertFlow.drawBadge) return;
+      var when = monthYear((prog[c.id] || {}).completed_at);
+      (window.VBCertFlow.badgeReady ? window.VBCertFlow.badgeReady() : Promise.resolve()).then(function () { cb(window.VBCertFlow.drawBadge(c.title, when)); });
+    }
+    $("badgeList").querySelectorAll("button[data-bact]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var c = list[+b.getAttribute("data-badge")];
-        if (!window.VBCertFlow || !window.VBCertFlow.drawBadge) return;
-        (window.VBCertFlow.badgeReady ? window.VBCertFlow.badgeReady() : Promise.resolve()).then(function () { window.VBCertFlow.downloadBadge(window.VBCertFlow.drawBadge(c.title, monthYear((prog[c.id] || {}).completed_at)), c.title); });
+        var c = list[+b.getAttribute("data-i")], act = b.getAttribute("data-bact"), url = location.origin + c.url;
+        if (act === "cap") { if (window.VBCertFlow && window.VBCertFlow.copyCaption) window.VBCertFlow.copyCaption(b, c.title, url); return; }
+        badgeFor(c, function (canvas) {
+          if (act === "share" && window.VBCertFlow.shareBadge) window.VBCertFlow.shareBadge(canvas, c.title, url);
+          else window.VBCertFlow.downloadBadge(canvas, c.title);
+        });
       });
     });
   }
