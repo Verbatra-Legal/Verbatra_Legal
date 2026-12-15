@@ -304,6 +304,23 @@ for p in html:
         if t_!="Verbatra.": bad.append("%s: logo reads %r" % (rel(p), t_))
 check("30. header wordmark is 'Verbatra.' on every page", bad[:8])
 
+# 31 blog byline is "Verbatra team" (GUIDELINES §1, BCI Rule 36): byline, author box, meta author, Article author,
+# and the author shown on blog.html cards. The founder page and its nav link are fine.
+bad=[]
+for p in html:
+    b_=os.path.basename(p)
+    if not (b_.startswith("blog-") or b_=="blog.html"): continue
+    s_=io.open(p,encoding="utf-8").read()
+    m_=re.search(r'<meta name="author" content="([^"]*)"', s_)
+    if m_ and m_.group(1)!="Verbatra team": bad.append("%s: meta author %r" % (b_, m_.group(1)))
+    if re.search(r'"author":\s*\{"@type":\s*"Person"', s_): bad.append(b_+": Article author is a Person")
+    for x_ in re.findall(r'By <b>([^<]+)</b>', s_) + re.findall(r'<div class="who">\s*<h4>([^<]+)</h4>', s_):
+        if x_.strip()!="Verbatra team": bad.append("%s: byline %r" % (b_, x_))
+    if b_=="blog.html":
+        for x_ in re.findall(r'<span class="dot"></span><span>([^<]*[A-Za-z][^<]*)</span></div>', s_):
+            if "read" not in x_ and x_!="Verbatra team": bad.append("blog.html card author %r" % x_)
+check("31. blog byline is 'Verbatra team' on every blog page", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
