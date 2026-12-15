@@ -1,0 +1,49 @@
+/* ============================================================
+   VERBATRA — Site-wide dark skin (Theme B)
+   Remaps the shared CSS variables every inner page already uses,
+   so the whole site flips to dark in one pass without touching
+   each page's layout or generator logic.
+   Load LAST in <head>, after the page's own inline <style>.
+   ============================================================ */
+:root{
+  /* backgrounds */
+  --cream:#070b16; --cream-2:#0a1020;
+  --paper:#070b16; --paper-2:#0b1222;
+  --card:#0e1526;
+  /* text */
+  --ink:#eaf0ff; --ink-soft:#9aa4c2;
+  /* lines */
+  --line:rgba(255,255,255,.11); --line-soft:rgba(255,255,255,.07);
+  /* accents (green did double duty as text + buttons -> map to the blue accent) */
+  --green:#6ea8ff; --green-2:#8fbcff; --green-soft:#5b93e6;
+  /* warm accents -> brand gold */
+  --gold:#d8b36a; --gold-soft:#e6c889;
+  --oxblood:#d8b36a;
+  --navy:#9b7bff;
+}
+html,body{background:#070b16 !important;color:#eaf0ff}
+body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+/* keep white/near-white hardcoded surfaces from blinding on dark */
+::selection{background:rgba(110,168,255,.3)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#070b16}
+::-webkit-scrollbar-thumb{background:#1c2540;border-radius:8px;border:2px solid #070b16}
+::-webkit-scrollbar-thumb:hover{background:#2a3658}
+
+/* inputs / selects / textareas readable on dark */
+input,select,textarea{background:#0e1526 !important;color:#eaf0ff !important;
+  border-color:rgba(255,255,255,.14) !important}
+input::placeholder,textarea::placeholder{color:#6b7591 !important}
+option{background:#0e1526;color:#eaf0ff}
+
+/* common hardcoded brand-green text on the old site -> light, so it stays readable */
+[style*="#1f3d30"],[style*="#2d5240"]{color:#8fbcff !important}
+
+/* colored bands that used brand color as a background -> dark with light text */
+.courses-hero,.quiz-head,.midcta,.subscribe-card,.cc-hero{
+  background:#0b1222 !important;
+  border:1px solid var(--line) !important;
+  color:#eaf0ff !important;
+}
+.courses-hero *,.quiz-head *,.midcta *,.cc-hero *{color:#eaf0ff !important}

@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 
-:root{--ink:#1a1a17;--ink-soft:#4a4a42;--paper:#f4efe4;--paper-2:#ece5d6;--card:#fbf8f0;--green:#1f3d30;--green-2:#2c5443;--oxblood:#7a2e26;--line:#d8cfbc;--line-soft:#e4ddcc;--gold:#a8843f}
+:root{--ink:#1a1a17;--ink-soft:#4a4a42;--paper:#070b16;--paper-2:#ece5d6;--card:#0a1020;--green:#8fbcff;--green-2:#2c5443;--oxblood:#7a2e26;--line:#d8cfbc;--line-soft:#e4ddcc;--gold:#a8843f}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(--ink);
   background-image:radial-gradient(circle at 12% 8%,rgba(31,61,48,.05),transparent 40%),radial-gradient(circle at 88% 92%,rgba(122,46,38,.04),transparent 42%);
   -webkit-font-smoothing:antialiased}
-header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbf8f0,#f4efe4);padding:18px 30px 16px}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0a1020,#070b16);padding:18px 30px 16px}
 .back-home{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;margin-bottom:10px;letter-spacing:.02em;transition:color .15s}
 .back-home::before{content:"\2190";font-size:14px}
 .back-home:hover{color:var(--green)}
@@ -41,7 +41,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
 .seg button{flex:1;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink-soft);padding:9px 8px;cursor:pointer;transition:.15s}
-.seg button.on{background:var(--green);color:#f4efe4}
+.seg button.on{background:var(--green);color:#070b16}
 .seg button+button{border-left:1px solid var(--line)}
 .hint{font-size:11.5px;color:var(--ink-soft);margin-top:5px;line-height:1.45}
 .modlist{font-size:11.5px;color:var(--green-2);margin-top:7px;line-height:1.5;background:rgba(31,61,48,.06);border-radius:6px;padding:8px 10px}
@@ -49,12 +49,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 .toggle input{width:16px;height:16px;accent-color:var(--green)}
 
 .preview-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
-.btn{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;border:1px solid var(--green);background:var(--green);color:#f4efe4;border-radius:7px;padding:9px 16px;cursor:pointer;transition:.15s}
+.btn{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;border:1px solid var(--green);background:var(--green);color:#070b16;border-radius:7px;padding:9px 16px;cursor:pointer;transition:.15s}
 .btn:hover{background:var(--green-2);transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--green);border-color:var(--line)}
 .btn.ghost:hover{background:var(--card)}
 
-.doc{background:#fffdf7;border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -24px rgba(26,26,23,.4),0 2px 0 var(--line-soft);padding:50px 52px;font-family:'Source Serif 4',Georgia,serif;color:#23211c;font-size:13.5px;line-height:1.62;max-width:760px}
+.doc{background:#0e1526;border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -24px rgba(26,26,23,.4),0 2px 0 var(--line-soft);padding:50px 52px;font-family:'Source Serif 4',Georgia,serif;color:#eaf0ff;font-size:13.5px;line-height:1.62;max-width:760px}
 .doc h1{font-family:'Source Serif 4',serif;font-weight:600;font-size:18px;text-align:center;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
 .doc .sub{text-align:center;font-size:12px;color:#6a655a;margin-bottom:24px;font-style:italic}
 .doc h3{font-weight:600;font-size:13px;margin:17px 0 6px;text-transform:uppercase;letter-spacing:.03em}
@@ -109,7 +109,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 .nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
 @media (max-width:860px){
   .nav-toggle{display:flex;align-items:center;justify-content:center}
-  .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#f4efe4) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
+  .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#070b16) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
   .nav-links:not(.open){box-shadow:none!important}.nav-links.open{transform:translateX(0) !important}
   .vbdd{display:block !important;border-bottom:1px solid var(--line,#d8cfbc);padding:14px 0;width:100%}
   .vbdd:last-child{border-bottom:none}
@@ -120,7 +120,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
   .vbdd-h{font-size:9.5px !important;color:var(--ink-soft,#5a5a52) !important;margin:10px 0 2px !important;border-bottom:none !important;padding:0 !important;letter-spacing:.14em !important;font-weight:600 !important;opacity:.8 !important}
   .vbdd-h:first-child{margin-top:4px !important}
   .vbdd-panel a{padding:9px 0 !important;font-size:15px !important;color:var(--ink,#1a1a17) !important;background:transparent !important;display:block !important}
-  .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#1f3d30) !important}
+  .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#8fbcff) !important}
   .nav-overlay{display:block}
   .nav-overlay.open{opacity:1;visibility:visible}
   body.nav-locked{overflow:hidden}
@@ -154,18 +154,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
-<meta name="theme-color" content="#1f3d30">
+<meta name="theme-color" content="#8fbcff">
 <style data-vb="faq-css">
 /* === FAQ + Related Tools sections === */
 .content-section{max-width:780px;margin:36px auto 24px;padding:0 22px}
 @media (max-width:880px){.content-section{padding:0 16px}}
 .cs-eyebrow{font-family:'Fraunces',serif;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#a8843f;font-weight:600;margin-bottom:8px}
-.cs-h2{font-family:'Fraunces',serif;font-size:28px;font-weight:500;letter-spacing:-.015em;color:#1f3d30;margin-bottom:10px;line-height:1.2}
-.cs-lede{font-size:14px;color:#5a564c;line-height:1.6;margin-bottom:20px;max-width:640px}
+.cs-h2{font-family:'Fraunces',serif;font-size:28px;font-weight:500;letter-spacing:-.015em;color:#8fbcff;margin-bottom:10px;line-height:1.2}
+.cs-lede{font-size:14px;color:#9aa4c2;line-height:1.6;margin-bottom:20px;max-width:640px}
 .faq-list{display:flex;flex-direction:column;gap:8px}
-.faq-list details{background:#fffdf7;border:1px solid #e6dec9;border-radius:10px;padding:0;transition:.15s;overflow:hidden}
-.faq-list details[open]{background:#f4efe4;border-color:#d0c8b0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
-.faq-list summary{padding:16px 22px;cursor:pointer;font-family:'Fraunces',serif;font-size:16px;font-weight:500;color:#1f3d30;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.35;letter-spacing:-.005em}
+.faq-list details{background:#0e1526;border:1px solid #e6dec9;border-radius:10px;padding:0;transition:.15s;overflow:hidden}
+.faq-list details[open]{background:#070b16;border-color:#d0c8b0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.faq-list summary{padding:16px 22px;cursor:pointer;font-family:'Fraunces',serif;font-size:16px;font-weight:500;color:#8fbcff;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.35;letter-spacing:-.005em}
 .faq-list summary::-webkit-details-marker{display:none}
 .faq-list summary::after{content:"+";font-size:24px;color:#a8843f;font-weight:300;transition:transform .2s;flex:none;line-height:1}
 .faq-list details[open] summary::after{content:"\2013"}
@@ -173,14 +173,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 .faq-answer{padding:0 22px 18px;font-size:13.5px;line-height:1.7;color:#3a3833}
 .related-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media (max-width:600px){.related-list{grid-template-columns:1fr}}
-.related-card{display:flex;align-items:center;gap:12px;background:#fffdf7;border:1px solid #e6dec9;border-radius:10px;padding:14px 18px;text-decoration:none;color:#1f3d30;transition:.15s;font-size:14px;font-weight:500;font-family:'Fraunces',serif;line-height:1.3;letter-spacing:-.005em}
-.related-card:hover{background:#f4efe4;border-color:#1f3d30;transform:translateY(-1px);box-shadow:0 4px 12px -4px rgba(31,61,48,.15)}
+.related-card{display:flex;align-items:center;gap:12px;background:#0e1526;border:1px solid #e6dec9;border-radius:10px;padding:14px 18px;text-decoration:none;color:#8fbcff;transition:.15s;font-size:14px;font-weight:500;font-family:'Fraunces',serif;line-height:1.3;letter-spacing:-.005em}
+.related-card:hover{background:#070b16;border-color:#8fbcff;transform:translateY(-1px);box-shadow:0 4px 12px -4px rgba(31,61,48,.15)}
 .related-card svg{width:16px;height:16px;color:#a8843f;flex:none}
 
 
 /* === Verbatra tool-page sticky nav === */
-.vb-toolnav{position:sticky;top:0;z-index:250;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:var(--cream,#f4efe4);border-bottom:1px solid var(--line,#d8cfbc);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.vb-toolnav .vb-tn-logo{font-family:'Fraunces',serif;font-weight:600;font-size:21px;letter-spacing:.02em;color:var(--green,#1f3d30);text-decoration:none}
+.vb-toolnav{position:sticky;top:0;z-index:250;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:var(--cream,#070b16);border-bottom:1px solid var(--line,#d8cfbc);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vb-toolnav .vb-tn-logo{font-family:'Fraunces',serif;font-weight:600;font-size:21px;letter-spacing:.02em;color:var(--green,#8fbcff);text-decoration:none}
 .vb-toolnav .vb-tn-logo span{color:var(--oxblood,#7a2e26)}
 .vb-toolnav .nav-links{display:flex;gap:24px;align-items:center}
 @media (max-width:860px){
@@ -193,21 +193,26 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 .vbdd{position:relative;display:inline-block}
 .vbdd-trigger{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft,#5a5a52);background:none;border:none;cursor:pointer;letter-spacing:.02em;padding:6px 2px;display:inline-flex;align-items:center;gap:5px;transition:color .15s}
 .vbdd-trigger::after{content:"\25BE";font-size:8px;opacity:.5;transition:transform .2s,opacity .2s}
-.vbdd-trigger:hover,.vbdd-trigger[aria-expanded="true"]{color:var(--green,#1f3d30)}
+.vbdd-trigger:hover,.vbdd-trigger[aria-expanded="true"]{color:var(--green,#8fbcff)}
 .vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg);opacity:1}
-.vbdd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:248px;background:var(--cream,#f4efe4);border:1px solid var(--line,#d8cfbc);border-radius:13px;box-shadow:0 18px 44px -12px rgba(26,26,23,.26);padding:13px 15px 15px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s;z-index:300}
+.vbdd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:248px;background:var(--cream,#070b16);border:1px solid var(--line,#d8cfbc);border-radius:13px;box-shadow:0 18px 44px -12px rgba(26,26,23,.26);padding:13px 15px 15px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s;z-index:300}
 .vbdd-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.vbdd-panel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--cream,#f4efe4);border-left:1px solid var(--line,#d8cfbc);border-top:1px solid var(--line,#d8cfbc)}
+.vbdd-panel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--cream,#070b16);border-left:1px solid var(--line,#d8cfbc);border-top:1px solid var(--line,#d8cfbc)}
 .vbdd-h{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:10px;color:var(--oxblood,#7a2e26);letter-spacing:.16em;text-transform:uppercase;margin:11px 0 5px;padding-bottom:5px;border-bottom:1px solid var(--line,#d8cfbc)}
 .vbdd-h:first-child{margin-top:0}
 .vbdd-panel a{display:block;padding:6px 0;color:var(--ink,#1a1a17);text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:500;line-height:1.35;transition:color .12s,padding-left .12s;letter-spacing:0;text-transform:none}
-.vbdd-panel a:hover{color:var(--green,#1f3d30);padding-left:4px}
+.vbdd-panel a:hover{color:var(--green,#8fbcff);padding-left:4px}
 .vbdd-panel a::after{display:none}
 
 </style>
 
 <script type="application/ld+json" data-vb="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's the difference between a consultancy agreement and an employment agreement?","acceptedAnswer":{"@type":"Answer","text":"A consultancy agreement engages an independent professional to deliver specific services or work product, with the consultant operating as an independent contractor. An employment agreement creates an employer-employee relationship subject to labour laws (Provident Fund, ESI, gratuity, notice period, termination protections). The two are not interchangeable. Indian labour authorities and courts look at the substance of the relationship — control, integration, financial dependence — not just the label on the contract. Misclassifying an employee as a consultant to avoid labour-law obligations can result in back-payment of statutory dues plus penalties."}},{"@type":"Question","name":"What's the TDS rate on consultancy fees in India?","acceptedAnswer":{"@type":"Answer","text":"Fees paid to a consultant for professional services are subject to tax deduction at source under Section 194J of the Income Tax Act at 10% on payments exceeding Rs. 30,000 in a financial year. The consultant claims credit for the TDS deducted in their own income tax return. If the consultant has not provided a PAN, the TDS rate goes up to 20%. The consultancy agreement should specify whether the stated fee is gross of TDS or net of TDS to avoid disputes."}},{"@type":"Question","name":"Who owns the IP created by a consultant?","acceptedAnswer":{"@type":"Answer","text":"Under Indian copyright and patent law, the default position is that the creator owns the IP unless there is a written agreement assigning it to the company that paid for the work. For consultants (unlike employees, where employer ownership is the default for work created in the course of employment), the consultancy agreement must explicitly assign IP to the engaging company if the engaging company wants to own it. Verbatra's consultancy agreement includes a comprehensive IP-assignment clause covering all deliverables, including post-execution moral rights waivers."}},{"@type":"Question","name":"Can a consultant work for my competitors during the engagement?","acceptedAnswer":{"@type":"Answer","text":"Unless the consultancy agreement explicitly restricts this, yes. A consultancy agreement can include a limited exclusivity provision restricting the consultant from working for direct competitors during the engagement, and this is generally enforceable in India provided it is reasonable in scope and duration. A blanket prohibition on the consultant working for anyone else, or a post-engagement non-compete that goes beyond legitimate protection of confidential information, will likely fall foul of section 27 of the Contract Act."}},{"@type":"Question","name":"Is a consultancy agreement subject to stamp duty in India?","acceptedAnswer":{"@type":"Answer","text":"Yes. A consultancy agreement is a contract and is subject to stamp duty under the applicable state stamp act. The rate varies by state but is typically Rs. 100 to Rs. 500 for a general agreement. Stamping does not affect the validity of the agreement between the parties but is required if the document is to be produced as evidence in court. For long-term or high-value consulting engagements, stamping the agreement is strongly recommended."}},{"@type":"Question","name":"Is my data safe when I use Verbatra?","acceptedAnswer":{"@type":"Answer","text":"Yes. Verbatra runs entirely in your browser. The document you build is rendered locally on your device and is never uploaded to Verbatra's servers, stored anywhere, or transmitted to any third party. Verbatra cannot read what you draft. The only data we collect is the contact information you voluntarily provide on the lead-capture form before download."}},{"@type":"Question","name":"Do I still need a lawyer if I use Verbatra?","acceptedAnswer":{"@type":"Answer","text":"Verbatra produces a solid, India-specific first draft drafted by a corporate lawyer. For most standard, low-stakes contracts between commercial parties, the generated document is enough. For higher-stakes transactions, contracts that materially deviate from standard terms, contracts involving regulated industries, or anything you would be uncomfortable signing without independent review, you should have a qualified lawyer review the document before execution. Verbatra is not a substitute for advice on your specific facts."}},{"@type":"Question","name":"Is Verbatra free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, to start. Every account gets 5 free credits a month (one credit is one Word or PDF download), and previews cost nothing. Unlimited plans start at Rs 999 a month, with 30% off your first purchase using code FIRSTBUY. Verbatra was built by a corporate lawyer to give Indian businesses access to enterprise-grade legal drafting without the friction of paying a lawyer for a routine first draft. Verbatra makes money by offering paid contract negotiation and legal-operations services to clients who want a lawyer to take the document further."}}]}</script>
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
+<!-- vb-theme-b -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<link rel="stylesheet" href="/verbatra-skin.css">
 </head>
 <body>
 <nav class="vb-toolnav" role="navigation" aria-label="Site navigation">
@@ -353,7 +358,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 <section class="content-section" aria-labelledby="faq-heading">
   <div class="cs-eyebrow">Frequently asked questions</div>
   <h2 class="cs-h2" id="faq-heading">Consultancy Agreement — your questions, answered</h2>
-  <p class="cs-lede">Practical, India-specific answers to the questions we get most about consultancy agreement. If your question is not here, write to <a href="mailto:verbatra.legal@gmail.com" style="color:#1f3d30;font-weight:600">verbatra.legal@gmail.com</a> and we will add it.</p>
+  <p class="cs-lede">Practical, India-specific answers to the questions we get most about consultancy agreement. If your question is not here, write to <a href="mailto:verbatra.legal@gmail.com" style="color:#8fbcff;font-weight:600">verbatra.legal@gmail.com</a> and we will add it.</p>
   <div class="faq-list">
     <details>
       <summary>What's the difference between a consultancy agreement and an employment agreement?</summary>
@@ -696,5 +701,10 @@ render();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/verbatra-auth.js"></script>
 <script src="/verbatra-billing.js"></script>
+<!-- vb-theme-b -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/verbatra-motion.js"></script>
 </body>
 </html>

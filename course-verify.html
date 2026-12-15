@@ -6,7 +6,7 @@
 <title>Verify a Verbatra Certificate — Credential Verification</title>
 <meta name="description" content="Check a Verbatra course-completion certificate by its ID. Every Verbatra credential is issued only after a learner passes the final assessment, so an employer or client can verify it from any device.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#1f3d30">
+<meta name="theme-color" content="#8fbcff">
 <link rel="canonical" href="https://www.verbatra.com/course-verify.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.verbatra.com/course-verify.html">
@@ -31,27 +31,27 @@
 <style>
 
 :root{
-  --green:#1f3d30;
-  --green-2:#2d5240;
-  --green-soft:#3a5d4a;
+  --green:#8fbcff;
+  --green-2:#8fbcff;
+  --green-soft:#8fbcff;
   --oxblood:#7a2e26;
-  --cream:#f4efe4;
-  --cream-2:#ebe4d5;
+  --cream:#070b16;
+  --cream-2:#0e1526;
   --gold:#a8843f;
   --gold-soft:#c4a064;
-  --ink:#23211c;
-  --ink-soft:#5a564c;
+  --ink:#eaf0ff;
+  --ink-soft:#9aa4c2;
   --line:#d9d3c0;
-  --paper:#fffdf7;
-  --paper-2:#f4efe4;
-  --card:#fffdf7;
+  --paper:#0e1526;
+  --paper-2:#070b16;
+  --card:#0e1526;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 
 /* === NAV === */
-.course-nav{position:sticky;top:0;z-index:30;background:rgba(244,239,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.course-nav{position:sticky;top:0;z-index:30;background:rgba(12,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .course-nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--green);text-decoration:none;letter-spacing:-.01em}
 .course-nav .logo span{color:var(--oxblood)}
 .course-nav .nav-links{display:flex;gap:24px;align-items:center}
@@ -124,7 +124,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 .mod-nav-btn .ico{font-size:16px;line-height:1}
 .mod-nav-btn .label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
 .mod-nav-btn .label small{font-size:10.5px;color:var(--ink-soft);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
-.mod-nav-btn.primary .label small{color:rgba(244,239,228,.7)}
+.mod-nav-btn.primary .label small{color:rgba(12,18,32,.7)}
 
 /* Progress bar */
 .progress-bar-wrap{max-width:880px;margin:0 auto;padding:20px 7vw 0}
@@ -137,8 +137,8 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 .quiz-head{background:linear-gradient(135deg,var(--green),var(--green-2));color:var(--cream);padding:36px 7vw 30px;text-align:center}
 .quiz-head .eyebrow{color:var(--gold-soft)}
 .quiz-head h1{font-family:'Fraunces',serif;font-weight:500;font-size:36px;color:var(--cream);margin-bottom:8px;letter-spacing:-.02em}
-.quiz-head p{font-size:14.5px;color:rgba(244,239,228,.85);margin-top:6px}
-.quiz-head .quiz-stats{display:flex;justify-content:center;gap:30px;margin-top:20px;font-size:13px;color:rgba(244,239,228,.9)}
+.quiz-head p{font-size:14.5px;color:rgba(12,18,32,.85);margin-top:6px}
+.quiz-head .quiz-stats{display:flex;justify-content:center;gap:30px;margin-top:20px;font-size:13px;color:rgba(12,18,32,.9)}
 .quiz-head .quiz-stats b{display:block;font-family:'Fraunces',serif;font-size:24px;color:var(--gold-soft);font-weight:500;margin-bottom:2px}
 
 .quiz-body{max-width:680px;margin:0 auto;padding:36px 7vw 60px}
@@ -187,7 +187,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 .courses-hero{background:linear-gradient(180deg,var(--green),var(--green-2));color:var(--cream);padding:60px 7vw 50px;text-align:center}
 .courses-hero .eyebrow{color:var(--gold-soft);margin-bottom:18px}
 .courses-hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(34px,5vw,52px);color:var(--cream);margin-bottom:18px;letter-spacing:-.025em;line-height:1.05}
-.courses-hero p{font-size:17px;color:rgba(244,239,228,.88);max-width:640px;margin:0 auto;line-height:1.6}
+.courses-hero p{font-size:17px;color:rgba(12,18,32,.88);max-width:640px;margin:0 auto;line-height:1.6}
 .courses-grid{max-width:1100px;margin:0 auto;padding:48px 7vw;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .course-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 28px;text-decoration:none;color:var(--ink);transition:.2s;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
 .course-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 12px 32px -16px rgba(31,61,48,.25)}
@@ -246,15 +246,15 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 .vbdd{position:relative;display:inline-block}
 .vbdd-trigger{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft,#5a5a52);background:none;border:none;cursor:pointer;letter-spacing:.02em;padding:6px 2px;display:inline-flex;align-items:center;gap:5px;transition:color .15s}
 .vbdd-trigger::after{content:"\25BE";font-size:8px;opacity:.5;transition:transform .2s,opacity .2s}
-.vbdd-trigger:hover,.vbdd-trigger[aria-expanded="true"]{color:var(--green,#1f3d30)}
+.vbdd-trigger:hover,.vbdd-trigger[aria-expanded="true"]{color:var(--green,#8fbcff)}
 .vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg);opacity:1}
-.vbdd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:248px;background:var(--cream,#f4efe4);border:1px solid var(--line,#d8cfbc);border-radius:13px;box-shadow:0 18px 44px -12px rgba(26,26,23,.26);padding:13px 15px 15px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s;z-index:300}
+.vbdd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:248px;background:var(--cream,#070b16);border:1px solid var(--line,#d8cfbc);border-radius:13px;box-shadow:0 18px 44px -12px rgba(26,26,23,.26);padding:13px 15px 15px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s;z-index:300}
 .vbdd-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.vbdd-panel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--cream,#f4efe4);border-left:1px solid var(--line,#d8cfbc);border-top:1px solid var(--line,#d8cfbc)}
+.vbdd-panel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--cream,#070b16);border-left:1px solid var(--line,#d8cfbc);border-top:1px solid var(--line,#d8cfbc)}
 .vbdd-h{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:10px;color:var(--oxblood,#7a2e26);letter-spacing:.16em;text-transform:uppercase;margin:11px 0 5px;padding-bottom:5px;border-bottom:1px solid var(--line,#d8cfbc)}
 .vbdd-h:first-child{margin-top:0}
 .vbdd-panel a{display:block;padding:6px 0;color:var(--ink,#1a1a17);text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:500;line-height:1.35;transition:color .12s,padding-left .12s;letter-spacing:0;text-transform:none}
-.vbdd-panel a:hover{color:var(--green,#1f3d30);padding-left:4px}
+.vbdd-panel a:hover{color:var(--green,#8fbcff);padding-left:4px}
 .vbdd-panel a::after{display:none}
 
 
@@ -264,7 +264,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 .nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
 @media (max-width:860px){
   .nav-toggle{display:flex;align-items:center;justify-content:center}
-  .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#f4efe4) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
+  .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#070b16) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
   .nav-links:not(.open){box-shadow:none!important}.nav-links.open{transform:translateX(0) !important}
   .vbdd{display:block !important;border-bottom:1px solid var(--line,#d8cfbc);padding:14px 0;width:100%}
   .vbdd:last-child{border-bottom:none}
@@ -275,7 +275,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
   .vbdd-h{font-size:9.5px !important;color:var(--ink-soft,#5a5a52) !important;margin:10px 0 2px !important;border-bottom:none !important;padding:0 !important;letter-spacing:.14em !important;font-weight:600 !important;opacity:.8 !important}
   .vbdd-h:first-child{margin-top:4px !important}
   .vbdd-panel a{padding:9px 0 !important;font-size:15px !important;color:var(--ink,#1a1a17) !important;background:transparent !important;display:block !important}
-  .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#1f3d30) !important}
+  .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#8fbcff) !important}
   .nav-overlay{display:block}
   .nav-overlay.open{opacity:1;visibility:visible}
   body.nav-locked{overflow:hidden}
@@ -287,7 +287,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
   nav:not(.foot-links), .course-nav, .vb-toolnav{
     -webkit-backdrop-filter:none !important;
     backdrop-filter:none !important;
-    background:rgba(244,239,228,.97) !important;
+    background:rgba(12,18,32,.97) !important;
     z-index:400 !important;
   }
   .nav-overlay{z-index:380 !important}
@@ -296,6 +296,11 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
 }
 </style>
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
+<!-- vb-theme-b -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<link rel="stylesheet" href="/verbatra-skin.css">
 </head>
 <body><nav class="course-nav">
   <a href="/" class="logo">Verbatra<span>.</span></a>
@@ -384,15 +389,15 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
   <span class="eyebrow">Verbatra Certificate</span>
   <h1>Verify a Verbatra certificate</h1>
   <p class="lede" style="margin-left:auto;margin-right:auto">Enter a certificate ID to confirm it was issued by Verbatra. Certificates can be verified by anyone, from any device.</p>
-  <div style="margin-top:18px;font-size:12.5px;color:#5a564c;line-height:1.6">Certificates are issued for all ten Verbatra courses. IDs look like <span style="font-family:'Source Code Pro',monospace;background:rgba(31,61,48,.06);border:1px solid #d9d3c0;border-radius:30px;padding:4px 11px;font-size:11.5px;white-space:nowrap;display:inline-block"><b style="color:#1f3d30">VBT-2026-DC-I7S85N</b></span></div>
-  <div id="vbVerifyStats" style="margin-top:20px;font-size:13px;color:#5a564c;line-height:1.6" hidden></div>
+  <div style="margin-top:18px;font-size:12.5px;color:#9aa4c2;line-height:1.6">Certificates are issued for all ten Verbatra courses. IDs look like <span style="font-family:'Source Code Pro',monospace;background:rgba(31,61,48,.06);border:1px solid #d9d3c0;border-radius:30px;padding:4px 11px;font-size:11.5px;white-space:nowrap;display:inline-block"><b style="color:#8fbcff">VBT-2026-DC-I7S85N</b></span></div>
+  <div id="vbVerifyStats" style="margin-top:20px;font-size:13px;color:#9aa4c2;line-height:1.6" hidden></div>
 </section>
 <section class="course-body" style="max-width:520px;text-align:center">
-  <input type="text" id="certIdInput" placeholder="VBT-2026-XX-XXXXXX" style="width:100%;padding:14px 18px;border:1.5px solid #d9d3c0;border-radius:10px;background:#fffdf7;font-family:'Source Code Pro',monospace;font-size:15px;text-align:center;letter-spacing:.04em;margin-bottom:14px">
-  <button onclick="verifyCert()" style="background:linear-gradient(180deg,#2d5240,#1f3d30);color:#f4efe4;border:none;border-radius:10px;padding:13px 32px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:600;cursor:pointer">Verify</button>
+  <input type="text" id="certIdInput" placeholder="VBT-2026-XX-XXXXXX" style="width:100%;padding:14px 18px;border:1.5px solid #d9d3c0;border-radius:10px;background:#0e1526;font-family:'Source Code Pro',monospace;font-size:15px;text-align:center;letter-spacing:.04em;margin-bottom:14px">
+  <button onclick="verifyCert()" style="background:linear-gradient(180deg,#8fbcff,#8fbcff);color:#070b16;border:none;border-radius:10px;padding:13px 32px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:600;cursor:pointer">Verify</button>
   <div id="verifyResult" style="margin-top:24px;padding:24px;border-radius:12px;text-align:center;display:none"></div>
-  <div style="margin-top:34px;padding:20px;background:rgba(168,132,63,.06);border:1px solid rgba(168,132,63,.25);border-radius:10px;font-size:13px;color:#5a564c;line-height:1.6;text-align:left">
-    <b style="font-family:'Fraunces',serif;font-weight:600;color:#23211c;display:block;margin-bottom:6px">About Verbatra certificates</b>
+  <div style="margin-top:34px;padding:20px;background:rgba(168,132,63,.06);border:1px solid rgba(168,132,63,.25);border-radius:10px;font-size:13px;color:#9aa4c2;line-height:1.6;text-align:left">
+    <b style="font-family:'Fraunces',serif;font-weight:600;color:#eaf0ff;display:block;margin-bottom:6px">About Verbatra certificates</b>
     Verified certificates are issued by Verbatra after a learner passes a course&rsquo;s final assessment. Each one carries a unique ID, printed at the bottom of the PDF. Free completion badges carry no name or ID and cannot be verified here. Verification checks that ID against Verbatra&rsquo;s certificate register, so an employer or anyone else can confirm it independently &mdash; from any device, not just the one used to take the course. If a certificate you hold isn&rsquo;t found, email verbatra.legal@gmail.com with the ID and we&rsquo;ll confirm it and add it to the register.
   </div>
 </section>
@@ -424,14 +429,14 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
       paint("<b>Please enter a certificate ID.</b>", "rgba(122,46,38,.08)", "#7a2e26", "#5a221c");
       return;
     }
-    paint("<div style=\"font-size:14px;color:#5a564c\">Checking the certificate register&hellip;</div>",
-          "rgba(31,61,48,.05)", "#a8843f", "#5a564c");
+    paint("<div style=\"font-size:14px;color:#9aa4c2\">Checking the certificate register&hellip;</div>",
+          "rgba(31,61,48,.05)", "#a8843f", "#9aa4c2");
 
     window.VBVerify.lookup(raw).then(function(res){
       if(res.status === "malformed"){
         paint("<div style=\"font-size:34px;margin-bottom:8px\">!</div>"
-            + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#23211c;display:block;margin-bottom:10px\">That doesn&rsquo;t look like a certificate ID</b>"
-            + "<div style=\"font-size:13.5px;color:#5a564c;line-height:1.6\">Verbatra IDs look like <b>VBT-2026-DC-I7S85N</b>. Copy it exactly as printed at the bottom of the certificate PDF.</div>",
+            + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#eaf0ff;display:block;margin-bottom:10px\">That doesn&rsquo;t look like a certificate ID</b>"
+            + "<div style=\"font-size:13.5px;color:#9aa4c2;line-height:1.6\">Verbatra IDs look like <b>VBT-2026-DC-I7S85N</b>. Copy it exactly as printed at the bottom of the certificate PDF.</div>",
           "rgba(122,46,38,.07)", "#7a2e26", "#5a221c");
         return;
       }
@@ -440,12 +445,12 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
         var r = res.record;
         var dt = window.VBVerify.formatDate(r.issued);
         var note = (res.source === "device")
-          ? "<div style=\"margin-top:14px;font-size:12.5px;color:#5a564c;line-height:1.55\">Found in this browser&rsquo;s own records. To have it confirmed independently by anyone else, email <a href=\"mailto:verbatra.legal@gmail.com\" style=\"color:#1f3d30;font-weight:600\">verbatra.legal@gmail.com</a> with the ID.</div>"
-          : "<div style=\"margin-top:14px;font-size:12.5px;color:#5a564c\">Checked against Verbatra&rsquo;s certificate register.</div>";
+          ? "<div style=\"margin-top:14px;font-size:12.5px;color:#9aa4c2;line-height:1.55\">Found in this browser&rsquo;s own records. To have it confirmed independently by anyone else, email <a href=\"mailto:verbatra.legal@gmail.com\" style=\"color:#8fbcff;font-weight:600\">verbatra.legal@gmail.com</a> with the ID.</div>"
+          : "<div style=\"margin-top:14px;font-size:12.5px;color:#9aa4c2\">Checked against Verbatra&rsquo;s certificate register.</div>";
 
         paint("<div style=\"font-size:36px;margin-bottom:8px\">&#10003;</div>"
-            + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#1f3d30;display:block;margin-bottom:10px\">Verified</b>"
-            + "<div style=\"font-size:14px;color:#23211c;line-height:1.65\">Certificate <b>" + esc(r.id) + "</b> was issued to <b>"
+            + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#8fbcff;display:block;margin-bottom:10px\">Verified</b>"
+            + "<div style=\"font-size:14px;color:#eaf0ff;line-height:1.65\">Certificate <b>" + esc(r.id) + "</b> was issued to <b>"
             + esc(r.name) + "</b>" + (dt ? " on " + esc(dt) : "") + " for the <b>" + esc(r.course) + "</b> course.</div>"
             + note,
           "rgba(61,138,94,.08)", "#3d8a5e", "#1a4a2e");
@@ -453,10 +458,10 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
       }
 
       paint("<div style=\"font-size:34px;margin-bottom:8px\">?</div>"
-          + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#23211c;display:block;margin-bottom:10px\">Not found in the register</b>"
-          + "<div style=\"font-size:13.5px;color:#5a564c;line-height:1.6\">We couldn&rsquo;t find <b>" + esc(res.id || "") + "</b>. Check the ID against the PDF &mdash; it&rsquo;s printed at the bottom of the certificate. "
-          + "If it is correct, email <a href=\"mailto:verbatra.legal@gmail.com\" style=\"color:#1f3d30;font-weight:600\">verbatra.legal@gmail.com</a> with the ID and we&rsquo;ll confirm it and add it to the register.</div>",
-        "rgba(168,132,63,.07)", "#a8843f", "#5a564c");
+          + "<b style=\"font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#eaf0ff;display:block;margin-bottom:10px\">Not found in the register</b>"
+          + "<div style=\"font-size:13.5px;color:#9aa4c2;line-height:1.6\">We couldn&rsquo;t find <b>" + esc(res.id || "") + "</b>. Check the ID against the PDF &mdash; it&rsquo;s printed at the bottom of the certificate. "
+          + "If it is correct, email <a href=\"mailto:verbatra.legal@gmail.com\" style=\"color:#8fbcff;font-weight:600\">verbatra.legal@gmail.com</a> with the ID and we&rsquo;ll confirm it and add it to the register.</div>",
+        "rgba(168,132,63,.07)", "#a8843f", "#9aa4c2");
     }).catch(function(){
       paint("<b>Verification is temporarily unavailable. Please try again shortly.</b>",
             "rgba(122,46,38,.08)", "#7a2e26", "#5a221c");
@@ -491,7 +496,7 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
       var ci = d.certificates_issued || 0, ln = d.learners || 0;
       el.innerHTML = "Verbatra&rsquo;s register currently holds <b>" + ci + "</b> verified certificate" + (ci === 1 ? "" : "s") +
         ", issued to learners among <b>" + ln + "</b> members. " +
-        "<a href=\"/courses.html#wall\" style=\"color:#1f3d30;font-weight:600;white-space:nowrap\">See recent completions &rarr;</a>";
+        "<a href=\"/courses.html#wall\" style=\"color:#8fbcff;font-weight:600;white-space:nowrap\">See recent completions &rarr;</a>";
       el.hidden = false;
     })
     .catch(function(){});
@@ -573,5 +578,10 @@ body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(-
   }
 })();
 </script>
+<!-- vb-theme-b -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/verbatra-motion.js"></script>
 </body>
 </html>

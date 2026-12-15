@@ -185,15 +185,15 @@
     try { if (sessionStorage.getItem(k)) return; } catch (e) {}
     var isLanding = !/-m1\.html$|module-1\.html$/.test(path);
     var st = document.createElement('style');
-    st.textContent = '.vbn-o{position:fixed;inset:0;background:rgba(20,28,24,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}' +
-      '.vbn{background:#fbf8f1;border-radius:16px;max-width:440px;width:100%;padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3);font-family:"Hanken Grotesk",system-ui,sans-serif;color:#23211c;text-align:left}' +
-      '.vbn .t{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7a2e26;margin-bottom:8px}' +
-      '.vbn h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:23px;line-height:1.2;color:#1f3d30;margin:0 0 10px}' +
-      '.vbn p{font-size:14.5px;line-height:1.55;color:#5b574d;margin:0 0 12px}' +
+    st.textContent = '.vbn-o{position:fixed;inset:0;background:rgba(3,6,14,.7);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}' +
+      '.vbn{background:#0e1526;border:1px solid rgba(255,255,255,.11);border-radius:16px;max-width:440px;width:100%;padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);font-family:"Inter","Hanken Grotesk",system-ui,sans-serif;color:#eaf0ff;text-align:left}' +
+      '.vbn .t{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d8b36a;margin-bottom:8px}' +
+      '.vbn h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:23px;line-height:1.2;color:#eaf0ff;margin:0 0 10px}' +
+      '.vbn p{font-size:14.5px;line-height:1.55;color:#9aa4c2;margin:0 0 12px}' +
       '.vbn ul{margin:0 0 16px 0;padding:0;list-style:none;font-size:14px;line-height:1.5}' +
-      '.vbn li{display:flex;gap:9px;margin-bottom:6px}.vbn li b{color:#1f3d30}' +
-      '.vbn .go{display:block;text-align:center;background:#1f3d30;color:#f4efe4;border-radius:10px;padding:13px;font-weight:600;font-size:15px;text-decoration:none}' +
-      '.vbn .later{display:block;width:100%;background:none;border:none;color:#5b574d;font:inherit;font-size:13.5px;margin-top:10px;padding:8px;cursor:pointer;text-decoration:underline}';
+      '.vbn li{display:flex;gap:9px;margin-bottom:6px;color:#c7cee0}.vbn li b{color:#6ea8ff}' +
+      '.vbn .go{display:block;text-align:center;background:#6ea8ff;color:#06122b;border-radius:10px;padding:13px;font-weight:600;font-size:15px;text-decoration:none}' +
+      '.vbn .later{display:block;width:100%;background:none;border:none;color:#9aa4c2;font:inherit;font-size:13.5px;margin-top:10px;padding:8px;cursor:pointer;text-decoration:underline}';
     document.head.appendChild(st);
     var o = document.createElement('div'); o.className = 'vbn-o'; o.id = 'vbNudge';
     o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'vbnH');
