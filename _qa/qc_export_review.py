@@ -114,7 +114,7 @@ def fill_lead(p):
     p.check('#leadForm input[name="dpConsent"]')
 
 PLACEHOLDER = re.compile(r"\[(?:[A-Z][a-z]+(?: [a-z]+){0,4}|insert[^\]]*|name[^\]]*|address[^\]]*|date[^\]]*|amount[^\]]*)\]|\[\u2022\]|\{\{|\}\}|\bundefined\b|\bNaN\b|\bnull\b|�")
-HEADING_LINE = re.compile(r"^\s*(\d{1,2}\.|[A-Z][A-Z &/,'()-]{6,})\s*[A-Z][A-Z &/,'()-]*\s*$")
+HEADING_LINE = re.compile(r"^\s*(\d{1,2}\.|[A-Z][A-Z &/,'():-]{6,})\s*[A-Z][A-Z &/,'()-]*\s*$")
 
 BY_DESIGN = ["[Name], [Location], [Activity], [Transfer safeguard]"]  # DPA Annex C sub-processor row, filled by hand
 def text_of_doc(path):
@@ -191,6 +191,11 @@ with sync_playwright() as pw:
                 lines = [l for l in pg.splitlines() if l.strip()]
                 if lines and HEADING_LINE.match(lines[-1]) and len(lines[-1].strip()) < 70:
                     flag(g, "PDF p%d: heading %r stranded at page bottom" % (k + 1, lines[-1].strip()[:50]))
+                # signature block split: signer labels at the bottom of one page, their lines/"Date" on the next
+                nxt = [l for l in pages[k + 1].splitlines() if l.strip()][:4]
+                if lines and re.search(r"Signed by|Accepted by|Witness \d|For and on behalf", lines[-1]) \
+                        and any(re.match(r"\s*(Date|Signature|Name & Signature)\b", l) for l in nxt):
+                    flag(g, "PDF p%d: signature block split across pages (%r)" % (k + 1, lines[-1].strip()[:50]))
             # page margins: the print stylesheet must set its own @page margin (Playwright, and some phone
             # browsers, print with zero margin otherwise and the text runs to the paper edge)
             bb = subprocess.run(["pdftotext", "-bbox", "-f", "1", "-l", "1", pdf, "-"], capture_output=True, text=True).stdout
