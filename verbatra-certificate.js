@@ -248,7 +248,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     var S = 1200, c = document.createElement('canvas'); c.width = S; c.height = S;
     var x = c.getContext('2d'), cx = S / 2;
     var SERIF = "Fraunces, 'Playfair Display', Georgia, serif", SANS = "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif";
-    var GREEN = '#1f3d30', OX = '#7a2e26', GOLD = '#a8843f', GOLDL = '#dcbf7e', CREAM = '#f6f1e6', INK = '#23211c', MUTE = '#5a564c';
+    var GREEN = '#14213d', OX = '#b08a3c', GOLD = '#c6a14b', GOLDL = '#e4c98a', CREAM = '#ffffff', INK = '#14213d', MUTE = '#5a6173';
     x.textBaseline = 'top';
     x.fillStyle = CREAM; x.fillRect(0, 0, S, S);
     x.strokeStyle = GOLD; x.lineWidth = 3; x.strokeRect(46, 46, S - 92, S - 92);
@@ -260,7 +260,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     x.beginPath(); x.arc(mcx, mcy, R, 0, Math.PI * 2); x.fillStyle = go; x.fill();
     x.lineWidth = 3; x.strokeStyle = '#7d5f24'; x.stroke();
     var gi = x.createRadialGradient(mcx, mcy - 25, 8, mcx, mcy, R - 20);
-    gi.addColorStop(0, '#2f5b48'); gi.addColorStop(1, '#173126');
+    gi.addColorStop(0, '#24395f'); gi.addColorStop(1, '#0e1830');
     x.beginPath(); x.arc(mcx, mcy, R - 20, 0, Math.PI * 2); x.fillStyle = gi; x.fill();
     x.fillStyle = GOLDL; x.beginPath();
     for(var k = 0; k < 10; k++){ var a = -Math.PI / 2 + k * Math.PI / 5, r = (k % 2 === 0) ? 42 : 17, px = mcx + Math.cos(a) * r, py = mcy + Math.sin(a) * r; if(k === 0) x.moveTo(px, py); else x.lineTo(px, py); }
