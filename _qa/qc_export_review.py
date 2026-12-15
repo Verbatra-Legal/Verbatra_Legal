@@ -149,6 +149,12 @@ with sync_playwright() as pw:
         p.evaluate(FILL_JS, [PARTIES, i]); p.wait_for_timeout(500)
         if g == "playbook": p.evaluate(PLAYBOOK_JS); p.wait_for_timeout(300)
         rep = report.setdefault(g, {})
+        # currency must follow the governing jurisdiction when the user has not picked one
+        cur = p.evaluate("""() => { const c = document.getElementById('curr'); if (!c || typeof JUR === 'undefined' || typeof S === 'undefined') return null;
+            const j = JUR[S.jur] || {}; const known = typeof CURRENCIES !== 'undefined' && CURRENCIES.some(x => x.code === j.code);
+            return {cur: c.value, jur: j.code || '', known: known}; }""")
+        if cur and cur["known"] and cur["cur"] != cur["jur"]:
+            flag(g, "currency %s does not follow the jurisdiction (%s)" % (cur["cur"], cur["jur"]))
         # ---- Word
         try:
             p.click("#wordBtn"); fill_lead(p)

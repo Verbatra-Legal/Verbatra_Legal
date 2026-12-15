@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-15 (QA run 11:43: Save-as-PDF keeps signature blocks and annex/schedule headings together on 12 tools)
+Last updated: 2026-12-15 (QA run 23:43: currency follows the governing jurisdiction on 10 tools)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -76,6 +76,7 @@ Last updated: 2026-12-15 (QA run 11:43: Save-as-PDF keeps signature blocks and a
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-15 (QA run 23:43): on the 10 tools with a Currency dropdown (consultancy, employment, legal-notice, legal-warning, msa, poa, rent, saledeed, section-138-notice, trademark-cease-desist) the currency stayed INR when the governing jurisdiction changed, so e.g. a Korea-governed rent agreement printed "₹" amounts while its file was named Rent_Agreement_KRW.doc; the currency now follows the jurisdiction until the user picks a currency themselves (a manual pick is kept). qc_export_review.py flags a currency that does not follow the jurisdiction.
 - 2026-12-15 (Arnav's call): the 7 older blogs (May/June 2026) now carry the "Verbatra team" byline like every new blog — byline, author box (team box, links to /#tools), meta author and Article JSON-LD author (Organization); blog.html cards, meta and Blog JSON-LD too. Article text unchanged. The founder page and the "Founder — Arnav Bhardwaj" nav link stay. QA check 31 enforces the byline on every blog page.
 - 2026-12-15 (QA run 11:43): "Save as PDF" on the 12 generator tools could split the signature block across pages (POA: "Signed by the Principal / Accepted by the Attorney" alone at the bottom of page 1, names and lines on page 2) and could leave an annex/schedule h2 (e.g. DPA "Annex C") alone at a page bottom; print CSS now has `.doc .sig,.doc .sig .block{break-inside:avoid}` and `.doc h2{break-after:avoid}` (Word export unchanged). qc_export_review.py now flags split signature blocks, and its stranded-heading check also matches headings with a colon ("ANNEX C: …").
 - 2026-12-14 (QA run 23:43): "Save as PDF" on the 12 generator tools + Playbook Creator had no @page margin in the print stylesheet, so the PDF text ran to the paper edge wherever the browser prints without default margins (headless Chrome, some phone browsers) and the cream page sat as a box on white paper; print CSS now sets `@page{size:A4;margin:20mm 20mm 22mm}` and a white document background (Word export unchanged, still 2.2cm). qc_export_review.py now flags PDF text starting <36pt from the left/top edge. Supabase: vb_mask_name() now has a fixed search_path (advisor 'function_search_path_mutable'), SQL file updated. QC L7 follows the account badge-share redesign (Download button `data-bact="dl"`).

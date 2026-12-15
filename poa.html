@@ -621,6 +621,9 @@ CURRENCIES.forEach(function(c){ var o=document.createElement("option"); o.value=
 currSel.value="INR";
 if(typeof S!=="undefined" && S.jur && JUR[S.jur] && JUR[S.jur].code){ var dc=JUR[S.jur].code; for(var i=0;i<CURRENCIES.length;i++){ if(CURRENCIES[i].code===dc){ currSel.value=dc; break; } } }
 currSel.addEventListener("change", render);
+/* currency follows the governing jurisdiction until the user picks one */
+currSel.addEventListener("change", function(){ currSel.dataset.touched="1"; });
+jurSel.addEventListener("change", function(){ if(currSel.dataset.touched) return; var j=JUR[S.jur]; if(!j||!j.code) return; for(var i=0;i<CURRENCIES.length;i++){ if(CURRENCIES[i].code===j.code){ if(currSel.value!==j.code){ currSel.value=j.code; render(); } break; } } });
 }
 function curSym(){ if(!currSel) return JUR[S.jur].sym; var c=currSel.value; for(var i=0;i<CURRENCIES.length;i++){ if(CURRENCIES[i].code===c) return CURRENCIES[i].sym; } return c; }
 function curCode(){ return currSel ? currSel.value : JUR[S.jur].code; }

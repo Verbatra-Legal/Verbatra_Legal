@@ -13,7 +13,7 @@ Run `bash _qa/run_all.sh` from the repo root. It runs:
 - `qc_layout.py sheets`: contact sheets of every page at mobile and desktop in /tmp/vb_sheets, to look at
 - `qc_layout.py scan`: horizontal overflow on every page at 390px (mobile) and 1366px (desktop)
 
-Not in run_all (slower; output is meant to be looked at): `python3 _qa/qc_export_review.py` — Word + Save-as-PDF of all 14 tools with realistic data (Playbook Creator: MSA + DPA + 2 regimes), structural checks (incl. PDF page margins, split signature blocks, stranded headings), contact sheets in /tmp/vb_exports. Needs /tmp/vendor, so run it after run_all.sh.
+Not in run_all (slower; output is meant to be looked at): `python3 _qa/qc_export_review.py` — Word + Save-as-PDF of all 14 tools with realistic data (Playbook Creator: MSA + DPA + 2 regimes), structural checks (incl. PDF page margins, split signature blocks, stranded headings, currency following the jurisdiction), contact sheets in /tmp/vb_exports. Needs /tmp/vendor, so run it after run_all.sh.
 
 This folder starts with `_`, so GitHub Pages does not publish it.
 
