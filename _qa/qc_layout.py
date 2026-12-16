@@ -22,6 +22,8 @@ OVER = """() => {
   const sw = document.documentElement.scrollWidth;
   document.querySelectorAll('body *').forEach(el => {
     const cs = getComputedStyle(el); if (cs.display==='none'||cs.visibility==='hidden'||cs.position==='fixed') return;
+    // a decorative scrolling marquee (marked data-marquee) clips its text at the edges by design
+    if (el.closest('[data-marquee]')) return;
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
     if (r.right > W + 2 && r.left < W) {
       let p = el.parentElement, clipped = false;
