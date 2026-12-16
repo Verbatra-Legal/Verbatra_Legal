@@ -224,7 +224,7 @@ except Exception as e_:
 # 25 stale copy from old models + state file
 bad=[]
 if not os.path.exists(REPO+"/_qa/STATE.md"): bad.append("_qa/STATE.md missing (source of truth for automated runs)")
-STALE=re.compile(r"complimentary access|moving soon to (a )?subscription|5 documents|free documents|unlimited documents|free certificate\b|certificate included|always free|completely free|free forever|currently available at no charge|introduce paid plans in future", re.I)
+STALE=re.compile(r"complimentary access|moving soon to (a )?subscription|5 documents|free documents|unlimited documents|free certificate\b|certificate included|always free|completely free|free forever|currently available at no charge|introduce paid plans in future|paid contract negotiation|legal-operations services to clients", re.I)  # last two: BCI Rule 36 (no offer of paid legal services), removed 16 Dec 2026
 for p in html:
     s_=io.open(p,encoding="utf-8").read()
     if rel(p)=="account.html":  # compCard is the billing-off fallback, hidden while billing is live
