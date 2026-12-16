@@ -43,6 +43,15 @@ OVER = """() => {
     const bar = t.closest('[role="tablist"]'); const br = bar ? bar.getBoundingClientRect() : {left:0, right:W};
     if (r.right > Math.min(W, br.right) + 2 || r.left < Math.max(0, br.left) - 2) out.push('tab "' + t.textContent.trim().slice(0,24) + '" off-screen');
   });
+  // a script that fills a number or label from a missing value shows "undefined" / "NaN" (16 Dec 2026: the
+  // motion script's count-up hit the courses.html and Playbook Creator step numbers, which have no data-n)
+  // (prose may say "undefined future uses", so only a text node that IS the bad value, or NaN anywhere, counts)
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let nd; (nd = tw.nextNode());) {
+    const t = nd.textContent.trim(), pe = nd.parentElement;
+    if (!pe || pe.closest('script,style,noscript')) continue;
+    if (/^(undefined|null)[+%]?$/.test(t) || /\bNaN\b/.test(t)) { out.push('visible text "' + t.slice(0,20) + '"'); break; }
+  }
   return {sw, W, out: [...new Set(out)].slice(0,6)};
 }"""
 mode = sys.argv[1] if len(sys.argv) > 1 else "scan"

@@ -47,3 +47,38 @@ option{background:#0e1526;color:#eaf0ff}
   color:#eaf0ff !important;
 }
 .courses-hero *,.quiz-head *,.midcta *,.cc-hero *{color:#eaf0ff !important}
+
+/* tool pages: the form column kept a half-transparent cream wash from the paper theme,
+   which turned grey on dark and made the field labels hard to read */
+.form-panel{background:rgba(14,21,38,.55) !important}
+.party-card{background:rgba(14,21,38,.6) !important}
+/* Playbook Creator cover box: dark-grey text on navy was unreadable */
+.doc .covermeta{color:#c3cbe0}
+/* Contract Risk Review: scanning overlay text was dark on a dark overlay */
+.scan-loading,.scan-loading .sl-title{color:#eaf0ff !important}
+.scan-loading .sl-message{color:rgba(234,240,255,.78) !important}
+.scan-loading .sl-meta{color:rgba(234,240,255,.5) !important}
+
+/* ------------------------------------------------------------
+   PRINT / SAVE AS PDF — documents always print on paper.
+   The dark skin above (and the dark .doc preview on the tool
+   pages) must never reach the printed page: without this block
+   "Save as PDF" printed #eaf0ff text on white paper (unreadable).
+   Restores the original paper palette for print only.
+   ------------------------------------------------------------ */
+@media print{
+  :root{
+    --cream:#ffffff; --cream-2:#ffffff; --paper:#ffffff; --paper-2:#ffffff; --card:#fbf8f0;
+    --ink:#1a1a17; --ink-soft:#4a4a42;
+    --line:#d8cfbc; --line-soft:#e4ddcc;
+    --green:#1f3d30; --green-2:#2c5443; --green-soft:#3d6b57;
+    --gold:#a8843f; --gold-soft:#c4a25e; --oxblood:#7a2e26; --navy:#1c2a4a;
+  }
+  html,body{background:#fff !important;color:#1a1a17 !important}
+  .doc,.preview-panel{background:#fff !important}
+  .doc{color:#23211c !important}
+  /* Playbook Creator hardcoded preview colours */
+  .doc .covermeta{background:#fbf8f0 !important;color:#4a4740 !important}
+  .doc .covermeta b,.doc h2.docsec,.doc .pos.p1 .plab{color:#1f3d30 !important}
+  .doc .matrix th{background:#f4efe4 !important;color:#1f3d30 !important}
+}

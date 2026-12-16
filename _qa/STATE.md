@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-15 (QA run 23:43: currency follows the governing jurisdiction on 10 tools)
+Last updated: 2026-12-16 (QA run 11:43: Theme B picked up; documents print on paper again)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -22,6 +22,20 @@ Last updated: 2026-12-15 (QA run 23:43: currency follows the governing jurisdict
 - Homepage: first tool group "Contract Intelligence" (Contract Risk Review Report + Playbook Creator); no
   "05 · For in-house teams" section any more; "What is Verbatra" section;
   `#certificates` section "Learn it free. Prove it with a verified certificate."
+
+## Look and feel — Theme B (dark), since 16 Dec 2026 (Arnav, d5abe00)
+- Site-wide dark theme: `/verbatra-theme.css` + `/verbatra-motion.js` (homepage), `/verbatra-skin.css` loaded LAST in
+  <head> on every inner page (remaps the shared CSS variables to dark). Accent blue #6ea8ff/#8fbcff, gold #d8b36a,
+  background #070b16. The tool previews (.doc) are dark on screen by design.
+- EXPORTS ALWAYS PRINT ON PAPER: the `@media print` block at the end of verbatra-skin.css restores the paper palette for
+  Save as PDF (black text on white); Word exports carry their own light styles (Contract Risk Review Word maps the dark
+  palette back to paper at export time). qc_export_review.py fails any PDF/Word render whose text is near-invisible or
+  that prints a large dark block. Never remove that print block.
+- `verbatra-motion.js` count-up only touches `.n[data-n]` (the homepage stats); other `.n` elements (course "How it works"
+  steps, Playbook Creator step numbers) are plain labels. The layout scan flags visible "undefined"/"NaN" text.
+- Certificate PDF: light design with a slim full-bleed navy band and thin gold frame, signature left, verification ID
+  right, no seal. Completion badge: white card, navy medallion, gold accents (no name, no ID). Both in verbatra-certificate.js.
+- robots.txt: allow all + sitemap line only (Arnav, 4393486). og-image.png is the evergreen Theme B image.
 
 ## Learning, sign-in and progress (13 Dec 2026)
 - `/verbatra-learn.js` is the FIRST script in <head> of courses.html, account.html and every course landing,
@@ -76,6 +90,8 @@ Last updated: 2026-12-15 (QA run 23:43: currency follows the governing jurisdict
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-16 (QA run 11:43): first QA run after Theme B. (1) "Save as PDF" on all 12 generator tools + Playbook Creator printed the document in the dark preview's #eaf0ff text on white paper (unreadable; some pages also printed dark blocks) — fixed by a print block in verbatra-skin.css restoring the paper palette; Playbook Creator cover box/heading/matrix colours too. (2) Contract Risk Review Word report came out as dark navy pages (it embeds the page styles) — the export now maps the dark palette back to paper. (3) Playbook Creator Word export headings/table heads were light blue #8fbcff — back to forest #1f3d30. (4) courses.html "How it works" step numbers and Playbook Creator step numbers showed "undefined" (motion script count-up hit every `.n`) — now only `.n[data-n]`. (5) tool form column had a grey cream wash with hard-to-read labels; Playbook cover text and Risk Review scan overlay text had no contrast — fixed in verbatra-skin.css (screen only). New checks: qc_export_review.py ink check (near-invisible text / dark blocks in every PDF + Word render), qc_layout.py visible "undefined"/"NaN".
+- 2026-12-16 (Arnav, d5abe00 → e5bff81): Theme B dark redesign — new homepage, verbatra-theme.css + verbatra-motion.js, site-wide dark skin (verbatra-skin.css) on every page; certificate redesigned (navy band, gold frame, signature left, ID right, no seal) and badge (white, navy medallion, gold); evergreen og-image; robots.txt reduced to allow-all + sitemap; sitemap regenerated.
 - 2026-12-16 (blog run): the new homepage marquee (Theme B, d5abe00) made the layout scan fail on index.html ("span cut off" — the scrolling band clips text at its edges by design); the marquee is now marked `data-marquee aria-hidden="true"` (decorative, duplicated text) and qc_layout.py skips elements inside `[data-marquee]` only.
 - 2026-12-16: blog added: blog-trademark-cease-and-desist-reply (receiving a trademark cease-and-desist: register check, s.29 test, ss.34/47/57 defences, s.142 groundless threats, s.134 forum, reply options); legal points checked against the India Code text of the Trade Marks Act (as on 1 June 2026) and IP India pages.
 - 2026-12-15 (QA run 23:43): on the 10 tools with a Currency dropdown (consultancy, employment, legal-notice, legal-warning, msa, poa, rent, saledeed, section-138-notice, trademark-cease-desist) the currency stayed INR when the governing jurisdiction changed, so e.g. a Korea-governed rent agreement printed "₹" amounts while its file was named Rent_Agreement_KRW.doc; the currency now follows the jurisdiction until the user picks a currency themselves (a manual pick is kept). qc_export_review.py flags a currency that does not follow the jurisdiction.

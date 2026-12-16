@@ -131,6 +131,32 @@ def pdf_pages(path):
     return out.split("\f")
 
 report, findings = {}, []
+
+def ink_issues(pdf, pages=(1, 2)):
+    """Readable-ink check on the rendered page: words must be printed in a dark colour and the page must not be
+    a dark block. Added 16 Dec 2026: after the Theme B dark skin, Save as PDF printed #eaf0ff text on white paper
+    (invisible) and the Contract Risk Review Word report came out as dark navy pages; no other check noticed."""
+    from PIL import Image
+    out = []
+    for pg in pages:
+        base = "/tmp/vb_ink_%d" % os.getpid()
+        r = subprocess.run(["pdftoppm", "-r", "40", "-gray", "-f", str(pg), "-l", str(pg), "-singlefile", pdf, base], capture_output=True)
+        if r.returncode or not os.path.exists(base + ".pgm"): continue
+        im = Image.open(base + ".pgm").convert("L"); W, H = im.size; px = im.load(); os.remove(base + ".pgm")
+        bb = subprocess.run(["pdftotext", "-bbox", "-f", str(pg), "-l", str(pg), pdf, "-"], capture_output=True, text=True).stdout
+        # per word: the darkest pixel inside its box; the median over all words must be dark ink
+        # (printed text measures ~70-135 at 40 dpi; #eaf0ff text on white measured 245)
+        k = 40 / 72.0; mins = []
+        for x0, y0, x1, y1 in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)"', bb):
+            X0, Y0, X1, Y1 = int(float(x0) * k), int(float(y0) * k), int(float(x1) * k) + 1, int(float(y1) * k) + 1
+            vals = [px[xx, yy] for yy in range(max(0, Y0), min(H, Y1)) for xx in range(max(0, X0), min(W, X1))]
+            if vals: mins.append(min(vals))
+        mins.sort()
+        if len(mins) > 20 and mins[len(mins) // 2] > 170: out.append("p%d text is nearly invisible (light text on white paper)" % pg)
+        step = 3; vals = [px[x, y] for y in range(0, H, step) for x in range(0, W, step)]
+        if vals and sum(v < 60 for v in vals) / len(vals) > 0.06: out.append("p%d prints a large dark block / dark page background" % pg)
+    return out
+
 def flag(tool, what):
     findings.append("%s: %s" % (tool, what)); report.setdefault(tool, {}).setdefault("issues", []).append(what)
 
@@ -177,6 +203,7 @@ with sync_playwright() as pw:
             # render the .doc with Chrome as a proxy for its layout
             pw2 = c.new_page(); pw2.set_content(raw, wait_until="load"); pw2.emulate_media(media="print")
             pw2.pdf(path="%s/%s_word.pdf" % (OUT, g), format="A4", print_background=True); pw2.close()
+            for m in ink_issues("%s/%s_word.pdf" % (OUT, g)): flag(g, "Word render: " + m)
         except Exception as ex:
             flag(g, "Word export failed: %s" % str(ex)[:140])
         # ---- PDF (Save as PDF = window.print with the page's print stylesheet)
@@ -189,6 +216,7 @@ with sync_playwright() as pw:
             p.pdf(path=pdf, format="A4", print_background=True, prefer_css_page_size=True)
             pages = pdf_pages(pdf); rep["pdf_pages"] = len([x for x in pages if x.strip()])
             full = "\n".join(pages)
+            for m in ink_issues(pdf): flag(g, "PDF: " + m)
             for x in BY_DESIGN: full = full.replace(x, "")
             for m in sorted(set(PLACEHOLDER.findall(full)))[:6]: flag(g, "PDF: leftover placeholder %r" % m)
             if not any(x in full for x in PARTIES[:3]): flag(g, "PDF: filled party names missing")
@@ -240,6 +268,7 @@ with sync_playwright() as pw:
         for m in sorted(set(PLACEHOLDER.findall(txt)))[:6]: flag(g, "Word: leftover placeholder %r" % m)
         pw2 = c.new_page(); pw2.set_content(raw, wait_until="load"); pw2.emulate_media(media="print")
         pw2.pdf(path=OUT + "/redline_word.pdf", format="A4", print_background=True); pw2.close()
+        for m in ink_issues(OUT + "/redline_word.pdf", pages=(1, 2, 3)): flag(g, "Word render: " + m)
         p.wait_for_timeout(500)
         if p.locator("#reportModal.open").count() == 0: p.evaluate("() => openReportModal()"); p.wait_for_timeout(800)
         with p.expect_download(timeout=12000) as dl:
@@ -247,6 +276,7 @@ with sync_playwright() as pw:
             if p.locator("#leadModal.show").count(): fill_lead(p); p.click("#leadSubmit")
         d = dl.value; pdf = OUT + "/redline.pdf"; d.save_as(pdf); rep["pdf_file"] = d.suggested_filename
         pages = pdf_pages(pdf); rep["pdf_pages"] = len([x for x in pages if x.strip()]); full = "\n".join(pages)
+        for m in ink_issues(pdf, pages=(1, 2, 3)): flag(g, "PDF: " + m)
         for m in sorted(set(PLACEHOLDER.findall(full)))[:6]: flag(g, "PDF: leftover placeholder %r" % m)
         # jsPDF report: no word may run past the 18 mm right margin (cards end there). Text measured in the
         # wrong font ran 6+ mm outside the Negotiation Priorities cards until 14 Dec 2026.

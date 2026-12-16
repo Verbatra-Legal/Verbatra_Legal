@@ -2895,8 +2895,12 @@ function downloadReportWord(){
  var stylesheet = '';
  var styleTags = document.querySelectorAll('style');
  styleTags.forEach(function(s){ stylesheet += s.innerHTML; });
+ // The page uses the dark Theme B palette on screen; the Word report is always on paper,
+ // so map the dark palette back to the original paper colours for the export only.
+ var _paper = [['#0e1526','#fffdf7'],['#070b16','#f4efe4'],['#0a1020','#fbf8f0'],['#eaf0ff','#23211c'],['#8fbcff','#1f3d30'],['#9aa4c2','#5a564c'],['rgba(12,18,32,','rgba(244,239,228,']];
+ _paper.forEach(function(m){ stylesheet = stylesheet.split(m[0]).join(m[1]); });
 
- var doc = '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Contract Risk Report</title><style>' + stylesheet + ' body{font-family:Georgia,serif;background:#f0ead8;color:#eaf0ff} .report-modal,.report-bar,.report-close{display:none}</style></head><body>' + htmlContent + '</body></html>';
+ var doc = '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Contract Risk Report</title><style>' + stylesheet + ' body{font-family:Georgia,serif;background:#f0ead8;color:#23211c} .report-modal,.report-bar,.report-close{display:none}</style></head><body>' + htmlContent + '</body></html>';
 
  var blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
  var url = URL.createObjectURL(blob);

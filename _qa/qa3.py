@@ -321,6 +321,24 @@ for p in html:
             if "read" not in x_ and x_!="Verbatra team": bad.append("blog.html card author %r" % x_)
 check("31. blog byline is 'Verbatra team' on every blog page", bad[:8])
 
+# 32 documents print on paper under the dark skin (16 Dec 2026: Save as PDF printed #eaf0ff text on white paper on
+# 13 tools until verbatra-skin.css got its print block). The skin must keep a print block that sets dark .doc text and
+# a white page, and every tool page that loads the skin must load it (it holds the print fix).
+bad=[]
+sk_=io.open(os.path.join(REPO,"verbatra-skin.css"),encoding="utf-8").read()
+pm_=re.search(r'@media print\s*\{(.*)\}\s*$', sk_, re.S)
+if not pm_: bad.append("verbatra-skin.css has no @media print block")
+else:
+    blk_=pm_.group(1)
+    if not re.search(r'\.doc\{[^}]*color:#(?:1|2)[0-9a-f]{5}\s*!important', blk_): bad.append("skin print block does not set dark .doc text")
+    if not re.search(r'html,body\{background:#fff', blk_): bad.append("skin print block does not set a white page")
+for t_ in ("consultancy","dpa","employment","legal-notice","legal-warning","msa","nda","playbook","poa","redline","rent","saledeed","section-138-notice","trademark-cease-desist"):
+    s_=io.open(os.path.join(REPO,t_+".html"),encoding="utf-8").read()
+    if "#eaf0ff" in s_ and "/verbatra-skin.css" not in s_: bad.append(t_+".html: dark preview without the skin's print fix")
+    w_=re.search(r'function _exportWord\(\)\{(.*?)\n\}', s_, re.S)
+    if w_ and re.search(r'#(?:eaf0ff|8fbcff|9aa4c2|0e1526|070b16)', w_.group(1)): bad.append(t_+".html: dark-theme colour inside the Word export")
+check("32. documents print on paper (dark skin print fix, Word exports light)", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
