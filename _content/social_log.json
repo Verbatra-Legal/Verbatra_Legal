@@ -78,5 +78,14 @@
   ],
   "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538798926259314689/",
   "note": "Zapier returned 'Could not find entity' on both attempts but both published; duplicate urn:li:share:7538798990054809600 to be deleted manually"
+ },
+ {
+  "date": "2026-12-19",
+  "type": "video",
+  "slug": "rent-agreement-11-months",
+  "angle": "why rent agreements are exactly 11 months: s.17 registration trigger, s.49 proof, s.35 stamp, deposit + exit terms",
+  "headline": "Why is your rent agreement exactly 11 months?",
+  "link": "https://www.verbatra.com/rent.html",
+  "status": "delivered to Arnav for manual posting"
  }
 ]

@@ -1,0 +1,181 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:F;font-weight:500;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-500-normal.woff2)}
+@font-face{font-family:F;font-weight:600;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:F;font-weight:500;font-style:italic;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-500-italic.woff2)}
+@font-face{font-family:F;font-weight:600;font-style:italic;src:url(file:///tmp/fonts/fontsource-fraunces-5.3.2/files/fraunces-latin-600-italic.woff2)}
+@font-face{font-family:H;font-weight:500;src:url(file:///tmp/fonts/fontsource-hanken-grotesk-5.3.1/files/hanken-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:H;font-weight:600;src:url(file:///tmp/fonts/fontsource-hanken-grotesk-5.3.1/files/hanken-grotesk-latin-600-normal.woff2)}
+@font-face{font-family:H;font-weight:700;src:url(file:///tmp/fonts/fontsource-hanken-grotesk-5.3.1/files/hanken-grotesk-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#14291f;font-family:H;color:#f4efe4;position:relative}
+#bg{position:absolute;inset:0;background:linear-gradient(165deg,#24483a 0%,#173126 55%,#0f2219 100%)}
+#glow{position:absolute;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(215,185,121,.20),rgba(215,185,121,0) 60%);left:-160px;top:-300px}
+#grid{position:absolute;inset:0;opacity:.05;background-image:linear-gradient(#d7b979 1px,transparent 1px),linear-gradient(90deg,#d7b979 1px,transparent 1px);background-size:60px 60px}
+.brand{position:absolute;left:70px;top:62px;font-family:F;font-weight:500;font-size:40px;color:#fff}.brand i{color:#d7b979;font-style:normal}
+.tag{position:absolute;right:70px;top:66px;font-weight:700;font-size:20px;letter-spacing:.16em;color:#d7b979;border:1.5px solid rgba(215,185,121,.55);border-radius:99px;padding:9px 18px}
+.bar{position:absolute;left:70px;right:70px;bottom:60px;height:5px;background:rgba(244,239,228,.12);border-radius:3px}.bar b{display:block;height:100%;background:#d7b979;border-radius:3px;width:0}
+.scene{position:absolute;inset:0;opacity:0}
+.big{font-family:F;font-weight:600;color:#fff;letter-spacing:-.02em}
+.gold{color:#d7b979}.it{font-style:italic;font-weight:500}
+.center{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%)}
+.sub{font-size:38px;line-height:1.4;color:rgba(244,239,228,.86);font-weight:500}
+
+/* ---- s1 : the agreement paper ---- */
+.deed{position:absolute;left:150px;top:220px;width:780px;height:470px;background:#fbf8f1;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.45);color:#23211c;font-family:H;padding:44px 48px;overflow:hidden}
+.deed .dh{font-family:F;font-weight:600;font-size:40px;color:#1f3d30;letter-spacing:.01em}
+.deed .du{width:230px;height:4px;background:#d7b979;border-radius:2px;margin:14px 0 30px}
+.deed .ln{height:14px;background:#e7e1d1;border-radius:7px;margin-bottom:22px}
+.deed .ln.s{width:62%}.deed .ln.m{width:88%}.deed .ln.l{width:100%}
+.termrow{position:absolute;left:48px;right:48px;top:250px;display:flex;align-items:center;gap:16px;font-size:34px;color:#5b574d}
+.termrow b{font-family:F;font-weight:600;color:#23211c}
+.hl{position:absolute;left:260px;top:244px;height:50px;background:#f2d58a;border-radius:6px;width:0;z-index:0;mix-blend-mode:multiply}
+.loupe{position:absolute;right:120px;top:300px;width:150px;height:150px;border-radius:50%;border:10px solid #7a2e26;background:rgba(122,46,38,.06);opacity:0}
+.loupe:after{content:"";position:absolute;right:-30px;bottom:-30px;width:70px;height:18px;background:#7a2e26;border-radius:9px;transform:rotate(45deg)}
+
+/* ---- generic step ---- */
+.step{position:absolute;left:70px;right:70px;top:210px}
+.chip{display:inline-block;background:#d7b979;color:#1f3d30;font-weight:700;font-size:24px;letter-spacing:.06em;border-radius:99px;padding:10px 22px}
+.stepn{font-family:F;font-size:30px;color:#d7b979;margin-bottom:18px}
+.steph{font-family:F;font-weight:600;font-size:78px;line-height:1.04;color:#fff;margin:28px 0 30px;letter-spacing:-.02em}
+.stepb{font-size:37px;line-height:1.46;color:rgba(244,239,228,.88)}
+.stepb b{color:#fff}
+
+/* ---- statute verdict panel ---- */
+.law{position:absolute;left:70px;right:70px;top:880px;background:rgba(251,248,241,.05);border:1.5px solid rgba(215,185,121,.3);border-left:7px solid #d7b979;border-radius:16px;padding:30px 36px}
+.law .el{font-weight:700;font-size:22px;letter-spacing:.18em;color:rgba(244,239,228,.55)}
+.law .cite{font-family:F;font-weight:600;font-size:46px;color:#d7b979;margin:8px 0 10px;letter-spacing:-.01em}
+.law .vd{font-size:33px;color:#fff;font-weight:600}
+
+/* ---- timeline ---- */
+.tl{position:absolute;left:110px;right:110px;bottom:170px;height:150px}
+.tl .ln0{position:absolute;left:0;right:0;top:40px;height:4px;background:rgba(244,239,228,.18)}
+.tl .ln1{position:absolute;left:0;top:40px;height:4px;background:#d7b979;width:0}
+.tl .nd{position:absolute;top:22px;width:40px;height:40px;margin-left:-20px;border-radius:50%;border:4px solid rgba(244,239,228,.35);background:#173126}
+.tl .nd.on{border-color:#d7b979;background:#d7b979;box-shadow:0 0 0 8px rgba(215,185,121,.18)}
+.tl .lb{position:absolute;top:82px;width:190px;margin-left:-95px;text-align:center;font-size:22px;font-weight:600;color:rgba(244,239,228,.5);line-height:1.25}
+.tl .lb.on{color:#f4efe4}
+
+/* ---- myths ---- */
+.mist{display:flex;gap:26px;align-items:flex-start;background:rgba(251,248,241,.06);border:1.5px solid rgba(215,185,121,.25);border-radius:18px;padding:30px 32px;margin-bottom:24px}
+.mist .x{flex:0 0 58px;height:58px;border-radius:50%;background:#7a2e26;color:#fff;font-weight:700;font-size:34px;display:flex;align-items:center;justify-content:center;line-height:1}
+.mist h3{font-family:F;font-weight:600;font-size:38px;color:#fff;margin-bottom:8px}
+.mist p{font-size:27px;line-height:1.4;color:rgba(244,239,228,.82)}
+.mist p b{color:#d7b979}
+
+/* ---- cta ---- */
+.cta{position:absolute;left:70px;right:70px;top:230px}
+.btn{display:inline-block;background:#d7b979;color:#1f3d30;font-weight:700;font-size:34px;border-radius:14px;padding:24px 36px;margin-top:44px}
+.url{font-family:F;font-size:46px;color:#fff;margin-top:34px}.url i{color:#d7b979;font-style:normal}
+.fine{position:absolute;left:70px;right:70px;bottom:100px;font-size:22px;color:rgba(244,239,228,.55);line-height:1.4}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div><div id="grid"></div>
+<div class="brand">Verbatra<i>.</i></div><div class="tag" id="tag">RENT AGREEMENTS · INDIA</div>
+
+<!-- s1 : hook -->
+<div class="scene" id="s1">
+  <div class="deed" id="deed">
+    <div class="dh">RENT AGREEMENT</div><div class="du"></div>
+    <div class="ln l"></div><div class="ln m"></div><div class="ln s"></div>
+    <div class="termrow">Term of tenancy:&nbsp; <b>11 months</b></div>
+    <div class="hl" id="hl"></div>
+    <div class="ln l" style="margin-top:36px"></div><div class="ln m"></div>
+    <div class="loupe" id="loupe"></div>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:800px">
+    <div class="big" style="font-size:94px;line-height:1.04" id="h1">Why is your rent</div>
+    <div class="big" style="font-size:94px;line-height:1.06" id="h2">agreement exactly</div>
+    <div class="big gold it" style="font-size:98px;line-height:1.12" id="h3">11 months?</div>
+    <div class="sub" style="margin-top:24px" id="h4">It is not a coincidence. It is a legal workaround.</div>
+  </div>
+</div>
+
+<!-- s2 : promise -->
+<div class="scene" id="s2"><div class="center">
+  <div class="sub" id="s2a">That 11-month cap skips one legal step on purpose —</div>
+  <div class="big" style="font-size:112px;line-height:1.02;margin:28px 0 34px" id="s2b">and it can leave<br>you <span class="gold it">exposed.</span></div>
+  <div class="sub" id="s2c">5 things your rent agreement is not telling you.</div>
+</div></div>
+
+<!-- s3 : the substance -->
+<div class="scene" id="s3">
+  <div class="step" id="stepbox"></div>
+  <div class="law" id="lawbox"></div>
+  <div class="tl" id="tl"><div class="ln0"></div><div class="ln1" id="tlfill"></div></div>
+</div>
+
+<!-- s4 : myths -->
+<div class="scene" id="s4"><div style="position:absolute;left:70px;right:70px;top:170px">
+  <div class="stepn">The myths that cost renters money</div>
+  <div class="big" style="font-size:74px;line-height:1.04;margin-bottom:42px">3 things people<br><span class="gold it">get wrong</span></div>
+  <div class="mist" id="m1"><div class="x">&times;</div><div><h3>&ldquo;11 months = no stamp duty&rdquo;</h3><p>Wrong. Stamp duty still applies. <b>11 months only skips compulsory registration</b> — not the stamp.</p></div></div>
+  <div class="mist" id="m2"><div class="x">&times;</div><div><h3>&ldquo;Notarised means registered&rdquo;</h3><p>No. A notary&rsquo;s stamp is <b>not</b> registration at the Sub-Registrar&rsquo;s office.</p></div></div>
+  <div class="mist" id="m3"><div class="x">&times;</div><div><h3>&ldquo;A verbal promise counts&rdquo;</h3><p>If it is not in the signed deed, it is <b>very hard to enforce</b>. Get every term in writing.</p></div></div>
+</div></div>
+
+<!-- s5 : cta -->
+<div class="scene" id="s5"><div class="cta">
+  <div class="stepn">Sign one that actually protects you</div>
+  <div class="big" style="font-size:90px;line-height:1.03" id="c1">Build a rent<br>agreement that<br><span class="gold it">holds up.</span></div>
+  <div class="btn" id="btn">Start free &middot; 5 credits every month</div>
+  <div class="url" id="c2">verbatra.com/<i>rent</i></div>
+  <div class="sub" style="margin-top:22px;font-size:30px" id="c3">Clauses that cover both landlord and tenant.</div>
+</div><div class="fine">General legal information, not legal advice. Stamp duty and registration rules vary by state.</div></div>
+
+<div class="bar"><b id="prog"></b></div>
+<script>
+var TOTAL=63;
+var STEPS=[
+ {n:"1 of 5",h:"The 11-month &lsquo;trick&rsquo;",b:"A lease of <b>12 months or more must be registered</b>. So most agreements stop at 11 months to skip that step.",el:"THE LAW",cite:"Registration Act, 1908 &middot; s.17(1)(d)",vd:"12 months or more \u2192 registration is compulsory",lb:"The cap"},
+ {n:"2 of 5",h:"Why that matters",b:"An unregistered long lease <b>cannot be used to prove its own terms</b> in court \u2014 only for limited collateral purposes.",el:"THE LAW",cite:"Registration Act, 1908 &middot; s.49",vd:"Not received as evidence of the lease itself",lb:"Proof"},
+ {n:"3 of 5",h:"Stamp it \u2014 always",b:"An agreement <b>not duly stamped is not admissible as evidence</b>, until you pay the duty plus a penalty.",el:"THE LAW",cite:"Indian Stamp Act, 1899 &middot; s.35",vd:"Unstamped = inadmissible in evidence",lb:"Stamp"},
+ {n:"4 of 5",h:"Pin down the deposit",b:"There is <b>no single national cap</b> on the security deposit. Fix the amount, the refund date, and lawful deductions in writing.",el:"BEFORE YOU SIGN",cite:"The security deposit",vd:"Amount \u00b7 refund timeline \u00b7 deductions",lb:"Deposit"},
+ {n:"5 of 5",h:"Notice &amp; lock-in",b:"Spell out the <b>notice period and lock-in</b>, and who can exit when. &lsquo;One month&rsquo;s notice&rsquo; means little if it is not written.",el:"BEFORE YOU SIGN",cite:"Exit terms",vd:"Notice period \u00b7 lock-in \u00b7 who exits when",lb:"Exit"}
+];
+var tl=document.getElementById('tl');
+STEPS.forEach(function(s,i){var x=(i/(STEPS.length-1)*100);tl.insertAdjacentHTML('beforeend','<div class="nd" id="nd'+i+'" style="left:'+x+'%"></div><div class="lb" id="lb'+i+'" style="left:'+x+'%">'+s.lb+'</div>');});
+function cl(v){return Math.max(0,Math.min(1,v))}
+function ease(v){v=cl(v);return 1-Math.pow(1-v,3)}
+function win(t,a,b,f){f=f||.45;return cl((t-a)/f)*cl((b-t)/f)}
+function g(i){return document.getElementById(i)}
+function rise(el,t0,t){var e=ease((t-t0)/.7);el.style.opacity=e;el.style.transform='translateY('+(40*(1-e))+'px)'}
+var lastStep=-1;
+function render(t){
+  g('prog').style.width=(t/TOTAL*100)+'%';
+  g('glow').style.transform='translate('+(Math.sin(t*.25)*60)+'px,'+(Math.cos(t*.2)*40)+'px)';
+
+  /* s1 : paper rises, 11 months highlights, loupe hovers */
+  g('s1').style.opacity=t<6.0?1:cl((6.4-t)/.4);
+  var e=ease((t-.1)/.9); g('deed').style.transform='translateY('+(-50*(1-e))+'px) rotate('+(-2.5+1.5*e)+'deg)'; g('deed').style.opacity=e;
+  g('hl').style.width=(cl((t-1.5)/.6)*250)+'px';
+  var lp=win(t,2.3,5.8,.35); g('loupe').style.opacity=lp; g('loupe').style.transform='translateY('+(Math.sin(t*2.2)*8)+'px) scale('+(1.15-.15*cl((t-2.3)/.4))+')';
+  rise(g('h1'),2.0,t); rise(g('h2'),2.4,t); rise(g('h3'),2.9,t); rise(g('h4'),3.9,t);
+
+  /* s2 */
+  g('s2').style.opacity=win(t,6.2,12.4);
+  rise(g('s2a'),6.5,t); rise(g('s2b'),7.1,t); rise(g('s2c'),8.7,t);
+
+  /* s3 : 5 beats, 7s each, 12.5 -> 47.5 */
+  g('s3').style.opacity=win(t,12.2,47.4);
+  var k=Math.min(4,Math.max(0,Math.floor((t-12.5)/7)));
+  if(k!==lastStep){var s=STEPS[k];
+    g('stepbox').innerHTML='<div class="stepn">Step '+s.n+'</div><div class="steph">'+s.h+'</div><div class="stepb">'+s.b+'</div>';
+    g('lawbox').innerHTML='<div class="el">'+s.el+'</div><div class="cite">'+s.cite+'</div><div class="vd">'+s.vd+'</div>';
+    lastStep=k;}
+  var lt=t-12.5-k*7, inE=ease(lt/.7), outE=(k===4)?1:cl((7-lt)/.4);
+  g('stepbox').style.opacity=inE*outE; g('stepbox').style.transform='translateX('+(55*(1-inE))+'px)';
+  var le=ease((lt-.4)/.7); g('lawbox').style.opacity=le*outE; g('lawbox').style.transform='translateY('+(44*(1-le))+'px)';
+  g('tlfill').style.width=(cl((t-12.8)/28)*100)+'%';
+  for(var i=0;i<5;i++){var on=(t-12.5)>=i*7+.3;g('nd'+i).className='nd'+(on?' on':'');g('lb'+i).className='lb'+(on?' on':'');}
+
+  /* s4 : myths */
+  g('s4').style.opacity=win(t,47.2,55.4);
+  rise(g('m1'),48.2,t); rise(g('m2'),50.0,t); rise(g('m3'),51.8,t);
+
+  /* s5 : cta */
+  g('s5').style.opacity=cl((t-55.2)/.45);
+  rise(g('c1'),55.4,t); rise(g('c2'),56.8,t); rise(g('c3'),57.5,t);
+  var b=ease((t-56.2)/.6); g('btn').style.transform='scale('+(0.9+0.1*b)+')'; g('btn').style.opacity=b;
+}
+render(0);
+</script></body></html>
