@@ -109,6 +109,38 @@
   "image": "social/2026-12-20-trademark-letter-checks.jpg",
   "caption_file": "_content/social_plan/2026-12-20-trademark-letter-checks.txt",
   "verified": "19 Dec 2026: ss. 27, 28, 34, 142 Trade Marks Act checked on India Code text as on 1 June 2026; live blog page checked",
-  "note": "planned on 19 Dec after the 17-19 Dec runs left no post; next in queue: Ask Verbatra chat widget, commit 7579d6f, check the chat answers on the live site before posting"
+  "note": "planned on 19 Dec after the 17-19 Dec runs left no post; next in queue: Ask Verbatra chat widget, commit 7579d6f, check the chat answers on the live site before posting; image restyled to Theme B dark palette on 19 Dec night"
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "new-theme-2027",
+  "status": "planned",
+  "angle": "site update: new Theme B look ahead of 2027, featuring Ask Verbatra chat, Playbook Creator and Contract Risk Review Report",
+  "headline": "A new look, ready for 2027.",
+  "first_line": "Verbatra has a new look, just in time for 2027.",
+  "link": "https://www.verbatra.com/",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "ContractManagement",
+   "Startups",
+   "Founders",
+   "ProductUpdate",
+   "NewYear2027"
+  ],
+  "site_update": "Theme B dark redesign d5abe00 and Ask Verbatra chat 7579d6f, both 16 Dec 2026; Playbook Creator 13 Dec",
+  "image": "social/2026-12-21-new-theme-2027.jpg",
+  "caption_file": "_content/social_plan/2026-12-21-new-theme-2027.txt",
+  "verified": "19 Dec 2026: counts checked in the repo: 14 tools, 10 courses, Playbook Creator 12 contract types, 18 regimes, 45 jurisdictions; prices and credits as in STATE.md",
+  "note": "planned with Arnav on 19 Dec. The chat backend could not be reached from the cloud; Arnav to confirm Ask Verbatra answers on the live site. If it does not, drop the Ask Verbatra part before posting. Companion video in _content/video/2026-12-21-new-theme-2027, posted by Arnav manually"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "video",
+  "slug": "new-theme-2027",
+  "angle": "58s tour of the new Theme B site: Ask Verbatra, Playbook Creator, Contract Risk Review, tools, courses, badge and certificate",
+  "headline": "Verbatra has a new look. Ready for 2027.",
+  "link": "https://www.verbatra.com/",
+  "status": "delivered to Arnav for manual posting"
  }
 ]

@@ -1,0 +1,168 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:FR;font-weight:500;src:url(file:///tmp/claude-0/vbvid/vendor/fontsource-fraunces/package/files/fraunces-latin-500-normal.woff2)}
+@font-face{font-family:FR;font-weight:600;src:url(file:///tmp/claude-0/vbvid/vendor/fontsource-fraunces/package/files/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:FR;font-weight:700;src:url(file:///tmp/claude-0/vbvid/vendor/fontsource-fraunces/package/files/fraunces-latin-700-normal.woff2)}
+@font-face{font-family:HG;font-weight:400;src:url(file:///tmp/claude-0/vbvid/vendor/fontsource-hanken-grotesk/package/files/hanken-grotesk-latin-400-normal.woff2)}
+@font-face{font-family:HG;font-weight:500;src:url(file:///tmp/claude-0/vbvid/vendor/fontsource-hanken-grotesk/package/files/hanken-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:HG;font-weight:600;src:url(file:///tmp/claude-0/vbvid/vendor/fontsource-hanken-grotesk/package/files/hanken-grotesk-latin-600-normal.woff2)}
+@font-face{font-family:HG;font-weight:700;src:url(file:///tmp/claude-0/vbvid/vendor/fontsource-hanken-grotesk/package/files/hanken-grotesk-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#070b16;color:#eaf0ff;font-family:HG;position:relative}
+#g1,#g2,#g3{position:absolute;border-radius:50%;pointer-events:none}
+#g1{width:1100px;height:1100px;left:-380px;top:-420px;background:radial-gradient(circle,rgba(110,168,255,.22),rgba(110,168,255,0) 62%)}
+#g2{width:1000px;height:1000px;right:-420px;bottom:-360px;background:radial-gradient(circle,rgba(155,123,255,.18),rgba(155,123,255,0) 62%)}
+#g3{width:800px;height:800px;left:300px;top:700px;background:radial-gradient(circle,rgba(216,179,106,.10),rgba(216,179,106,0) 62%)}
+#grid{position:absolute;inset:0;opacity:.045;background-image:linear-gradient(#8fbcff 1px,transparent 1px),linear-gradient(90deg,#8fbcff 1px,transparent 1px);background-size:54px 54px}
+.brand{position:absolute;left:70px;top:58px;font-family:FR;font-weight:600;font-size:42px;color:#eaf0ff}.brand i{color:#d8b36a;font-style:normal}
+.tag{position:absolute;right:70px;top:66px;font-family:HG;font-weight:600;font-size:19px;letter-spacing:.18em;color:#8fbcff;border:1.5px solid rgba(110,168,255,.45);border-radius:99px;padding:9px 18px}
+.bar{position:absolute;left:70px;right:70px;bottom:56px;height:5px;background:rgba(234,240,255,.10);border-radius:3px}
+.bar b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#d8b36a,#6ea8ff)}
+.L{position:absolute;opacity:0}
+.eb{font-family:HG;font-weight:600;font-size:22px;letter-spacing:.2em;color:#8fbcff}
+.eb s{text-decoration:none;color:#d8b36a}
+.h{font-family:FR;font-weight:600;letter-spacing:-.012em;color:#eaf0ff;line-height:1.06}
+.h em{font-style:normal;color:#d8b36a}
+.sub{font-family:HG;font-weight:400;font-size:33px;line-height:1.42;color:#a9b3cf}
+.sub b{color:#eaf0ff;font-weight:600}
+/* window */
+#win{position:absolute;left:70px;top:446px;width:940px;height:622px;border-radius:18px;background:#0a1020;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px -20px rgba(0,0,0,.8),0 0 0 1px rgba(110,168,255,.08);overflow:hidden;opacity:0}
+#win .top{height:34px;background:#0d1426;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 16px;gap:8px}
+#win .top i{width:11px;height:11px;border-radius:50%;background:#2a3350;display:block}
+#win .url{margin-left:18px;flex:1;height:22px;border-radius:11px;background:#070b16;font-size:14px;color:#8e98b5;display:flex;align-items:center;padding:0 14px;font-family:HG;font-weight:500}
+#vp{position:absolute;left:0;top:34px;width:940px;height:588px;overflow:hidden}
+#vp img{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;opacity:0}
+#shade{position:absolute;inset:0;z-index:3;opacity:0;background:linear-gradient(90deg,rgba(7,11,22,.985) 0,rgba(7,11,22,.97) 50%,rgba(7,11,22,0) 57%)}
+#cur{position:absolute;left:0;top:0;width:34px;height:40px;opacity:0;z-index:5}
+#rip{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:3px solid #8fbcff;opacity:0;z-index:4}
+.note{position:absolute;left:18px;top:16px;z-index:6;font-size:15px;font-weight:600;letter-spacing:.08em;color:#070b16;background:#d8b36a;border-radius:6px;padding:5px 10px;opacity:0}
+.chips{display:flex;gap:16px;flex-wrap:wrap}
+.chip{font-family:HG;font-weight:600;font-size:25px;color:#eaf0ff;background:rgba(110,168,255,.10);border:1.5px solid rgba(110,168,255,.38);border-radius:99px;padding:12px 22px}
+.chip b{font-family:FR;color:#d8b36a;font-weight:700;margin-right:6px}
+/* palette */
+.sw{display:flex;gap:22px}
+.sw div{width:200px}
+.sw span{display:block;height:120px;border-radius:18px;border:1px solid rgba(255,255,255,.18)}
+.sw p{margin-top:14px;line-height:1.4;font-family:HG;font-weight:600;font-size:21px;color:#a9b3cf;letter-spacing:.04em}
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:34px 32px;min-height:236px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#6ea8ff,#9b7bff)}
+.card.gd:before{background:linear-gradient(90deg,#d8b36a,#f0d9a3)}
+.card .n{font-family:FR;font-weight:600;font-size:64px;color:#eaf0ff;letter-spacing:-.02em;line-height:1}
+.card.gd .n{color:#d8b36a}
+.card .t{font-family:FR;font-weight:600;font-size:32px;margin-top:14px;color:#eaf0ff}
+.card .d{font-size:24px;line-height:1.4;color:#a9b3cf;margin-top:10px}
+.legal{font-size:22px;color:#8e98b5;font-weight:500;letter-spacing:.02em}
+.url2{font-family:FR;font-weight:600;font-size:44px;color:#eaf0ff;background:linear-gradient(90deg,rgba(110,168,255,.18),rgba(155,123,255,.18));border:1.5px solid rgba(143,188,255,.5);border-radius:20px;padding:22px 34px;display:inline-block}
+</style></head><body>
+<div id="g1"></div><div id="g2"></div><div id="g3"></div><div id="grid"></div>
+<div class="brand">Verbatra<i>.</i></div><div class="tag" id="tag">NEW THEME</div>
+
+<!-- S1 hook -->
+<div class="L" id="s1a" style="left:70px;top:250px;right:70px"><div class="eb">NEW ON VERBATRA</div></div>
+<div class="L" id="s1b" style="left:70px;top:310px;right:70px"><div class="h" style="font-size:118px">Verbatra has<br>a new look.</div></div>
+<div class="L" id="s1c" style="left:70px;top:610px;right:70px"><div class="h" style="font-size:92px"><em>Ready for 2027.</em></div></div>
+<div class="L" id="s1d" style="left:70px;top:820px;right:70px"><div class="sw">
+ <div><span style="background:#070b16"></span><p>MIDNIGHT<br>#070B16</p></div>
+ <div><span style="background:#6ea8ff"></span><p>SIGNAL BLUE<br>#6EA8FF</p></div>
+ <div><span style="background:#9b7bff"></span><p>VIOLET<br>#9B7BFF</p></div>
+ <div><span style="background:#d8b36a"></span><p>GOLD<br>#D8B36A</p></div>
+</div></div>
+<div class="L" id="s1e" style="left:70px;top:1090px;right:70px"><div class="sub">Live now on every page of verbatra.com.</div></div>
+
+<!-- titles per window scene -->
+<div class="L" id="t2" style="left:70px;top:170px;right:70px"><div class="eb">01 <s>/</s> THE NEW THEME</div><div class="h" style="font-size:76px;margin-top:20px">Darker. Calmer. <em>Sharper.</em></div><div class="sub" style="margin-top:18px">One new design across every page and tool.</div></div>
+<div class="L" id="t3" style="left:70px;top:170px;right:70px"><div class="eb">02 <s>/</s> ASK VERBATRA</div><div class="h" style="font-size:72px;margin-top:20px">Ask a question.<br><em>Get a sourced answer.</em></div></div>
+<div class="L" id="t4" style="left:70px;top:170px;right:70px"><div class="eb">03 <s>/</s> PLAYBOOK CREATOR</div><div class="h" style="font-size:72px;margin-top:20px">Your negotiation<br>playbook, <em>clause by clause.</em></div></div>
+<div class="L" id="t5" style="left:70px;top:170px;right:70px"><div class="eb">04 <s>/</s> CONTRACT RISK REVIEW</div><div class="h" style="font-size:72px;margin-top:20px">Upload a contract.<br><em>See the risk.</em></div></div>
+
+<!-- captions under the window -->
+<div class="L" id="c2" style="left:70px;top:1104px;right:70px"><div class="sub">Easier on the eyes on screen. <b>Word and PDF exports still print clean on paper.</b></div></div>
+<div class="L" id="c3" style="left:70px;top:1104px;right:70px"><div class="sub">A chat assistant that answers from <b>Verbatra's own guides, courses and tools</b>, and shows its sources.</div></div>
+<div class="L" id="c4" style="left:70px;top:1104px;right:70px"><div class="sub" style="font-size:30px"><b>Preferred, Fallback 1, Fallback 2, Walk-away</b> for every clause.</div><div class="chips" style="margin-top:20px"><div class="chip"><b>12</b>contract types</div><div class="chip"><b>18</b>regimes</div><div class="chip"><b>45</b>jurisdictions</div></div></div>
+<div class="L" id="c5" style="left:70px;top:1104px;right:70px"><div class="sub">Every clause graded and flagged, with <b>a clean report you can export to Word or PDF.</b></div></div>
+
+<!-- window -->
+<div id="win"><div class="top"><i></i><i></i><i></i><div class="url" id="url">verbatra.com</div></div>
+ <div id="vp">
+  <img id="i_home" src="cap/home_hero.png"><img id="i_tools" src="cap/home_tools.png"><img id="i_docs" src="cap/home_docs.png">
+  <img id="i_c1" src="cap/chat_1.png"><img id="i_c2" src="cap/chat_2.png"><img id="i_c3" src="cap/chat_3.png"><img id="i_c4" src="cap/chat_4.png">
+  <img id="i_p1" src="cap/pb_1.png"><img id="i_p3" src="cap/pb_3.png"><img id="i_p5" src="cap/pb_5.png"><img id="i_p7" src="cap/pb_7.png">
+  <img id="i_r1" src="cap/rr_1.png"><img id="i_r2" src="cap/rr_2.png"><img id="i_r3" src="cap/rr_3.png"><img id="i_r4" src="cap/rr_4.png">
+  <div id="shade"></div><div id="rip"></div>
+  <svg id="cur" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L17 38 L23 35 L17 23 L28 23 Z" fill="#fff" stroke="#070b16" stroke-width="2.4" stroke-linejoin="round"/></svg>
+  <div class="note" id="note">ILLUSTRATIVE ANSWER</div>
+ </div>
+</div>
+
+<!-- S6 more -->
+<div class="L" id="s6a" style="left:70px;top:190px;right:70px"><div class="eb">AND THE REST OF VERBATRA</div><div class="h" style="font-size:76px;margin-top:20px">All in the <em>new look.</em></div></div>
+<div class="L" id="s6b" style="left:70px;top:470px;right:70px"><div class="cards">
+ <div class="card" id="k1"><div class="n">14</div><div class="t">Document tools</div><div class="d">NDA, MSA, DPA, notices and more, in Word or PDF.</div></div>
+ <div class="card" id="k2"><div class="n">10</div><div class="t">Free courses</div><div class="d">Self-paced commercial law, with quizzes.</div></div>
+ <div class="card gd" id="k3"><div class="n">Badge</div><div class="t">Free on passing</div><div class="d">Pass the final quiz and share it on LinkedIn.</div></div>
+ <div class="card gd" id="k4"><div class="n">₹499</div><div class="t">Verified certificate</div><div class="d">With your name and ID. Free on any paid plan.</div></div>
+</div></div>
+<div class="L" id="s6c" style="left:70px;top:1035px;right:70px"><div class="sub" style="font-size:30px">Start with <b>5 free credits a month</b>. 1 credit is one Word or PDF download.</div></div>
+
+<!-- S7 CTA -->
+<div class="L" id="s7a" style="left:70px;top:300px;right:70px"><div class="h" style="font-size:104px">New year.<br>New look.<br><em>Same care for<br>every word.</em></div></div>
+<div class="L" id="s7b" style="left:70px;top:900px;right:70px"><div class="url2">verbatra.com</div></div>
+<div class="L" id="s7c" style="left:70px;top:1050px;right:70px"><div class="sub" style="font-size:30px">Try the new Verbatra today.</div><div class="legal" style="margin-top:44px">General information, not legal advice.</div></div>
+
+<div class="bar"><b id="bar"></b></div>
+<script>
+const T=58, $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eo=x=>1-Math.pow(1-x,3);
+// fade in at a (dur d), out at b (dur d2)
+function win(t,a,b,d=.5,d2=.4){return Math.min(cl((t-a)/d),1-cl((t-(b-d2))/d2))}
+function show(id,t,a,b,dy=34,d=.6){const e=$(id),v=win(t,a,b,d);e.style.opacity=v;e.style.transform='translateY('+((1-eo(cl((t-a)/d)))*dy)+'px)'}
+// camera keyframes: [t, zoom, fx, fy] in 1280x800 page coords
+const CAM=[[5.5,1,640,400],[8.5,1.12,560,330],[9.2,1.12,560,330],[11.6,1,640,400],
+ [12,1,640,400],[14.2,1,640,400],[15.2,1.38,1280,498],[23.6,1.43,1280,498],
+ [24,1,640,400],[26.8,1,640,400],[28,1.45,900,470],[30.2,1.45,900,470],[31,1.45,900,410],[33.2,1.47,900,470],[34,1.35,820,480],[35.8,1.35,820,480],
+ [36,1,640,400],[40.6,1,640,400],[41.6,1.53,640,430],[44,1.6,640,450]];
+function cam(t){let k=CAM[0];if(t<=k[0])return k.slice(1);for(let i=1;i<CAM.length;i++){const b=CAM[i],a=CAM[i-1];if(t<=b[0]){const u=eio(cl((t-a[0])/(b[0]-a[0])));return [a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u]}}return CAM[CAM.length-1].slice(1)}
+// layers: id -> [in, out]
+const LAY={i_home:[[5.5,8.9],[12,14.3]],i_tools:[[8.7,11.95]],i_c1:[[14.1,16.1]],i_c2:[[15.9,17.7]],i_c3:[[17.5,19.1]],i_c4:[[18.9,24.1]],
+ i_p1:[[24,26.95]],i_p3:[[26.8,30.6]],i_p5:[[30.4,33.4]],i_p7:[[33.2,36.1]],i_r1:[[36,38.05]],i_r2:[[37.9,39.25]],i_r3:[[39.1,40.75]],i_r4:[[40.6,44.1]]};
+const URL=[[5.5,'verbatra.com'],[24,'verbatra.com/playbook.html'],[36,'verbatra.com/redline.html']];
+// cursor keyframes [t,x,y] page coords, clicks
+const CUR=[[12.4,760,520],[13.7,1160,750],[16.4,1040,719],[17.1,1222,718],[24.5,420,520],[26.2,52,746],[36.4,500,560],[37.6,828,470]];
+const CLICK=[13.8,17.15,26.3,37.7], CURON=[[12.4,17.6],[24.5,26.9],[36.4,38.2]];
+function render(t){
+ $('bar').style.width=(cl(t/T)*100)+'%';
+ // S1
+ show('s1a',t,.2,5.6);show('s1e',t,3.4,5.6);show('s1b',t,.4,5.6,40,.7);show('s1c',t,1.5,5.6,40,.7);
+ const sw=$('s1d');sw.style.opacity=win(t,2.4,5.6,.6);[...sw.querySelectorAll('.sw>div')].forEach((d,i)=>{const u=eo(cl((t-2.4-i*.18)/.5));d.style.opacity=u;d.style.transform='translateY('+(1-u)*40+'px)'});
+ // titles + captions
+ show('t2',t,5.6,12);show('c2',t,6.2,12);
+ show('t3',t,12.1,24);show('c3',t,12.6,24);
+ show('t4',t,24.1,36);show('c4',t,24.6,36);
+ show('t5',t,36.1,44);show('c5',t,36.6,44);
+ // window
+ const w=$('win'),wv=win(t,5.5,44.2,.6,.5);w.style.opacity=wv;w.style.transform='translateY('+(1-eo(cl((t-5.5)/.7)))*60+'px) scale('+(.96+.04*eo(cl((t-5.5)/.7)))+')';
+ for(const [u0,s] of URL) if(t>=u0) $('url').textContent=s;
+ const [z,fx,fy]=cam(t), s=940/1280*z, vw=1280/z, vh=588/s;
+ const L=cl(fx-vw/2,0,1280-vw), Tp=cl(fy-vh/2,0,800-vh);
+ for(const id in LAY){const e=$(id);let o=0;for(const [a,b] of LAY[id]) o=Math.max(o,win(t,a,b,.3,.3));e.style.opacity=o;e.style.transform='translate('+(-L*s)+'px,'+(-Tp*s)+'px) scale('+s+')'}
+ // cursor
+ let on=0;for(const [a,b] of CURON) on=Math.max(on,win(t,a,b,.3,.3));
+ let p=CUR[0];for(let i=1;i<CUR.length;i++){const a=CUR[i-1],b=CUR[i];if(t>=a[0]&&t<=b[0]){const u=eio(cl((t-a[0])/(b[0]-a[0])));p=[0,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];break}if(t>b[0])p=b}
+ const cx=(p[1]-L)*s, cy=(p[2]-Tp)*s, c=$('cur');c.style.opacity=on;
+ let press=0;for(const k of CLICK){if(t>=k-.08&&t<k+.18)press=1}
+ c.style.transform='translate('+(cx-3)+'px,'+(cy-2)+'px) scale('+(press?.86:1)+')';
+ const r=$('rip');let ro=0,rs=.3;for(const k of CLICK){const u=(t-k)/.6;if(u>=0&&u<1){ro=1-u;rs=.3+u*1.2}}
+ r.style.opacity=ro*on;r.style.left=cx+'px';r.style.top=cy+'px';r.style.transform='scale('+rs+')';
+ $('note').style.opacity=win(t,19.2,24,.4,.3);$('shade').style.opacity=win(t,14.6,24.1,.6,.3);
+ // S6
+ show('s6a',t,44.2,51.6);$('s6b').style.opacity=win(t,44.5,51.6,.3);$('s6b').style.transform='scale('+(1+cl((t-45)/6.5)*.025)+')';
+ ['k1','k2','k3','k4'].forEach((k,i)=>{const u=eo(cl((t-44.6-i*.35)/.55));$(k).style.opacity=u;$(k).style.transform='translateY('+((1-u)*50-cl((t-46)/6)*10*(i%2?1:-1))+'px)'});
+ show('s6c',t,46.6,51.6);
+ // S7
+ show('s7a',t,51.7,T+1,40,.8);$('s7a').style.transform+=' scale('+(1+cl((t-52.5)/5.5)*.035)+')';$('s7a').style.transformOrigin='0 50%';show('s7b',t,53.2,T+1);show('s7c',t,54,T+1);
+ $('tag').style.opacity=1-win(t,51.7,T+1,.5);
+}
+render(0);
+</script></body></html>
