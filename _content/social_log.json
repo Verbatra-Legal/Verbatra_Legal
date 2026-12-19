@@ -87,5 +87,28 @@
   "headline": "Why is your rent agreement exactly 11 months?",
   "link": "https://www.verbatra.com/rent.html",
   "status": "delivered to Arnav for manual posting"
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "trademark-letter-checks",
+  "status": "planned",
+  "angle": "new blog: receiving a trademark cease-and-desist, 3 checks before replying, ss. 27, 28, 34 plus s.142 groundless threats; checklist card",
+  "headline": "Don't rebrand yet. Check three things.",
+  "first_line": "Got a trademark letter? Don't rebrand in a panic.",
+  "link": "https://www.verbatra.com/blog-trademark-cease-and-desist-reply.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "Trademark",
+   "IntellectualProperty",
+   "Startups",
+   "D2C",
+   "SmallBusiness"
+  ],
+  "site_update": "new blog blog-trademark-cease-and-desist-reply, live 16 Dec 2026, commit 404aa02",
+  "image": "social/2026-12-20-trademark-letter-checks.jpg",
+  "caption_file": "_content/social_plan/2026-12-20-trademark-letter-checks.txt",
+  "verified": "19 Dec 2026: ss. 27, 28, 34, 142 Trade Marks Act checked on India Code text as on 1 June 2026; live blog page checked",
+  "note": "planned on 19 Dec after the 17-19 Dec runs left no post; next in queue: Ask Verbatra chat widget, commit 7579d6f, check the chat answers on the live site before posting"
  }
 ]
