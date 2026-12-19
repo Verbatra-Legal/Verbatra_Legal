@@ -34,7 +34,7 @@ Every legal statement must be checked against a primary or official source **on 
 - No exaggerated claims about outcomes or enforceability.
 
 ## 5. Graphics
-- Make graphics with code: inline SVG in the page (diagrams, timelines, checklists, comparison tables) using the brand palette: forest `#1f3d30`, oxblood `#7a2e26`, cream `#f4efe4`, gold `#a8843f`, navy `#1c2a4a`, ink `#23211c`.
+- Make graphics with code: inline SVG in the page (diagrams, timelines, checklists, comparison tables) using the Verbatra "Intelligence" dark palette: near-black navy base `#070b16` / `#0a1020`, card `#0e1526`, gold `#d8b36a`, electric-blue `#6ea8ff`, violet `#9b7bff`, light text `#eaf0ff`, muted `#8e98b5`, hairline borders `rgba(255,255,255,.11)`. Fonts: Fraunces + Hanken Grotesk.
 - Each SVG has a `<title>` and the `<figure>` has a `<figcaption>`; text in SVG must stay readable on a 390px-wide phone (use a `viewBox`, width 100%).
 - No photos of real people, no third-party logos, no copyrighted images.
 
