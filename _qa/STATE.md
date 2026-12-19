@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-16 (QA run 11:43: Theme B picked up; documents print on paper again)
+Last updated: 2026-12-19 (QA run 23:43: RAG "Ask Verbatra" widget documented; chat FAB no longer prints on PDF exports)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -15,6 +15,12 @@ Last updated: 2026-12-16 (QA run 11:43: Theme B picked up; documents print on pa
   `_content/build_blog.py` / `_content/build_course.py`. Nav menus on every page come from
   `_content/sync_nav.py` (QA check 23 fails if any page is out of sync).
 - Final quizzes = every page with `"isFinal":true` (one per course). New courses add more.
+- "Ask Verbatra" RAG chat widget: `/verbatra-chat.js` is loaded site-wide (one `<script defer>` on every page,
+  including account.html and every blog/course/tool page; builders must keep copying it). It injects its own
+  floating button (`.vbc-fab`) + panel (`.vbc-panel`) and posts the question to the Supabase `chat` Edge Function
+  (Gemini embed + pgvector retrieval + Gemini generate), returning an answer + source links. It MUST hide itself in
+  print (`@media print{.vbc-fab,.vbc-panel{display:none}}` inside its own injected CSS) so it never prints on a
+  Save-as-PDF export; qc_export_review.py flags "Ask Verbatra" appearing in any exported PDF.
 - Tool names: "Contract Risk Review Report" (redline.html) and "Playbook Creator" (playbook.html, a negotiation
   playbook: Preferred / Fallback 1 / Fallback 2 / Walk-away per clause). Nav group heading "Contract Intelligence"
   (in `_content/sync_nav.py`). Playbook Creator builds a document only after a contract type is ticked; its PDF
@@ -77,7 +83,16 @@ Last updated: 2026-12-16 (QA run 11:43: Theme B picked up; documents print on pa
   recent_credentials, credential_stats, top_learners, vb_mask_name → anon + authenticated (PII-safe credentials-wall read
   path: masked names + aggregate counts only; the certificates table stays private — see _qa/sql/credentials_wall.sql);
   firstbuy_eligible, handle_new_user, rls_auto_enable → not executable by anon/authenticated.
-- Edge Functions: create-razorpay-subscription, razorpay-webhook, cancel-razorpay-subscription, certificate.
+- RAG knowledge base (Ask Verbatra): table `public.kb_chunks` (vector embeddings of kb-source.json). RLS ON, NO
+  policies, and NO anon/authenticated privileges — it is private, written + read ONLY by the chat/kb-build functions
+  via the service role. Never add an anon/authenticated policy or grant. Function `public.match_kb_chunks(vector,int)`
+  is SECURITY INVOKER with a fixed `search_path=public`, EXECUTE granted to service_role + postgres only (NOT
+  anon/authenticated — the chat function calls it with the service role). Extensions `vector` + `pg_net` sit in the
+  `public` schema (Supabase default; advisor extension_in_public is accepted, moving them is disruptive).
+- Edge Functions: create-razorpay-subscription, razorpay-webhook, cancel-razorpay-subscription, certificate,
+  chat (RAG answer: Gemini + match_kb_chunks via service role, verify_jwt off, anon publishable key from the widget),
+  kb-build (admin loader: reads kb-source.json from GitHub raw, batch-embeds via Gemini, inserts into kb_chunks;
+  query params offset/limit(default 90)/clear=1). The GEMINI_API_KEY secret lives in Edge Function secrets (dashboard).
 
 ## Copy rules
 - Never: "always free", "completely free", "free forever", "no login", "complimentary access",
@@ -90,6 +105,17 @@ Last updated: 2026-12-16 (QA run 11:43: Theme B picked up; documents print on pa
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-19 (QA run 23:43): documented the "Ask Verbatra" RAG widget (Arnav, commits 86cb179 + 7579d6f, 16 Dec),
+  which had shipped without a STATE.md entry or QA coverage. Fixes this run: (1) the chat widget's floating button
+  ("Ask Verbatra") was PRINTING on every tool's Save-as-PDF export (it had no @media print rule) — added
+  `@media print{.vbc-fab,.vbc-panel{display:none}}` to verbatra-chat.js's own injected CSS so it hides itself in print
+  everywhere; qc_export_review.py's page-chrome check now also flags "Ask Verbatra" in an exported PDF. (2) Supabase
+  migration harden_rag_kb_objects: match_kb_chunks given a fixed search_path (advisor function_search_path_mutable);
+  revoked default anon/authenticated privileges on kb_chunks and EXECUTE on match_kb_chunks (chat/kb-build use the
+  service role, so unaffected; kb_chunks stays private). Word exports and the certificate/badge were unaffected.
+  KNOWN GAP (reported to Arnav, needs the kb-build endpoint which this cloud run cannot reach): kb_chunks holds only
+  100 of 791 source chunks (8 of 128 pages) — the RAG KB load was never driven to completion, so Ask Verbatra answers
+  from a partial library. Arnav should run kb-build to append the rest (offset=100,190,... limit=90, no clear).
 - 2026-12-19: switched the social graphics palette in `_content/GUIDELINES.md` to the Intelligence dark theme (navy #070b16/#0a1020, card #0e1526, gold #d8b36a, blue #6ea8ff, violet #9b7bff, text #eaf0ff; Fraunces + Hanken Grotesk) so photo/carousel graphics match the site; the weekly-video prompt (`_content/video/README.md`) was already on Theme B. Certificate/badge stay white + navy/gold.
 - 2026-12-16 (QA run 11:43): the 12 tool pages' FAQ "Is Verbatra free to use?" (visible answer + FAQPage JSON-LD) said "Verbatra makes money by offering paid contract negotiation and legal-operations services to clients who want a lawyer to take the document further" — an offer of paid legal services, which GUIDELINES §1 / BCI Rule 36 bar; sentence removed, QA check 25 now flags it.
 - 2026-12-16 (QA run 11:43): first QA run after Theme B. (1) "Save as PDF" on all 12 generator tools + Playbook Creator printed the document in the dark preview's #eaf0ff text on white paper (unreadable; some pages also printed dark blocks) — fixed by a print block in verbatra-skin.css restoring the paper palette; Playbook Creator cover box/heading/matrix colours too. (2) Contract Risk Review Word report came out as dark navy pages (it embeds the page styles) — the export now maps the dark palette back to paper. (3) Playbook Creator Word export headings/table heads were light blue #8fbcff — back to forest #1f3d30. (4) courses.html "How it works" step numbers and Playbook Creator step numbers showed "undefined" (motion script count-up hit every `.n`) — now only `.n[data-n]`. (5) tool form column had a grey cream wash with hard-to-read labels; Playbook cover text and Risk Review scan overlay text had no contrast — fixed in verbatra-skin.css (screen only). New checks: qc_export_review.py ink check (near-invisible text / dark blocks in every PDF + Word render), qc_layout.py visible "undefined"/"NaN".

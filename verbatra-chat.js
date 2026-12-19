@@ -53,6 +53,7 @@
   .vbc-send:hover{background:#8fbcff}.vbc-send:disabled{opacity:.5;cursor:default}
   .vbc-note{font-size:10.5px;color:#6b7591;text-align:center;margin-top:8px}
   @media(max-width:480px){.vbc-panel{right:8px;bottom:8px;height:calc(100vh - 16px)}.vbc-fab{right:14px;bottom:14px}}
+  @media print{.vbc-fab,.vbc-panel{display:none !important}}
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 

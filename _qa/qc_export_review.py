@@ -220,7 +220,7 @@ with sync_playwright() as pw:
             for x in BY_DESIGN: full = full.replace(x, "")
             for m in sorted(set(PLACEHOLDER.findall(full)))[:6]: flag(g, "PDF: leftover placeholder %r" % m)
             if not any(x in full for x in PARTIES[:3]): flag(g, "PDF: filled party names missing")
-            if re.search(r"Download Word|Save as PDF|Back to Verbatra|Governing jurisdiction", full): flag(g, "PDF: page chrome (form/buttons) printed with the document")
+            if re.search(r"Download Word|Save as PDF|Back to Verbatra|Governing jurisdiction|Ask Verbatra", full): flag(g, "PDF: page chrome (form/buttons/chat widget) printed with the document")
             for k, pg in enumerate(pages[:-1]):
                 lines = [l for l in pg.splitlines() if l.strip()]
                 if lines and HEADING_LINE.match(lines[-1]) and len(lines[-1].strip()) < 70:
