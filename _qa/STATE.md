@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-20 (QA run 23:43: Playbook Creator PDF section-head page break fixed)
+Last updated: 2026-12-21 (Section 138 tool limited to India + INR, Arnav's call)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -21,6 +21,8 @@ Last updated: 2026-12-20 (QA run 23:43: Playbook Creator PDF section-head page b
   (Gemini embed + pgvector retrieval + Gemini generate), returning an answer + source links. It MUST hide itself in
   print (`@media print{.vbc-fab,.vbc-panel{display:none}}` inside its own injected CSS) so it never prints on a
   Save-as-PDF export; qc_export_review.py flags "Ask Verbatra" appearing in any exported PDF.
+- Section 138 notice tool (section-138-notice.html) is India-only: Jurisdiction offers only India and Currency only INR
+  (s.138 NI Act is Indian law; other countries → Legal Notice tool). qc_export_review.py checks this.
 - Tool names: "Contract Risk Review Report" (redline.html) and "Playbook Creator" (playbook.html, a negotiation
   playbook: Preferred / Fallback 1 / Fallback 2 / Walk-away per clause). Nav group heading "Contract Intelligence"
   (in `_content/sync_nav.py`). Playbook Creator builds a document only after a contract type is ticked; its PDF
@@ -107,6 +109,7 @@ Last updated: 2026-12-20 (QA run 23:43: Playbook Creator PDF section-head page b
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-21 (Arnav's call): Section 138 notice tool now offers only India as jurisdiction and only INR as currency (it listed 45 jurisdictions / all currencies, so a s.138 NI Act notice could print e.g. ARS amounts); hint text explains why and points to the Legal Notice tool for other countries; amounts print in Indian style (₹2,50,000). JUR/CURRENCIES data kept, only the dropdowns are filtered. qc_export_review.py flags any other option.
 - 2026-12-20 (QA run 23:43): Playbook Creator "Save as PDF" left the first contract-type heading + its "Your side … 12 mandatory clauses" line alone at the bottom of page 1 with the first clause on page 2 (print CSS kept only h3.ctype with the next block, not the roleline); print CSS now `.doc h3.ctype,.doc .roleline{break-after:avoid}`, Word export styles get `page-break-after:avoid` (keep with next) on both. qc_export_review.py flags a page ending in "… mandatory clauses". Supabase protections all as expected; KB 791/791.
 - 2026-12-20 (QA run 11:43): Supabase drift fixed — public.match_kb_chunks still had the default PUBLIC EXECUTE grant (the 19 Dec migration revoked only anon/authenticated, so anon could still call it via /rest/v1/rpc and read KB text); migration revoke_public_execute_match_kb_chunks revokes it from public/anon/authenticated (service_role kept, chat unaffected). New `_qa/sql/protections_check.sql` (function grants incl. PUBLIC, table RLS/grants/policies, KB completeness). RAG KB gap from 19 Dec is closed: kb_chunks now holds 791 of 791 kb-source.json chunks. Arnav registered 3 legacy certificates (01ff48f, certificates.json + DB rows source='legacy').
 - 2026-12-19 (QA run 23:43): documented the "Ask Verbatra" RAG widget (Arnav, commits 86cb179 + 7579d6f, 16 Dec),

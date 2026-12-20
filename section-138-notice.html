@@ -317,7 +317,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2)
 <div class="wrap">
   <section class="panel form-panel">
     <h2 class="sec">Jurisdiction &amp; Date</h2>
-    <div class="field"><label>Jurisdiction</label><select id="jur"></select><div class="hint" id="jurHint">Section 138 of the NI Act applies in India. For other jurisdictions, use the Legal Notice tool.</div></div>
+    <div class="field"><label>Jurisdiction</label><select id="jur"></select><div class="hint" id="jurHint">Section 138 of the NI Act applies only in India, so this notice is drafted under Indian law with the amount in Indian Rupees (₹). For a demand in another country, use the Legal Notice tool.</div></div>
     <div class="field"><label>Currency</label><select id="curr"></select></div>
     <div class="field"><label>Date of notice</label><input type="date" id="dateSent"></div>
 
@@ -673,7 +673,8 @@ function sigBlock(name, role){
 }
 
 const jurSel=$("jur");
-Object.keys(JUR).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=JUR[k].label;jurSel.appendChild(o);});
+/* Section 138 NI Act is Indian law: India + INR only (Arnav, 21 Dec 2026) */
+Object.keys(JUR).filter(k=>k==="india").forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=JUR[k].label;jurSel.appendChild(o);});
 jurSel.value="india";
 jurSel.addEventListener("change",e=>{S.jur=e.target.value;render();});
 ["counselName","counselEnrol","counselAddr","payeeName","payeeAddr","drawerName","drawerAddr","chequeNo","chequeDate","chequeAmt","bankName","acctNo","depositDate","returnDate","returnReason","liability","dateSent"].forEach(id=>$(id).addEventListener("input",render));
@@ -681,7 +682,7 @@ $("dateSent").value=new Date().toISOString().slice(0,10);
 
 const currSel=document.getElementById("curr");
 if(currSel){
-CURRENCIES.forEach(function(c){ var o=document.createElement("option"); o.value=c.code; o.textContent=c.code+" ("+c.sym+") \u2014 "+c.name; currSel.appendChild(o); });
+CURRENCIES.filter(function(c){ return c.code==="INR"; }).forEach(function(c){ var o=document.createElement("option"); o.value=c.code; o.textContent=c.code+" ("+c.sym+") \u2014 "+c.name; currSel.appendChild(o); });
 currSel.value="INR";
 if(typeof S!=="undefined" && S.jur && JUR[S.jur] && JUR[S.jur].code){ var dc=JUR[S.jur].code; for(var i=0;i<CURRENCIES.length;i++){ if(CURRENCIES[i].code===dc){ currSel.value=dc; break; } } }
 currSel.addEventListener("change", render);
@@ -691,7 +692,7 @@ jurSel.addEventListener("change", function(){ if(currSel.dataset.touched) return
 }
 function curSym(){ if(!currSel) return JUR[S.jur].sym; var c=currSel.value; for(var i=0;i<CURRENCIES.length;i++){ if(CURRENCIES[i].code===c) return CURRENCIES[i].sym; } return c; }
 function curCode(){ return currSel ? currSel.value : JUR[S.jur].code; }
-function curMoney(amt){ return curCode()+" "+Number(amt||0).toLocaleString("en-US"); }
+function curMoney(amt){ var n=Number(amt||0); return curCode()==="INR" ? "\u20b9"+n.toLocaleString("en-IN") : curCode()+" "+n.toLocaleString("en-US"); }
 
 _wireLogo();
 _wireModal();

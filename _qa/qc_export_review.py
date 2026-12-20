@@ -181,6 +181,11 @@ with sync_playwright() as pw:
             return {cur: c.value, jur: j.code || '', known: known}; }""")
         if cur and cur["known"] and cur["cur"] != cur["jur"]:
             flag(g, "currency %s does not follow the jurisdiction (%s)" % (cur["cur"], cur["jur"]))
+        # Section 138 NI Act is Indian law: the tool offers India + INR only (Arnav, 21 Dec 2026)
+        if g == "section-138-notice":
+            opts = p.evaluate("""() => [[...document.querySelectorAll('#jur option')].map(o => o.value),
+                                        [...document.querySelectorAll('#curr option')].map(o => o.value)]""")
+            if opts != [["india"], ["INR"]]: flag(g, "jurisdiction/currency must be India + INR only, got %r" % (opts,))
         # ---- Word
         try:
             p.click("#wordBtn"); fill_lead(p)
