@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-19 (QA run 23:43: RAG "Ask Verbatra" widget documented; chat FAB no longer prints on PDF exports)
+Last updated: 2026-12-20 (QA run 11:43: match_kb_chunks PUBLIC execute revoked; RAG KB fully loaded 791/791)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -87,7 +87,9 @@ Last updated: 2026-12-19 (QA run 23:43: RAG "Ask Verbatra" widget documented; ch
   policies, and NO anon/authenticated privileges — it is private, written + read ONLY by the chat/kb-build functions
   via the service role. Never add an anon/authenticated policy or grant. Function `public.match_kb_chunks(vector,int)`
   is SECURITY INVOKER with a fixed `search_path=public`, EXECUTE granted to service_role + postgres only (NOT
-  anon/authenticated — the chat function calls it with the service role). Extensions `vector` + `pg_net` sit in the
+  anon/authenticated and NOT the PUBLIC pseudo-role — the chat function calls it with the service role). Check with
+  `_qa/sql/protections_check.sql` (has_function_privilege counts PUBLIC grants). kb_chunks row count must equal the
+  number of entries in kb-source.json; when kb-source.json changes, kb-build must be re-run (clear=1, then offsets). Extensions `vector` + `pg_net` sit in the
   `public` schema (Supabase default; advisor extension_in_public is accepted, moving them is disruptive).
 - Edge Functions: create-razorpay-subscription, razorpay-webhook, cancel-razorpay-subscription, certificate,
   chat (RAG answer: Gemini + match_kb_chunks via service role, verify_jwt off, anon publishable key from the widget),
@@ -105,6 +107,7 @@ Last updated: 2026-12-19 (QA run 23:43: RAG "Ask Verbatra" widget documented; ch
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-20 (QA run 11:43): Supabase drift fixed — public.match_kb_chunks still had the default PUBLIC EXECUTE grant (the 19 Dec migration revoked only anon/authenticated, so anon could still call it via /rest/v1/rpc and read KB text); migration revoke_public_execute_match_kb_chunks revokes it from public/anon/authenticated (service_role kept, chat unaffected). New `_qa/sql/protections_check.sql` (function grants incl. PUBLIC, table RLS/grants/policies, KB completeness). RAG KB gap from 19 Dec is closed: kb_chunks now holds 791 of 791 kb-source.json chunks. Arnav registered 3 legacy certificates (01ff48f, certificates.json + DB rows source='legacy').
 - 2026-12-19 (QA run 23:43): documented the "Ask Verbatra" RAG widget (Arnav, commits 86cb179 + 7579d6f, 16 Dec),
   which had shipped without a STATE.md entry or QA coverage. Fixes this run: (1) the chat widget's floating button
   ("Ask Verbatra") was PRINTING on every tool's Save-as-PDF export (it had no @media print rule) — added
