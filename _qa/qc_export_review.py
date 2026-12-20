@@ -225,6 +225,10 @@ with sync_playwright() as pw:
                 lines = [l for l in pg.splitlines() if l.strip()]
                 if lines and HEADING_LINE.match(lines[-1]) and len(lines[-1].strip()) < 70:
                     flag(g, "PDF p%d: heading %r stranded at page bottom" % (k + 1, lines[-1].strip()[:50]))
+                # Playbook Creator section head (contract type / regime heading + "Your side ... N mandatory clauses"
+                # line) left at a page bottom with its first clause on the next page (added 20 Dec 2026)
+                if lines and re.search(r"\bmandatory clauses\s*$", lines[-1]):
+                    flag(g, "PDF p%d: section heading stranded at page bottom (%r)" % (k + 1, lines[-1].strip()[:50]))
                 # signature block split: signer labels at the bottom of one page, their lines/"Date" on the next
                 nxt = [l for l in pages[k + 1].splitlines() if l.strip()][:4]
                 if lines and re.search(r"Signed by|Accepted by|Witness \d|For and on behalf", lines[-1]) \
