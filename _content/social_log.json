@@ -1,146 +1,147 @@
 [
- {
-  "date": "2026-12-13",
-  "slug": "certificates",
-  "angle": "certificates and free badge launch",
-  "headline": "Learn it free. Prove it with a certificate.",
-  "first_line": "Most people learn contract law the hard way. After a deal goes wrong.",
-  "link": "https://www.verbatra.com/courses.html",
-  "hashtags": [
-   "LegalTech",
-   "IndianLaw",
-   "ContractLaw",
-   "DPDP",
-   "Startups",
-   "Upskilling",
-   "LegalEducation",
-   "Verbatra"
-  ],
-  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537715724845465600/"
- },
- {
-  "date": "2026-12-13",
-  "type": "video",
-  "slug": "section-138-60s",
-  "angle": "Section 138 cheque bounce timeline in 60 seconds",
-  "headline": "Your client's cheque just bounced.",
-  "link": "https://www.verbatra.com/section-138-notice.html",
-  "status": "delivered to Arnav for manual posting"
- },
- {
-  "date": "2026-12-14",
-  "slug": "msme-45-day-rule",
-  "angle": "new blog: MSME 45-day payment rule, buyer vs supplier, timeline graphic",
-  "headline": "Your PO says 60 days. The law says 45.",
-  "first_line": "Your PO says \"payment in 60 days.\" The law says 45.",
-  "link": "https://www.verbatra.com/blog-msme-delayed-payment-45-day-rule.html",
-  "hashtags": [
-   "LegalTech",
-   "IndianLaw",
-   "MSME",
-   "SmallBusiness",
-   "Startups"
-  ],
-  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538075799883563009/"
- },
- {
-  "date": "2026-12-15",
-  "slug": "non-compete-section-27",
-  "angle": "myth vs fact: post-employment non-competes and Section 27 Contract Act, links Employment Law course",
-  "headline": "That non-compete may not stop them.",
-  "first_line": "That 2-year non-compete in your offer letter? Likely void.",
-  "link": "https://www.verbatra.com/course-employment-law.html",
-  "hashtags": [
-   "LegalTech",
-   "IndianLaw",
-   "EmploymentLaw",
-   "ContractLaw",
-   "Startups",
-   "HumanResources",
-   "Founders"
-  ],
-  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538436785689743360/"
- },
- {
-  "date": "2026-12-16",
-  "slug": "free-courses-badge",
-  "angle": "certification: list of all 10 free courses, free completion badge, optional verified certificate (Arnav's 15 Dec request)",
-  "headline": "10 free law courses. The badge is free too.",
-  "first_line": "10 law courses. Zero fees. The badge is free too.",
-  "link": "https://www.verbatra.com/courses.html",
-  "hashtags": [
-   "LegalTech",
-   "IndianLaw",
-   "LegalEducation",
-   "Upskilling",
-   "Startups",
-   "ContractLaw"
-  ],
-  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538798926259314689/",
-  "note": "Zapier returned 'Could not find entity' on both attempts but both published; duplicate urn:li:share:7538798990054809600 to be deleted manually"
- },
- {
-  "date": "2026-12-19",
-  "type": "video",
-  "slug": "rent-agreement-11-months",
-  "angle": "why rent agreements are exactly 11 months: s.17 registration trigger, s.49 proof, s.35 stamp, deposit + exit terms",
-  "headline": "Why is your rent agreement exactly 11 months?",
-  "link": "https://www.verbatra.com/rent.html",
-  "status": "delivered to Arnav for manual posting"
- },
- {
-  "date": "2026-12-20",
-  "slug": "trademark-letter-checks",
-  "status": "planned",
-  "angle": "new blog: receiving a trademark cease-and-desist, 3 checks before replying, ss. 27, 28, 34 plus s.142 groundless threats; checklist card",
-  "headline": "Don't rebrand yet. Check three things.",
-  "first_line": "Got a trademark letter? Don't rebrand in a panic.",
-  "link": "https://www.verbatra.com/blog-trademark-cease-and-desist-reply.html",
-  "hashtags": [
-   "LegalTech",
-   "IndianLaw",
-   "Trademark",
-   "IntellectualProperty",
-   "Startups",
-   "D2C",
-   "SmallBusiness"
-  ],
-  "site_update": "new blog blog-trademark-cease-and-desist-reply, live 16 Dec 2026, commit 404aa02",
-  "image": "social/2026-12-20-trademark-letter-checks.jpg",
-  "caption_file": "_content/social_plan/2026-12-20-trademark-letter-checks.txt",
-  "verified": "19 Dec 2026: ss. 27, 28, 34, 142 Trade Marks Act checked on India Code text as on 1 June 2026; live blog page checked",
-  "note": "planned on 19 Dec after the 17-19 Dec runs left no post; next in queue: Ask Verbatra chat widget, commit 7579d6f, check the chat answers on the live site before posting; image restyled to Theme B dark palette on 19 Dec night"
- },
- {
-  "date": "2026-12-21",
-  "slug": "new-theme-2027",
-  "status": "planned",
-  "angle": "site update: new Theme B look ahead of 2027, featuring Ask Verbatra chat, Playbook Creator and Contract Risk Review Report",
-  "headline": "A new look, ready for 2027.",
-  "first_line": "Verbatra has a new look, just in time for 2027.",
-  "link": "https://www.verbatra.com/",
-  "hashtags": [
-   "LegalTech",
-   "IndianLaw",
-   "ContractManagement",
-   "Startups",
-   "Founders",
-   "ProductUpdate",
-   "NewYear2027"
-  ],
-  "site_update": "Theme B dark redesign d5abe00 and Ask Verbatra chat 7579d6f, both 16 Dec 2026; Playbook Creator 13 Dec",
-  "image": "social/2026-12-21-new-theme-2027.jpg",
-  "caption_file": "_content/social_plan/2026-12-21-new-theme-2027.txt",
-  "verified": "19 Dec 2026: counts checked in the repo: 14 tools, 10 courses, Playbook Creator 12 contract types, 18 regimes, 45 jurisdictions; prices and credits as in STATE.md",
-  "note": "planned with Arnav on 19 Dec. The chat backend could not be reached from the cloud; Arnav to confirm Ask Verbatra answers on the live site. If it does not, drop the Ask Verbatra part before posting. Companion video in _content/video/2026-12-21-new-theme-2027, posted by Arnav manually"
- },
- {
-  "date": "2026-12-21",
-  "type": "video",
-  "slug": "new-theme-2027",
-  "angle": "58s tour of the new Theme B site: Ask Verbatra, Playbook Creator, Contract Risk Review, tools, courses, badge and certificate",
-  "headline": "Verbatra has a new look. Ready for 2027.",
-  "link": "https://www.verbatra.com/",
-  "status": "delivered to Arnav for manual posting"
- }
+  {
+    "date": "2026-12-13",
+    "slug": "certificates",
+    "angle": "certificates and free badge launch",
+    "headline": "Learn it free. Prove it with a certificate.",
+    "first_line": "Most people learn contract law the hard way. After a deal goes wrong.",
+    "link": "https://www.verbatra.com/courses.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "ContractLaw",
+      "DPDP",
+      "Startups",
+      "Upskilling",
+      "LegalEducation",
+      "Verbatra"
+    ],
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537715724845465600/"
+  },
+  {
+    "date": "2026-12-13",
+    "type": "video",
+    "slug": "section-138-60s",
+    "angle": "Section 138 cheque bounce timeline in 60 seconds",
+    "headline": "Your client's cheque just bounced.",
+    "link": "https://www.verbatra.com/section-138-notice.html",
+    "status": "delivered to Arnav for manual posting"
+  },
+  {
+    "date": "2026-12-14",
+    "slug": "msme-45-day-rule",
+    "angle": "new blog: MSME 45-day payment rule, buyer vs supplier, timeline graphic",
+    "headline": "Your PO says 60 days. The law says 45.",
+    "first_line": "Your PO says \"payment in 60 days.\" The law says 45.",
+    "link": "https://www.verbatra.com/blog-msme-delayed-payment-45-day-rule.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "MSME",
+      "SmallBusiness",
+      "Startups"
+    ],
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538075799883563009/"
+  },
+  {
+    "date": "2026-12-15",
+    "slug": "non-compete-section-27",
+    "angle": "myth vs fact: post-employment non-competes and Section 27 Contract Act, links Employment Law course",
+    "headline": "That non-compete may not stop them.",
+    "first_line": "That 2-year non-compete in your offer letter? Likely void.",
+    "link": "https://www.verbatra.com/course-employment-law.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "EmploymentLaw",
+      "ContractLaw",
+      "Startups",
+      "HumanResources",
+      "Founders"
+    ],
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538436785689743360/"
+  },
+  {
+    "date": "2026-12-16",
+    "slug": "free-courses-badge",
+    "angle": "certification: list of all 10 free courses, free completion badge, optional verified certificate (Arnav's 15 Dec request)",
+    "headline": "10 free law courses. The badge is free too.",
+    "first_line": "10 law courses. Zero fees. The badge is free too.",
+    "link": "https://www.verbatra.com/courses.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "LegalEducation",
+      "Upskilling",
+      "Startups",
+      "ContractLaw"
+    ],
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538798926259314689/",
+    "note": "Zapier returned 'Could not find entity' on both attempts but both published; duplicate urn:li:share:7538798990054809600 to be deleted manually"
+  },
+  {
+    "date": "2026-12-19",
+    "type": "video",
+    "slug": "rent-agreement-11-months",
+    "angle": "why rent agreements are exactly 11 months: s.17 registration trigger, s.49 proof, s.35 stamp, deposit + exit terms",
+    "headline": "Why is your rent agreement exactly 11 months?",
+    "link": "https://www.verbatra.com/rent.html",
+    "status": "delivered to Arnav for manual posting"
+  },
+  {
+    "date": "2026-12-20",
+    "slug": "trademark-letter-checks",
+    "status": "posted",
+    "angle": "new blog: receiving a trademark cease-and-desist, 3 checks before replying, ss. 27, 28, 34 plus s.142 groundless threats; checklist card",
+    "headline": "Don't rebrand yet. Check three things.",
+    "first_line": "Got a trademark letter? Don't rebrand in a panic.",
+    "link": "https://www.verbatra.com/blog-trademark-cease-and-desist-reply.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "Trademark",
+      "IntellectualProperty",
+      "Startups",
+      "D2C",
+      "SmallBusiness"
+    ],
+    "site_update": "new blog blog-trademark-cease-and-desist-reply, live 16 Dec 2026, commit 404aa02",
+    "image": "social/2026-12-20-trademark-letter-checks.jpg",
+    "caption_file": "_content/social_plan/2026-12-20-trademark-letter-checks.txt",
+    "verified": "19 Dec 2026: ss. 27, 28, 34, 142 Trade Marks Act checked on India Code text as on 1 June 2026; live blog page checked; re-verified 20 Dec 2026 on India Code PDF as on 1 June 2026, no 2026 amendments to ss. 27, 28, 34, 142; live page fetch not allowed from cloud, repo page content matched caption",
+    "note": "planned on 19 Dec after the 17-19 Dec runs left no post; next in queue: Ask Verbatra chat widget, commit 7579d6f, check the chat answers on the live site before posting; image restyled to Theme B dark palette on 19 Dec night",
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540249586045681664/"
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "new-theme-2027",
+    "status": "planned",
+    "angle": "site update: new Theme B look ahead of 2027, featuring Ask Verbatra chat, Playbook Creator and Contract Risk Review Report",
+    "headline": "A new look, ready for 2027.",
+    "first_line": "Verbatra has a new look, just in time for 2027.",
+    "link": "https://www.verbatra.com/",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "ContractManagement",
+      "Startups",
+      "Founders",
+      "ProductUpdate",
+      "NewYear2027"
+    ],
+    "site_update": "Theme B dark redesign d5abe00 and Ask Verbatra chat 7579d6f, both 16 Dec 2026; Playbook Creator 13 Dec",
+    "image": "social/2026-12-21-new-theme-2027.jpg",
+    "caption_file": "_content/social_plan/2026-12-21-new-theme-2027.txt",
+    "verified": "19 Dec 2026: counts checked in the repo: 14 tools, 10 courses, Playbook Creator 12 contract types, 18 regimes, 45 jurisdictions; prices and credits as in STATE.md",
+    "note": "planned with Arnav on 19 Dec. The chat backend could not be reached from the cloud; Arnav to confirm Ask Verbatra answers on the live site. If it does not, drop the Ask Verbatra part before posting. Companion video in _content/video/2026-12-21-new-theme-2027, posted by Arnav manually"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "video",
+    "slug": "new-theme-2027",
+    "angle": "58s tour of the new Theme B site: Ask Verbatra, Playbook Creator, Contract Risk Review, tools, courses, badge and certificate",
+    "headline": "Verbatra has a new look. Ready for 2027.",
+    "link": "https://www.verbatra.com/",
+    "status": "delivered to Arnav for manual posting"
+  }
 ]
