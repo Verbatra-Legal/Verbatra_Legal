@@ -220,6 +220,7 @@ with sync_playwright() as pw:
             p.fill("#certName", "Anusha <b>Ajith</b> & Co"); p.fill("#vbcCoupon", "firstbuy")
             with p.expect_download(timeout=12000) as dl:
                 p.click("#certGen")
+                p.click("#vbuHere")  # computer: QR box first, then "Pay on this computer"
             d = dl.value; path = "/tmp/cert_%s.pdf" % name; d.save_as(path)
             head = open(path, "rb").read(5); size = os.path.getsize(path)
             p.wait_for_timeout(400)
@@ -228,7 +229,7 @@ with sync_playwright() as pw:
             ok = (head == b"%PDF-" and size > 5000 and d.suggested_filename == "Verbatra_Certificate_Anusha_b_Ajith_b_Co.pdf"
                   and o.get("coupon") == "FIRSTBUY" and o.get("course_id") == cfg.get("courseId")
                   and p.evaluate("() => window.__rzp && window.__rzp.amount") == 34900 \
-                  and p.evaluate("() => { var d = ((window.__rzp||{}).config||{}).display || {}; return (d.sequence||[])[0] === 'block.upi' && d.blocks.upi.instruments[0].method === 'upi' && d.preferences.show_default_blocks === true; }")
+                  and p.evaluate("() => { var d = ((window.__rzp||{}).config||{}).display || {}; return (d.sequence||[])[0] === 'block.upi' && d.blocks.upi.instruments[0].method === 'upi' && d.blocks.upi.instruments[0].flows[0] === 'qr' && d.preferences.show_default_blocks === true; }")
                   and p.locator("#certIdOut a[href='/course-verify.html?id=VBT-2026-AB-QA1234']").count() == 1
                   and "VBT-2026-AB-QA1234" in p.inner_text("#vbcMsg"))
             # the course title sent with the order must be printed on the PDF (not a placeholder)
@@ -267,6 +268,7 @@ with sync_playwright() as pw:
     try:
         with p.expect_download(timeout=15000) as dl:
             p.click("#certGen")
+            p.click("#vbuHere")  # computer: QR box first, then "Pay on this computer"
         oks = dl.value.suggested_filename == "Verbatra_Certificate_Slow_Payer.pdf" and CERTMODE["claims"] >= 2
     except Exception: oks = False
     t("G5. delayed payment confirmation retried and delivered", oks, CERTMODE)

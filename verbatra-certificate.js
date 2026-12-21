@@ -389,23 +389,30 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
           if(r.status === 409 && r.data.certificate){ deliver(r.data.certificate); return; }
           if(!r.ok) throw new Error((r.data && r.data.error) || 'server');
           var d = r.data;
-          return (window.Razorpay ? Promise.resolve() : loadScript('https://checkout.razorpay.com/v1/checkout.js')).then(function(){
-            var rz = new window.Razorpay({
-              key: d.key_id, order_id: d.order_id, amount: d.amount, currency: d.currency || 'INR',
-              name: 'Verbatra', description: 'Verified certificate — ' + title(),
-              prefill: { email: d.email || '' }, notes: { course: cfg.courseId }, theme: { color: '#1f3d30' },
-              // UPI first, every other method below it. UPI must be active on the Razorpay account (dashboard);
-              // this only orders methods. Typing a UPI ID ("collect") was retired by NPCI, so it is hidden: apps and QR stay.
-              config: { display: {
-                blocks: { upi: { name: 'Pay by UPI', instruments: [{ method: 'upi' }] } },
-                sequence: ['block.upi'],
-                hide: [{ method: 'upi', flows: ['collect'] }],
-                preferences: { show_default_blocks: true }
-              } },
-              handler: function(){ msg('Payment received. Issuing your certificate&hellip;', true); claim(d.order_id, 0); },
-              modal: { ondismiss: function(){ btn.disabled = false; msg('Payment cancelled. You can try again anytime.'); } }
+          function here(){
+            return (window.Razorpay ? Promise.resolve() : loadScript('https://checkout.razorpay.com/v1/checkout.js')).then(function(){
+              var opt = {
+                key: d.key_id, order_id: d.order_id, amount: d.amount, currency: d.currency || 'INR',
+                name: 'Verbatra', description: 'Verified certificate: ' + title(),
+                prefill: { email: d.email || '' }, notes: { course: cfg.courseId }, theme: { color: '#1f3d30' },
+                handler: function(){ msg('Payment received. Issuing your certificate&hellip;', true); claim(d.order_id, 0); },
+                modal: { ondismiss: function(){ btn.disabled = false; msg('Payment cancelled. You can try again anytime.'); } }
+              };
+              if(window.VBUPI) opt.config = window.VBUPI.config(); // UPI first (QR on computers, apps on phones)
+              new window.Razorpay(opt).open();
             });
-            rz.open();
+          }
+          function failed(){ btn.disabled = false; msg('Something went wrong. Please try again, or email verbatra.legal@gmail.com.'); }
+          return (window.VBUPI ? Promise.resolve() : loadScript('/verbatra-upi.js')).catch(function(){}).then(function(){
+            if(!window.VBUPI || window.VBUPI.phone) return here();
+            var paid = null; // on a computer: our QR code first, so the learner can pay with a UPI app on the phone
+            return window.VBUPI.panel({
+              id: d.order_id, title: 'Verified certificate: ' + title(), amount: '\u20B9' + Math.round(d.amount / 100),
+              here: function(){ here().catch(failed); },
+              close: function(){ btn.disabled = false; msg('Payment cancelled. You can try again anytime.'); },
+              check: function(){ return fn({ action: 'claim', order_id: d.order_id }).then(function(c){ paid = c.ok && c.data.certificate; return !!paid; }); },
+              paid: function(){ deliver(paid); }
+            }).catch(here);
           });
         });
       });
@@ -455,7 +462,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
           '<label for="certName">Name on certificate</label><input type="text" id="certName" maxlength="80" autocomplete="name" placeholder="Your full name">' +
           '<div id="vbcCouponWrap"><label for="vbcCoupon">Coupon (optional)</label><input type="text" id="vbcCoupon" maxlength="20" placeholder="FIRSTBUY" autocomplete="off" style="text-transform:uppercase"></div>' +
           '<button type="button" class="vbc-btn pri vbc-go" id="certGen">Get verified certificate</button>' +
-          '<p style="font-size:12px;margin-top:8px">You sign in with your email first. Payments by Razorpay. See <a href="/refund-policy.html">refunds</a>.</p>' +
+          '<p style="font-size:12px;margin-top:8px">You sign in with your email first. Pay by UPI, card or netbanking through Razorpay. See <a href="/refund-policy.html">refunds</a>.</p>' +
           '<div class="vbc-msg" id="vbcMsg" role="status"></div><div id="certIdOut"></div>' +
         '</div>' +
       '</div>';

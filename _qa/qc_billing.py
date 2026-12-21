@@ -127,7 +127,7 @@ with sync_playwright() as pw:
     body = json.loads(call[1] or "{}")
     t("B12. create function called with plan + uppercased coupon", call[0] == "create-razorpay-subscription" and body.get("plan") == "quarterly" and body.get("coupon") == "FIRSTBUY", call)
     state["fn_reply"] = (200, {"subscription_id": "sub_QA123", "key_id": "rzp_key_from_server", "email": "qa@verbatra.com"})
-    p.fill("#couponInput", ""); p.click("button[data-plan='annual']"); p.wait_for_timeout(1500)
+    p.fill("#couponInput", ""); p.click("button[data-plan='annual']"); p.click("#vbuHere"); p.wait_for_timeout(1500)
     rz = p.evaluate("() => window.__rzp ? {sid: window.__rzp.subscription_id, key: window.__rzp.key, email: (window.__rzp.prefill||{}).email, opened: !!window.__rzpOpened} : null")
     t("B13. Razorpay checkout opens with subscription", rz and rz["sid"] == "sub_QA123" and rz["opened"] and rz["key"] == "rzp_key_from_server", rz)
     t("B14. no JS errors on account page", not errs, errs)

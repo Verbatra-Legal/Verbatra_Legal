@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay by UPI | Verbatra</title>
+<meta name="description" content="Complete your Verbatra payment on your phone with a UPI app.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070b16">
+<link rel="canonical" href="https://www.verbatra.com/pay.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',Inter,Arial,sans-serif;background:#070b16;color:#eaf0ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:400px;background:#0e1526;border:1px solid #2a3658;border-radius:16px;padding:30px 24px;text-align:center}
+.mark{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;color:#8fbcff;margin-bottom:18px}.mark span{color:#d8b36a}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:24px;line-height:1.25}
+.amt{font-size:32px;font-weight:700;color:#d8b36a;margin:12px 0 2px}
+p{font-size:15px;line-height:1.6;color:#c9d3ec;margin-top:8px}
+button{font:inherit;font-size:16px;font-weight:700;width:100%;padding:15px;border-radius:10px;border:0;background:#8fbcff;color:#070b16;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.55}
+.small{font-size:13px;color:#9aa4c2;margin-top:16px}a{color:#8fbcff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">Verbatra<span>.</span></div>
+  <h1 id="ttl">Loading your payment&hellip;</h1>
+  <div class="amt" id="amt" hidden></div>
+  <p id="txt" role="status"></p>
+  <button type="button" id="go" hidden>Pay now</button>
+  <p class="small">Payments are processed by Razorpay. <a href="/terms.html">Terms</a> &middot; <a href="/refund-policy.html">Refunds</a> &middot; <a href="mailto:verbatra.legal@gmail.com">Help</a></p>
+</main>
+<script src="/verbatra-upi.js"></script>
+<script>
+(function(){
+  'use strict';
+  var FN = 'https://cgjlfxyhyesxrqvcvlyh.supabase.co/functions/v1/pay-info';
+  var $ = function(i){ return document.getElementById(i); };
+  var id = (location.hash || '').slice(1), info = null;
+  function say(h, t){ $('ttl').textContent = h; $('txt').textContent = t || ''; }
+  function stop(h, t){ say(h, t); $('go').hidden = true; $('amt').hidden = true; }
+  var BAD = ['This payment link does not work', 'Go back to your computer, start the payment again and scan the new code.'];
+  function paid(){ stop('Payment received', info.kind === 'plan'
+    ? 'Thank you. Go back to your computer. Your plan will be active within a minute.'
+    : 'Thank you. Go back to your computer. Your certificate will be ready there, and in My Account.'); }
+  function load(){
+    return new Promise(function(res, rej){
+      if(window.Razorpay) return res();
+      var s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error('checkout')); }; document.head.appendChild(s);
+    });
+  }
+  if(!/^(order|sub)_[A-Za-z0-9]{6,40}$/.test(id)){ stop(BAD[0], BAD[1]); return; }
+  fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }) })
+    .then(function(r){ return r.json().then(function(d){ return { s: r.status, d: d }; }); })
+    .then(function(r){
+      if(r.s === 409) return stop('Already paid', 'This payment is complete. Go back to your computer.');
+      if(r.s !== 200) return stop(BAD[0], BAD[1]);
+      info = r.d;
+      say(info.title, info.detail || '');
+      $('amt').textContent = '\u20B9' + Math.round(info.amount / 100).toLocaleString('en-IN'); $('amt').hidden = false;
+      $('go').hidden = false; load().catch(function(){});
+    }).catch(function(){ stop('No connection', 'Check your internet and open this page again.'); });
+  $('go').onclick = function(){
+    var b = $('go'); b.disabled = true;
+    load().then(function(){
+      var o = { key: info.key_id, name: 'Verbatra', description: info.title + (info.kind === 'certificate' ? ': ' + info.detail : ''), theme: { color: '#1f3d30' },
+        handler: paid, modal: { ondismiss: function(){ b.disabled = false; } } };
+      if(id.indexOf('sub_') === 0) o.subscription_id = id; else { o.order_id = id; o.amount = info.amount; o.currency = 'INR'; }
+      if(window.VBUPI) o.config = window.VBUPI.config();
+      new window.Razorpay(o).open();
+    }).catch(function(){ b.disabled = false; $('txt').textContent = 'The payment window did not load. Check your internet and try again.'; });
+  };
+})();
+</script>
+</body>
+</html>

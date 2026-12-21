@@ -55,6 +55,10 @@ echo; echo "== QC: billing (switch forced on against mocks, and off)"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_billing.py") > /tmp/vb_bill.log 2>&1 || FAIL=1
 grep -E "PASS|FAIL|BILLING:|Error|Traceback" /tmp/vb_bill.log
 
+echo; echo "== QC: UPI at checkout (phone, iPhone, computer QR, /pay.html)"
+(cd /tmp && timeout 600 python3 -I "$QA_DIR/qc_upi.py") > /tmp/vb_upi.log 2>&1 || FAIL=1
+grep -E "PASS|FAIL|UPI:|Error|Traceback" /tmp/vb_upi.log
+
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log

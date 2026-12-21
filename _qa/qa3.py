@@ -14,7 +14,7 @@ def check(label, bad, sample=6):
         fails.append(label)
 
 # 1 payment code only where billing lives, no secrets, billing switch readable
-BILLING_OK = {"account.html","verbatra-auth.js","verbatra-billing.js","pricing.html","terms.html","refund-policy.html","contact.html","privacy.html","verbatra-certificate.js"}
+BILLING_OK = {"account.html","verbatra-auth.js","verbatra-billing.js","pricing.html","terms.html","refund-policy.html","contact.html","privacy.html","verbatra-certificate.js","verbatra-upi.js","pay.html"}
 PAY = re.compile(r"razorpay|consume_credit|get_usage_status|data-plan=", re.I)
 bad=[rel(p) for p in html+glob.glob(REPO+"/*.js") if rel(p) not in BILLING_OK and PAY.search(io.open(p,encoding="utf-8").read())]
 a_=io.open(REPO+"/verbatra-auth.js",encoding="utf-8").read()
