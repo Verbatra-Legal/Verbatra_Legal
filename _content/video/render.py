@@ -9,7 +9,7 @@ tmp=sys.argv[5]+"/%s.tmp.mp4"%name
 ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-framerate","30","-c:v","mjpeg","-i","-","-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-r","30",tmp],stdin=subprocess.PIPE)
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
-    p=br.new_page(viewport={"width":1080,"height":1350}); p.goto("file://"+sys.argv[4]+""); p.wait_for_timeout(1200)
+    p=br.new_page(viewport={"width":1080,"height":1350},device_scale_factor=float(os.environ.get("VB_SCALE","1")))  # VB_SCALE=1.3333 renders 1440x1800; p.goto("file://"+sys.argv[4]+""); p.wait_for_timeout(1200)
     for fr in range(f0,f1):
         p.evaluate("t=>render(t)",fr/fps)
         ff.stdin.write(p.screenshot(type="jpeg",quality=92))

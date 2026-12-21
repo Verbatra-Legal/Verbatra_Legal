@@ -63,7 +63,7 @@ option{background:#0e1526;color:#eaf0ff}
    (found by _qa/qc_contrast.py, 21 Dec 2026). Screen only. === */
 @media screen{
 .faq-answer{color:#c9d3ec}
-.faq-answer a,.vb-note a{color:#8fbcff}
+.faq-answer a,.vb-note a,.callout a{color:#8fbcff}
 .quiz-opt.correct,.quiz-feedback.correct{color:#a6e3c0}
 .quiz-opt.incorrect,.quiz-feedback.incorrect{color:#f3b3aa}
 .quiz-opt.correct,.quiz-feedback.correct{background:rgba(61,138,94,.16)}
