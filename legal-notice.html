@@ -638,10 +638,10 @@ function doc(){
   html += '<p>A copy of this notice has been retained in '+(hasCounsel?'my':'the Client\'s')+' records for purposes of subsequent legal proceedings, if any.</p>';
 
   if(hasCounsel){
-    html += '<p style="margin-top:24px">Yours sincerely,</p>';
+    html += '<p style="margin-top:24px;break-after:avoid;page-break-after:avoid">Yours sincerely,</p>';
     html += '<p style="margin-top:30px"><b>'+cn+'</b><br>Advocate'+(v("counselEnrol")?'<br>Enrolment No: '+v("counselEnrol"):'')+'<br>Counsel for the Client, '+or(v("clientName"),"[Client]")+'</p>';
   } else {
-    html += '<p style="margin-top:24px">Yours faithfully,</p>';
+    html += '<p style="margin-top:24px;break-after:avoid;page-break-after:avoid">Yours faithfully,</p>';
     html += '<p style="margin-top:30px"><b>'+or(v("clientName"),"[Client]")+'</b></p>';
   }
 

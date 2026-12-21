@@ -621,7 +621,7 @@ function doc(){
   html += '<h3>6. Reservation of Rights</h3>';
   html += '<p>This notice is sent without prejudice to all rights and remedies available to the Rights Holder, all of which are expressly reserved.</p>';
 
-  html += '<p style="margin-top:24px">Yours faithfully,</p>';
+  html += '<p style="margin-top:24px;break-after:avoid;page-break-after:avoid">Yours faithfully,</p>';
   html += '<p style="margin-top:30px"><b>'+or(v("ownerName"),"[Rights Holder]")+'</b><br>'+or(v("ownerAddr"),"[address]").replace(/\n/g,"<br>")+'</p>';
 
   return html;

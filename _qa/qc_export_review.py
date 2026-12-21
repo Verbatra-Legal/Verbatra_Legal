@@ -215,6 +215,12 @@ with sync_playwright() as pw:
                 lines = [l for l in pg.splitlines() if l.strip()]
                 if lines and HEADING_LINE.match(lines[-1]) and len(lines[-1].strip()) < 70:
                     flag(g, "Word p%d: heading %r stranded at page bottom" % (k + 1, lines[-1].strip()[:50]))
+                # letter closing ("Yours faithfully,") alone at a page bottom, sender on the next page (added 22 Dec 2026)
+                if lines and re.match(r"\s*Yours (faithfully|sincerely),\s*$", lines[-1]):
+                    flag(g, "Word p%d: letter closing stranded at page bottom" % (k + 1))
+                # Playbook Creator clause title + its grey note cut off from the positions below (added 22 Dec 2026)
+                if lines and any(lines[-1].strip() in w for w in re.findall(r'class="cl-(?:why|name)">([^<]{12,})<', raw)) and len(lines[-1].strip()) > 12:
+                    flag(g, "Word p%d: clause title/note stranded at page bottom (%r)" % (k + 1, lines[-1].strip()[:50]))
         except Exception as ex:
             flag(g, "Word export failed: %s" % str(ex)[:140])
         # ---- PDF (Save as PDF = window.print with the page's print stylesheet)
@@ -240,6 +246,9 @@ with sync_playwright() as pw:
                 lines = [l for l in pg.splitlines() if l.strip()]
                 if lines and HEADING_LINE.match(lines[-1]) and len(lines[-1].strip()) < 70:
                     flag(g, "PDF p%d: heading %r stranded at page bottom" % (k + 1, lines[-1].strip()[:50]))
+                # letter closing ("Yours faithfully,") alone at a page bottom, sender on the next page (added 22 Dec 2026)
+                if lines and re.match(r"\s*Yours (faithfully|sincerely),\s*$", lines[-1]):
+                    flag(g, "PDF p%d: letter closing stranded at page bottom" % (k + 1))
                 # Playbook Creator section head (contract type / regime heading + "Your side ... N mandatory clauses"
                 # line) left at a page bottom with its first clause on the next page (added 20 Dec 2026)
                 if lines and re.search(r"\bmandatory clauses\s*$", lines[-1]):

@@ -630,8 +630,8 @@ function doc(){
   if(chk("reserveRights")) body += '<p><b>5. Reservation of rights.</b> Nothing in this notice shall be construed as a waiver of any right or remedy available to the Sender, all of which are expressly reserved.</p>';
 
   body += '<p>This notice is sent without prejudice to all rights and remedies available to the Sender at law and in equity.</p>';
-  body += '<p>Yours faithfully,</p>';
-  body += '<p style="margin-top:30px"><b>'+or(v("fromName"),"[Sender]")+'</b><br>'+or(v("fromAddr"),"[address]").replace(/\n/g,"<br>")+'</p>';
+  body += '<p style="break-after:avoid;page-break-after:avoid">Yours faithfully,</p>';
+  body += '<p style="margin-top:30px;break-after:avoid;page-break-after:avoid"><b>'+or(v("fromName"),"[Sender]")+'</b><br>'+or(v("fromAddr"),"[address]").replace(/\n/g,"<br>")+'</p>';
 
   let html = '<h1>Legal Warning Notice</h1>';
   html += '<div class="sub">Without Prejudice, Governed by '+j.law+'</div>';

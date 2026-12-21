@@ -339,6 +339,19 @@ for t_ in ("consultancy","dpa","employment","legal-notice","legal-warning","msa"
     if w_ and re.search(r'#(?:eaf0ff|8fbcff|9aa4c2|0e1526|070b16)', w_.group(1)): bad.append(t_+".html: dark-theme colour inside the Word export")
 check("32. documents print on paper (dark skin print fix, Word exports light)", bad[:8])
 
+# 33 law that was wrong on the site once (22 Dec 2026, checked on the India Code text of the DPDP Act and the PIB release on
+# the Rules): s.16 is a negative list, not a whitelist; no Rs 10,000 crore cap; "deemed consent" is not a term of the Act;
+# the DPDP Rules were notified in Nov 2025. The employment-law quizzes must carry the Labour Codes note.
+bad=[]
+WRONG=re.compile(r"whitelist (?:of|model)|government's whitelist|countries approved for cross-border|10,000 crore:?</strong>|and Deemed Consent|given deemed consent|draft DPDP Rules|rules are final|still being finalised|once all Rules are notified|2012 Supreme Court judgment", re.I)
+for f_ in sorted(glob.glob(os.path.join(REPO,"*.html"))):
+    m_=WRONG.search(io.open(f_,encoding="utf-8").read())
+    if m_: bad.append("%s: %r" % (os.path.basename(f_), m_.group(0)))
+for q_ in ("q1","q2","q3"):
+    if "Law update: Labour Codes" not in io.open(os.path.join(REPO,"course-employment-law-%s.html"%q_),encoding="utf-8").read():
+        bad.append("course-employment-law-%s.html: no Labour Codes note" % q_)
+check("33. corrected law stays corrected (DPDP Act and Rules, Labour Codes note)", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
