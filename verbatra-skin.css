@@ -116,6 +116,8 @@ body .vbc>h3{color:#eaf0ff}body .vbc>.vbc-sub{color:#c9d3ec}
    "Save as PDF" printed #eaf0ff text on white paper (unreadable).
    Restores the original paper palette for print only.
    ------------------------------------------------------------ */
+/* links inside course modules: readable on the dark skin (default blue was not) */
+@media screen{.module-reading a{color:#8fbcff;text-decoration:underline;text-underline-offset:2px}}
 @media print{
   :root{
     --cream:#ffffff; --cream-2:#ffffff; --paper:#ffffff; --paper-2:#ffffff; --card:#fbf8f0;

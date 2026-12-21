@@ -341,16 +341,28 @@ check("32. documents print on paper (dark skin print fix, Word exports light)", 
 
 # 33 law that was wrong on the site once (22 Dec 2026, checked on the India Code text of the DPDP Act and the PIB release on
 # the Rules): s.16 is a negative list, not a whitelist; no Rs 10,000 crore cap; "deemed consent" is not a term of the Act;
-# the DPDP Rules were notified in Nov 2025. The employment-law quizzes must carry the Labour Codes note.
+# the DPDP Rules were notified in Nov 2025. The employment-law course (rewritten 22 Dec 2026) must not cite the repealed labour Acts as current law.
 bad=[]
 WRONG=re.compile(r"whitelist (?:of|model)|government's whitelist|countries approved for cross-border|10,000 crore:?</strong>|and Deemed Consent|given deemed consent|draft DPDP Rules|rules are final|still being finalised|once all Rules are notified|2012 Supreme Court judgment", re.I)
 for f_ in sorted(glob.glob(os.path.join(REPO,"*.html"))):
     m_=WRONG.search(io.open(f_,encoding="utf-8").read())
     if m_: bad.append("%s: %r" % (os.path.basename(f_), m_.group(0)))
-for q_ in ("q1","q2","q3"):
-    if "Law update: Labour Codes" not in io.open(os.path.join(REPO,"course-employment-law-%s.html"%q_),encoding="utf-8").read():
-        bad.append("course-employment-law-%s.html: no Labour Codes note" % q_)
-check("33. corrected law stays corrected (DPDP Act and Rules, Labour Codes note)", bad[:8])
+OLD=re.compile(r"Section 25[FG]|Section 2\(s\)|under the (?:Industrial Disputes|Payment of Gratuity|Payment of Bonus|Payment of Wages|Factories|Equal Remuneration|Maternity Benefit) Act|Law update: Labour Codes", re.I)
+for f_ in sorted(glob.glob(os.path.join(REPO,"course-employment-law*.html"))):
+    m_=OLD.search(io.open(f_,encoding="utf-8").read())
+    if m_: bad.append("%s cites a repealed Act as current law: %r" % (os.path.basename(f_), m_.group(0)))
+check("33. corrected law stays corrected (DPDP Act and Rules, Labour Codes)", bad[:8])
+
+# 34 course landing pages: the FAQ answer and the meta description were cut in the middle of a word (22 Dec 2026)
+bad=[]
+for f_ in sorted(glob.glob(os.path.join(REPO,"course-*.html"))):
+    b_=os.path.basename(f_)
+    if re.search(r"-[mq]\d\.html$|verify", b_): continue
+    s_=io.open(f_,encoding="utf-8").read()
+    for a_x in re.findall(r'<div class="fa">(.*?)</div></details>', s_, re.S):
+        if not re.search(r"[.!?]\s*$", re.sub(r"<[^>]+>","",a_x)): bad.append(b_+": FAQ answer is cut off")
+    if not re.search(r'<meta name="description" content="[^"]*[.!?]"', s_): bad.append(b_+": meta description is cut off")
+check("34. course FAQ answers and descriptions are complete sentences", bad[:8])
 
 print()
 print("="*60)
