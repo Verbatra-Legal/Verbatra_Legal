@@ -116,7 +116,7 @@
   "date": "2026-12-21",
   "slug": "new-theme-2027",
   "status": "planned",
-  "angle": "site update: new Theme B look ahead of 2027, featuring Ask Verbatra chat, Playbook Creator and Contract Risk Review Report",
+  "angle": "site update: new Theme B look ahead of 2027, featuring Playbook Creator, Contract Risk Review Report and the new badge and certificate design",
   "headline": "A new look, ready for 2027.",
   "first_line": "Verbatra has a new look, just in time for 2027.",
   "link": "https://www.verbatra.com/",
@@ -129,11 +129,11 @@
    "ProductUpdate",
    "NewYear2027"
   ],
-  "site_update": "Theme B dark redesign d5abe00 and Ask Verbatra chat 7579d6f, both 16 Dec 2026; Playbook Creator 13 Dec",
+  "site_update": "Theme B dark redesign d5abe00 and badge/certificate redesign a09426a, e5bff81, all 16 Dec 2026; Playbook Creator 13 Dec",
   "image": "social/2026-12-21-new-theme-2027.jpg",
   "caption_file": "_content/social_plan/2026-12-21-new-theme-2027.txt",
-  "verified": "19 Dec 2026: counts checked in the repo: 14 tools, 10 courses, Playbook Creator 12 contract types, 18 regimes, 45 jurisdictions; prices and credits as in STATE.md",
-  "note": "planned with Arnav on 19 Dec. The chat backend could not be reached from the cloud; Arnav to confirm Ask Verbatra answers on the live site. If it does not, drop the Ask Verbatra part before posting. Companion video in _content/video/2026-12-21-new-theme-2027, posted by Arnav manually"
+  "verified": "19 Dec 2026: counts checked in the repo: 14 tools, 10 courses, Playbook Creator 12 contract types, 18 regimes, 45 jurisdictions; prices and credits as in STATE.md; re-checked 21 Dec 2026 in the repo: 14 tools, 10 courses, 12 contract types, 18 regimes, 45 jurisdictions, theme CSS on every page; GitHub Pages deployment of ae48c01 succeeded; live page itself could not be opened from the cloud",
+  "note": "planned with Arnav on 19 Dec. Ask Verbatra removed from caption and image on 21 Dec: no confirmation that the chat answers on the live site, and no chat calls in the available Supabase logs (20 Dec 09:00 IST onwards). Next in queue: Ask Verbatra chat widget, commit 7579d6f, only after the chat is confirmed working; then Section 138 tool India and INR only, commit ae48c01. Companion video in _content/video/2026-12-21-new-theme-2027, posted by Arnav manually, still shows Ask Verbatra"
  },
  {
   "date": "2026-12-21",
