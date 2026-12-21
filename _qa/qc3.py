@@ -227,7 +227,8 @@ with sync_playwright() as pw:
             o = orders[-1] if orders else {}
             ok = (head == b"%PDF-" and size > 5000 and d.suggested_filename == "Verbatra_Certificate_Anusha_b_Ajith_b_Co.pdf"
                   and o.get("coupon") == "FIRSTBUY" and o.get("course_id") == cfg.get("courseId")
-                  and p.evaluate("() => window.__rzp && window.__rzp.amount") == 34900
+                  and p.evaluate("() => window.__rzp && window.__rzp.amount") == 34900 \
+                  and p.evaluate("() => { var d = ((window.__rzp||{}).config||{}).display || {}; return (d.sequence||[])[0] === 'block.upi' && d.blocks.upi.instruments[0].method === 'upi' && d.preferences.show_default_blocks === true; }")
                   and p.locator("#certIdOut a[href='/course-verify.html?id=VBT-2026-AB-QA1234']").count() == 1
                   and "VBT-2026-AB-QA1234" in p.inner_text("#vbcMsg"))
             # the course title sent with the order must be printed on the PDF (not a placeholder)

@@ -394,6 +394,14 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
               key: d.key_id, order_id: d.order_id, amount: d.amount, currency: d.currency || 'INR',
               name: 'Verbatra', description: 'Verified certificate — ' + title(),
               prefill: { email: d.email || '' }, notes: { course: cfg.courseId }, theme: { color: '#1f3d30' },
+              // UPI first, every other method below it. UPI must be active on the Razorpay account (dashboard);
+              // this only orders methods. Typing a UPI ID ("collect") was retired by NPCI, so it is hidden: apps and QR stay.
+              config: { display: {
+                blocks: { upi: { name: 'Pay by UPI', instruments: [{ method: 'upi' }] } },
+                sequence: ['block.upi'],
+                hide: [{ method: 'upi', flows: ['collect'] }],
+                preferences: { show_default_blocks: true }
+              } },
               handler: function(){ msg('Payment received. Issuing your certificate&hellip;', true); claim(d.order_id, 0); },
               modal: { ondismiss: function(){ btn.disabled = false; msg('Payment cancelled. You can try again anytime.'); } }
             });
