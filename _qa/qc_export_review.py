@@ -209,6 +209,12 @@ with sync_playwright() as pw:
             pw2 = c.new_page(); pw2.set_content(raw, wait_until="load"); pw2.emulate_media(media="print")
             pw2.pdf(path="%s/%s_word.pdf" % (OUT, g), format="A4", print_background=True); pw2.close()
             for m in ink_issues("%s/%s_word.pdf" % (OUT, g)): flag(g, "Word render: " + m)
+            # clause heading alone at a page bottom in Word (needs page-break-after:avoid in _exportWord; 21 Dec 2026)
+            wp = pdf_pages("%s/%s_word.pdf" % (OUT, g))
+            for k, pg in enumerate(wp[:-1]):
+                lines = [l for l in pg.splitlines() if l.strip()]
+                if lines and HEADING_LINE.match(lines[-1]) and len(lines[-1].strip()) < 70:
+                    flag(g, "Word p%d: heading %r stranded at page bottom" % (k + 1, lines[-1].strip()[:50]))
         except Exception as ex:
             flag(g, "Word export failed: %s" % str(ex)[:140])
         # ---- PDF (Save as PDF = window.print with the page's print stylesheet)
@@ -225,6 +231,10 @@ with sync_playwright() as pw:
             for x in BY_DESIGN: full = full.replace(x, "")
             for m in sorted(set(PLACEHOLDER.findall(full)))[:6]: flag(g, "PDF: leftover placeholder %r" % m)
             if not any(x in full for x in PARTIES[:3]): flag(g, "PDF: filled party names missing")
+            # amounts must have thousands separators (₹2,50,000 / CHF 250,000), never "₹ 250000"
+            for m in sorted(set(re.findall(r"(?:[A-Z]{3}|[^\w\s,.;:()/'\"-])\s?\d{5,}(?![\d/-])", full)))[:3]: flag(g, "PDF: amount without separators %r" % m)
+            # India-only tax wording must not print on a foreign-law document (sale deed, employment)
+            if cur and cur["jur"] != "INR" and re.search(r"In India, stamp duty|\(TDS\)", full): flag(g, "PDF: India-only tax wording on a non-India document")
             if re.search(r"Download Word|Save as PDF|Back to Verbatra|Governing jurisdiction|Ask Verbatra", full): flag(g, "PDF: page chrome (form/buttons/chat widget) printed with the document")
             for k, pg in enumerate(pages[:-1]):
                 lines = [l for l in pg.splitlines() if l.strip()]

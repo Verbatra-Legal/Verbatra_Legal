@@ -536,12 +536,12 @@ function _exportWord(){
     +"body{font-family:'Cambria',Georgia,serif;font-size:11.5pt;line-height:1.5;color:#000}"
     +"h1{font-size:16pt;text-align:center;text-transform:uppercase;letter-spacing:1px;margin:0 0 4pt}"
     +".sub{text-align:center;font-style:italic;font-size:10pt;color:#444;margin-bottom:16pt}"
-    +"h2{font-size:13pt;text-align:center;text-transform:uppercase;margin:18pt 0 8pt}"
-    +"h3{font-size:11.5pt;text-transform:uppercase;letter-spacing:.5px;margin:12pt 0 4pt}"
+    +"h2{font-size:13pt;text-align:center;text-transform:uppercase;margin:18pt 0 8pt;page-break-after:avoid}"
+    +"h3{font-size:11.5pt;text-transform:uppercase;letter-spacing:.5px;margin:12pt 0 4pt;page-break-after:avoid}"
     +"p{text-align:justify;margin:0 0 8pt}.recital{margin-bottom:6pt}"
     +".sched{margin-top:18pt;border-top:1pt solid #999;padding-top:10pt}"
     +".stamp-note{font-style:italic;font-size:9.5pt;color:#555;border-top:1pt dashed #999;margin-top:12pt;padding-top:8pt}"
-    +".sig{margin-top:26pt}.sig .block{margin-bottom:20pt}.sig .line{border-bottom:1pt solid #000;height:22pt;margin-bottom:3pt;width:55%}"
+    +".sig .block,.sig .line{page-break-inside:avoid}.sig .block div{page-break-after:avoid}.sig{margin-top:26pt}.sig .block{margin-bottom:20pt}.sig .line{border-bottom:1pt solid #000;height:22pt;margin-bottom:3pt;width:55%}"
     +".doc-header{text-align:right;border-bottom:1pt solid #999;padding-bottom:8pt;margin-bottom:16pt}.doc-header img{max-height:46pt}";
   const html = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>"
     +"<head><meta charset='utf-8'><title>"+document.title+"</title>"
@@ -587,8 +587,8 @@ function doc(){
   const C = [];
   C.push(['Demised Premises', 'The Landlord lets and the Tenant takes the property situated at '+or(v("paddr"),"[property address]")+' (the <b>"Premises"</b>), for use solely as '+(comm?'commercial premises for the Tenant\'s lawful business':'a private residence')+', together with the fixtures and fittings therein.']);
   C.push(['Term', 'This tenancy is for a term of '+or(v("termMonths"),"[\u2022]")+' months commencing on '+fmtDate(v("startDate"))+' (the <b>"Term"</b>), and may be renewed by mutual written agreement. Either party may terminate by giving '+or(v("notice"),"[\u2022]")+' month(s) written notice.']);
-  C.push(['Rent', 'The Tenant shall pay monthly rent of '+sym+' '+or(rent,"[amount]")+', payable in advance on or before the '+or(v("dueDay"),"[\u2022]")+ordSuffix(v("dueDay"))+' day of each month, without deduction. The rent shall increase by '+or(v("escalation"),"[\u2022]")+'% on each anniversary of the commencement date.']);
-  C.push(['Security Deposit', 'The Tenant has paid the Landlord a refundable security deposit of '+sym+' '+or(dep,"[amount]")+', to be held without interest and refunded within thirty (30) days of the Tenant vacating and handing over the Premises, less any lawful deductions for unpaid rent, damage beyond fair wear and tear, or unpaid charges.']);
+  C.push(['Rent', 'The Tenant shall pay monthly rent of '+symMoney(rent)+', payable in advance on or before the '+or(v("dueDay"),"[\u2022]")+ordSuffix(v("dueDay"))+' day of each month, without deduction. The rent shall increase by '+or(v("escalation"),"[\u2022]")+'% on each anniversary of the commencement date.']);
+  C.push(['Security Deposit', 'The Tenant has paid the Landlord a refundable security deposit of '+symMoney(dep)+', to be held without interest and refunded within thirty (30) days of the Tenant vacating and handing over the Premises, less any lawful deductions for unpaid rent, damage beyond fair wear and tear, or unpaid charges.']);
   if(chk("utilities")) C.push(['Utilities &amp; Outgoings', 'The Tenant shall pay for electricity, water, gas, internet and other utility charges consumed at the Premises during the Term, together with any society or maintenance charges attributable to occupation, unless agreed otherwise in writing.']);
   C.push(['Use of Premises', 'The Tenant shall use the Premises only for the permitted use, keep them in good and clean condition, not cause nuisance to neighbours, and not make structural alterations without the Landlord\'s prior written consent.']);
   if(chk("maintenance")) C.push(['Maintenance &amp; Repairs', 'The Tenant shall maintain the interior and carry out minor repairs and day-to-day upkeep at its own cost. The Landlord shall be responsible for major structural repairs not caused by the Tenant\'s misuse.']);
@@ -642,7 +642,8 @@ jurSel.addEventListener("change", function(){ if(currSel.dataset.touched) return
 }
 function curSym(){ if(!currSel) return JUR[S.jur].sym; var c=currSel.value; for(var i=0;i<CURRENCIES.length;i++){ if(CURRENCIES[i].code===c) return CURRENCIES[i].sym; } return c; }
 function curCode(){ return currSel ? currSel.value : JUR[S.jur].code; }
-function curMoney(amt){ return curCode()+" "+Number(amt||0).toLocaleString("en-US"); }
+function curMoney(amt){ var n=Number(amt||0); return curCode()==="INR" ? "\u20b9"+n.toLocaleString("en-IN") : curCode()+" "+n.toLocaleString("en-US"); }
+function symMoney(amt){ var n=Number(amt); if(!amt || !(n>0)) return curSym()+" [amount]"; return curCode()==="INR" ? "\u20b9"+n.toLocaleString("en-IN") : curSym()+" "+n.toLocaleString("en-US"); }
 
 _wireLogo();
 _wireModal();

@@ -129,6 +129,7 @@
   function build(){
     if(!hasGSAP){
       document.querySelectorAll('.reveal').forEach(function(e){e.style.opacity=1;e.style.transform='none';});
+      document.querySelectorAll('.word i').forEach(function(e){e.style.transform='none';}); // homepage headline must show without GSAP
       document.querySelectorAll('.n[data-n]').forEach(function(n){n.textContent=n.dataset.n+(n.dataset.suf||'');});
       typeBot();return;
     }

@@ -59,6 +59,56 @@ option{background:#0e1526;color:#eaf0ff}
 .scan-loading .sl-message{color:rgba(234,240,255,.78) !important}
 .scan-loading .sl-meta{color:rgba(234,240,255,.5) !important}
 
+/* === Dark-theme text that was still paper-coloured and could not be read on screen
+   (found by _qa/qc_contrast.py, 21 Dec 2026). Screen only. === */
+@media screen{
+.faq-answer{color:#c9d3ec}
+.faq-answer a,.vb-note a{color:#8fbcff}
+.quiz-opt.correct,.quiz-feedback.correct{color:#a6e3c0}
+.quiz-opt.incorrect,.quiz-feedback.incorrect{color:#f3b3aa}
+.quiz-opt.correct,.quiz-feedback.correct{background:rgba(61,138,94,.16)}
+.quiz-opt.incorrect,.quiz-feedback.incorrect{background:rgba(190,80,68,.16);border-color:#c8695c}
+body .vbc>h3{color:#eaf0ff}body .vbc>.vbc-sub{color:#c9d3ec}
+.faq-list details,.related-card{border-color:var(--line)}
+.subscribe-card h3{color:#eaf0ff}.subscribe-card p{color:#c9d3ec}
+.course-card .cc-badge{color:#070b16}.course-card.complete .cc-badge{color:#fff}
+.ck .sug{color:#070b16}
+.mode-tab.on .mt-sub{color:#1c2a4a}
+.cl-btn{background:rgba(255,255,255,.06);color:#c9d3ec}.cl-btn:hover{color:#eaf0ff}
+.cl-btn.on-ok{background:#2c5443;color:#fff}.cl-btn.on-flag{background:#b06a2c;color:#fff}.cl-btn.on-miss{background:#93392f;color:#fff}.cl-btn.on-dk{background:#6b675e;color:#fff}
+}
+
+/* === Contract Risk Review: on-screen report (dark). Text and labels were still the paper colours
+   (dark grey / oxblood) on the dark pages, so the report could not be read on screen (21 Dec 2026).
+   Screen only: the Word and PDF reports carry their own paper colours. === */
+@media screen{
+.report-modal .report-scroller{background:#05080f}
+.report-modal .report-bar{background:#0a1020;color:#eaf0ff;border-bottom:1px solid rgba(255,255,255,.11)}
+.report-modal .report-logo{color:#eaf0ff}.report-modal .report-logo .dot{color:#d8b36a}
+.report-modal .report-bar-title{color:#9aa4c2;border-left-color:rgba(255,255,255,.18)}
+.report-modal .report-action,.report-modal .report-close{background:rgba(255,255,255,.07);color:#eaf0ff;border-color:rgba(255,255,255,.2)}
+.report-modal .report-action:hover,.report-modal .report-close:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+.report-doc .rd-page p.lede,.report-doc .rd-cover .rd-meta,.report-doc .rd-heatmap .hm-cell,.report-doc .rd-priority .pri-finding,.report-doc .rd-priority .pri-why,.report-doc .rd-priority .pri-posture,.report-doc .rd-why .rd-block-body,.report-doc .rd-impact .rd-block-body,.report-doc .rd-posture .rd-block-body,.report-doc .rd-key-row,.report-doc .rd-method,.report-doc .rd-method p{color:#c9d3ec}
+.report-doc .rd-heatmap .hm-cell.label{color:#c9d3ec}
+.report-doc .rd-heatmap .hm-cell.head{color:#070b16}
+.report-doc .rd-section-label,.report-doc .rd-cover .rd-eyebrow,.report-doc .rd-block-label,.report-doc .rd-priority .pri-redline b,.report-doc .rd-cat-title .cat-count{color:#e8958a}
+.report-doc .rd-cover .rd-logo span,.report-doc .rd-cover .rd-stamp{color:#d8b36a}
+.report-doc .rd-block-label::before{background:#e8958a}
+.report-doc .rd-redline-block .rd-block-label{color:#8fbcff}.report-doc .rd-redline-block .rd-block-label::before{background:#8fbcff}
+.report-doc .rd-evidence-block .rd-block-label{color:#9aa4c2}.report-doc .rd-evidence-block .rd-block-label::before{background:#9aa4c2}
+.report-doc .rd-evidence-text{background:rgba(255,255,255,.04);border-left-color:rgba(255,255,255,.25)}
+.report-doc .rd-priority .pri-redline{border-left-color:#e8958a}
+.report-doc .rd-cover .rd-meta{background:rgba(255,255,255,.05)}
+.report-doc .rd-stat,.report-doc .rd-chart-card,.report-doc .rd-heatmap .hm-cell:not([class*="has-"]):not(.label):not(.head),.report-doc .rd-risk,.report-doc .rd-priority .pri-redline,.report-doc .rd-redline-text,.report-doc .rd-reading-key,.report-doc .rd-method{border-top-color:rgba(255,255,255,.11);border-right-color:rgba(255,255,255,.11);border-bottom-color:rgba(255,255,255,.11)}
+.report-doc .rd-stat,.report-doc .rd-chart-card,.report-doc .rd-heatmap .hm-cell:not([class*="has-"]):not(.label):not(.head),.report-doc .rd-reading-key,.report-doc .rd-method{border-left-color:rgba(255,255,255,.11)}
+.report-doc .rd-h2,.report-doc .rd-risk-head,.report-doc .rd-cat-title{border-bottom-color:rgba(255,255,255,.14)}
+.report-doc .rd-stat.crit .num,.report-doc .rd-heatmap .hm-cell.has-crit .hm-count{color:#e8958a}
+.report-doc .rd-cta{background:linear-gradient(135deg,#131d36 0%,#0a1020 100%);border:1px solid rgba(255,255,255,.14)}
+.report-doc .rd-cta .cta-eyebrow{color:#d8b36a}.report-doc .rd-cta .cta-title{color:#eaf0ff}.report-doc .rd-cta .cta-body{color:#c9d3ec}
+.report-doc .rd-cta .cta-btn{background:#8fbcff;color:#070b16}
+.report-doc .rd-cta .cta-btn.ghost{background:transparent;color:#eaf0ff;border-color:rgba(255,255,255,.35)}
+}
+
 /* ------------------------------------------------------------
    PRINT / SAVE AS PDF — documents always print on paper.
    The dark skin above (and the dark .doc preview on the tool

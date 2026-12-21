@@ -12,6 +12,7 @@ Run `bash _qa/run_all.sh` from the repo root. It runs:
 - `qc_billing.py`: billing with the BILLING_LIVE switch forced on (served copy only) against mocked Supabase RPCs, Edge Functions and Razorpay Checkout: 5 free exports then upgrade box, subscriber unlimited, account plans, checkout, coupon errors, cancel; and with the switch off, exports are never blocked
 - `qc_layout.py sheets`: contact sheets of every page at mobile and desktop in /tmp/vb_sheets, to look at
 - `qc_layout.py scan`: horizontal overflow on every page at 390px (mobile) and 1366px (desktop), plus visible "undefined"/"NaN" text
+- `qc_contrast.py`: text contrast on every page plus states other checks never open (all FAQs, download pop-up, submitted quizzes with their explanations, Contract Risk Review checklist and full on-screen report); fails on text a reader cannot make out
 
 Not in run_all (slower; output is meant to be looked at): `python3 _qa/qc_export_review.py` — Word + Save-as-PDF of all 14 tools with realistic data (Playbook Creator: MSA + DPA + 2 regimes), structural checks (incl. PDF page margins, split signature blocks, stranded headings, currency following the jurisdiction, readable ink — no near-invisible text or dark blocks in any PDF or Word render), contact sheets in /tmp/vb_exports. Needs /tmp/vendor, so run it after run_all.sh.
 

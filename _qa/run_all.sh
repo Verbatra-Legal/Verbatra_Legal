@@ -60,6 +60,10 @@ echo; echo "== QC: mobile + desktop layout"
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log
 grep -q "NO HORIZONTAL OVERFLOW" /tmp/vb_layout.log || FAIL=1
 
+echo; echo "== QC: readable text (contrast) on every page, pop-ups, quiz results, risk report"
+(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_contrast.py") > /tmp/vb_contrast.log 2>&1 || FAIL=1
+grep -E "^==|^    |CONTRAST:|Error|Traceback" /tmp/vb_contrast.log
+
 echo; echo "== Visual review: contact sheets of every page (mobile + desktop)"
 (cd /tmp && timeout 1200 python3 -I "$QA_DIR/qc_layout.py" sheets) 2>&1 | grep -E "contact sheets|Error|Traceback"
 
