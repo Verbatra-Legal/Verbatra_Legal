@@ -45,6 +45,10 @@ Last updated: 2026-12-22 (UPI at checkout; employment law course rewritten on th
 - Certificate PDF: light design with a slim full-bleed navy band and thin gold frame, signature left, verification ID
   right, no seal. Completion badge: white card, navy medallion, gold accents (no name, no ID). Both in verbatra-certificate.js.
 - robots.txt: allow all + sitemap line only (Arnav, 4393486). og-image.png is the evergreen Theme B image.
+- Share previews (since 22 Dec 2026, Arnav): every blog, tool and main page has its OWN og:image in /og/
+  (blog-<slug>.jpg with the blog's headline, tool-<page>.jpg, page-<page>.jpg), made by `_content/build_og.py`
+  (run by sync_nav.py after every blog/course build; tool and page texts are listed in the script). Courses keep
+  og-course-<id>.png (modules/quizzes reuse it); only the homepage uses og-image.png. QA check 35.
 
 ## Learning, sign-in and progress (13 Dec 2026)
 - `/verbatra-learn.js` is the FIRST script in <head> of courses.html, account.html and every course landing,
@@ -113,6 +117,7 @@ Last updated: 2026-12-22 (UPI at checkout; employment law course rewritten on th
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-22 (Arnav's call): a shared blog link showed the website's general picture. Now every blog (11), tool (14) and main page (courses, blog, pricing, course-verify, contact, founder, terms, privacy, refund-policy) has its own 1200x630 share picture in /og/ with its own title; og:image, og:image:alt, twitter:image and the blog Article JSON-LD image point to it; duplicate 800x800 og:image size tags on the tool pages removed; stale alt text ("Free legal documents drafted by a lawyer") replaced. New `_content/build_og.py`, run by sync_nav.py, so new blogs get their picture by themselves; QA check 35.
 - 2026-12-22 (QA run 11:43): all checks pass, UPI live for certificates and plans. kb-source.json: the CERT-In blog added as 11 chunks at the END (entries 824-834), so kb-source.json now has 835 entries; they still need loading with kb-build (token, offset=824, limit=11, no clear). kb_chunks still holds 944 rows = 824 current + 120 old rows (id <= 1091) of 25 re-loaded pages; the delete again needs an answer to the Supabase confirmation, which an unattended run cannot give. Once both are done kb_chunks must be 835. qc_export_review.py: "Monthly rent" was filled with 30 (it matched "month"), now a realistic amount.
 - 2026-12-22: blog added: blog-cert-in-6-hour-cyber-incident-reporting (CERT-In 6-hour reporting, Annexure I incident types, PoC, 180-day logs, NTP sync, s.70B(7); DPDP s.8(6) + Rules 6/7 breach notices from 13 May 2027), checked on the CERT-In Directions of 28 Apr 2022 and FAQs (cert-in.org.in), PIB, the India Code text of the DPDP Act and the Gazette copy of the DPDP Rules. The blog is not in the KB yet.
 - 2026-12-22 (Arnav's go-ahead): kb-build locked with a token kept in the new private table public.kb_admin (it was callable by anyone, and clear=1 could wipe the Ask Verbatra knowledge base). The QA task's prompt now has the UPI check (STEP 2) and the kb-build token rule. Still open: delete the 120 old kb_chunks rows of the 25 re-loaded pages (id <= 1091), which needs Arnav's answer to the Supabase confirmation; until then those pages have old and new rows side by side.

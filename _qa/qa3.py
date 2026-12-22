@@ -364,6 +364,23 @@ for f_ in sorted(glob.glob(os.path.join(REPO,"course-*.html"))):
     if not re.search(r'<meta name="description" content="[^"]*[.!?]"', s_): bad.append(b_+": meta description is cut off")
 check("34. course FAQ answers and descriptions are complete sentences", bad[:8])
 
+# 35 every blog, tool and main page has its OWN share preview (Arnav, 22 Dec 2026: a shared blog link showed the
+# website's general picture). Pictures + tags come from _content/build_og.py; og:image file must exist in the repo.
+bad=[]
+r_=subprocess.run([sys.executable, os.path.join(REPO,"_content","build_og.py"), "--check"], capture_output=True, text=True)
+if r_.returncode!=0: bad.append(r_.stdout.strip() or r_.stderr.strip()[-200:])
+for f_ in sorted(glob.glob(os.path.join(REPO,"*.html"))):
+    s_=io.open(f_,encoding="utf-8").read(); b_=os.path.basename(f_)
+    if re.search(r'name="robots" content="noindex', s_) and not b_.startswith(("blog","course")): continue
+    ims=re.findall(r'<meta property="og:image" content="https://www\.verbatra\.com/([^"]+)"', s_)
+    if len(ims)!=1: bad.append("%s: %d og:image tags" % (b_, len(ims))); continue
+    if not os.path.exists(os.path.join(REPO, ims[0])): bad.append("%s: og:image %s missing" % (b_, ims[0]))
+    if (b_.startswith("blog-") or b_.startswith("course-")) and ims[0]=="og-image.png": bad.append(b_+": uses the general site picture")
+    tw=re.findall(r'<meta name="twitter:image" content="https://www\.verbatra\.com/([^"]+)"', s_)
+    if tw and tw[0]!=ims[0]: bad.append(b_+": twitter:image differs from og:image")
+    if len(re.findall(r'og:image:width', s_))>1: bad.append(b_+": duplicate og:image:width")
+check("35. every page shares its own preview picture", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

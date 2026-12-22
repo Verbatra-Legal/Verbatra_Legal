@@ -71,6 +71,12 @@ def sync(check=False):
         if build_catalog.write(check=check): changed.append("learn-catalog.json")
     except Exception as e:
         changed.append("learn-catalog.json (error: %s)" % e)
+    if not check:  # share previews: each blog/tool/page gets its own og:image (QA check 35 verifies it)
+        try:
+            import build_og
+            changed += build_og.build()
+        except Exception as e:
+            print("share previews not rebuilt (%s): run python3 _content/build_og.py" % e)
     return changed
 
 
