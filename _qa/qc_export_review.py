@@ -64,6 +64,7 @@ FILL_JS = r"""(a) => {
     if (/bank/.test(k) && !num) return 'HDFC Bank, Koramangala Branch, Bengaluru';
     if (/\b(trade ?mark|mark|brand)\b/.test(k) && !/regist/.test(k)) return 'ZESTIFY';
     if (/\b(regist\w*|enrol\w*|cin|gstin|pan|class)\b/.test(k) && !num) return 'KAR/1234/2019';
+    if (/\b(monthly|annual|yearly) (rent|salary|fees?|retainer|ctc)\b/.test(k) && num) return '250000';
     if (/day|month|year|term|period|notice|week|probation|tenure|duration/.test(k) && num) return '30';
     if (/\b(amount|fees?|rent|price|consideration|salary|ctc|sum|deposit|value|cap|retainer|rate|stamp)\b/.test(k)) return num ? '250000' : '2,50,000';
     if (num) return '12';
