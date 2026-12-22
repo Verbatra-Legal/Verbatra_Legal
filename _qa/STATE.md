@@ -5,7 +5,7 @@ current truth. Whoever changes the product (Arnav, a chat session, or an automat
 this file IN THE SAME COMMIT. If the site and this file disagree, check `git log`: an intentional
 change from a recent commit wins — update this file and the QA checks to match it, never revert it.
 
-Last updated: 2026-12-22 (UPI at checkout; employment law course rewritten on the Labour Codes)
+Last updated: 2026-12-23 (Ask Verbatra chat model fix + live chat probe; UPI at checkout; employment law course rewritten on the Labour Codes)
 
 ## Site structure (counts come from the repo, never hard-code them)
 - Tools (login required, credit-charged downloads): consultancy, dpa, employment, legal-notice,
@@ -102,7 +102,10 @@ Last updated: 2026-12-22 (UPI at checkout; employment law course rewritten on th
 - Edge Functions: create-razorpay-subscription, razorpay-webhook, cancel-razorpay-subscription, certificate,
   payment-methods (read-only: on/off flags of the Razorpay account's payment methods, Key ID only, no data; QA uses it),
   pay-info (read-only: Key ID, title and amount of an unpaid order/subscription for /pay.html; never returns a name, email or user id),
-  chat (RAG answer: Gemini + match_kb_chunks via service role, verify_jwt off, anon publishable key from the widget),
+  chat (RAG answer: Gemini + match_kb_chunks via service role, verify_jwt off, anon publishable key from the widget; source in
+  `_supabase/functions/chat/index.ts`; the generate model is NOT hard-coded: optional secret GEMINI_GEN_MODEL, then the
+  `gemini-flash-latest` alias, then the newest Flash model from ListModels; if generation fails it returns the matching pages
+  with `degraded:true` instead of an error. EVERY QA run asks it a live question with `_qa/sql/chat_check.sql`),
   kb-build (admin loader: reads kb-source.json from GitHub raw, batch-embeds via Gemini, inserts into kb_chunks;
   query params token/offset/limit(default 90)/clear=1; LOCKED since 22 Dec 2026: refuses (403) any call without `token=` = the value in the private table public.kb_admin; never commit or print it). Gemini rate-limits embeddings: about 80 chunks a minute, wait 60-90 s after a 429. The GEMINI_API_KEY secret lives in Edge Function secrets (dashboard).
 
@@ -117,6 +120,7 @@ Last updated: 2026-12-22 (UPI at checkout; employment law course rewritten on th
 - Weekly LinkedIn video: Saturdays 10:41 IST; scene in _content/video/<date>-<slug>/ (mp4 not committed), delivered to Arnav for manual posting, logged in social_log.json with "type":"video".
 
 ## Change log (newest first — add one line per product/structure change)
+- 2026-12-23 (Arnav's screenshot, 00:55 IST): Ask Verbatra answered every question with "Sorry, something went wrong". Cause: Google retired `gemini-2.0-flash`, which the `chat` function had hard-coded, so every answer was a 404 then a 500 (embeddings and retrieval still worked). No check caught it: the browser QC mocks the network, and the log check only shows errors when visitors happen to ask (none did in the 12 h before the 23:43 run). Fix: `chat` v5 picks the model by itself (GEMINI_GEN_MODEL secret if set, else gemini-flash-latest, else the newest Flash model from ListModels, re-discovered on a 404), answers with the matching pages and `degraded:true` instead of an error if generation still fails, and gives up to 3 distinct source pages. Its source is now in the repo (`_supabase/functions/chat/index.ts`). New `_qa/sql/chat_check.sql`: every QA run asks the live function a real question and reports a failure first.
 - 2026-12-22 (QA run 23:43): all checks pass (static, QC 39/39, exports 11/11, billing 21/21, UPI 20/20, layout, contrast, export review of all 14 tools), UPI live for certificates and plans. KB: the CERT-In blog's 11 chunks (kb-source.json entries 824-834) are now LOADED with kb-build (token, offset=824, limit=11) — do not load them again. kb_chunks = 955 rows = 835 current + 120 old copies of the 25 re-loaded pages; the delete again stopped at the Supabase confirmation an unattended run cannot answer. The exact statement (120 ids, guarded) is in `_qa/sql/kb_cleanup_2026-12-22.sql` for Arnav to run once in the SQL editor; afterwards kb_chunks must be 835.
 - 2026-12-22 (Arnav's call): a shared blog link showed the website's general picture. Now every blog (11), tool (14) and main page (courses, blog, pricing, course-verify, contact, founder, terms, privacy, refund-policy) has its own 1200x630 share picture in /og/ with its own title; og:image, og:image:alt, twitter:image and the blog Article JSON-LD image point to it; duplicate 800x800 og:image size tags on the tool pages removed; stale alt text ("Free legal documents drafted by a lawyer") replaced. New `_content/build_og.py`, run by sync_nav.py, so new blogs get their picture by themselves; QA check 35.
 - 2026-12-22 (QA run 11:43): all checks pass, UPI live for certificates and plans. kb-source.json: the CERT-In blog added as 11 chunks at the END (entries 824-834), so kb-source.json now has 835 entries; they still need loading with kb-build (token, offset=824, limit=11, no clear). kb_chunks still holds 944 rows = 824 current + 120 old rows (id <= 1091) of 25 re-loaded pages; the delete again needs an answer to the Supabase confirmation, which an unattended run cannot give. Once both are done kb_chunks must be 835. qc_export_review.py: "Monthly rent" was filled with 30 (it matched "month"), now a realistic amount.
