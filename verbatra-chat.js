@@ -31,6 +31,9 @@
     display:grid;place-items:center;color:#06122b;font-size:14px}
   .vbc-x{background:none;border:none;color:#8e98b5;cursor:pointer;font-size:20px;line-height:1;padding:4px}
   .vbc-x:hover{color:#eaf0ff}
+  .vbc-hb{display:flex;align-items:center;gap:6px}
+  .vbc-new{background:none;border:1px solid rgba(255,255,255,.16);color:#b9c3dc;border-radius:999px;font:600 11.5px/1 'Inter',system-ui,sans-serif;padding:6px 10px;cursor:pointer}
+  .vbc-new:hover{color:#eaf0ff;border-color:#6ea8ff}
   .vbc-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#0a1020}
   .vbc-msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
   .vbc-msg.u{align-self:flex-end;background:#6ea8ff;color:#06122b;font-weight:500;border-bottom-right-radius:4px}
@@ -38,6 +41,8 @@
   .vbc-src{margin-top:8px;display:flex;flex-direction:column;gap:3px}
   .vbc-src a{font-size:12px;color:#d8b36a;text-decoration:none}
   .vbc-src a:hover{text-decoration:underline}
+  .vbc-msg .vbc-link{color:#8fbcff;text-decoration:underline;word-break:break-all}
+  .vbc-msg.u .vbc-link{color:#06122b}
   .vbc-src .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8e98b5;margin-top:4px}
   .vbc-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:rgba(255,255,255,.055);border-radius:14px;border-bottom-left-radius:4px}
   .vbc-typing i{width:7px;height:7px;border-radius:50%;background:#6ea8ff;display:block;animation:vbcB 1.2s infinite}
@@ -52,7 +57,7 @@
     font-size:18px;flex:none;transition:background .2s}
   .vbc-send:hover{background:#8fbcff}.vbc-send:disabled{opacity:.5;cursor:default}
   .vbc-note{font-size:10.5px;color:#6b7591;text-align:center;margin-top:8px}
-  @media(max-width:480px){.vbc-panel{right:8px;bottom:8px;height:calc(100vh - 16px)}.vbc-fab{right:14px;bottom:14px}}
+  @media(max-width:480px){.vbc-panel{left:8px;right:8px;bottom:8px;width:auto;max-width:none;height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:none}.vbc-fab{right:14px;bottom:14px}}
   @media print{.vbc-fab,.vbc-panel{display:none !important}}
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -65,7 +70,7 @@
   var panel = document.createElement("div");
   panel.className = "vbc-panel";
   panel.innerHTML =
-    '<div class="vbc-head"><div class="t"><span class="av">✦</span>Ask Verbatra<b>.</b></div><button class="vbc-x" aria-label="Close">×</button></div>' +
+    '<div class="vbc-head"><div class="t"><span class="av">✦</span>Ask Verbatra<b>.</b></div><div class="vbc-hb"><button class="vbc-new" type="button" title="Start a new chat">New chat</button><button class="vbc-x" aria-label="Close">×</button></div></div>' +
     '<div class="vbc-body" id="vbcBody"></div>' +
     '<div class="vbc-foot"><div class="vbc-inrow"><textarea class="vbc-in" id="vbcIn" rows="1" placeholder="Ask about contracts, courses, clauses..."></textarea><button class="vbc-send" id="vbcSend">↑</button></div><div class="vbc-note">General information, not legal advice.</div></div>';
   document.body.appendChild(panel);
@@ -73,24 +78,54 @@
   var body = panel.querySelector("#vbcBody");
   var input = panel.querySelector("#vbcIn");
   var send = panel.querySelector("#vbcSend");
-  var greeted = false;
+  var GREETING = "Hi, I am Ask Verbatra. Ask me about contracts, notices, compliance, our document tools or courses. Hindi, English ya Hinglish, jaise aap chahein.";
+  // The conversation: kept for this browser tab (sessionStorage), so it survives moving between pages, and the last
+  // turns are sent with every question so the bot understands follow-ups.
+  var KEY = "vbc_chat_v1", log = [];
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-30))); } catch (e) {} }
+  function load() { try { var v = JSON.parse(sessionStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function historyForServer() {
+    return log.filter(function (m) { return (m.r === "u" || m.r === "a") && !m.sys; })
+      .slice(-10).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", text: m.t }; });
+  }
+  var shown = false;
+  function render() {
+    body.innerHTML = "";
+    addMsg("a", GREETING);
+    log.forEach(function (m) { addMsg(m.r, m.t, m.s); });
+    shown = true;
+  }
 
   function open() {
     panel.classList.add("open"); fab.style.display = "none";
-    if (!greeted) { greeted = true; addMsg("a", "Hi, I am Ask Verbatra. Ask me about contracts, clauses, our document tools or courses, and I will answer from Verbatra's library."); }
+    if (!shown) { log = load(); render(); }
+    body.scrollTop = body.scrollHeight;
     setTimeout(function(){ input.focus(); }, 100);
   }
   function close() { panel.classList.remove("open"); fab.style.display = "flex"; }
   fab.addEventListener("click", open);
   panel.querySelector(".vbc-x").addEventListener("click", close);
+  panel.querySelector(".vbc-new").addEventListener("click", function () { log = []; save(); render(); input.focus(); });
 
   function addMsg(role, text, sources) {
-    var m = document.createElement("div"); m.className = "vbc-msg " + role; m.textContent = text;
+    var m = document.createElement("div"); m.className = "vbc-msg " + role;
+    // verbatra.com links inside the text become tappable; everything else stays plain text (no HTML from the server)
+    String(text).split(/(https:\/\/(?:www\.)?verbatra\.com\/[^\s<>"')]*)/).forEach(function (part, i) {
+      if (i % 2 === 1) {
+        var url = part.replace(/[.,;:!?]+$/, ""), tail = part.slice(url.length);
+        var a = document.createElement("a"); a.href = url; a.textContent = url.replace(/^https:\/\/(www\.)?/, ""); a.className = "vbc-link";
+        if (role === "a") { a.target = "_blank"; a.rel = "noopener"; }
+        m.appendChild(a); if (tail) m.appendChild(document.createTextNode(tail));
+      } else if (part) m.appendChild(document.createTextNode(part));
+    });
     if (sources && sources.length) {
       var s = document.createElement("div"); s.className = "vbc-src";
       var lbl = document.createElement("div"); lbl.className = "lbl"; lbl.textContent = "Sources"; s.appendChild(lbl);
-      sources.forEach(function (src) { var a = document.createElement("a"); a.href = src.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = src.title || src.url; s.appendChild(a); });
-      m.appendChild(s);
+      sources.forEach(function (src) {
+        if (!src || !/^https:\/\/(www\.)?verbatra\.com\//.test(String(src.url || ""))) return; // only our own pages
+        var a = document.createElement("a"); a.href = src.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = src.title || src.url; s.appendChild(a);
+      });
+      if (s.querySelectorAll("a").length) m.appendChild(s);
     }
     body.appendChild(m); body.scrollTop = body.scrollHeight; return m;
   }
@@ -99,18 +134,28 @@
     if (on && !t) { t = document.createElement("div"); t.className = "vbc-typing"; t.innerHTML = "<i></i><i></i><i></i>"; body.appendChild(t); body.scrollTop = body.scrollHeight; }
     else if (!on && t) t.remove();
   }
+  function say(role, text, sources, sys) {
+    addMsg(role, text, sources);
+    log.push({ r: role, t: text, s: sources && sources.length ? sources : undefined, sys: sys || undefined }); save();
+  }
 
+  var busy = false;
   async function ask() {
-    var q = input.value.trim(); if (!q) return;
+    var q = input.value.trim(); if (!q || busy) return;
+    var history = historyForServer();
     input.value = ""; input.style.height = "auto";
-    addMsg("u", q); send.disabled = true; typing(true);
+    say("u", q); busy = true; send.disabled = true; typing(true);
     try {
-      var r = await fetch(CHAT_URL, { method: "POST", headers: { "Content-Type": "application/json", "apikey": ANON, "Authorization": "Bearer " + ANON }, body: JSON.stringify({ question: q }) });
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 60000) : null; // never leave the dots spinning
+      var r = await fetch(CHAT_URL, { method: "POST", headers: { "Content-Type": "application/json", "apikey": ANON, "Authorization": "Bearer " + ANON }, body: JSON.stringify({ question: q, history: history }), signal: ctl ? ctl.signal : undefined });
+      if (timer) clearTimeout(timer);
       var j = await r.json(); typing(false);
-      if (j.answer) addMsg("a", j.answer, j.sources);
-      else addMsg("a", "Sorry, something went wrong. Please try again in a moment.");
-    } catch (e) { typing(false); addMsg("a", "I could not reach the server. Please check your connection and try again."); }
-    send.disabled = false; input.focus();
+      // a "busy" fallback reply is shown but not sent back as conversation history
+      if (j.answer) say("a", j.answer, j.sources, j.degraded ? 1 : 0);
+      else say("a", "Sorry, something went wrong. Please try again in a moment.", null, 1);
+    } catch (e) { typing(false); say("a", "I could not reach the server. Please check your connection and try again.", null, 1); }
+    busy = false; send.disabled = false; input.focus();
   }
   send.addEventListener("click", ask);
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });

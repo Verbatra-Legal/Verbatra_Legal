@@ -59,6 +59,10 @@ echo; echo "== QC: UPI at checkout (phone, iPhone, computer QR, /pay.html)"
 (cd /tmp && timeout 600 python3 -I "$QA_DIR/qc_upi.py") > /tmp/vb_upi.log 2>&1 || FAIL=1
 grep -E "PASS|FAIL|UPI:|Error|Traceback" /tmp/vb_upi.log
 
+echo; echo "== QC: Ask Verbatra chat widget (conversation, sources, errors, phone, print)"
+(cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_chat.py") > /tmp/vb_chat.log 2>&1 || FAIL=1
+grep -E "FAIL|CHAT:|Error|Traceback" /tmp/vb_chat.log
+
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log
