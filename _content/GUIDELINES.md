@@ -48,6 +48,7 @@ Every legal statement must be checked against a primary or official source **on 
 - Same format as every existing course: 6 reading modules (each 1,300–2,500 words, with `<h2>` sections), Quiz 1 after Module 3 (5 questions), Quiz 2 final assessment (10 questions, issues the certificate), Quiz 3 advanced optional (5 questions). 4 options per question, one correct, an explanation for each. Pass mark 70%.
 - The course id's initials become the certificate code (`VBT-YYYY-<CODE>-xxxxxx`). Choose an id whose code does not clash with the registry.
 - Build with: `python3 _content/build_course.py _content/specs/course-<id>.json`
+- Exception (Arnav, 23 Dec 2026): the Legal Tech track adds five courses between 24 Dec 2026 and 5 Jan 2027, one every few days, from `_content/plans/legal-tech-track.json`. The monthly course run of 1 Jan 2027 is paused; monthly courses resume on 1 Feb 2027.
 
 ## 8. LinkedIn (daily, Verbatra company page)
 - Alternate: video one day, photo/carousel the next (check the last entry in the registry).

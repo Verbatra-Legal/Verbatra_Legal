@@ -217,8 +217,13 @@ def update_site(spec, reg):
             '      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>3 quizzes</span>\n'
             '      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>%s hr</span>\n'
             '    </div>\n  </a>\n') % (cid, cid, esc(spec["category"]), esc(title), esc(spec["card_desc"]), spec["hours"])
-    k = C.rfind("</a>\n</div>\n<script>")
+    # the live grid ends right before the Coming Soon section (since 13 Dec 2026); older layout ended before <script>
+    k = C.find('</a>\n</div>\n<section class="upcoming-head"')
+    if k < 0: k = C.rfind("</a>\n</div>\n<script>")
+    if k < 0: raise SystemExit("courses.html: could not find the end of the live course grid; card not added")
     C = C[:k + 5] + card + C[k + 5:]
+    # a Coming Soon card announced for this course (data-planned="<id>") is removed now that it is live
+    C = re.sub(r'  <div class="course-card coming-soon" data-planned="%s">.*?\n  </div>\n' % re.escape(cid), "", C, count=1, flags=re.S)
     w("courses.html", C)
     # sitemap
     S = r("sitemap.xml")

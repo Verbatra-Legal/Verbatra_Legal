@@ -1,0 +1,114 @@
+{
+ "name": "Legal Tech track",
+ "approved_by": "Arnav, 23 Dec 2026",
+ "window": "2026-12-24 to 2027-01-06",
+ "plan_doc": "https://claude.ai/artifact/Xxnt4wpjmQFu366oMa3wiq",
+ "how_to_use": "Each scheduled task reads its own list below. Take the entry whose date is today (course track: the first entry with status 'planned' whose date is today or earlier). When it is published, set its status to 'done' and add 'commit' (and 'url') in the same commit. Every legal point is still verified on official sources on the day (GUIDELINES section 3); if a central point cannot be confirmed, cut it, or for a course use the backup topic and say so in the report. Never repeat an existing blog or course topic.",
+ "audience": "Law students, junior lawyers, in-house teams and founders who use tech in legal work",
+ "courses": [
+  {
+   "n": 1, "date": "2026-12-24", "status": "planned",
+   "id": "ai-legal-work", "cert_code": "ALW",
+   "title": "AI for Legal Work: Safe, Accurate, Ethical",
+   "nav_label": "AI for Legal Work",
+   "audience": "Law students, junior lawyers, in-house teams",
+   "links": ["/redline.html (Contract Risk Review)", "/playbook.html (Playbook Creator)", "Ask Verbatra"],
+   "modules": [
+    "How generative AI writes text, and why it invents cases and sections",
+    "Confidentiality and privilege: what never goes into a public AI tool",
+    "Research with AI, then verify on India Code, Supreme Court and High Court sites",
+    "Drafting and reviewing contracts with AI, using a playbook",
+    "What Indian courts and court policies have said about AI use",
+    "Writing a one-page AI policy for a legal team"
+   ],
+   "verify": "BSA 2023 sections on professional communications; DPDP Act for personal data in prompts; any High Court or Supreme Court order or policy on AI use and fake citations, only if found on the court's own site (otherwise module 5 explains how to check, without naming cases)"
+  },
+  {
+   "n": 2, "date": "2026-12-27", "status": "planned",
+   "id": "e-signatures-india", "cert_code": "ESI",
+   "title": "E-Contracts, E-Signatures and E-Stamping in India",
+   "nav_label": "E-Signatures and E-Stamping",
+   "audience": "Founders, in-house teams, freelancers",
+   "links": ["all 14 document tools (download, then sign)"],
+   "modules": [
+    "When an online contract is a valid contract",
+    "Digital signatures, electronic signatures and Aadhaar eSign",
+    "Documents the IT Act keeps out of electronic signing",
+    "Stamp duty on e-contracts: e-stamping and state Acts",
+    "Proving an e-signed document: audit trail and the BSA certificate",
+    "Clickwrap, email and WhatsApp acceptances: an execution checklist"
+   ],
+   "verify": "IT Act 2000 ss.3, 3A, 10A, s.1(4) and the First and Second Schedules; Controller of Certifying Authorities rules; Indian Stamp Act and two or three state e-stamping rules; BSA 2023 ss.61-63. Keep BSA to e-signed contracts (course 4 covers evidence in court)."
+  },
+  {
+   "n": 3, "date": "2026-12-30", "status": "planned",
+   "id": "contract-lifecycle-management", "cert_code": "CLM",
+   "title": "Contract Lifecycle Management for Small Legal Teams",
+   "nav_label": "Contract Lifecycle Management",
+   "audience": "In-house teams, legal ops, founders",
+   "links": ["/playbook.html (Playbook Creator)", "/redline.html (Contract Risk Review)", "/msa.html", "/nda.html"],
+   "modules": [
+    "The contract lifecycle, from request to renewal or exit",
+    "Templates, clause libraries and negotiation playbooks",
+    "Intake and approvals: who can sign for the company",
+    "The contract register: the fields that matter",
+    "Obligations, renewals, notice periods and limitation",
+    "Choosing CLM software and measuring legal operations"
+   ],
+   "verify": "Indian Contract Act points used; Limitation Act 1963 periods quoted; Companies Act rules on authority to sign, if cited. No vendor names, rankings or endorsements."
+  },
+  {
+   "n": 4, "date": "2027-01-02", "status": "planned",
+   "id": "virtual-courts-digital-evidence", "cert_code": "VCDE",
+   "title": "Virtual Courts, E-Filing and Digital Evidence",
+   "nav_label": "Virtual Courts and E-Evidence",
+   "audience": "Law students, junior litigators",
+   "links": ["/legal-notice.html", "/section-138-notice.html", "/course-section-138.html"],
+   "modules": [
+    "The eCourts project and what it gives a litigant",
+    "E-filing in the Supreme Court, High Courts and district courts",
+    "Virtual hearings: rules and etiquette",
+    "Electronic evidence under the BSA and the section 63 certificate",
+    "Electronic summons and service under BNSS and CPC",
+    "Digital case tracking for small teams: cause lists and NJDG"
+   ],
+   "verify": "ecourts.gov.in and sci.gov.in pages; BNSS 2023 sections on electronic mode and electronic summons; BSA 2023 s.63 and its Schedule; one or two High Court video-conferencing rules."
+  },
+  {
+   "n": 5, "date": "2027-01-05", "status": "planned",
+   "id": "copilot-legal-teams", "cert_code": "CLT",
+   "title": "Mastering Copilot for Legal Teams",
+   "nav_label": "Copilot for Legal Teams",
+   "audience": "In-house teams on Microsoft 365",
+   "links": ["course 1 (ai-legal-work)", "course 3 (contract-lifecycle-management)"],
+   "modules": [
+    "What Copilot in Microsoft 365 can and cannot do for legal work",
+    "Data boundaries: permissions, sensitivity labels, confidentiality, DPDP",
+    "Contract review in Word and email-thread summaries in Outlook",
+    "Contract dashboards in Excel, built on the course 3 register",
+    "Simple agents for intake and FAQs",
+    "Governance: human review, audit trail, team policy"
+   ],
+   "verify": "Every feature and product name on Microsoft's official documentation (learn.microsoft.com) on build day. No Microsoft logos or screenshots. If features cannot be confirmed, make it vendor-neutral: 'AI Assistants in Office Tools for Legal Teams' (id ai-office-legal-teams, code AOLT)."
+  }
+ ],
+ "backup_course": {"id": "legal-research-databases", "cert_code": "LRD", "title": "Legal Research with Free Official Databases", "note": "India Code, Supreme Court judgments, eCourts, NJDG. Use only if a planned course loses its core after verification."},
+ "blogs": [
+  {"date": "2026-12-25", "status": "planned", "title": "AI gave you a case citation. Check it before anyone else does", "keyword": "verify AI legal citations India", "links": ["/course-ai-legal-work.html"]},
+  {"date": "2026-12-28", "status": "planned", "title": "Documents you can't sign electronically in India, and what to do instead", "keyword": "documents not valid with e-signature India", "links": ["/course-e-signatures-india.html", "one document tool"]},
+  {"date": "2026-12-31", "status": "planned", "title": "Where are your contracts? Build a contract register before renewal season", "keyword": "contract register template India", "links": ["/course-contract-lifecycle-management.html", "/playbook.html"]},
+  {"date": "2027-01-01", "status": "planned", "title": "Proving a WhatsApp chat or email in court: the BSA section 63 certificate", "keyword": "section 63 BSA certificate electronic evidence", "links": ["/course-e-signatures-india.html"]},
+  {"date": "2027-01-04", "status": "planned", "title": "Clause libraries: turning past contracts into faster drafts", "keyword": "clause library for in-house teams", "links": ["/course-contract-lifecycle-management.html", "/course-ai-legal-work.html"]}
+ ],
+ "linkedin": [
+  {"date": "2026-12-24", "status": "planned", "angle": "Teaser: 5 legal-tech courses in 15 days. One card with the 5 course names and dates.", "headline": "5 legal-tech courses. 15 days.", "link": "https://www.verbatra.com/courses.html#coming-soon"},
+  {"date": "2026-12-27", "status": "planned", "angle": "Myth vs fact from course 1: three AI myths (AI said it so it is the law; a confident answer is a checked answer; pasting a client contract is private).", "headline": "AI said it. That doesn't make it the law.", "link": "https://www.verbatra.com/course-ai-legal-work.html"},
+  {"date": "2026-12-30", "status": "planned", "angle": "Poll-style card: is a WhatsApp OK a signature? Answer from the IT Act and the Contract Act, links course 2.", "headline": "Is a WhatsApp OK a signature?", "link": "https://www.verbatra.com/course-e-signatures-india.html"},
+  {"date": "2027-01-04", "status": "planned", "angle": "Credential post: finish any Legal Tech track course, get the free badge; verified certificate as per STATE.md pricing.", "headline": "Learn legal tech. Show it on your profile.", "link": "https://www.verbatra.com/courses.html"},
+  {"date": "2027-01-06", "status": "planned", "angle": "Course 5 launch plus track wrap: one carousel-style card with all 5 courses.", "headline": "The Legal Tech track is complete.", "link": "https://www.verbatra.com/courses.html"}
+ ],
+ "videos": [
+  {"date": "2026-12-26", "status": "planned", "topic": "3 rules before you paste a client contract into AI", "link": "https://www.verbatra.com/course-ai-legal-work.html"},
+  {"date": "2027-01-02", "status": "planned", "topic": "Signed on a screen: is it valid?", "link": "https://www.verbatra.com/course-e-signatures-india.html"}
+ ]
+}
