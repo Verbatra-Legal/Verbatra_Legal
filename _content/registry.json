@@ -291,6 +291,41 @@
     "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf",
     "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463&reg=48&lang=2"
    ]
+  },
+  {
+   "slug": "cert-in-6-hour-cyber-incident-reporting",
+   "file": "blog-cert-in-6-hour-cyber-incident-reporting.html",
+   "title": "Hacked or Leaked? How to Report a Cyber Incident to CERT-In Within Six Hours",
+   "ticker_title": "Hacked or leaked? Reporting to CERT-In within six hours",
+   "nav_label": "CERT-In 6-hour incident reporting",
+   "category": "Compliance",
+   "date": "2026-12-22",
+   "keywords": [
+    "CERT-In 6-hour incident reporting",
+    "cyber incident reporting India",
+    "CERT-In directions 2022",
+    "180 days log retention",
+    "DPDP Rule 7 breach intimation",
+    "data breach notification India"
+   ],
+   "sections": [
+    "Where the six-hour rule comes from",
+    "What counts as a reportable incident",
+    "The first six hours: what to send and how",
+    "The groundwork that makes six hours possible",
+    "What failing to comply can cost",
+    "The second clock: DPDP breach notices from May 2027",
+    "A one-page incident plan for a small team"
+   ],
+   "summary": "Indian businesses must report cyber incidents to CERT-In within six hours. Who is covered, what to report, logs, and the DPDP breach rules starting May 2027.",
+   "sources": [
+    "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+    "https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=1820904",
+    "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf",
+    "https://egazette.gov.in/WriteReadData/2025/267650.pdf",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655"
+   ]
   }
  ],
  "courses": [

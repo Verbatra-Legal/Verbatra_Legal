@@ -140,6 +140,12 @@
  ],
  "blogs": [
   {
+   "slug": "cert-in-6-hour-cyber-incident-reporting",
+   "title": "Hacked or Leaked? How to Report a Cyber Incident to CERT-In Within Six Hours",
+   "url": "/blog-cert-in-6-hour-cyber-incident-reporting.html",
+   "date": "2026-12-22"
+  },
+  {
    "slug": "appointment-letter-labour-codes",
    "title": "Is Your Offer Letter Out of Date? What the Labour Codes Changed for Every New Hire",
    "url": "/blog-appointment-letter-labour-codes.html",
