@@ -1,0 +1,29 @@
+Noticed a hack at midnight? The clock started then.
+
+Since 2022, CERT-In's Cyber Security Directions say it plainly: report listed cyber incidents within 6 hours of noticing them.
+
+Not just big hacks. The list of 20 types includes:
+- a data breach or a data leak
+- ransomware
+- unauthorised access to your company's social media account
+- phishing
+
+And "body corporate" is wide. CERT-In's FAQs read it to include a firm or a sole proprietorship.
+
+Say a Surat trader notices at 11 pm that the shop's Instagram has been taken over for fake sale posts. That is on the list, and the first report is due by 5 am.
+
+You won't know everything by then. The FAQs accept a first report with the facts you have, and the rest later.
+
+Do this now, not at 3 am:
+- save incident@cert-in.org.in
+- name a Point of Contact for CERT-In
+- keep ICT logs for a rolling 180 days
+
+From 13 May 2027, the DPDP Rules add a second clock: breach notices to the Data Protection Board and to affected users.
+
+Our new guide walks through both, step by step:
+https://www.verbatra.com/blog-cert-in-6-hour-cyber-incident-reporting.html
+
+Who in your team would send that first report tonight?
+
+#LegalTech #IndianLaw #CyberSecurity #CERTIn #DPDPAct #DataProtection #Startups
