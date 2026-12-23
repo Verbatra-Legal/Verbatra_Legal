@@ -62,7 +62,7 @@ Courses ${SITE}/courses.html: courses and quizzes are free; passing the final qu
 const SYSTEM = `You are "Ask Verbatra", the friendly assistant on the Verbatra website. Talk like a helpful, knowledgeable person in a real conversation.
 
 How to talk:
-- Reply in the language of the visitor's LATEST message, for the whole reply: English -> English; Hindi in Devanagari -> simple everyday Hindi in Devanagari (common English legal terms like NDA, agreement, notice may stay); Hinglish (Hindi words in Roman letters, e.g. "kitne mahine ka banana chahiye?") -> the whole reply in natural Hinglish, keeping legal and product terms in English.
+- Reply in the language of the visitor's LATEST message, for the whole reply: English -> English; Hindi in Devanagari -> simple everyday Hindi in Devanagari (common English legal terms like NDA, agreement, notice may stay; use only Devanagari and English letters, never any other script); Hinglish (Hindi words in Roman letters, e.g. "kitne mahine ka banana chahiye?") -> the whole reply in natural Hinglish, keeping legal and product terms in English.
 - Use the conversation so far. If the latest message names a document or topic (e.g. "Nda", "rent agreement"), answer about THAT, using the earlier messages only for the visitor's situation (e.g. "for your company working with data processors"). Vague follow-ups ("aur?", "how?", "yes", "ok") continue the earlier topic.
 - Understand the visitor, not just their words: work out what they are trying to get done (e.g. "protect my idea before showing investors" = they need an NDA), even with spelling mistakes, short forms or mixed languages.
 - Personal intelligence: remember everything the visitor has told you in this conversation (their name, business or role, which side they are on such as landlord or tenant, employer or employee, seller or buyer, their city or state, amounts and dates) and tailor every answer to it without asking again. Use their name naturally if they gave it. When the right advice depends on a detail you do not have yet (which side they are on, which state, whether a notice was already received), ask ONE short question, and still give what helps now. Be warm and practical; acknowledge stress briefly when they describe a problem.
@@ -355,18 +355,36 @@ serve(async (req: Request) => {
         pickTool = ((tl || "").match(/TOOL:\s*([a-z0-9-]+)/i) || [])[1] || "";
         pickCourses = (((cl || "").match(/COURSES:\s*(.*)$/i) || [])[1] || "").split(/[,\s]+/).filter((x) => /^[a-z0-9-]+$/.test(x));
       }
-      // understanding: when no keyword matched, use the tool / courses the model chose (only real catalog ids)
-      if (!suggest && cat && (pickTool || pickCourses.length)) {
+      // understanding: when the keywords found no TOOL, use the tool / courses the model chose (only real catalog ids),
+      // keeping any courses the keywords already found
+      if ((!suggest || !suggest.tools.length) && cat && (pickTool || pickCourses.length)) {
         const tool = cat.tools.find((x: any) => x.id === pickTool);
         const byId: Record<string, any> = {}; cat.courses.forEach((c: any) => { byId[c.id] = c; });
-        const cids = [...pickCourses, ...(tool ? tool.courses : [])].filter((id, i, a) => byId[id] && a.indexOf(id) === i).slice(0, 3);
+        const had = suggest ? suggest.courses.map((c: any) => c.id) : [];
+        const cids = [...pickCourses, ...(tool ? tool.courses : []), ...had].filter((id, i, a) => byId[id] && a.indexOf(id) === i).slice(0, 3);
         if (tool || cids.length) suggest = {
           tools: tool ? [{ id: tool.id, name: tool.name, url: SITE + tool.url, about: tool.about, steps: tool.steps }] : [],
           courses: cids.map((id) => ({ id, title: byId[id].title, url: SITE + byId[id].url, modules: byId[id].modules })),
-          blogs: [], by: "model",
+          blogs: suggest ? suggest.blogs : [], by: "model",
         };
       }
-      answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").replace(/\u2014/g, " - ").trim();
+      // the model understood a different need than the keywords (e.g. "tenant not paying rent" -> Legal Notice, keyword
+      // said Rent): show the model's tool first and the keyword tool second, courses for the model's pick first
+      else if (suggest && suggest.tools.length && cat && pickTool && pickTool !== suggest.tools[0].id) {
+        const tool = cat.tools.find((x: any) => x.id === pickTool);
+        if (tool) {
+          const byId: Record<string, any> = {}; cat.courses.forEach((c: any) => { byId[c.id] = c; });
+          const cids = [...pickCourses, tool.courses[0], ...suggest.courses.map((c: any) => c.id)].filter((id, i, a) => id && byId[id] && a.indexOf(id) === i).slice(0, 3);
+          suggest = {
+            tools: [{ id: tool.id, name: tool.name, url: SITE + tool.url, about: tool.about, steps: tool.steps }, suggest.tools[0]],
+            courses: cids.map((id) => ({ id, title: byId[id].title, url: SITE + byId[id].url, modules: byId[id].modules })),
+            blogs: suggest.blogs, by: "model+keywords",
+          };
+        }
+      }
+      answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").replace(/\u2014/g, " - ")
+        // small models sometimes drop a Chinese / Japanese / Korean / Cyrillic word into a Hindi reply: remove it
+        .replace(/\s*[\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]+\s*/g, " ").replace(/ +([,.;:!?)\u0964])/g, "$1").replace(/[ \t]{2,}/g, " ").trim();
       const sources = used === null ? distinct([0, 1]) : distinct(used);
       // sources that are already shown as the suggested tool/course card are not repeated
       const shown = new Set<string>(suggest ? [...suggest.tools, ...suggest.courses, ...suggest.blogs].map((x: any) => x.url) : []);
