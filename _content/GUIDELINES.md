@@ -41,6 +41,7 @@ Every legal statement must be checked against a primary or official source **on 
 ## 6. Blogs (every 3 days)
 - 1,200–2,000 words, 4–7 `<h2>` sections, at least one figure, a Sources section with at least two official sources.
 - Link to 1–2 relevant Verbatra tools and, if relevant, one course.
+- Ask Verbatra suggestions: new blogs and courses join `/chat-catalog.json` by themselves (sync_nav). If a new course fits a tool better than the defaults, add its id to that tool's `courses` in `_content/chat_tools.json`; a course on a new topic may add `course_keywords` there (English + Hinglish words people type).
 - Build with: `python3 _content/build_blog.py _content/specs/blog-<slug>.json`
 - The spec format is documented at the top of `build_blog.py`.
 

@@ -71,6 +71,11 @@ def sync(check=False):
         if build_catalog.write(check=check): changed.append("learn-catalog.json")
     except Exception as e:
         changed.append("learn-catalog.json (error: %s)" % e)
+    try:  # Ask Verbatra keyword suggestions (tool + related courses); new courses/blogs join it by themselves
+        import build_chat_catalog
+        if build_chat_catalog.write(check=check): changed.append("chat-catalog.json")
+    except (Exception, SystemExit) as e:
+        changed.append("chat-catalog.json (error: %s)" % e)
     if not check:  # share previews: each blog/tool/page gets its own og:image (QA check 35 verifies it)
         try:
             import build_og

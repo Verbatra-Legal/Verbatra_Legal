@@ -42,6 +42,18 @@
   .vbc-src a{font-size:12px;color:#d8b36a;text-decoration:none}
   .vbc-src a:hover{text-decoration:underline}
   .vbc-msg .vbc-link{color:#8fbcff;text-decoration:underline;word-break:break-all}
+  .vbc-sug{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;white-space:normal}
+  .vbc-sug .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8e98b5;margin-top:2px}
+  .vbc-tool{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:rgba(110,168,255,.12);
+    border:1px solid rgba(110,168,255,.35);border-radius:10px;padding:9px 11px;color:#eaf0ff;font-weight:600;font-size:13px;line-height:1.35}
+  .vbc-tool b{flex:none;font-weight:600;color:#06122b;background:#6ea8ff;border-radius:999px;padding:5px 10px;font-size:12px}
+  .vbc-tool:hover{border-color:#8fbcff}
+  .vbc-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .vbc-chip{display:inline-block;text-decoration:none;font-size:12px;line-height:1.3;color:#f2dfb4;border:1px solid rgba(216,179,106,.45);
+    background:rgba(216,179,106,.08);border-radius:999px;padding:5px 10px;cursor:pointer;font-family:inherit}
+  .vbc-chip:hover{border-color:#d8b36a}
+  .vbc-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
+  .vbc-quick button.vbc-chip{color:#cfe0ff;border-color:rgba(110,168,255,.4);background:rgba(110,168,255,.08)}
   .vbc-msg.u .vbc-link{color:#06122b}
   .vbc-src .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8e98b5;margin-top:4px}
   .vbc-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:rgba(255,255,255,.055);border-radius:14px;border-bottom-left-radius:4px}
@@ -78,7 +90,8 @@
   var body = panel.querySelector("#vbcBody");
   var input = panel.querySelector("#vbcIn");
   var send = panel.querySelector("#vbcSend");
-  var GREETING = "Hi, I am Ask Verbatra. Ask me about contracts, notices, compliance, our document tools or courses. Hindi, English ya Hinglish, jaise aap chahein.";
+  var GREETING = "Hi, I am Ask Verbatra. Type a keyword like NDA, rent, cheque bounce or offer letter and I will suggest the right tool and the courses for it. Hindi, English ya Hinglish, jaise aap chahein.";
+  var QUICK = ["NDA", "Rent agreement", "Cheque bounce", "Legal notice", "Offer letter", "DPDP / privacy", "Review my contract"];
   // The conversation: kept for this browser tab (sessionStorage), so it survives moving between pages, and the last
   // turns are sent with every question so the bot understands follow-ups.
   var KEY = "vbc_chat_v1", log = [];
@@ -91,8 +104,15 @@
   var shown = false;
   function render() {
     body.innerHTML = "";
-    addMsg("a", GREETING);
-    log.forEach(function (m) { addMsg(m.r, m.t, m.s); });
+    var g = addMsg("a", GREETING);
+    var qk = document.createElement("div"); qk.className = "vbc-quick";
+    QUICK.forEach(function (q) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "vbc-chip"; b.textContent = q;
+      b.addEventListener("click", function () { if (busy) return; input.value = q; ask(); });
+      qk.appendChild(b);
+    });
+    g.appendChild(qk);
+    log.forEach(function (m) { addMsg(m.r, m.t, m.s, m.g); });
     shown = true;
   }
 
@@ -107,7 +127,8 @@
   panel.querySelector(".vbc-x").addEventListener("click", close);
   panel.querySelector(".vbc-new").addEventListener("click", function () { log = []; save(); render(); input.focus(); });
 
-  function addMsg(role, text, sources) {
+  var OURS = /^https:\/\/(www\.)?verbatra\.com\//;
+  function addMsg(role, text, sources, sug) {
     var m = document.createElement("div"); m.className = "vbc-msg " + role;
     // verbatra.com links inside the text become tappable; everything else stays plain text (no HTML from the server)
     String(text).split(/(https:\/\/(?:www\.)?verbatra\.com\/[^\s<>"')]*)/).forEach(function (part, i) {
@@ -127,22 +148,99 @@
       });
       if (s.querySelectorAll("a").length) m.appendChild(s);
     }
+    if (role === "a" && sug && ((sug.tools && sug.tools.length) || (sug.courses && sug.courses.length))) m.appendChild(card(sug));
     body.appendChild(m); body.scrollTop = body.scrollHeight; return m;
   }
+  // "Suggested tool" card + related course chips under an answer (data from the server's `suggest`, or the local fallback)
+  function card(sug) {
+    var c = document.createElement("div"); c.className = "vbc-sug";
+    var lab = function (t) { var l = document.createElement("div"); l.className = "lbl"; l.textContent = t; c.appendChild(l); };
+    var tools = (sug.tools || []).filter(function (t) { return t && OURS.test(String(t.url || "")); });
+    if (tools.length) {
+      lab(tools.length > 1 ? "Suggested tools" : "Suggested tool");
+      tools.forEach(function (t) {
+        var a = document.createElement("a"); a.className = "vbc-tool"; a.href = t.url; a.target = "_blank"; a.rel = "noopener";
+        var n = document.createElement("span"); n.textContent = t.name; var go = document.createElement("b"); go.textContent = "Open tool \u2192";
+        a.appendChild(n); a.appendChild(go); c.appendChild(a);
+      });
+    }
+    var cs = (sug.courses || []).filter(function (x) { return x && OURS.test(String(x.url || "")); });
+    var bl = (sug.blogs || []).filter(function (x) { return x && OURS.test(String(x.url || "")); });
+    if (cs.length) {
+      lab("Related courses (free)");
+      var w = document.createElement("div"); w.className = "vbc-chips";
+      cs.forEach(function (x) { var a = document.createElement("a"); a.className = "vbc-chip"; a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "\ud83c\udf93 " + x.title; w.appendChild(a); });
+      c.appendChild(w);
+    }
+    if (bl.length) {
+      lab("Read");
+      var w2 = document.createElement("div"); w2.className = "vbc-chips";
+      bl.forEach(function (x) { var a = document.createElement("a"); a.className = "vbc-chip"; a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.title; w2.appendChild(a); });
+      c.appendChild(w2);
+    }
+    return c;
+  }
+
+  // Local fallback: the same keyword matcher as the chat function, on /chat-catalog.json, so a keyword still gets its
+  // tool and courses when the server cannot answer.
+  var catP = null;
+  function localSuggest(q, prev) {
+    if (!catP) catP = fetch("/chat-catalog.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return catP.then(function (cat) { try { return cat ? vbSuggest(cat, q, prev) : null; } catch (e) { return null; } });
+  }
+  // Keyword matcher shared (copied) by the chat function and the widget. Keep both copies identical.
+  function vbSuggest(cat, text, prevText) {
+    var norm = function (s) { return " " + String(s || "").toLowerCase().replace(/&/g, " & ").replace(/[^a-z0-9&\u0900-\u097f]+/g, " ").replace(/\s+/g, " ").trim() + " "; };
+    var has = function (t, k) { var n = norm(k); return n.length > 2 && t.indexOf(n) >= 0; };
+    var score = function (t, kws) {
+      var s = 0, hits = 0;
+      (kws || []).forEach(function (k) { if (has(t, k)) { hits++; s += 1 + 2 * (norm(k).trim().split(" ").length - 1) + Math.min(norm(k).length, 20) / 20; } });
+      return { s: s, hits: hits };
+    };
+    function run(t) {
+      var tools = cat.tools.map(function (x) { var a = score(t, x.names), b = score(t, x.keywords); return { x: x, r: { s: 6 * a.s + b.s, hits: a.hits + b.hits } }; })
+        .filter(function (o) { return o.r.s > 0; }).sort(function (a, b) { return b.r.s - a.r.s; });
+      var courses = cat.courses.map(function (x) { return { x: x, r: score(t, x.keywords) }; })
+        .filter(function (o) { return o.r.s > 0; }).sort(function (a, b) { return b.r.s - a.r.s; });
+      return { tools: tools, courses: courses };
+    }
+    var t = norm(text), m = run(t);
+    if (!m.tools.length && !m.courses.length && prevText) { t = norm(prevText); m = run(t); }  // vague follow-up: stay on the topic
+    if (!m.tools.length && !m.courses.length) return null;
+    var pick = [];
+    if (m.tools.length) { pick.push(m.tools[0].x); if (m.tools[1] && m.tools[1].r.s >= 0.8 * m.tools[0].r.s) pick.push(m.tools[1].x); }
+    var byId = {}; cat.courses.forEach(function (c) { byId[c.id] = c; });
+    var cs = [];
+    var addC = function (c) { if (c && cs.indexOf(c) < 0 && cs.length < 3) cs.push(c); };
+    m.courses.filter(function (o) { return o.r.s >= 3; }).forEach(function (o) { addC(o.x); });  // strong direct course match first
+    pick.forEach(function (tool, i) { (tool.courses || []).slice(0, i ? 1 : 3).forEach(function (id) { addC(byId[id]); }); });
+    m.courses.forEach(function (o) { addC(o.x); });
+    var bySlug = {}; cat.blogs.forEach(function (b) { bySlug[b.slug] = b; });
+    var bl = [];
+    pick.forEach(function (tool) { (tool.blogs || []).forEach(function (s) { if (bySlug[s] && bl.indexOf(bySlug[s]) < 0) bl.push(bySlug[s]); }); });
+    if (!bl.length) cat.blogs.forEach(function (b) { if (score(t, b.keywords).hits >= 2 && bl.length < 1) bl.push(b); });
+    return {
+      tools: pick.map(function (x) { return { id: x.id, name: x.name, url: "https://www.verbatra.com" + x.url, about: x.about, steps: x.steps }; }),
+      courses: cs.map(function (c) { return { id: c.id, title: c.title, url: "https://www.verbatra.com" + c.url, modules: c.modules }; }),
+      blogs: bl.slice(0, 1).map(function (b) { return { title: b.title, url: "https://www.verbatra.com" + b.url }; })
+    };
+  }
+
   function typing(on) {
     var t = body.querySelector(".vbc-typing");
     if (on && !t) { t = document.createElement("div"); t.className = "vbc-typing"; t.innerHTML = "<i></i><i></i><i></i>"; body.appendChild(t); body.scrollTop = body.scrollHeight; }
     else if (!on && t) t.remove();
   }
-  function say(role, text, sources, sys) {
-    addMsg(role, text, sources);
-    log.push({ r: role, t: text, s: sources && sources.length ? sources : undefined, sys: sys || undefined }); save();
+  function say(role, text, sources, sys, sug) {
+    addMsg(role, text, sources, sug);
+    log.push({ r: role, t: text, s: sources && sources.length ? sources : undefined, sys: sys || undefined, g: sug || undefined }); save();
   }
+  function lastUserText() { for (var i = log.length - 1; i >= 0; i--) if (log[i].r === "u") return log[i].t; return ""; }
 
   var busy = false;
   async function ask() {
     var q = input.value.trim(); if (!q || busy) return;
-    var history = historyForServer();
+    var history = historyForServer(), prev = lastUserText();
     input.value = ""; input.style.height = "auto";
     say("u", q); busy = true; send.disabled = true; typing(true);
     try {
@@ -152,9 +250,13 @@
       if (timer) clearTimeout(timer);
       var j = await r.json(); typing(false);
       // a "busy" fallback reply is shown but not sent back as conversation history
-      if (j.answer) say("a", j.answer, j.sources, j.degraded ? 1 : 0);
-      else say("a", "Sorry, something went wrong. Please try again in a moment.", null, 1);
-    } catch (e) { typing(false); say("a", "I could not reach the server. Please check your connection and try again.", null, 1); }
+      if (j.answer) say("a", j.answer, j.sources, j.degraded ? 1 : 0, j.suggest || null);
+      else { var sg = await localSuggest(q, prev); say("a", sg ? "I could not write an answer right now, but this should help:" : "Sorry, something went wrong. Please try again in a moment.", null, 1, sg); }
+    } catch (e) {
+      typing(false);
+      var sg2 = await localSuggest(q, prev);
+      say("a", sg2 ? "I could not reach the server just now, but this should help:" : "I could not reach the server. Please check your connection and try again.", null, 1, sg2);
+    }
     busy = false; send.disabled = false; input.focus();
   }
   send.addEventListener("click", ask);

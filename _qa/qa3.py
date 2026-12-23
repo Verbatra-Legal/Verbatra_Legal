@@ -381,6 +381,47 @@ for f_ in sorted(glob.glob(os.path.join(REPO,"*.html"))):
     if len(re.findall(r'og:image:width', s_))>1: bad.append(b_+": duplicate og:image:width")
 check("35. every page shares its own preview picture", bad[:8])
 
+# 36 Ask Verbatra keyword suggestions (Arnav, 23 Dec 2026: "keyword se tool suggest kare, uske baare mein bataye, aur
+# usse related courses bhi de"): chat-catalog.json is current, lists all 14 tools and every course, the matcher copy in
+# the chat function and in the widget is identical, and typical keywords (English + Hinglish) pick the right tool.
+bad=[]
+r_=subprocess.run([sys.executable, os.path.join(REPO,"_content","build_chat_catalog.py"), "--check"], capture_output=True, text=True)
+if r_.returncode!=0: bad.append((r_.stdout.strip() or r_.stderr.strip())[-200:])
+try:
+    cat_=json.load(io.open(os.path.join(REPO,"chat-catalog.json"),encoding="utf-8"))
+    tool_urls_={t["url"].lstrip("/") for t in cat_["tools"]}
+    for t_ in ["consultancy","dpa","employment","legal-notice","legal-warning","msa","nda","playbook","poa","redline","rent","saledeed","section-138-notice","trademark-cease-desist"]:
+        if t_+".html" not in tool_urls_: bad.append("chat-catalog misses tool "+t_)
+    reg_=json.load(io.open(os.path.join(REPO,"_content","registry.json"),encoding="utf-8"))
+    if {c["id"] for c in reg_["courses"]} != {c["id"] for c in cat_["courses"]}: bad.append("chat-catalog courses differ from the registry")
+except Exception as e_: bad.append("chat-catalog.json unreadable: %s" % e_)
+def _matcher(path):  # the whole vbSuggest function, found by matching braces
+    s_=io.open(path,encoding="utf-8").read(); i_=s_.find("function vbSuggest(cat, text, prevText) {")
+    if i_<0: return None
+    d_=0
+    for j_ in range(s_.index("{", i_), len(s_)):
+        d_ += {"{":1,"}":-1}.get(s_[j_],0)
+        if d_==0: return re.sub(r"\s+"," ", re.sub(r"[ \t]//\s[^\n]*", "", s_[i_:j_+1]))  # drop // comments, then one line
+    return None
+mf_=_matcher(os.path.join(REPO,"_supabase","functions","chat","index.ts")); mw_=_matcher(os.path.join(REPO,"verbatra-chat.js"))
+if not mf_ or not mw_: bad.append("vbSuggest matcher not found in the chat function or the widget")
+elif mf_!=mw_: bad.append("vbSuggest differs between _supabase/functions/chat/index.ts and verbatra-chat.js (keep them identical)")
+else:
+    js_=("var vbSuggest=(function(){ %s return vbSuggest; })(); var cat=require(process.argv[1]); var cases=%s; var out=[];"
+         "cases.forEach(function(c){var r=vbSuggest(cat,c[0],c[2]||''); var got=r&&r.tools[0]?r.tools[0].id:(r&&r.courses[0]?'course:'+r.courses[0].id:'none');"
+         "if(got!==c[1]) out.push(c[0]+' -> '+got+' (want '+c[1]+')'); if(r&&r.tools.length&&!r.courses.length) out.push(c[0]+': tool without courses');});"
+         "console.log(JSON.stringify(out));") % (mw_, json.dumps([
+        ["Nda","nda"],["I need an NDA for my company that works with data processors","nda"],["rent","rent"],["kiraya agreement banana hai","rent"],
+        ["cheque bounce ho gaya","section-138"],["mera client paisa nahi de raha, notice bhejna hai","legal-notice"],["trademark copy kar raha hai","trademark"],
+        ["offer letter","employment"],["DPDP","dpa"],["power of attorney chahiye","poa"],["sale deed","saledeed"],["freelancer contract","consultancy"],
+        ["review my contract","redline"],["negotiation playbook","playbook"],["MSA","msa"],["legal warning for harassment","legal-warning"],
+        ["ESOP vesting","course:founders-agreement"],["gratuity","course:employment-law"],["hi","none"],["aur batao","rent","rent agreement chahiye"]]))
+    try:
+        r_=subprocess.run(["node","-e",js_,os.path.join(REPO,"chat-catalog.json")], capture_output=True, text=True, timeout=30)
+        bad += json.loads(r_.stdout.strip() or '["node failed: %s"]' % r_.stderr.strip()[-150:].replace('"',"'"))
+    except Exception as e_: bad.append("matcher test could not run: %s" % e_)
+check("36. Ask Verbatra suggests the right tool + courses for keywords", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

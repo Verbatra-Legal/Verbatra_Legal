@@ -29,6 +29,13 @@ def router(r):
                             {"title": "Courses", "url": "https://www.verbatra.com/courses.html"}], "model": "qa"})
         if m == "xss":
             return r.fulfill(status=200, headers=CORS, json={"answer": "<img src=x onerror=window.__pwn=1>bold", "sources": [{"title": "<b>x</b>", "url": "https://www.verbatra.com/nda.html"}, {"title": "evil", "url": "javascript:alert(1)"}]})
+        if m == "sug":
+            return r.fulfill(status=200, headers=CORS, json={"answer": "Use the NDA Generator.", "sources": [],
+                "suggest": {"tools": [{"id": "nda", "name": "NDA Generator", "url": "https://www.verbatra.com/nda.html", "about": "x", "steps": []},
+                                      {"id": "bad", "name": "Evil", "url": "https://evil.example.com/", "about": "x", "steps": []}],
+                            "courses": [{"id": "nda-drafting", "title": "NDA Drafting Masterclass", "url": "https://www.verbatra.com/course-nda-drafting.html"},
+                                        {"id": "contract-law-essentials", "title": "Indian Contract Law Essentials", "url": "https://www.verbatra.com/course-contract-law-essentials.html"}],
+                            "blogs": [{"title": "How to Draft an NDA in India", "url": "https://www.verbatra.com/blog-nda-india-guide.html"}]}})
         if m == "degraded":
             return r.fulfill(status=200, headers=CORS, json={"answer": "I could not write a full answer right now. These Verbatra pages cover your question:",
                 "sources": [{"title": "Section 138 notice", "url": "https://www.verbatra.com/section-138-notice.html"}], "degraded": True})
@@ -103,6 +110,31 @@ with sync_playwright() as p:
         t("%s: New chat clears the conversation" % label, pg.locator(".vbc-msg.u").count() == 0 and pg.locator(".vbc-msg.a").count() == 1)
         ask(pg, "fresh start")
         t("%s: after New chat the history is empty again" % label, mode["bodies"][-1].get("history") == [], mode["bodies"][-1].get("history"))
+        # keyword suggestions: tool card + related course chips (+ blog), only verbatra.com links
+        mode["m"] = "sug"; a = ask(pg, "nda")
+        tl, ch = a.locator(".vbc-sug .vbc-tool"), a.locator(".vbc-sug .vbc-chip")
+        t("%s: keyword answer shows the suggested tool card" % label, tl.count() == 1 and tl.first.get_attribute("href") == "https://www.verbatra.com/nda.html"
+          and "Open tool" in tl.first.inner_text() and "NDA Generator" in tl.first.inner_text(), [tl.count(), a.inner_text()[:200]])
+        t("%s: related courses (+ blog) shown as chips" % label, ch.count() == 3 and "NDA Drafting Masterclass" in ch.nth(0).inner_text()
+          and ch.nth(1).get_attribute("href").endswith("/course-contract-law-essentials.html") and "related courses" in a.inner_text().lower(), [ch.count()])
+        pg.goto(BASE + "/nda.html", wait_until="domcontentloaded"); pg.wait_for_selector(".vbc-fab", timeout=8000)
+        pg.click(".vbc-fab"); pg.wait_for_timeout(300)
+        t("%s: suggestion card kept after moving to another page" % label, pg.locator(".vbc-sug .vbc-tool").count() == 1)
+        # server down / error: the widget still suggests from /chat-catalog.json with the same matcher
+        mode["m"] = "error"; a = ask(pg, "cheque bounce ho gaya")
+        t("%s: server error + keyword -> local tool + courses" % label, a.locator(".vbc-tool").count() >= 1
+          and a.locator(".vbc-tool").first.get_attribute("href") == "https://www.verbatra.com/section-138-notice.html"
+          and a.locator(".vbc-chip").count() >= 1, a.inner_text()[:200])
+        mode["m"] = "down"; a = ask(pg, "kiraya agreement")
+        t("%s: offline + keyword -> local Rent tool suggestion" % label, a.locator(".vbc-tool").count() >= 1
+          and a.locator(".vbc-tool").first.get_attribute("href") == "https://www.verbatra.com/rent.html", a.inner_text()[:200])
+        # topic chips in the greeting send that keyword
+        pg.click(".vbc-new"); pg.wait_for_timeout(200); mode["m"] = "ok"; n = pg.locator(".vbc-msg.a").count()
+        chips = pg.locator(".vbc-quick .vbc-chip")
+        t("%s: greeting shows topic chips" % label, chips.count() >= 5, chips.count())
+        chips.nth(2).click()
+        pg.wait_for_function("n => document.querySelectorAll('.vbc-msg.a').length > n", arg=n, timeout=8000)
+        t("%s: tapping a topic chip asks about it" % label, mode["asked"][-1] == "Cheque bounce", mode["asked"][-1:])
         mode["m"] = "slow"; n = pg.locator(".vbc-msg.a").count()
         pg.fill("#vbcIn", "slow one"); pg.click("#vbcSend"); pg.wait_for_timeout(800)
         t("%s: typing dots + send locked while waiting" % label, pg.locator(".vbc-typing").count() == 1 and pg.is_disabled("#vbcSend"))

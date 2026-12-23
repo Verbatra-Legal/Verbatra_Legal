@@ -11,6 +11,9 @@
 //    once without the thinking setting; when every model is busy it waits and tries again within the time budget.
 //  - SOURCES: the model marks which numbered library passages it used; only those pages are shown as sources
 //    (none for small talk).
+//  - SUGGESTIONS: keywords in the message (English / Hinglish, e.g. "nda", "kiraya", "cheque bounce") pick the matching
+//    tool + related courses + blog from /chat-catalog.json; the bot explains the tool, gives steps and names the
+//    courses, and the reply carries `suggest` so the widget shows a tool card and course chips (even when degraded).
 //  - If no model answers in time, the visitor still gets the matching pages (degraded:true, logged); the QA probe
 //    _qa/sql/chat_check.sql fails on degraded:true.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -167,6 +170,61 @@ async function generate(contents: Turn[], deadline: number): Promise<{ text: str
   throw new Error(lastErr || "no model answered");
 }
 
+// ---- Keyword suggestions (Arnav, 23 Dec 2026: "keyword se tool suggest kare, uske baare mein bataye, aur usse
+// related courses bhi de"). /chat-catalog.json is built by _content/build_chat_catalog.py from chat_tools.json and
+// the registry, so new courses and blogs join by themselves. Cached for 30 minutes; GitHub raw is the fallback.
+type Catalog = { tools: any[]; courses: any[]; blogs: any[] };
+let catalog: Catalog | null = null;
+let catalogAt = 0;
+async function loadCatalog(): Promise<Catalog | null> {
+  if (catalog && Date.now() - catalogAt < 1800_000) return catalog;
+  for (const u of [`${SITE}/chat-catalog.json`, "https://raw.githubusercontent.com/Verbatra-Legal/Verbatra_Legal/main/chat-catalog.json"]) {
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(5000) });
+      if (r.ok) { const c = await r.json(); if (c && Array.isArray(c.tools)) { catalog = c; catalogAt = Date.now(); return c; } }
+    } catch (_) { /* try the next source */ }
+  }
+  return catalog; // last good copy, or null
+}
+
+// Keyword matcher shared (copied) by the chat function and the widget. Keep both copies identical.
+function vbSuggest(cat, text, prevText) {
+  var norm = function (s) { return " " + String(s || "").toLowerCase().replace(/&/g, " & ").replace(/[^a-z0-9&\u0900-\u097f]+/g, " ").replace(/\s+/g, " ").trim() + " "; };
+  var has = function (t, k) { var n = norm(k); return n.length > 2 && t.indexOf(n) >= 0; };
+  var score = function (t, kws) {
+    var s = 0, hits = 0;
+    (kws || []).forEach(function (k) { if (has(t, k)) { hits++; s += 1 + 2 * (norm(k).trim().split(" ").length - 1) + Math.min(norm(k).length, 20) / 20; } });
+    return { s: s, hits: hits };
+  };
+  function run(t) {
+    var tools = cat.tools.map(function (x) { var a = score(t, x.names), b = score(t, x.keywords); return { x: x, r: { s: 6 * a.s + b.s, hits: a.hits + b.hits } }; })
+      .filter(function (o) { return o.r.s > 0; }).sort(function (a, b) { return b.r.s - a.r.s; });
+    var courses = cat.courses.map(function (x) { return { x: x, r: score(t, x.keywords) }; })
+      .filter(function (o) { return o.r.s > 0; }).sort(function (a, b) { return b.r.s - a.r.s; });
+    return { tools: tools, courses: courses };
+  }
+  var t = norm(text), m = run(t);
+  if (!m.tools.length && !m.courses.length && prevText) { t = norm(prevText); m = run(t); }  // vague follow-up: stay on the topic
+  if (!m.tools.length && !m.courses.length) return null;
+  var pick = [];
+  if (m.tools.length) { pick.push(m.tools[0].x); if (m.tools[1] && m.tools[1].r.s >= 0.8 * m.tools[0].r.s) pick.push(m.tools[1].x); }
+  var byId = {}; cat.courses.forEach(function (c) { byId[c.id] = c; });
+  var cs = [];
+  var addC = function (c) { if (c && cs.indexOf(c) < 0 && cs.length < 3) cs.push(c); };
+  m.courses.filter(function (o) { return o.r.s >= 3; }).forEach(function (o) { addC(o.x); });  // strong direct course match first
+  pick.forEach(function (tool, i) { (tool.courses || []).slice(0, i ? 1 : 3).forEach(function (id) { addC(byId[id]); }); });
+  m.courses.forEach(function (o) { addC(o.x); });
+  var bySlug = {}; cat.blogs.forEach(function (b) { bySlug[b.slug] = b; });
+  var bl = [];
+  pick.forEach(function (tool) { (tool.blogs || []).forEach(function (s) { if (bySlug[s] && bl.indexOf(bySlug[s]) < 0) bl.push(bySlug[s]); }); });
+  if (!bl.length) cat.blogs.forEach(function (b) { if (score(t, b.keywords).hits >= 2 && bl.length < 1) bl.push(b); });
+  return {
+    tools: pick.map(function (x) { return { id: x.id, name: x.name, url: "https://www.verbatra.com" + x.url, about: x.about, steps: x.steps }; }),
+    courses: cs.map(function (c) { return { id: c.id, title: c.title, url: "https://www.verbatra.com" + c.url, modules: c.modules }; }),
+    blogs: bl.slice(0, 1).map(function (b) { return { title: b.title, url: "https://www.verbatra.com" + b.url }; })
+  };
+}
+
 const HINGLISH = /\b(kya|kaise|kaisa|kaun|kab|kahan|kyu|kyun|kitna|kitne|kitni|hai|hain|hota|hoti|hoga|mujhe|mera|meri|mere|aap|apna|apni|tum|chahiye|karna|karo|karein|kar|banana|banao|batao|bataiye|samjhao|nahi|nahin|aur|lekin|agar|toh|bhi|wala|wali|ke liye|mein|ko|se)\b/i;
 
 function cleanHistory(raw: unknown): { role: "user" | "assistant"; text: string }[] {
@@ -190,6 +248,11 @@ serve(async (req: Request) => {
   } catch { /* bad JSON */ }
   if (!question) return json({ error: "question is required" }, 400);
   const deadline = Date.now() + 45000; // whole answer within ~45 s, else the matching pages
+  const lastUser = history.filter((h) => h.role === "user").slice(-1).map((h) => h.text)[0] || "";
+  const cat = await loadCatalog();
+  // deno-lint-ignore no-explicit-any
+  let suggest: any = null;
+  try { suggest = cat ? vbSuggest(cat, question, lastUser) : null; } catch (e) { console.error("suggest:", (e as Error).message); }
 
   try {
     // Search twice in one embedding call: the latest message alone (so "Nda" finds NDA pages) and together with the
@@ -247,7 +310,17 @@ serve(async (req: Request) => {
       : HINGLISH.test(question) ? "Reply in Hinglish (Hindi in Roman letters, like the visitor), keeping legal and product terms in English."
       : question.split(/\s+/).length <= 3 ? "Reply in the language the visitor has been using in this conversation."
       : "Reply in English.";
-    addTurn("user", `Library passages for this message (use what helps):\n${library}\n\nVisitor's message: ${question}\n\n(${lang})`);
+    let rec = "";
+    if (suggest) {
+      const t = suggest.tools.map((x: any) => `- ${x.name} (${x.url}): ${x.about} Steps: ${x.steps.join("; ")}.`).join("\n");
+      const c = suggest.courses.map((x: any) => `- ${x.title} (${x.url})`).join("\n");
+      const b = suggest.blogs.map((x: any) => `- ${x.title} (${x.url})`).join("\n");
+      rec = `\n\nMatching Verbatra suggestions for this message (the visitor used these keywords):` +
+        (t ? `\nTool:\n${t}` : "") + (c ? `\nRelated free courses:\n${c}` : "") + (b ? `\nRelated blog:\n${b}` : "") +
+        `\nUnless the visitor is clearly asking about something else: ` + (t ? `name the tool with its link and say in 1-2 lines what it does and how it helps them, give 2-4 short steps, ` : "") +
+        (c ? `then close with one line pointing to the related course(s) by name with link (free to study; a verified certificate is optional).` : "");
+    }
+    addTurn("user", `Library passages for this message (use what helps):\n${library}${rec}\n\nVisitor's message: ${question}\n\n(${lang})`);
 
     try {
       const { text, model } = await generate(contents, deadline);
@@ -260,14 +333,23 @@ serve(async (req: Request) => {
       }
       answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").replace(/\u2014/g, " - ").trim();
       const sources = used === null ? distinct([0, 1]) : distinct(used);
-      return json({ answer, sources, model });
+      // sources that are already shown as the suggested tool/course card are not repeated
+      const shown = new Set<string>(suggest ? [...suggest.tools, ...suggest.courses].map((x: any) => x.url) : []);
+      return json({ answer, sources: sources.filter((x) => !shown.has(x.url)), suggest, model });
     } catch (e) {
       console.error("chat degraded:", (e as Error).message);
       const hindi = /\b(kya|kaise|hai|hota|kitne|mujhe|chahiye|karna|kab|aur)\b/i.test(question);
       const answer = hindi
         ? "Abhi bahut log ek saath pooch rahe hain, isliye main poora jawab nahi likh paaya. Ek minute baad dobara poochiye. Tab tak ye Verbatra pages kaam aayenge:"
         : "Lots of people are asking right now, so I could not write a full answer. Please ask again in a minute. Meanwhile these Verbatra pages cover it:";
-      return json({ answer, sources: distinct([0, 1, 2, 3]), degraded: true });
+      if (suggest && suggest.tools.length) {
+        const t = suggest.tools[0];
+        const a2 = (hindi ? `Iske liye Verbatra ka ${t.name} kaam aayega: ${t.url}\n${t.about}\n\nSteps:\n` : `For this, use Verbatra's ${t.name}: ${t.url}\n${t.about}\n\nSteps:\n`) +
+          t.steps.map((x: string) => "- " + x).join("\n") +
+          (suggest.courses.length ? (hindi ? "\n\nIs topic ke free courses neeche hain." : "\n\nRelated free courses are below.") : "");
+        return json({ answer: a2, sources: [], suggest, degraded: true });
+      }
+      return json({ answer, sources: distinct([0, 1, 2, 3]), suggest, degraded: true });
     }
   } catch (err) {
     console.error("chat error:", (err as Error).message);

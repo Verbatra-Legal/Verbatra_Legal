@@ -1,0 +1,652 @@
+{
+ "_about": "Source for /chat-catalog.json (Ask Verbatra keyword suggestions). Edit HERE, then run python3 _content/build_chat_catalog.py (sync_nav.py runs it too). 'names' are the words that NAME the document (strongest match); 'keywords' are other words people use. Both are matched as whole words/phrases, case-insensitive, in English and Hinglish. 'courses' and 'blogs' are registry ids/slugs; the builder checks they exist. New courses are added to the catalog automatically from _content/registry.json; add 'course_keywords' below only to sharpen matching.",
+ "tools": [
+  {
+   "id": "nda",
+   "name": "NDA Generator",
+   "url": "/nda.html",
+   "about": "Builds a mutual or one-way Non-Disclosure Agreement for 45 jurisdictions: pick your side, governing law, term and carve-outs, preview free, download Word or PDF.",
+   "steps": [
+    "Choose mutual (both share) or one-way (only you share)",
+    "Fill both parties and pick the governing law",
+    "Set the confidentiality term and carve-outs",
+    "Preview, then download Word or PDF"
+   ],
+   "names": [
+    "nda",
+    "ndas",
+    "non disclosure",
+    "non-disclosure",
+    "nondisclosure",
+    "non disclosure agreement",
+    "confidentiality agreement"
+   ],
+   "keywords": [
+    "nda",
+    "ndas",
+    "non disclosure",
+    "non-disclosure",
+    "nondisclosure",
+    "confidentiality agreement",
+    "confidentiality",
+    "confidential",
+    "secrecy agreement",
+    "gopniyata",
+    "gupt"
+   ],
+   "courses": [
+    "nda-drafting",
+    "contract-law-essentials"
+   ],
+   "blogs": [
+    "nda-india-guide"
+   ]
+  },
+  {
+   "id": "msa",
+   "name": "Master Service Agreement (MSA) Generator",
+   "url": "/msa.html",
+   "about": "Drafts a Master Service Agreement with industry-specific clauses, SOW structure, payment, liability cap, IP and termination, for 45 jurisdictions.",
+   "steps": [
+    "Pick your industry and governing law",
+    "Fill the service provider and client",
+    "Set fees, payment terms and liability cap",
+    "Preview, then download Word or PDF"
+   ],
+   "names": [
+    "msa",
+    "master service agreement",
+    "master services agreement"
+   ],
+   "keywords": [
+    "msa",
+    "master service agreement",
+    "master services agreement",
+    "service agreement",
+    "services agreement",
+    "vendor agreement",
+    "vendor contract",
+    "client contract",
+    "sow",
+    "statement of work",
+    "saas agreement",
+    "it services contract"
+   ],
+   "courses": [
+    "msa-india",
+    "contract-law-essentials"
+   ],
+   "blogs": [
+    "saas-msa-india-clauses"
+   ]
+  },
+  {
+   "id": "dpa",
+   "name": "Data Processing Agreement (DPA) Generator",
+   "url": "/dpa.html",
+   "about": "Creates a Data Processing Agreement aligned to the DPDP Act 2023 (and GDPR and 18 other regimes): roles, security safeguards, breach notice, sub-processors, audits and deletion.",
+   "steps": [
+    "Pick the data-protection regime (e.g. India DPDP Act 2023)",
+    "Name the Data Fiduciary (you) and the Data Processor (vendor)",
+    "Choose security, breach-notice and sub-processor terms",
+    "Preview, then download Word or PDF"
+   ],
+   "names": [
+    "dpa",
+    "data processing agreement"
+   ],
+   "keywords": [
+    "dpa",
+    "data processing agreement",
+    "data processing",
+    "data processor",
+    "data processors",
+    "dpdp",
+    "dpdpa",
+    "data protection",
+    "personal data",
+    "privacy",
+    "gdpr",
+    "data fiduciary",
+    "data breach"
+   ],
+   "courses": [
+    "dpdp-compliance",
+    "msa-india"
+   ],
+   "blogs": [
+    "dpdp-dpa-checklist",
+    "cert-in-6-hour-cyber-incident-reporting"
+   ]
+  },
+  {
+   "id": "consultancy",
+   "name": "Consultancy / Freelancer Agreement Generator",
+   "url": "/consultancy.html",
+   "about": "Drafts a consultancy or freelancer agreement: scope, fees, TDS note, IP assignment, confidentiality and independent-contractor terms.",
+   "steps": [
+    "Fill the client and the consultant",
+    "Describe the services and the fee",
+    "Set IP ownership and confidentiality",
+    "Preview, then download Word or PDF"
+   ],
+   "names": [
+    "consultancy agreement",
+    "consulting agreement",
+    "freelancer agreement",
+    "freelance contract",
+    "freelancer contract",
+    "consultant agreement"
+   ],
+   "keywords": [
+    "consultancy",
+    "consultant",
+    "consulting agreement",
+    "freelance",
+    "freelancer",
+    "freelancing",
+    "independent contractor",
+    "contractor agreement",
+    "retainer",
+    "retainership"
+   ],
+   "courses": [
+    "contract-law-essentials",
+    "msa-india"
+   ],
+   "blogs": []
+  },
+  {
+   "id": "employment",
+   "name": "Employment Agreement / Offer Letter Generator",
+   "url": "/employment.html",
+   "about": "Creates an employment agreement or offer letter under the Labour Codes: role, CTC and wages, probation, notice period, leave, confidentiality and non-solicit.",
+   "steps": [
+    "Choose employment agreement or offer letter",
+    "Fill the employer, employee, role and CTC",
+    "Set probation, notice period and leave",
+    "Preview, then download Word or PDF"
+   ],
+   "names": [
+    "employment agreement",
+    "employment contract",
+    "offer letter",
+    "appointment letter"
+   ],
+   "keywords": [
+    "employment agreement",
+    "employment contract",
+    "employment",
+    "offer letter",
+    "appointment letter",
+    "employee",
+    "employees",
+    "hiring",
+    "hire",
+    "job contract",
+    "naukri",
+    "labour code",
+    "labour codes",
+    "salary",
+    "ctc",
+    "probation"
+   ],
+   "courses": [
+    "employment-law"
+   ],
+   "blogs": [
+    "appointment-letter-labour-codes"
+   ]
+  },
+  {
+   "id": "rent",
+   "name": "Rent / Lease Agreement Generator",
+   "url": "/rent.html",
+   "about": "Builds a residential rent or commercial lease agreement: rent, security deposit, lock-in, notice period, escalation, maintenance and stamp-duty note.",
+   "steps": [
+    "Choose residential or commercial and the state / jurisdiction",
+    "Fill landlord, tenant and property address",
+    "Set rent, deposit, term, notice and escalation",
+    "Preview, download, then print on proper stamp paper"
+   ],
+   "names": [
+    "rent agreement",
+    "rental agreement",
+    "lease agreement",
+    "kirayanama",
+    "leave and licence",
+    "leave and license"
+   ],
+   "keywords": [
+    "rent",
+    "rental",
+    "rent agreement",
+    "rental agreement",
+    "lease",
+    "lease agreement",
+    "tenant",
+    "tenancy",
+    "landlord",
+    "kiraya",
+    "kirayanama",
+    "kirayedar",
+    "kiraye",
+    "makan malik",
+    "leave and licence",
+    "leave and license",
+    "flat on rent",
+    "house on rent",
+    "pg agreement"
+   ],
+   "courses": [
+    "contract-law-essentials",
+    "sale-deed"
+   ],
+   "blogs": []
+  },
+  {
+   "id": "saledeed",
+   "name": "Sale Deed Generator",
+   "url": "/saledeed.html",
+   "about": "Drafts a sale deed for transferring immovable property: parties, recitals, consideration, title warranties, possession, indemnity and property schedule.",
+   "steps": [
+    "Pick the jurisdiction",
+    "Fill seller, buyer and the property schedule",
+    "Enter the sale consideration and possession date",
+    "Preview, download, then stamp and register at the sub-registrar"
+   ],
+   "names": [
+    "sale deed",
+    "saledeed",
+    "bainama",
+    "baynama",
+    "conveyance deed"
+   ],
+   "keywords": [
+    "sale deed",
+    "saledeed",
+    "property sale",
+    "sell property",
+    "selling property",
+    "buy property",
+    "flat sale",
+    "plot sale",
+    "land sale",
+    "house sale",
+    "conveyance",
+    "conveyance deed",
+    "registry",
+    "bainama",
+    "baynama",
+    "property registration"
+   ],
+   "courses": [
+    "sale-deed",
+    "poa-drafting"
+   ],
+   "blogs": []
+  },
+  {
+   "id": "poa",
+   "name": "Power of Attorney Generator",
+   "url": "/poa.html",
+   "about": "Drafts a general or special power of attorney: powers granted, duration, ratification, revocation and signature and witness blocks.",
+   "steps": [
+    "Choose general (GPA) or special (SPA) power of attorney",
+    "Fill principal and attorney",
+    "Tick the powers and set the duration",
+    "Preview, download, then sign before witnesses / notary"
+   ],
+   "names": [
+    "power of attorney",
+    "poa",
+    "gpa",
+    "mukhtarnama",
+    "mukhtiyarnama"
+   ],
+   "keywords": [
+    "power of attorney",
+    "poa",
+    "gpa",
+    "spa",
+    "general power of attorney",
+    "special power of attorney",
+    "mukhtarnama",
+    "mukhtiyarnama",
+    "attorney holder"
+   ],
+   "courses": [
+    "poa-drafting",
+    "sale-deed"
+   ],
+   "blogs": []
+  },
+  {
+   "id": "legal-warning",
+   "name": "Legal Warning Notice Generator",
+   "url": "/legal-warning.html",
+   "about": "Writes a formal legal warning notice for breach of contract, defamation, harassment or misuse, asking the other side to stop or set things right.",
+   "steps": [
+    "Pick the jurisdiction and the type of issue",
+    "Fill sender and recipient",
+    "Describe what happened and what you demand",
+    "Preview, download, send by registered post / email"
+   ],
+   "names": [
+    "warning notice",
+    "legal warning",
+    "warning letter"
+   ],
+   "keywords": [
+    "warning notice",
+    "legal warning",
+    "warning letter",
+    "warn",
+    "defamation",
+    "harassment",
+    "stop harassment",
+    "chetavani"
+   ],
+   "courses": [
+    "legal-notices"
+   ],
+   "blogs": []
+  },
+  {
+   "id": "legal-notice",
+   "name": "Legal Notice Generator",
+   "url": "/legal-notice.html",
+   "about": "Drafts a formal pre-litigation legal notice: facts, claim, demand and deadline, for money recovery, breach, consumer or other disputes.",
+   "steps": [
+    "Pick the jurisdiction and the dispute type",
+    "Fill sender (or advocate) and recipient",
+    "State the facts, the amount or demand and the deadline",
+    "Preview, download, send by registered post with acknowledgement"
+   ],
+   "names": [
+    "legal notice",
+    "kanuni notice",
+    "kanooni notice",
+    "demand notice",
+    "recovery notice"
+   ],
+   "keywords": [
+    "legal notice",
+    "notice",
+    "notices",
+    "send notice",
+    "notice bhejna",
+    "notice bhejni",
+    "kanuni notice",
+    "kanooni notice",
+    "demand notice",
+    "recovery notice",
+    "money recovery",
+    "payment recovery",
+    "recover money",
+    "unpaid invoice",
+    "payment not received",
+    "paisa wapas",
+    "udhaar",
+    "consumer complaint"
+   ],
+   "courses": [
+    "legal-notices",
+    "section-138"
+   ],
+   "blogs": [
+    "msme-delayed-payment-45-day-rule"
+   ]
+  },
+  {
+   "id": "section-138",
+   "name": "Section 138 Cheque Bounce Notice Generator",
+   "url": "/section-138-notice.html",
+   "about": "Drafts the statutory demand notice under Section 138 of the Negotiable Instruments Act for a dishonoured cheque (India only), with the 15-day payment demand.",
+   "steps": [
+    "Fill payee, drawer and the cheque details",
+    "Enter the bank return memo date and reason",
+    "Send within 30 days of receiving the return memo",
+    "Keep proof of dispatch and delivery"
+   ],
+   "names": [
+    "cheque bounce",
+    "check bounce",
+    "section 138",
+    "sec 138",
+    "cheque dishonour",
+    "bounced cheque"
+   ],
+   "keywords": [
+    "cheque bounce",
+    "check bounce",
+    "cheque bounced",
+    "bounced cheque",
+    "cheque dishonour",
+    "cheque dishonor",
+    "dishonoured cheque",
+    "cheque",
+    "check bounced",
+    "section 138",
+    "sec 138",
+    "s 138",
+    "138",
+    "ni act",
+    "negotiable instruments"
+   ],
+   "courses": [
+    "section-138",
+    "legal-notices"
+   ],
+   "blogs": [
+    "section-138-notice-india"
+   ]
+  },
+  {
+   "id": "trademark",
+   "name": "Trademark Cease and Desist Generator",
+   "url": "/trademark-cease-desist.html",
+   "about": "Drafts a trademark cease-and-desist letter for infringement or passing off: your registered mark, the infringing use, and demands to stop, withdraw and confirm.",
+   "steps": [
+    "Fill the rights holder and the registered mark details",
+    "Describe the infringing use and where you saw it",
+    "Set the demands and the reply deadline",
+    "Preview, download, send"
+   ],
+   "names": [
+    "trademark",
+    "trade mark",
+    "cease and desist",
+    "cease & desist"
+   ],
+   "keywords": [
+    "trademark",
+    "trade mark",
+    "tm",
+    "cease and desist",
+    "cease & desist",
+    "c&d",
+    "brand copy",
+    "copying my brand",
+    "logo copy",
+    "infringement",
+    "infringing",
+    "passing off",
+    "brand name copied"
+   ],
+   "courses": [
+    "legal-notices",
+    "founders-agreement"
+   ],
+   "blogs": [
+    "trademark-cease-and-desist-reply"
+   ]
+  },
+  {
+   "id": "redline",
+   "name": "Contract Risk Review Report",
+   "url": "/redline.html",
+   "about": "Reviews an NDA, MSA, consultancy or employment contract: walk through a guided checklist or upload / paste the contract, and get a risk report with severity flags and suggested redlines.",
+   "steps": [
+    "Pick the contract type",
+    "Answer the guided checklist, or upload / paste the contract in Smart Scanner",
+    "Read the risk score, priority issues and suggested redlines",
+    "Download the report as Word or PDF"
+   ],
+   "names": [
+    "contract review",
+    "risk review",
+    "contract risk review",
+    "redline"
+   ],
+   "keywords": [
+    "review",
+    "contract review",
+    "review my contract",
+    "check my contract",
+    "check contract",
+    "risk review",
+    "risk report",
+    "risky clauses",
+    "red flags",
+    "redline",
+    "redlines",
+    "analyse contract",
+    "analyze contract",
+    "scan contract",
+    "is this contract safe",
+    "contract check"
+   ],
+   "courses": [
+    "contract-law-essentials",
+    "msa-india",
+    "nda-drafting"
+   ],
+   "blogs": []
+  },
+  {
+   "id": "playbook",
+   "name": "Playbook Creator",
+   "url": "/playbook.html",
+   "about": "Builds a negotiation playbook for your company: Preferred, Fallback 1, Fallback 2 and Walk-away positions for every key clause, across 12 contract types and 18 regulatory regimes.",
+   "steps": [
+    "Fill your company, industry and governing law",
+    "Tick the contract types you negotiate",
+    "Choose your negotiation stance and regulatory regimes",
+    "Download the playbook as Word or PDF"
+   ],
+   "names": [
+    "playbook",
+    "negotiation playbook"
+   ],
+   "keywords": [
+    "playbook",
+    "negotiation playbook",
+    "negotiate",
+    "negotiation",
+    "negotiating",
+    "fallback",
+    "fallback position",
+    "walk away",
+    "walk-away",
+    "bargaining position"
+   ],
+   "courses": [
+    "msa-india",
+    "contract-law-essentials"
+   ],
+   "blogs": [
+    "legal-operations-without-a-team"
+   ]
+  }
+ ],
+ "course_keywords": {
+  "contract-law-essentials": [
+   "contract law",
+   "contract act",
+   "indian contract act",
+   "contract",
+   "agreement",
+   "offer and acceptance",
+   "consideration",
+   "breach of contract",
+   "breach",
+   "void agreement"
+  ],
+  "nda-drafting": [
+   "nda",
+   "non disclosure",
+   "confidentiality"
+  ],
+  "msa-india": [
+   "msa",
+   "master service agreement",
+   "liability cap",
+   "indemnity",
+   "sow"
+  ],
+  "dpdp-compliance": [
+   "dpdp",
+   "data protection",
+   "personal data",
+   "privacy",
+   "data fiduciary",
+   "consent"
+  ],
+  "employment-law": [
+   "employment",
+   "labour law",
+   "labour codes",
+   "gratuity",
+   "pf",
+   "provident fund",
+   "posh",
+   "maternity",
+   "termination",
+   "notice period",
+   "non compete",
+   "non-compete"
+  ],
+  "poa-drafting": [
+   "power of attorney",
+   "poa",
+   "gpa"
+  ],
+  "sale-deed": [
+   "sale deed",
+   "property",
+   "stamp duty",
+   "registration",
+   "title",
+   "encumbrance"
+  ],
+  "legal-notices": [
+   "legal notice",
+   "notice",
+   "pre litigation",
+   "pre-litigation",
+   "section 80",
+   "reply to notice"
+  ],
+  "section-138": [
+   "cheque bounce",
+   "cheque",
+   "section 138",
+   "ni act"
+  ],
+  "founders-agreement": [
+   "founders agreement",
+   "founder",
+   "co founder",
+   "cofounder",
+   "startup",
+   "esop",
+   "vesting",
+   "shareholder agreement",
+   "sha",
+   "incorporation",
+   "llp",
+   "private limited"
+  ]
+ }
+}
