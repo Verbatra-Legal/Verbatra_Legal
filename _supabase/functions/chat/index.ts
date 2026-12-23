@@ -7,7 +7,8 @@
 //    with the latest message alone AND with the earlier messages (one batch embedding call), results merged.
 //  - MODEL: not hard-coded (gemini-2.0-flash was retired and every answer failed). Order: optional secret
 //    GEMINI_GEN_MODEL, the "gemini-flash-latest" alias, then the other Flash / Flash-Lite models from ListModels.
-//    A busy (503), rate-limited (429), timed-out or retired (404) model is skipped for a while; a 400 is retried
+//    A busy (503), rate-limited (429), timed-out or retired (404) model is skipped for a while (12 s limit per model;
+//    the newest Flash-Lite is tried first, so a busy Flash cannot use the whole budget); a 400 is retried
 //    once without the thinking setting; when every model is busy it waits and tries again within the time budget.
 //  - SOURCES: the model marks which numbered library passages it used; only those pages are shown as sources
 //    (none for small talk).
@@ -57,7 +58,8 @@ Tools (sign-in needed; fill a form, preview free, download Word or PDF; drafts a
 - Contract Risk Review Report (upload or paste a contract, get a risk report) ${SITE}/redline.html
 - Playbook Creator (negotiation playbook: Preferred / Fallback 1 / Fallback 2 / Walk-away per clause, 12 contract types, 18 regulatory regimes) ${SITE}/playbook.html
 Pricing ${SITE}/pricing.html: free plan = 5 free credits a month (1 credit = one Word or PDF download; previews unlimited). Unlimited plans: Monthly Rs 999, Quarterly Rs 2,499, 6-Month Rs 4,499, Annual Rs 7,999. Code FIRSTBUY = 30% off the first purchase, once per account. Cancel anytime.
-Courses ${SITE}/courses.html: courses and quizzes are free; passing the final quiz gives a free completion badge; a verified certificate with name and ID costs Rs 499 (Rs 349 with FIRSTBUY, included on any paid plan). Verify a certificate: ${SITE}/course-verify.html. Blog: ${SITE}/blog.html. Contact: ${SITE}/contact.html.`;
+Courses ${SITE}/courses.html: courses and quizzes are free; passing the final quiz gives a free completion badge; a verified certificate with name and ID costs Rs 499 (Rs 349 with FIRSTBUY, included on any paid plan). Verify a certificate: ${SITE}/course-verify.html. Blog: ${SITE}/blog.html. Contact: ${SITE}/contact.html.
+Settled law points the bot must get right (QA 23 Dec 2026): rent / lease agreements - registration is compulsory for a term exceeding one year, from year to year or with a yearly rent (s.17(1)(d) Registration Act 1908); an 11-month agreement avoids compulsory registration and its fee, but stamp duty is STILL payable on every rent or leave and licence agreement whatever the term (never say 11 months saves stamp duty); in Maharashtra every leave and licence agreement must be registered (s.55 Maharashtra Rent Control Act 1999); an unregistered document that needed registration cannot be relied on as evidence of the lease (s.49).`;
 
 const SYSTEM = `You are "Ask Verbatra", the friendly assistant on the Verbatra website. Talk like a helpful, knowledgeable person in a real conversation.
 
@@ -109,7 +111,7 @@ async function discoverModels(): Promise<string[]> {
 }
 
 // Every outside call has a time limit, so the widget never hangs.
-const GEN_TIMEOUT_MS = 15000;
+const GEN_TIMEOUT_MS = 12000; // per model (was 15 s: two timeouts + a 503 used the whole budget)
 // A model that was busy (503), timed out (504), rate-limited (429) or gone (404) is skipped for a while.
 const cooldownUntil = new Map<string, number>();
 function coolDown(model: string, status: number) {
@@ -148,9 +150,19 @@ async function callModel(model: string, contents: Turn[], ms: number): Promise<{
 
 // Tries models one after another until one answers or the time budget runs out; if all are busy, waits and retries.
 async function generate(contents: Turn[], deadline: number): Promise<{ text: string; model: string }> {
-  const candidates = [cachedModel, PINNED_MODEL, "gemini-flash-latest"].filter(Boolean);
+  let candidates = [cachedModel, PINNED_MODEL, "gemini-flash-latest"].filter(Boolean);
   try { for (const n of await discoverModels()) if (!candidates.includes(n)) candidates.push(n); }
   catch (e) { console.error((e as Error).message); }
+  // QA 23 Dec 23:43: Flash models answered 503 then timed out (15 s each), and the 45 s budget ran out before the
+  // Flash-Lite model at the END of the list was tried, so the visitor got degraded:true. Flash-Lite is fast and has
+  // its own quota, and the key's Flash quota is used up most of the time (answers came from Flash-Lite all day):
+  // try the newest Flash-Lite FIRST (after a model that just answered or the GEMINI_GEN_MODEL secret), then Flash.
+  const lites = candidates.filter((m) => /lite/.test(m));
+  if (lites.length) {
+    const head = [cachedModel, PINNED_MODEL].filter(Boolean);
+    const rest = candidates.filter((m) => m !== lites[0] && !head.includes(m));
+    candidates = [...head, ...(head.includes(lites[0]) ? [] : [lites[0]]), ...rest];
+  }
   let lastErr = "";
   for (let round = 0; round < 3; round++) {
     const tried = new Set<string>();

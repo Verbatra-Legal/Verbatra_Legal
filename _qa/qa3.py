@@ -352,6 +352,16 @@ OLD=re.compile(r"Section 25[FG]|Section 2\(s\)|under the (?:Industrial Disputes|
 for f_ in sorted(glob.glob(os.path.join(REPO,"course-employment-law*.html"))):
     m_=OLD.search(io.open(f_,encoding="utf-8").read())
     if m_: bad.append("%s cites a repealed Act as current law: %r" % (os.path.basename(f_), m_.group(0)))
+# Ask Verbatra (QA 23 Dec 2026 23:43): the live bot told a visitor an 11-month agreement saves stamp duty (model's own
+# knowledge, not the KB), so the chat function's SITE_FACTS pins the rent law; and Flash-Lite must be tried first (Flash
+# timeouts used the whole 45 s budget and every answer came back degraded).
+cf_=os.path.join(REPO,"_supabase","functions","chat","index.ts")
+if os.path.exists(cf_):
+    c_=io.open(cf_,encoding="utf-8").read()
+    if "stamp duty is STILL payable" not in c_ or "s.17(1)(d)" not in c_: bad.append("chat function lost the rent registration / stamp duty facts in SITE_FACTS")
+    if "try the newest Flash-Lite FIRST" not in c_: bad.append("chat function no longer tries Flash-Lite first")
+    m_=WRONG.search(c_)
+    if m_: bad.append("chat function: %r" % m_.group(0))
 check("33. corrected law stays corrected (DPDP Act and Rules, Labour Codes, rent registration)", bad[:8])
 
 # 34 course landing pages: the FAQ answer and the meta description were cut in the middle of a word (22 Dec 2026)
