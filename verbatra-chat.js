@@ -99,7 +99,7 @@
   function load() { try { var v = JSON.parse(sessionStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function historyForServer() {
     return log.filter(function (m) { return (m.r === "u" || m.r === "a") && !m.sys; })
-      .slice(-10).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", text: m.t }; });
+      .slice(-14).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", text: m.t }; });
   }
   var shown = false;
   function render() {
@@ -192,9 +192,23 @@
   function vbSuggest(cat, text, prevText) {
     var norm = function (s) { return " " + String(s || "").toLowerCase().replace(/&/g, " & ").replace(/[^a-z0-9&\u0900-\u097f]+/g, " ").replace(/\s+/g, " ").trim() + " "; };
     var has = function (t, k) { var n = norm(k); return n.length > 2 && t.indexOf(n) >= 0; };
+    // one typo allowed in single words of 5+ letters ("agrement", "chek", "trademak"): delete / insert / swap / change
+    var near = function (a, b) {
+      if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false;
+      var i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+      if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+      return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+    };
+    var fuzzy = function (t, k) {
+      var n = norm(k).trim(); if (n.indexOf(" ") >= 0 || n.length < 5 || !/^[a-z]+$/.test(n)) return false;
+      return t.trim().split(" ").some(function (w) { return w.length >= 5 && near(w, n); });
+    };
     var score = function (t, kws) {
       var s = 0, hits = 0;
-      (kws || []).forEach(function (k) { if (has(t, k)) { hits++; s += 1 + 2 * (norm(k).trim().split(" ").length - 1) + Math.min(norm(k).length, 20) / 20; } });
+      (kws || []).forEach(function (k) {
+        var w = 1 + 2 * (norm(k).trim().split(" ").length - 1) + Math.min(norm(k).length, 20) / 20;
+        if (has(t, k)) { hits++; s += w; } else if (fuzzy(t, k)) { hits++; s += 0.7 * w; }
+      });
       return { s: s, hits: hits };
     };
     function run(t) {

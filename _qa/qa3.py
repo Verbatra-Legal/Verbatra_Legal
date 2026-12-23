@@ -415,7 +415,9 @@ else:
         ["cheque bounce ho gaya","section-138"],["mera client paisa nahi de raha, notice bhejna hai","legal-notice"],["trademark copy kar raha hai","trademark"],
         ["offer letter","employment"],["DPDP","dpa"],["power of attorney chahiye","poa"],["sale deed","saledeed"],["freelancer contract","consultancy"],
         ["review my contract","redline"],["negotiation playbook","playbook"],["MSA","msa"],["legal warning for harassment","legal-warning"],
-        ["ESOP vesting","course:founders-agreement"],["gratuity","course:employment-law"],["hi","none"],["aur batao","rent","rent agreement chahiye"]]))
+        ["ESOP vesting","course:founders-agreement"],["gratuity","course:employment-law"],["hi","none"],["aur batao","rent","rent agreement chahiye"],
+        ["मुझे किराया एग्रीमेंट चाहिए","rent"],["चेक बाउंस हो गया","section-138"],["एनडीए क्या होता है","nda"],["मुख्तारनामा बनवाना है","poa"],
+        ["chek bounce","section-138"],["rent agrement","rent"],["ofer letter","employment"],["trademak copy","trademark"],["notis bhejna hai","legal-notice"]]))
     try:
         r_=subprocess.run(["node","-e",js_,os.path.join(REPO,"chat-catalog.json")], capture_output=True, text=True, timeout=30)
         bad += json.loads(r_.stdout.strip() or '["node failed: %s"]' % r_.stderr.strip()[-150:].replace('"',"'"))

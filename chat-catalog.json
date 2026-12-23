@@ -18,7 +18,10 @@
     "non-disclosure",
     "nondisclosure",
     "non disclosure agreement",
-    "confidentiality agreement"
+    "confidentiality agreement",
+    "एनडीए",
+    "गोपनीयता समझौता",
+    "गोपनीयता अनुबंध"
    ],
    "keywords": [
     "nda",
@@ -31,7 +34,11 @@
     "confidential",
     "secrecy agreement",
     "gopniyata",
-    "gupt"
+    "gupt",
+    "n d a",
+    "non disclousre",
+    "non disclosur",
+    "nondisclosure agreement"
    ],
    "courses": [
     "nda-drafting",
@@ -55,7 +62,10 @@
    "names": [
     "msa",
     "master service agreement",
-    "master services agreement"
+    "master services agreement",
+    "सेवा अनुबंध",
+    "सर्विस एग्रीमेंट",
+    "मास्टर सर्विस एग्रीमेंट"
    ],
    "keywords": [
     "msa",
@@ -69,7 +79,9 @@
     "sow",
     "statement of work",
     "saas agreement",
-    "it services contract"
+    "it services contract",
+    "master servise agreement",
+    "service agrement"
    ],
    "courses": [
     "msa-india",
@@ -92,7 +104,10 @@
    ],
    "names": [
     "dpa",
-    "data processing agreement"
+    "data processing agreement",
+    "डेटा प्रोसेसिंग",
+    "डेटा संरक्षण",
+    "डीपीडीपी"
    ],
    "keywords": [
     "dpa",
@@ -107,7 +122,9 @@
     "privacy",
     "gdpr",
     "data fiduciary",
-    "data breach"
+    "data breach",
+    "data procesing",
+    "data privacy agreement"
    ],
    "courses": [
     "dpdp-compliance",
@@ -135,7 +152,10 @@
     "freelancer agreement",
     "freelance contract",
     "freelancer contract",
-    "consultant agreement"
+    "consultant agreement",
+    "कंसल्टेंसी",
+    "फ्रीलांसर",
+    "फ्रीलांस"
    ],
    "keywords": [
     "consultancy",
@@ -147,7 +167,11 @@
     "independent contractor",
     "contractor agreement",
     "retainer",
-    "retainership"
+    "retainership",
+    "consultancy agrement",
+    "consultent",
+    "freelencer",
+    "freelanser"
    ],
    "courses": [
     "contract-law-essentials",
@@ -170,7 +194,11 @@
     "employment agreement",
     "employment contract",
     "offer letter",
-    "appointment letter"
+    "appointment letter",
+    "ऑफर लेटर",
+    "नियुक्ति पत्र",
+    "रोजगार अनुबंध",
+    "नौकरी का अनुबंध"
    ],
    "keywords": [
     "employment agreement",
@@ -188,7 +216,13 @@
     "labour codes",
     "salary",
     "ctc",
-    "probation"
+    "probation",
+    "offer later",
+    "ofer letter",
+    "appointment later",
+    "employement",
+    "employmnt",
+    "naukri letter"
    ],
    "courses": [
     "employment-law"
@@ -214,7 +248,15 @@
     "lease agreement",
     "kirayanama",
     "leave and licence",
-    "leave and license"
+    "leave and license",
+    "किराया",
+    "किरायानामा",
+    "किराए",
+    "किराये",
+    "किरायेदार",
+    "किराएदार",
+    "रेंट एग्रीमेंट",
+    "लीज"
    ],
    "keywords": [
     "rent",
@@ -235,7 +277,15 @@
     "leave and license",
     "flat on rent",
     "house on rent",
-    "pg agreement"
+    "pg agreement",
+    "rent agrement",
+    "rent agreemnt",
+    "rental agrement",
+    "kiraye nama",
+    "kiraya nama",
+    "kirayanaama",
+    "lease agrement",
+    "kirayedaar"
    ],
    "courses": [
     "contract-law-essentials",
@@ -259,7 +309,11 @@
     "saledeed",
     "bainama",
     "baynama",
-    "conveyance deed"
+    "conveyance deed",
+    "बैनामा",
+    "विक्रय पत्र",
+    "सेल डीड",
+    "रजिस्ट्री"
    ],
    "keywords": [
     "sale deed",
@@ -277,7 +331,11 @@
     "registry",
     "bainama",
     "baynama",
-    "property registration"
+    "property registration",
+    "sale dead",
+    "sell deed",
+    "sale deal deed",
+    "registery"
    ],
    "courses": [
     "sale-deed",
@@ -301,7 +359,10 @@
     "poa",
     "gpa",
     "mukhtarnama",
-    "mukhtiyarnama"
+    "mukhtiyarnama",
+    "मुख्तारनामा",
+    "पावर ऑफ अटॉर्नी",
+    "आम मुख्तारनामा"
    ],
    "keywords": [
     "power of attorney",
@@ -312,7 +373,10 @@
     "special power of attorney",
     "mukhtarnama",
     "mukhtiyarnama",
-    "attorney holder"
+    "attorney holder",
+    "power of atorney",
+    "power of attorny",
+    "mukhtar nama"
    ],
    "courses": [
     "poa-drafting",
@@ -334,7 +398,10 @@
    "names": [
     "warning notice",
     "legal warning",
-    "warning letter"
+    "warning letter",
+    "चेतावनी",
+    "चेतावनी पत्र",
+    "चेतावनी नोटिस"
    ],
    "keywords": [
     "warning notice",
@@ -344,7 +411,9 @@
     "defamation",
     "harassment",
     "stop harassment",
-    "chetavani"
+    "chetavani",
+    "warnig notice",
+    "chetawani"
    ],
    "courses": [
     "legal-notices"
@@ -367,7 +436,10 @@
     "kanuni notice",
     "kanooni notice",
     "demand notice",
-    "recovery notice"
+    "recovery notice",
+    "कानूनी नोटिस",
+    "लीगल नोटिस",
+    "नोटिस"
    ],
    "keywords": [
     "legal notice",
@@ -387,7 +459,12 @@
     "payment not received",
     "paisa wapas",
     "udhaar",
-    "consumer complaint"
+    "consumer complaint",
+    "legal notis",
+    "notis",
+    "legal noticee",
+    "kanooni notis",
+    "notice bhejna hai"
    ],
    "courses": [
     "legal-notices",
@@ -414,7 +491,11 @@
     "section 138",
     "sec 138",
     "cheque dishonour",
-    "bounced cheque"
+    "bounced cheque",
+    "चेक बाउंस",
+    "चेक अनादरण",
+    "धारा 138",
+    "चेक"
    ],
    "keywords": [
     "cheque bounce",
@@ -431,7 +512,14 @@
     "s 138",
     "138",
     "ni act",
-    "negotiable instruments"
+    "negotiable instruments",
+    "chek bounce",
+    "cheque bouns",
+    "check bounse",
+    "cheque baunce",
+    "chq bounce",
+    "cheque return",
+    "cheque bounced ho gaya"
    ],
    "courses": [
     "section-138",
@@ -456,7 +544,9 @@
     "trademark",
     "trade mark",
     "cease and desist",
-    "cease & desist"
+    "cease & desist",
+    "ट्रेडमार्क",
+    "ब्रांड कॉपी"
    ],
    "keywords": [
     "trademark",
@@ -471,7 +561,10 @@
     "infringement",
     "infringing",
     "passing off",
-    "brand name copied"
+    "brand name copied",
+    "trade mrk",
+    "trademak",
+    "tredmark"
    ],
    "courses": [
     "legal-notices",
@@ -496,7 +589,10 @@
     "contract review",
     "risk review",
     "contract risk review",
-    "redline"
+    "redline",
+    "कॉन्ट्रैक्ट रिव्यू",
+    "अनुबंध जांच",
+    "अनुबंध की जांच"
    ],
    "keywords": [
     "review",
@@ -514,7 +610,11 @@
     "analyze contract",
     "scan contract",
     "is this contract safe",
-    "contract check"
+    "contract check",
+    "contract reveiw",
+    "contract reviw",
+    "agreement check karo",
+    "contract check karo"
    ],
    "courses": [
     "contract-law-essentials",
@@ -536,7 +636,10 @@
    ],
    "names": [
     "playbook",
-    "negotiation playbook"
+    "negotiation playbook",
+    "प्लेबुक",
+    "बातचीत",
+    "नेगोशिएशन"
    ],
    "keywords": [
     "playbook",
@@ -548,7 +651,9 @@
     "fallback position",
     "walk away",
     "walk-away",
-    "bargaining position"
+    "bargaining position",
+    "negotiaton",
+    "negociation"
    ],
    "courses": [
     "msa-india",
@@ -576,7 +681,10 @@
     "consideration",
     "breach of contract",
     "breach",
-    "void agreement"
+    "void agreement",
+    "अनुबंध",
+    "कॉन्ट्रैक्ट",
+    "contract law kya hai"
    ]
   },
   {
@@ -588,7 +696,8 @@
    "keywords": [
     "nda",
     "non disclosure",
-    "confidentiality"
+    "confidentiality",
+    "गोपनीयता"
    ]
   },
   {
@@ -618,7 +727,9 @@
     "personal data",
     "privacy",
     "data fiduciary",
-    "consent"
+    "consent",
+    "निजता",
+    "डेटा"
    ]
   },
   {
@@ -639,7 +750,12 @@
     "termination",
     "notice period",
     "non compete",
-    "non-compete"
+    "non-compete",
+    "ग्रेच्युटी",
+    "पीएफ",
+    "श्रम कानून",
+    "नौकरी",
+    "labour law kya hai"
    ]
   },
   {
@@ -652,6 +768,7 @@
     "power of attorney",
     "poa",
     "gpa",
+    "मुख्तारनामा",
     "power",
     "attorney"
    ]
@@ -669,6 +786,10 @@
     "registration",
     "title",
     "encumbrance",
+    "संपत्ति",
+    "प्रॉपर्टी",
+    "स्टांप ड्यूटी",
+    "stamp duty kitni",
     "sale",
     "deeds",
     "conveyance"
@@ -687,6 +808,9 @@
     "pre-litigation",
     "section 80",
     "reply to notice",
+    "नोटिस का जवाब",
+    "notice ka jawab",
+    "notice ka reply",
     "notices",
     "pre",
     "litigation"
@@ -703,6 +827,7 @@
     "cheque",
     "section 138",
     "ni act",
+    "चेक बाउंस",
     "negotiable",
     "instruments",
     "section",
@@ -727,7 +852,10 @@
     "sha",
     "incorporation",
     "llp",
-    "private limited"
+    "private limited",
+    "स्टार्टअप",
+    "ईसॉप",
+    "सह-संस्थापक"
    ]
   }
  ],
