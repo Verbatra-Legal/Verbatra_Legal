@@ -288,15 +288,21 @@ serve(async (req: Request) => {
     const vectors: number[][] = (await embRes.json()).embeddings.map((e: { values: number[] }) => e.values);
 
     type Match = { content: string; title: string; source_url: string; similarity: number };
+    // A cold-started function can see "401 PGRST303 JWT issued at future" from the database API (clock skew of a
+    // second right after boot; QA probe 23 Dec 2026 11:44 IST): wait a moment and try again (twice at most).
     const search = async (v: number[], n: number): Promise<Match[]> => {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/match_kb_chunks`, {
-        method: "POST",
-        headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ query_embedding: `[${v.join(",")}]`, match_count: n }),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!r.ok) throw new Error(`Match failed: ${r.status} ${await r.text()}`);
-      return await r.json();
+      for (let attempt = 0; ; attempt++) {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/match_kb_chunks`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ query_embedding: `[${v.join(",")}]`, match_count: n }),
+          signal: AbortSignal.timeout(10000),
+        });
+        if (r.ok) return await r.json();
+        const detail = await r.text();
+        if (attempt < 2 && (r.status === 401 || r.status >= 500)) { console.error(`match retry ${attempt + 1}: ${r.status} ${detail.slice(0, 120)}`); await sleep(1500 * (attempt + 1)); continue; }
+        throw new Error(`Match failed: ${r.status} ${detail}`);
+      }
     };
     const lists = await Promise.all(vectors.map((v) => search(v, 6)));
     const matches: Match[] = [];

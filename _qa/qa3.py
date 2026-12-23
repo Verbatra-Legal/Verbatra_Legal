@@ -341,9 +341,10 @@ check("32. documents print on paper (dark skin print fix, Word exports light)", 
 
 # 33 law that was wrong on the site once (22 Dec 2026, checked on the India Code text of the DPDP Act and the PIB release on
 # the Rules): s.16 is a negative list, not a whitelist; no Rs 10,000 crore cap; "deemed consent" is not a term of the Act;
-# the DPDP Rules were notified in Nov 2025. The employment-law course (rewritten 22 Dec 2026) must not cite the repealed labour Acts as current law.
+# the DPDP Rules were notified in Nov 2025. Rent (23 Dec 2026): registration is compulsory for a lease EXCEEDING one year
+# (s.17(1)(d) Registration Act), and an 11-month agreement still pays stamp duty. The employment-law course (rewritten 22 Dec 2026) must not cite the repealed labour Acts as current law.
 bad=[]
-WRONG=re.compile(r"whitelist (?:of|model)|government's whitelist|countries approved for cross-border|10,000 crore:?</strong>|and Deemed Consent|given deemed consent|draft DPDP Rules|rules are final|still being finalised|once all Rules are notified|2012 Supreme Court judgment", re.I)
+WRONG=re.compile(r"whitelist (?:of|model)|government's whitelist|countries approved for cross-border|10,000 crore:?</strong>|and Deemed Consent|given deemed consent|draft DPDP Rules|rules are final|still being finalised|once all Rules are notified|2012 Supreme Court judgment|term of more than 11 months are compulsorily|leases of 12 months or more|registration requirement and associated stamp duty", re.I)
 for f_ in sorted(glob.glob(os.path.join(REPO,"*.html"))):
     m_=WRONG.search(io.open(f_,encoding="utf-8").read())
     if m_: bad.append("%s: %r" % (os.path.basename(f_), m_.group(0)))
@@ -351,7 +352,7 @@ OLD=re.compile(r"Section 25[FG]|Section 2\(s\)|under the (?:Industrial Disputes|
 for f_ in sorted(glob.glob(os.path.join(REPO,"course-employment-law*.html"))):
     m_=OLD.search(io.open(f_,encoding="utf-8").read())
     if m_: bad.append("%s cites a repealed Act as current law: %r" % (os.path.basename(f_), m_.group(0)))
-check("33. corrected law stays corrected (DPDP Act and Rules, Labour Codes)", bad[:8])
+check("33. corrected law stays corrected (DPDP Act and Rules, Labour Codes, rent registration)", bad[:8])
 
 # 34 course landing pages: the FAQ answer and the meta description were cut in the middle of a word (22 Dec 2026)
 bad=[]
