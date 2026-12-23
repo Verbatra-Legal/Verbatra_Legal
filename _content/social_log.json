@@ -180,7 +180,7 @@
   {
     "date": "2026-12-23",
     "slug": "cert-in-six-hours",
-    "status": "planned",
+    "status": "posted",
     "angle": "site update: new blog on CERT-In 6-hour cyber incident reporting; who must report, Annexure I examples incl. social media takeover, first report with available facts, PoC, 180-day logs, DPDP second clock from 13 May 2027; timeline card",
     "headline": "Hacked at 11 pm? Report by 5 am.",
     "first_line": "Noticed a hack at midnight? The clock started then.",
@@ -196,6 +196,8 @@
     ],
     "site_update": "new blog blog-cert-in-6-hour-cyber-incident-reporting, commit 0e2d2b7, 22 Dec 2026",
     "image": "social/2026-12-23-cert-in-six-hours.jpg",
-    "caption_file": "_content/social_plan/2026-12-23-cert-in-six-hours.txt"
+    "caption_file": "_content/social_plan/2026-12-23-cert-in-six-hours.txt",
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7541337227218333697/",
+    "note": "posted 23 Dec 08:31 IST via Zapier, single attempt. Queued unposted site updates: Ask Verbatra chat now holds a conversation and answers in Hindi or Hinglish, commits 39f242c/f5a6dff/1da5db4, 23 Dec, Gemini key on small quota; DPDP course law corrections 9fd1c6f, 22 Dec; share preview images og per page aacb2ae, 22 Dec; Legal Tech track Coming Soon cards b1cdc4d, post when the first course goes live 24 Dec."
   }
 ]
