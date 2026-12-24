@@ -362,6 +362,26 @@ if os.path.exists(cf_):
     if "try the newest Flash-Lite FIRST" not in c_: bad.append("chat function no longer tries Flash-Lite first")
     m_=WRONG.search(c_)
     if m_: bad.append("chat function: %r" % m_.group(0))
+    # QA 24 Dec 2026 11:43: Flash-Lite again said "stamp duty ... bacha sakte hain" despite SITE_FACTS, so every answer
+    # passes through fixLawClaims; test it on the wrong and the correct phrasings (needs node)
+    if "fixLawClaims(answer" not in c_: bad.append("chat function no longer runs fixLawClaims on the answer")
+    else:
+        try:
+            a_=c_.index("const STAMP_RE"); b_=c_.index("function cleanHistory(raw")
+            js_=c_[a_:b_].replace('(answer: string, lang: "en" | "hinglish" | "hi"): string','(answer, lang)').replace(" as RegExpMatchArray","")
+            js_+=r"""
+const C=[["hinglish","11 mahine ka term rakhne se registration nahi chahiye. Isse aap stamp duty aur registration charges bacha sakte hain, halanki stamp paper zaroori hai.",1],
+["en","An 11-month agreement saves stamp duty.",1],["hinglish","11 mahine ke agreement par stamp duty nahi lagti.",1],
+["hi","11 महीने के एग्रीमेंट पर स्टाम्प ड्यूटी नहीं लगती।",1],
+["en","It avoids registration, but it does not save stamp duty.",0],["hinglish","stamp duty nahi bachti, phir bhi deni padti hai.",0],
+["en","Stamp duty is still payable on every agreement.",0],["en","In some states a woman buyer saves stamp duty on a sale deed.",0],["hi","स्टाम्प ड्यूटी फिर भी देनी पड़ती है।",0]];
+const bad=C.filter(([l,t,e])=>((fixLawClaims(t,l)!==t)?1:0)!==e).map(x=>x[1]);
+console.log(JSON.stringify(bad));"""
+            r_=subprocess.run(["node","-e",js_], capture_output=True, text=True, timeout=30)
+            got_=json.loads(r_.stdout.strip() or "null")
+            if got_ is None: bad.append("fixLawClaims test did not run: %s" % r_.stderr[:200])
+            elif got_: bad.append("fixLawClaims wrong on: %r" % got_[:3])
+        except Exception as e_: bad.append("fixLawClaims test error: %s" % e_)
 check("33. corrected law stays corrected (DPDP Act and Rules, Labour Codes, rent registration)", bad[:8])
 
 # 34 course landing pages: the FAQ answer and the meta description were cut in the middle of a word (22 Dec 2026)

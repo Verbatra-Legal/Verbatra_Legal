@@ -258,6 +258,35 @@ function vbSuggest(cat, text, prevText) {
 
 const HINGLISH = /\b(kya|kaise|kaisa|kaun|kab|kahan|kyu|kyun|kitna|kitne|kitni|hai|hain|hota|hoti|hoga|mujhe|mera|meri|mere|aap|apna|apni|tum|chahiye|karna|karo|karein|kar|banana|banao|batao|bataiye|samjhao|nahi|nahin|aur|lekin|agar|toh|bhi|wala|wali|ke liye|mein|ko|se|ho|gaya|gayi|gaye|hua|hui|raha|rahi|rahe|chahta|chahti|wapas|paisa|karun|karu|kuch|koi|yeh|ye|woh|kaunsa|kaun sa)\b/i;
 
+// LAW GUARD (QA 24 Dec 2026 11:43): even with SITE_FACTS pinned, Flash-Lite again told the live probe "11 mahine ...
+// isse aap stamp duty aur registration charges bacha sakte hain". A sentence that says stamp duty is saved / avoided /
+// not payable is replaced with the correct fact in the reply's language (s.17(1)(d) Registration Act; stamp duty is
+// payable under the state Stamp Act whatever the term). Negated forms ("stamp duty nahi bachti") are left alone.
+const STAMP_RE = /stamp\s*-?\s*duty|स्टा(?:म्|ं)प\s*(?:ड्यूटी|शुल्क)/i;
+const SAVE_RE = /\b(bach\w*|save[sd]?|saving|avoid\w*|exempt\w*|waive\w*)\b|बच/i;
+const NEG_SAVE_RE = /(\b(nahi|nahin|not|never|cannot|can't|won't|doesn't|does not|don't|no)\b|नहीं)\s+(\S+\s+){0,2}?(bach|save|avoid|exempt|बच)|(bach\w*|save\w*|avoid\w*|बच\S*)\s+(nahi|nahin|not|नहीं)/i;
+const NOT_PAYABLE_RE = /stamp\s*-?\s*duty\s+(\S+\s+){0,3}?(nahi|nahin|not)\s+(lag|lagti|lagegi|deni|dena|padti|payable|required|needed|charged)|no stamp\s*-?\s*duty|स्टा(?:म्|ं)प\s*ड्यूटी\s+(\S+\s+){0,2}?नहीं/i;
+function fixLawClaims(answer: string, lang: "en" | "hinglish" | "hi"): string {
+  const FIX = {
+    en: "11 months only avoids compulsory registration and its fee; stamp duty is still payable on every rent or leave and licence agreement under the state Stamp Act, whatever the term.",
+    hinglish: "11 mahine se sirf compulsory registration aur uski fees bachti hai; stamp duty phir bhi har rent / leave and licence agreement par state Stamp Act ke hisaab se deni padti hai, term chahe jitna ho.",
+    hi: "11 महीने से सिर्फ़ अनिवार्य रजिस्ट्रेशन और उसकी फ़ीस बचती है; स्टाम्प ड्यूटी फिर भी हर किराया एग्रीमेंट पर राज्य के स्टाम्प एक्ट के हिसाब से देनी पड़ती है।",
+  }[lang];
+  // only the 11-month myth: a sale-deed answer may rightly say a woman buyer saves stamp duty in some states
+  if (!/(\b11\b|eleven|gyarah|ग्यारह)/i.test(answer)) return answer;
+  let fixed = false;
+  // each sentence (no newline inside), separators and paragraph breaks kept as they are
+  return answer.replace(/[^.!?\u0964\n]+[.!?\u0964]*/g, (s) => {
+    if (!STAMP_RE.test(s)) return s;
+    const wrongSave = SAVE_RE.test(s) && !NEG_SAVE_RE.test(s);
+    if (!wrongSave && !NOT_PAYABLE_RE.test(s)) return s;
+    const lead = (s.match(/^\s*/) as RegExpMatchArray)[0];
+    if (fixed) return lead.trim() ? lead : (lead ? " " : "");
+    fixed = true;
+    return lead + FIX;
+  });
+}
+
 function cleanHistory(raw: unknown): { role: "user" | "assistant"; text: string }[] {
   if (!Array.isArray(raw)) return [];
   return raw
@@ -403,6 +432,8 @@ serve(async (req: Request) => {
       answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").replace(/\u2014/g, " - ")
         // small models sometimes drop a Chinese / Japanese / Korean / Cyrillic word into a Hindi reply: remove it
         .replace(/\s*[\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]+\s*/g, " ").replace(/ +([,.;:!?)\u0964])/g, "$1").replace(/[ \t]{2,}/g, " ").trim();
+      // never let the model say an 11-month agreement saves stamp duty (see LAW GUARD)
+      answer = fixLawClaims(answer, /[\u0900-\u097F]/.test(answer) ? "hi" : (HINGLISH.test(question) ? "hinglish" : "en"));
       const sources = used === null ? distinct([0, 1]) : distinct(used);
       // sources that are already shown as the suggested tool/course card are not repeated
       const shown = new Set<string>(suggest ? [...suggest.tools, ...suggest.courses, ...suggest.blogs].map((x: any) => x.url) : []);
