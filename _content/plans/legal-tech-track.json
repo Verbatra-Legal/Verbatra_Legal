@@ -7,7 +7,7 @@
  "audience": "Law students, junior lawyers, in-house teams and founders who use tech in legal work",
  "courses": [
   {
-   "n": 1, "date": "2026-12-24", "status": "done", "url": "https://www.verbatra.com/course-ai-legal-work.html", "commit": "",
+   "n": 1, "date": "2026-12-24", "status": "done", "url": "https://www.verbatra.com/course-ai-legal-work.html", "commit": "0ae39ad",
    "id": "ai-legal-work", "cert_code": "ALW",
    "title": "AI for Legal Work: Safe, Accurate, Ethical",
    "nav_label": "AI for Legal Work",
