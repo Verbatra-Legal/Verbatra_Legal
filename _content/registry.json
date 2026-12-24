@@ -525,6 +525,32 @@
    "summary": "Six modules on the legal architecture of an early-stage startup in India — choosing the right entity structure, drafting a founders' agreement, building a ",
    "nav_label": "Founders&rsquo; Agreements",
    "number": 10
+  },
+  {
+   "id": "ai-legal-work",
+   "title": "AI for Legal Work: Safe, Accurate, Ethical",
+   "nav_label": "AI for Legal Work",
+   "number": 11,
+   "eyebrow": "Course 11 &mdash; Legal Tech",
+   "cert_code": "ALW",
+   "items": [
+    "How Generative AI Writes Text, and Why It Invents Cases",
+    "Confidentiality and Privilege: What Never Goes into a Public AI Tool",
+    "Research with AI, Then Verify on Official Sources",
+    "Drafting and Reviewing Contracts with AI, Using a Playbook",
+    "What Indian Courts Have Said About AI and Fake Citations",
+    "Writing a One-Page AI Policy for a Legal Team"
+   ],
+   "summary": "Free course on using AI in Indian legal work: fake citations, BSA privilege, DPDP Act, verifying on India Code and court sites, and the 2026 Supreme Court ruling.",
+   "date": "2026-12-24",
+   "sources": [
+    "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf",
+    "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655",
+    "https://api.sci.gov.in/supremecourt/2025/52338/52338_2025_5_1501_71939_Judgement_02-Jul-2026.pdf",
+    "https://allahabadhighcourt.in/Final_draft_with_Notice_v2.pdf",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2198646"
+   ]
   }
  ],
  "linkedin": [],

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="/verbatra-learn.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1: How Generative AI Writes Text, and Why It Invents Cases | Verbatra Courses</title>
+<meta name="description" content="Why AI tools produce fake cases, made-up paragraphs and old section numbers, what they are good at in legal work, and prompting habits that cut errors.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#8fbcff">
+<link rel="canonical" href="https://www.verbatra.com/course-ai-legal-work-m1.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.verbatra.com/course-ai-legal-work-m1.html">
+<meta property="og:title" content="Module 1: How Generative AI Writes Text, and Why It Invents Cases | Verbatra Courses">
+<meta property="og:description" content="Why AI tools produce fake cases, made-up paragraphs and old section numbers, what they are good at in legal work, and prompting habits that cut errors.">
+<meta property="og:image" content="https://www.verbatra.com/og-course-ai-legal-work.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Verbatra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Module 1: How Generative AI Writes Text, and Why It Invents Cases | Verbatra Courses">
+<meta name="twitter:description" content="Why AI tools produce fake cases, made-up paragraphs and old section numbers, what they are good at in legal work, and prompting habits that cut errors.">
+<meta name="twitter:image" content="https://www.verbatra.com/og-course-ai-legal-work.png">
+<meta name="twitter:image:alt" content="Verbatra — Free legal document generator for Indian businesses">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#8fbcff;--green-2:#8fbcff;--green-soft:#8fbcff;--oxblood:#7a2e26;--cream:#070b16;--cream-2:#0e1526;--gold:#a8843f;--gold-soft:#c4a064;--ink:#eaf0ff;--ink-soft:#9aa4c2;--line:#d9d3c0;--paper:#0e1526;--paper-2:#070b16;--card:#0e1526;}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.course-nav{position:sticky;top:0;z-index:30;background:rgba(12,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.course-nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--green);text-decoration:none;letter-spacing:-.01em}
+.course-nav .logo span{color:var(--oxblood)}
+.course-nav .nav-links{display:flex;gap:24px;align-items:center}
+.course-nav .nav-links a{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;letter-spacing:.015em}
+.course-nav .nav-links a:hover{color:var(--green)}
+.course-nav .nav-cta{border:1px solid var(--green);border-radius:7px;padding:7px 15px;color:var(--green)!important;transition:.15s}
+.course-nav .nav-cta:hover{background:var(--green);color:var(--cream)!important}
+@media(max-width:880px){.course-nav .nav-links a:not(.nav-cta){display:none}}
+.vbdd{position:relative}
+.vbdd-trigger{background:none;border:none;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.015em;padding:0;display:flex;align-items:center;gap:5px}
+.vbdd-trigger:hover{color:var(--green)}
+.vbdd-trigger::after{content:'';display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.6;transition:.15s}
+.vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg)}
+.vbdd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px -8px rgba(31,61,48,.18);padding:10px 0;min-width:210px;z-index:100}
+.vbdd-panel.open{display:block}
+.vbdd-panel a{display:block;padding:8px 18px;font-size:13px;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:.12s}
+.vbdd-panel a:hover{color:var(--green);background:rgba(31,61,48,.04)}
+.vbdd-h{display:block;padding:8px 18px 4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);opacity:.6}
+.crumb{font-size:12.5px;color:var(--ink-soft);margin:30px auto 0;max-width:720px;padding:0 7vw;letter-spacing:.01em}
+.crumb a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.crumb a:hover{color:var(--green);text-decoration:underline}
+.crumb .sep{opacity:.4;margin:0 8px}
+.module-reading{max-width:720px;margin:0 auto;padding:30px 7vw 60px;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.78;color:var(--ink)}
+.module-reading p{margin-bottom:22px}
+.module-reading p.lead{font-size:21px;line-height:1.55;color:var(--ink);font-weight:500;margin-bottom:30px}
+.module-reading h2{font-family:'Fraunces',serif;font-weight:500;font-size:28px;letter-spacing:-.015em;color:var(--green);margin:42px 0 16px;line-height:1.2}
+.module-reading h3{font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--ink);margin:30px 0 8px;letter-spacing:.005em}
+.module-reading b,.module-reading strong{color:var(--green-2);font-weight:600}
+.module-reading ul,.module-reading ol{margin:0 0 22px 24px}
+.module-reading li{margin-bottom:8px}
+.module-reading blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:24px 0;font-style:italic;color:var(--ink-soft);font-size:17px;line-height:1.65}
+.module-reading .callout{background:linear-gradient(180deg,rgba(168,132,63,.06),rgba(168,132,63,.1));border:1px solid rgba(168,132,63,.3);border-left:4px solid var(--gold);border-radius:10px;padding:20px 24px;margin:28px 0;font-family:'Hanken Grotesk',sans-serif;font-size:15.5px;line-height:1.65;color:var(--ink)}
+.module-reading .callout .ct{font-family:'Fraunces',serif;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood);margin-bottom:8px;display:block}
+.module-footer{max-width:720px;margin:50px auto 0;padding:0 7vw;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mod-nav-btn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 22px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;transition:.15s;font-family:inherit}
+.mod-nav-btn:hover{border-color:var(--green);background:var(--cream)}
+.mod-nav-btn.primary{background:var(--green);color:var(--cream);border-color:var(--green)}
+.mod-nav-btn.primary:hover{background:var(--green-2)}
+.mod-nav-btn .ico{font-size:16px;line-height:1}
+.mod-nav-btn .label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
+.mod-nav-btn .label small{font-size:10.5px;color:var(--ink-soft);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.mod-nav-btn.primary .label small{color:rgba(12,18,32,.7)}
+.course-footer{text-align:center;padding:40px 7vw;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);margin-top:60px}
+.course-footer a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.course-footer a:hover{color:var(--green)}
+.course-footer .fdisclaim{max-width:680px;margin:16px auto 0;font-size:12px;opacity:.75;line-height:1.6}
+
+/* === Mobile hamburger nav (added 2026-06-04) === */
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink,#1a1a17);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+@media (max-width:860px){
+  .nav-toggle{display:flex;align-items:center;justify-content:center}
+  .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#070b16) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
+  .nav-links:not(.open){box-shadow:none!important}.nav-links.open{transform:translateX(0) !important}
+  .vbdd{display:block !important;border-bottom:1px solid var(--line,#d8cfbc);padding:14px 0;width:100%}
+  .vbdd:last-child{border-bottom:none}
+  .vbdd-trigger{font-size:14px !important;color:var(--oxblood,#7a2e26) !important;font-weight:600 !important;letter-spacing:.08em !important;text-transform:uppercase !important;cursor:default !important;padding:4px 0 8px !important;pointer-events:none !important;width:auto !important;background:none !important;display:block !important}
+  .vbdd-trigger::after{display:none !important}
+  .vbdd-panel{position:static !important;display:block !important;transform:none !important;opacity:1 !important;visibility:visible !important;pointer-events:auto !important;background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;min-width:0 !important;width:auto !important;max-height:none !important;overflow:visible !important;margin:0 !important;left:auto !important;right:auto !important;top:auto !important}
+  .vbdd-panel::before{display:none !important}
+  .vbdd-h{font-size:9.5px !important;color:var(--ink-soft,#5a5a52) !important;margin:10px 0 2px !important;border-bottom:none !important;padding:0 !important;letter-spacing:.14em !important;font-weight:600 !important;opacity:.8 !important}
+  .vbdd-h:first-child{margin-top:4px !important}
+  .vbdd-panel a{padding:9px 0 !important;font-size:15px !important;color:var(--ink,#1a1a17) !important;background:transparent !important;display:block !important}
+  .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#8fbcff) !important}
+  .nav-overlay{display:block}
+  .nav-overlay.open{opacity:1;visibility:visible}
+  body.nav-locked{overflow:hidden}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Module 1: How Generative AI Writes Text, and Why It Invents Cases", "description": "Why AI tools produce fake cases, made-up paragraphs and old section numbers, what they are good at in legal work, and prompting habits that cut errors.", "isPartOf": {"@type": "Course", "name": "AI for Legal Work: Safe, Accurate, Ethical", "url": "https://www.verbatra.com/course-ai-legal-work.html"}, "learningResourceType": "Reading", "inLanguage": "en", "isAccessibleForFree": true, "url": "https://www.verbatra.com/course-ai-legal-work-m1.html"}</script>
+<style id="verbatra-mobile-nav-fix">
+@media (max-width:860px){
+  nav:not(.foot-links), .course-nav, .vb-toolnav{
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    background:rgba(12,18,32,.97) !important;
+    z-index:400 !important;
+  }
+  .nav-overlay{z-index:380 !important}
+  .nav-links{z-index:1 !important}
+  .nav-toggle{z-index:2 !important}
+}
+</style>
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
+<!-- vb-theme-b -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<link rel="stylesheet" href="/verbatra-skin.css">
+</head>
+<body>
+<nav class="course-nav">
+  <a class="logo" href="/">Verbatra<span>.</span></a>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div class="nav-links" id="vb-nav-links">
+    <div class="vbdd" data-vbdd="vbdd-tools">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Tools</button>
+      <div class="vbdd-panel" id="vbdd-tools">
+          <span class="vbdd-h">Contract Intelligence</span>
+          <a href="/redline.html">Contract Risk Review Report</a>
+          <a href="/playbook.html">Playbook Creator</a>
+          <span class="vbdd-h">Contracts</span>
+          <a href="/nda.html">NDA — Non-Disclosure</a>
+          <a href="/msa.html">Master Service Agreement</a>
+          <a href="/dpa.html">Data Processing Agreement</a>
+          <a href="/consultancy.html">Consultancy Agreement</a>
+          <a href="/employment.html">Employment Contract</a>
+          <a href="/rent.html">Rent / Lease Agreement</a>
+          <a href="/saledeed.html">Sale Deed</a>
+          <a href="/poa.html">Power of Attorney</a>
+          <span class="vbdd-h">Notices & Pre-Litigation</span>
+          <a href="/legal-warning.html">Legal Warning</a>
+          <a href="/legal-notice.html">Legal Notice</a>
+          <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
+          <a href="/trademark-cease-desist.html">Trademark Cease & Desist</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-courses">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Courses</button>
+      <div class="vbdd-panel" id="vbdd-courses">
+          <span class="vbdd-h">Browse</span>
+          <a href="/courses.html">All Courses</a>
+          <a href="/course-verify.html">Verify a Certificate</a>
+          <span class="vbdd-h">Available Now</span>
+          <a href="/course-contract-law-essentials.html">Indian Contract Law Essentials</a>
+          <a href="/course-nda-drafting.html">NDA Drafting Masterclass</a>
+          <a href="/course-msa-india.html">MSAs for Indian Businesses</a>
+          <a href="/course-dpdp-compliance.html">DPDP Act 2023 Compliance</a>
+          <a href="/course-employment-law.html">Indian Employment Law</a>
+          <a href="/course-poa-drafting.html">Power of Attorney</a>
+          <a href="/course-sale-deed.html">Sale Deeds &amp; Conveyance</a>
+          <a href="/course-legal-notices.html">Legal Notices &amp; Pre-Litigation</a>
+          <a href="/course-section-138.html">Negotiable Instruments &amp; S.138</a>
+          <a href="/course-founders-agreement.html">Founders&rsquo; Agreements</a>
+          <a href="/course-ai-legal-work.html">AI for Legal Work</a>
+          <span class="vbdd-h">Coming Soon</span>
+          <a href="/courses.html#coming-soon">Legal Tech track, DORA &amp; more</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-blog">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Blog</button>
+      <div class="vbdd-panel" id="vbdd-blog">
+          <span class="vbdd-h">Latest Guides</span>
+          <a href="/blog-cert-in-6-hour-cyber-incident-reporting.html">CERT-In 6-hour incident reporting</a>
+          <a href="/blog-appointment-letter-labour-codes.html">Appointment letters: Labour Codes</a>
+          <a href="/blog-trademark-cease-and-desist-reply.html">Replying to a trademark C&amp;D</a>
+          <a href="/blog-msme-delayed-payment-45-day-rule.html">MSME 45-day payment rule</a>
+          <a href="/blog-section-138-notice-india.html">Section 138 Notice Guide</a>
+          <a href="/blog-saas-msa-india-clauses.html">SaaS MSA in India</a>
+          <a href="/blog-why-startups-skip-legal.html">Why Startups Skip Legal</a>
+          <a href="/blog-nda-india-guide.html">NDA India Guide</a>
+          <a href="/blog-legal-operations-without-a-team.html">Legal Ops Without a Team</a>
+          <a href="/blog-legal-checklist-for-startups.html">Startup Legal Checklist</a>
+          <span class="vbdd-h">More</span>
+          <a href="/blog.html">All Blog Posts (11)</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-about">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">About</button>
+      <div class="vbdd-panel" id="vbdd-about">
+          <span class="vbdd-h">Verbatra</span>
+          <a href="/">Home</a>
+          <a href="/founder.html">Founder — Arnav Bhardwaj</a>
+          <a href="/contact.html">Contact</a>
+          <span class="vbdd-h">Policies</span>
+          <a href="/pricing.html">Pricing</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/refund-policy.html">Cancellation &amp; Refunds</a>
+      </div>
+    </div>
+    <a class="nav-cta" href="/#tools">All Tools</a>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<div class="crumb">
+  <a href="/">Home</a><span class="sep">›</span>
+  <a href="/courses.html">Courses</a><span class="sep">›</span>
+  <a href="/course-ai-legal-work.html">AI for Legal Work: Safe, Accurate, Ethical</a><span class="sep">›</span>
+  Module 1
+</div>
+
+<article class="module-reading">
+<span style="font-family:'Fraunces',serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);margin-bottom:12px;display:block">Module 1 of 6 — AI for Legal Work: Safe, Accurate, Ethical</span>
+<h1 style="font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px">How Generative AI Writes Text, and Why It Invents Cases</h1>
+<p style="font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-bottom:32px"><b>Reading module</b> &middot; approx 12 min</p>
+
+<p class="lead">Generative AI can draft a clause in seconds, summarise a fifty-page judgment and suggest arguments you had not thought of. It can also hand you a Supreme Court case that was never decided, with a citation, a paragraph number and a quote that look perfectly real. This module explains why both things happen, so the rest of the course makes sense.</p>
+
+
+<h2>What a large language model actually does</h2>
+<p>The chat tools most lawyers now use are built on large language models. A model of this kind is trained on a very large amount of text. During training it learns patterns: which words tend to follow which, how a legal notice is usually structured, what a citation to a law report looks like, how a judge writes a paragraph on limitation.</p>
+<p>When you type a question, the model does not look up an answer in a library. It produces a reply one small piece at a time, each time choosing a likely next word given everything before it. The result reads like a confident human answer because it is built from the shapes of millions of confident human answers.</p>
+<p>That is the whole trick, and it is a powerful one. Drafting is mostly about form: structure, tone, the order of clauses, the usual way of saying something. A system that has absorbed the form of a great many documents is very good at producing first drafts, rewording, summarising and spotting what is missing from a familiar pattern.</p>
+
+<h2>Why it invents cases and sections</h2>
+<p>The same strength causes the problem lawyers worry about most. A citation is also a form. "Party A v. Party B, (year) volume SCC page" is a pattern the model has seen countless times. Asked for authority on a point, it can produce text in exactly that shape, with names that sound right and numbers that look plausible, whether or not such a judgment exists.</p>
+<p>People call this a hallucination. The word is misleading, because nothing has gone wrong inside the tool. It did what it was built to do: produce likely-sounding text. The tool has no built-in sense of "I am not sure". Unless it is connected to a real database and actually retrieves documents from it, there is no step in the process that opens a law report and checks.</p>
+<figure style="margin:34px 0;padding:0">
+<svg viewBox="0 0 400 360" width="100%" style="max-width:520px;height:auto;display:block;margin:0 auto" role="img" aria-labelledby="alw1t alw1d" xmlns="http://www.w3.org/2000/svg"><title id="alw1t">Why an AI tool can produce a citation that does not exist</title><desc id="alw1d">Four steps: your prompt goes in; the model predicts likely words one after another; it produces text shaped like a citation; nothing in that process checks a law report unless the tool is connected to a real source, so you must verify.</desc><rect width="400" height="360" rx="14" fill="#0e1526" stroke="#26304d"/><text x="24" y="40" font-family="Fraunces,Georgia,serif" font-size="19" fill="#eaf0ff">From prompt to a made-up case</text><rect x="24" y="60" width="352" height="54" rx="10" fill="#141d33" stroke="#2a3658"/><text x="44" y="83" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#6ea8ff">1 · YOUR PROMPT</text><text x="44" y="102" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="14" fill="#eaf0ff">"Give me an SC case on guarantor liability"</text><rect x="24" y="126" width="352" height="54" rx="10" fill="#141d33" stroke="#2a3658"/><text x="44" y="149" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#9b7bff">2 · PREDICTION</text><text x="44" y="168" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="14" fill="#eaf0ff">Picks the most likely next words</text><rect x="24" y="192" width="352" height="54" rx="10" fill="#141d33" stroke="#2a3658"/><text x="44" y="215" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#d8b36a">3 · OUTPUT</text><text x="44" y="234" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="14" fill="#eaf0ff">Party names, year, SCC page, para no.</text><rect x="24" y="258" width="352" height="78" rx="10" fill="#1a1630" stroke="#d8b36a"/><text x="44" y="282" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#d8b36a">4 · THE GAP</text><text x="44" y="302" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="14" fill="#eaf0ff">No step above opens a law report.</text><text x="44" y="322" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="14" fill="#eaf0ff">You check it, or nobody does.</text></svg>
+<figcaption style="font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;line-height:1.55;color:var(--ink-soft);text-align:center;margin-top:12px">A citation is a pattern of words. A model can reproduce the pattern without the case behind it.</figcaption>
+</figure>
+<p>Invented material usually comes in one of four forms, and you will meet all of them:</p>
+<ul>
+  <li><strong>A case that does not exist.</strong> Real-sounding party names, a year and a law report reference, none of which match any judgment.</li>
+  <li><strong>A real case with a made-up paragraph.</strong> The citation is genuine, but the quoted passage, or the paragraph number, is not in the judgment.</li>
+  <li><strong>A real case, wrongly described.</strong> The judgment exists but decided something else, or the point quoted was an argument the court rejected.</li>
+  <li><strong>The wrong law.</strong> A section number from a repealed Act, or the right idea under the wrong section. In India this is common because so much was renumbered recently.</li>
+</ul>
+<p>The last category deserves special attention. From 1 July 2024 the Bharatiya Nyaya Sanhita, the Bharatiya Nagarik Suraksha Sanhita and the Bharatiya Sakshya Adhiniyam replaced the Indian Penal Code, the Code of Criminal Procedure and the Indian Evidence Act. A great deal of the Indian legal writing a model learned from uses the old section numbers. Ask a general tool about privilege and it may well answer with section 126 of the Evidence Act, which is the old provision. The current one is section 132 of the Bharatiya Sakshya Adhiniyam, 2023. The answer can be right in substance and still wrong on its face.</p>
+
+<h2>What AI is genuinely good at in legal work</h2>
+<p>None of this means you should keep away from these tools. It means you should give them the jobs they do well and keep the jobs that need a source for yourself. In day-to-day legal work, the useful jobs are:</p>
+<ul>
+  <li><strong>First drafts of routine documents</strong> from your own instructions: a covering email, a board note, a reminder to a vendor, a first cut of a clause you will then fix.</li>
+  <li><strong>Rewriting for a reader:</strong> turning a dense opinion into a one-page note for a founder, or a long clause into plain English for an HR team.</li>
+  <li><strong>Summaries of documents you provide</strong>, where you can check the summary against the text in front of you.</li>
+  <li><strong>Checklists and issue-spotting:</strong> "what questions should I ask before signing a warehouse lease in Bhiwandi?" gives you a list to test, not an answer to rely on.</li>
+  <li><strong>Comparisons:</strong> two versions of a clause side by side, with the differences listed.</li>
+</ul>
+<p>Notice what these have in common. Either the input is yours, or the output is something you will check against a document you hold. The risky jobs are the opposite: asking for authority you do not have, and trusting the answer because it sounds sure of itself.</p>
+
+<h2>Three kinds of tools, three levels of risk</h2>
+<p>Not every AI tool works the same way, and the difference matters when you decide how far to trust it.</p>
+<p><strong>A general chat tool</strong> answers from what it learned in training. It may or may not search the web, depending on the product and the setting. For legal authority, treat it as a well-read colleague with a poor memory for citations.</p>
+<p><strong>A tool that retrieves from a defined set of documents</strong> first finds relevant passages in a collection, then writes an answer from them and shows you where each part came from. Ask Verbatra, the chat button on every Verbatra page, works this way: it answers from Verbatra's own guides, courses and tool pages and lists the pages it used. Retrieval lowers the risk of invention, but the answer is only as good as the collection, and the tool can still misread a passage. The source links are there so you can open them.</p>
+<p><strong>A rule-based tool</strong> does not generate free text at all. It compares your document against patterns someone wrote in advance. Verbatra's <a href="/redline.html">Contract Risk Review</a> is an example: it checks a contract against more than 200 risk patterns drafted by lawyers and runs in your browser, so the contract is not uploaded. Rule-based tools cannot invent a case, but they can only find what their rules were written to find.</p>
+
+<div class="callout">
+  <span class="ct">A useful test</span>
+  Before you use any AI answer, ask: where did this come from, and can I open it? If the answer is "from the model's memory" and you cannot open a source, the output is a lead to investigate, never a fact to rely on.
+</div>
+
+<h2>Why the lawyer, not the tool, carries the risk</h2>
+<p>When a fake citation reaches a court, the tool is not the one standing at the podium. Courts expect the person who files or argues a document to stand behind every authority in it. Module 5 looks at what the Supreme Court said in 2026 about advocates who cite AI-generated precedents without checking them. For now, keep one idea: the duty to verify sits with the human who signs, files or sends the work.</p>
+<p>The same is true outside court. An in-house counsel at a Pune software company who sends the CFO a note on whether the company can claim lost profits from a vendor under section 73 of the Indian Contract Act, based only on an AI answer, has still given advice. If it turns out to be wrong, the CFO will not blame the chatbot.</p>
+
+<h2>Prompting habits that reduce errors</h2>
+<p>Good prompts do not remove the need to check, but they cut down how much there is to fix:</p>
+<ol>
+  <li><strong>Give the law yourself.</strong> Paste the text of the section from India Code and ask the tool to apply it, instead of asking it what the law is.</li>
+  <li><strong>Name the jurisdiction and the date.</strong> "Under Indian law as it stands today, after the BSA replaced the Evidence Act" steers it away from old material.</li>
+  <li><strong>Ask it to mark uncertainty.</strong> "Say clearly where you are unsure, and do not give case names unless you can quote the text" will not make it reliable, but it often produces fewer invented specifics.</li>
+  <li><strong>Separate drafting from research.</strong> Use one prompt to draft from facts you supply, and verify any law in it separately.</li>
+  <li><strong>Never ask for "a case that says X".</strong> That request almost invites invention. Ask instead what questions you should research, and then research them on official sites.</li>
+</ol>
+<p>Module 2 deals with the other big risk: not what comes out of the tool, but what you put into it.</p>
+
+</article>
+
+<div class="module-footer">
+  <a class="mod-nav-btn" href="/course-ai-legal-work.html">
+    <span class="ico">&larr;</span>
+    <span class="label"><small>Course</small>Back to overview</span>
+  </a>
+  <a class="mod-nav-btn primary" href="/course-ai-legal-work-m2.html" id="nextBtn">
+    <span class="label"><small>Next</small>Module 02</span>
+    <span class="ico">&rarr;</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  var courseId = "ai-legal-work";
+  var moduleId = "module-1";
+  var marked = false;
+  function markComplete(){
+    if(marked) return;
+    marked = true;
+    try {
+      var state = JSON.parse(localStorage.getItem("verbatra_courses") || "{}");
+      if(!state[courseId]) state[courseId] = {started_at:new Date().toISOString(),modules_completed:[],quizzes:{},completed_at:null,certificate_id:null,name_on_certificate:null};
+      if(!state[courseId].modules_completed.includes(moduleId)){
+        state[courseId].modules_completed.push(moduleId);
+        localStorage.setItem("verbatra_courses", JSON.stringify(state));
+      }
+    } catch(e){ console.warn("module mark failed",e); }
+  }
+  var nextBtn = document.getElementById("nextBtn");
+  if(nextBtn) nextBtn.addEventListener("click", markComplete);
+  var loadedAt = Date.now();
+  window.addEventListener("scroll", function(){
+    if(marked) return;
+    if((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 200) && (Date.now() - loadedAt) > 5000) markComplete();
+  });
+})();
+</script>
+
+<footer class="course-footer">
+  <div><a href="/">Home</a> · <a href="/courses.html">All Courses</a> · <a href="/blog.html">Blog</a> · <a href="/founder.html">Founder</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund-policy.html">Refunds</a> · <a href="/pricing.html">Pricing</a></div>
+  <p class="fdisclaim">Verbatra is a legal-documents and education platform built by a corporate lawyer. Course content is for educational purposes only and is not legal advice. Reading a Verbatra course does not create a lawyer-client relationship. For advice on your specific situation, consult a qualified lawyer admitted in the relevant jurisdiction.</p>
+  <p style="margin-top:14px">&copy; 2026 Verbatra. All rights reserved.</p>
+</footer>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.vbdd');if(!dds.length)return;
+  function closeAll(except){dds.forEach(function(d){var panel=d.querySelector('.vbdd-panel');var trig=d.querySelector('.vbdd-trigger');if(d!==except){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var trig=d.querySelector('.vbdd-trigger');var panel=d.querySelector('.vbdd-panel');trig.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var isOpen=panel.classList.contains('open');closeAll(d);if(isOpen){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}else{panel.classList.add('open');trig.setAttribute('aria-expanded','true');}});});
+  document.addEventListener('click',function(e){var inside=false;dds.forEach(function(d){if(d.contains(e.target))inside=true;});if(!inside)closeAll(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+})();
+</script>
+<script>
+/* Verbatra hamburger nav controller */
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var navLinks = document.querySelector('.nav-links');
+  var overlay = document.querySelector('.nav-overlay');
+  if(!toggle || !navLinks || !overlay) return;
+  function setOpen(open){
+    navLinks.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('nav-locked', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    var svg = toggle.querySelector('svg');
+    if(svg){ svg.innerHTML = open ? '<path d="M6 6l12 12M6 18L18 6"/>' : '<path d="M3 6h18M3 12h18M3 18h18"/>'; }
+  }
+  toggle.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setOpen(!navLinks.classList.contains('open')); });
+  overlay.addEventListener('click', function(){ setOpen(false); });
+  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false); });
+  // Close drawer when resizing to desktop
+  if(typeof window.matchMedia === 'function'){
+    var mq = window.matchMedia('(min-width:861px)');
+    function onResize(){ if(mq.matches) setOpen(false); }
+    if(mq.addEventListener) mq.addEventListener('change', onResize);
+    else if(mq.addListener) mq.addListener(onResize);
+  }
+})();
+</script>
+<!-- vb-theme-b -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/verbatra-motion.js"></script>
+<script src="/verbatra-chat.js" defer></script>
+</body>
+</html>

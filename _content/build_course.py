@@ -134,7 +134,11 @@ def build(spec, reg):
                    "provider": {"@type": "Organization", "name": "Verbatra", "url": "https://www.verbatra.com"},
                    "url": base + "course-%s.html" % cid, "educationalLevel": spec["level"], "inLanguage": "en", "isAccessibleForFree": True,
                    "courseMode": "online", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online",
-                   "instructor": {"@type": "Organization", "name": "Verbatra team"}}})
+                   "instructor": {"@type": "Organization", "name": "Verbatra team"}},
+                   "offers": {"@type": "Offer", "category": "Free", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock"}})
+    # the template's FAQ "What does ... cover?" answer describes the template course; use this course's description
+    T = re.sub(r'(<summary>What does [^<]*? course cover\?</summary><div class="fa">)[^<]*(</div>)', lambda m: m.group(1) + esc(spec["description"]) + m.group(2), T, count=1)
+    T = re.sub(r'("name":"What does [^"]*? course cover\?","acceptedAnswer":\{"@type":"Answer","text":")[^"]*(")', lambda m: m.group(1) + spec["description"].replace('"', '\\"') + m.group(2), T, count=1)
     T = re.sub(r'<span class="eyebrow">[^<]*</span>', '<span class="eyebrow">Course %d &mdash; %s</span>' % (int(spec["number"]), esc(spec["category"])), T, count=1)
     T = re.sub(r'(<div class="course-head">.*?<p class="lede">).*?(</p>)', lambda m: m.group(1) + spec["lede"] + m.group(2), T, count=1, flags=re.S)
     T = T.replace("approx 2.5 hr", "approx %s hr" % spec["hours"], 1)
@@ -157,7 +161,7 @@ def build(spec, reg):
     paras = re.findall(r'(<h2 class="section-title">(?:What you will learn|Who this course is for)</h2>\s*<p[^>]*>)(.*?)(</p>)', T, re.S)
     T = T.replace(paras[0][0] + paras[0][1] + paras[0][2], paras[0][0] + "\n    " + spec["learn"] + "\n  " + paras[0][2], 1)
     T = T.replace(paras[1][0] + paras[1][1] + paras[1][2], paras[1][0] + "\n    " + spec["who"] + "\n  " + paras[1][2], 1)
-    src = " &middot; ".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(s["url"]), esc(s["title"])) for s in spec["sources"])
+    src = " &middot; ".join('<a href="%s" target="_blank" rel="noopener" style="color:var(--green,#8fbcff);font-weight:600">%s</a>' % (esc(s["url"]), esc(s["title"])) for s in spec["sources"])
     T = re.sub(r'(<p style="font-size:13px;color:var\(--ink-soft\);margin-top:20px;font-style:italic;max-width:680px">).*?(</p>)',
                lambda m: m.group(1) + "\n    " + (spec.get("prereq") or "No prerequisites.") + "<br><br>Official sources: " + src +
                "<br>This course explains the law in general terms. It is not legal advice.\n  " + m.group(2), T, count=1, flags=re.S)
@@ -201,7 +205,7 @@ def build(spec, reg):
         cfg, end = json.JSONDecoder().raw_decode(T[i0:])
         cfg.update({"courseId": cid, "quizId": "quiz-%d" % qi, "questions": [{"correct": x["correct"], "explain": " " + x["explain"]} for x in q["questions"]],
                     "passingPercent": 70, "isFinal": qi == 2, "courseTitle": title, "returnHref": "/course-%s.html" % cid})
-        T = T[:i0] + json.dumps(cfg, ensure_ascii=False) + T[i0 + end:]
+        T = T[:i0] + json.dumps(cfg, ensure_ascii=False, separators=(",", ":")) + T[i0 + end:]  # compact: QA and tools look for '"isFinal":true'
         w("course-%s-q%d.html" % (cid, qi), T); made.append("course-%s-q%d.html" % (cid, qi))
     return made
 

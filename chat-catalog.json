@@ -619,7 +619,8 @@
    "courses": [
     "contract-law-essentials",
     "msa-india",
-    "nda-drafting"
+    "nda-drafting",
+    "ai-legal-work"
    ],
    "blogs": []
   },
@@ -657,7 +658,8 @@
    ],
    "courses": [
     "msa-india",
-    "contract-law-essentials"
+    "contract-law-essentials",
+    "ai-legal-work"
    ],
    "blogs": [
     "legal-operations-without-a-team"
@@ -856,6 +858,33 @@
     "स्टार्टअप",
     "ईसॉप",
     "सह-संस्थापक"
+   ]
+  },
+  {
+   "id": "ai-legal-work",
+   "title": "AI for Legal Work: Safe, Accurate, Ethical",
+   "url": "/course-ai-legal-work.html",
+   "summary": "Free course on using AI in Indian legal work: fake citations, BSA privilege, DPDP Act, verifying on India Code and court sites, and the 2026 Supreme Court ruling.",
+   "modules": 6,
+   "keywords": [
+    "ai",
+    "artificial intelligence",
+    "chatgpt",
+    "generative ai",
+    "ai for lawyers",
+    "legal ai",
+    "fake citation",
+    "fake case",
+    "hallucination",
+    "ai policy",
+    "ai se contract review",
+    "ai use kaise kare",
+    "एआई",
+    "आर्टिफिशियल इंटेलिजेंस",
+    "work",
+    "safe",
+    "accurate",
+    "ethical"
    ]
   }
  ],
