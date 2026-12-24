@@ -1,0 +1,26 @@
+You don't need legal words to find the right legal document.
+
+This morning we typed one line into Ask Verbatra, the chat assistant on every page of our site:
+
+"cheque bounce ho gaya, kya karun?"
+
+It replied in Hinglish.
+It named the right tool, the Section 138 Cheque Bounce Notice Generator, and listed its steps.
+Then it pointed to two related courses and a blog to read next.
+
+What changed this week:
+
+- It understands English, Hinglish and Hindi, spelling slips included, and answers in your language
+- It keeps the conversation as you move between pages, so a follow-up like "kitne mahine ka?" still makes sense
+- Type a keyword, NDA, kiraya, offer letter, DPDP or trademark, and it suggests one of our 14 tools plus the courses for it
+- A New chat button starts fresh
+
+The takeaway: start with your problem in your own words. The tool and the reading come after.
+
+Ask Verbatra explains and points you to the right page. It is not legal advice.
+
+Try it from the Ask Verbatra button at https://www.verbatra.com/
+
+What is the first thing you would type into it?
+
+#LegalTech #IndianLaw #AI #Hinglish #Startups #ProductUpdate

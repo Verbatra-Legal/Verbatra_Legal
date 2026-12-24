@@ -1,203 +1,223 @@
 [
-  {
-    "date": "2026-12-13",
-    "slug": "certificates",
-    "angle": "certificates and free badge launch",
-    "headline": "Learn it free. Prove it with a certificate.",
-    "first_line": "Most people learn contract law the hard way. After a deal goes wrong.",
-    "link": "https://www.verbatra.com/courses.html",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "ContractLaw",
-      "DPDP",
-      "Startups",
-      "Upskilling",
-      "LegalEducation",
-      "Verbatra"
-    ],
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537715724845465600/"
-  },
-  {
-    "date": "2026-12-13",
-    "type": "video",
-    "slug": "section-138-60s",
-    "angle": "Section 138 cheque bounce timeline in 60 seconds",
-    "headline": "Your client's cheque just bounced.",
-    "link": "https://www.verbatra.com/section-138-notice.html",
-    "status": "delivered to Arnav for manual posting"
-  },
-  {
-    "date": "2026-12-14",
-    "slug": "msme-45-day-rule",
-    "angle": "new blog: MSME 45-day payment rule, buyer vs supplier, timeline graphic",
-    "headline": "Your PO says 60 days. The law says 45.",
-    "first_line": "Your PO says \"payment in 60 days.\" The law says 45.",
-    "link": "https://www.verbatra.com/blog-msme-delayed-payment-45-day-rule.html",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "MSME",
-      "SmallBusiness",
-      "Startups"
-    ],
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538075799883563009/"
-  },
-  {
-    "date": "2026-12-15",
-    "slug": "non-compete-section-27",
-    "angle": "myth vs fact: post-employment non-competes and Section 27 Contract Act, links Employment Law course",
-    "headline": "That non-compete may not stop them.",
-    "first_line": "That 2-year non-compete in your offer letter? Likely void.",
-    "link": "https://www.verbatra.com/course-employment-law.html",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "EmploymentLaw",
-      "ContractLaw",
-      "Startups",
-      "HumanResources",
-      "Founders"
-    ],
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538436785689743360/"
-  },
-  {
-    "date": "2026-12-16",
-    "slug": "free-courses-badge",
-    "angle": "certification: list of all 10 free courses, free completion badge, optional verified certificate (Arnav's 15 Dec request)",
-    "headline": "10 free law courses. The badge is free too.",
-    "first_line": "10 law courses. Zero fees. The badge is free too.",
-    "link": "https://www.verbatra.com/courses.html",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "LegalEducation",
-      "Upskilling",
-      "Startups",
-      "ContractLaw"
-    ],
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538798926259314689/",
-    "note": "Zapier returned 'Could not find entity' on both attempts but both published; duplicate urn:li:share:7538798990054809600 to be deleted manually"
-  },
-  {
-    "date": "2026-12-19",
-    "type": "video",
-    "slug": "rent-agreement-11-months",
-    "angle": "why rent agreements are exactly 11 months: s.17 registration trigger, s.49 proof, s.35 stamp, deposit + exit terms",
-    "headline": "Why is your rent agreement exactly 11 months?",
-    "link": "https://www.verbatra.com/rent.html",
-    "status": "delivered to Arnav for manual posting"
-  },
-  {
-    "date": "2026-12-20",
-    "slug": "trademark-letter-checks",
-    "status": "posted",
-    "angle": "new blog: receiving a trademark cease-and-desist, 3 checks before replying, ss. 27, 28, 34 plus s.142 groundless threats; checklist card",
-    "headline": "Don't rebrand yet. Check three things.",
-    "first_line": "Got a trademark letter? Don't rebrand in a panic.",
-    "link": "https://www.verbatra.com/blog-trademark-cease-and-desist-reply.html",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "Trademark",
-      "IntellectualProperty",
-      "Startups",
-      "D2C",
-      "SmallBusiness"
-    ],
-    "site_update": "new blog blog-trademark-cease-and-desist-reply, live 16 Dec 2026, commit 404aa02",
-    "image": "social/2026-12-20-trademark-letter-checks.jpg",
-    "caption_file": "_content/social_plan/2026-12-20-trademark-letter-checks.txt",
-    "verified": "19 Dec 2026: ss. 27, 28, 34, 142 Trade Marks Act checked on India Code text as on 1 June 2026; live blog page checked; re-verified 20 Dec 2026 on India Code PDF as on 1 June 2026, no 2026 amendments to ss. 27, 28, 34, 142; live page fetch not allowed from cloud, repo page content matched caption",
-    "note": "planned on 19 Dec after the 17-19 Dec runs left no post; next in queue: Ask Verbatra chat widget, commit 7579d6f, check the chat answers on the live site before posting; image restyled to Theme B dark palette on 19 Dec night",
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540249586045681664/"
-  },
-  {
-    "date": "2026-12-21",
-    "slug": "new-theme-2027",
-    "status": "posted",
-    "angle": "site update: new Theme B look ahead of 2027, featuring Playbook Creator, Contract Risk Review Report and the new badge and certificate design",
-    "headline": "A new look, ready for 2027.",
-    "first_line": "Verbatra has a new look, just in time for 2027.",
-    "link": "https://www.verbatra.com/",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "ContractManagement",
-      "Startups",
-      "Founders",
-      "ProductUpdate",
-      "NewYear2027"
-    ],
-    "site_update": "Theme B dark redesign d5abe00 and badge/certificate redesign a09426a, e5bff81, all 16 Dec 2026; Playbook Creator 13 Dec",
-    "image": "social/2026-12-21-new-theme-2027.jpg",
-    "caption_file": "_content/social_plan/2026-12-21-new-theme-2027.txt",
-    "verified": "19 Dec 2026: counts checked in the repo: 14 tools, 10 courses, Playbook Creator 12 contract types, 18 regimes, 45 jurisdictions; prices and credits as in STATE.md; re-checked 21 Dec 2026 in the repo: 14 tools, 10 courses, 12 contract types, 18 regimes, 45 jurisdictions, theme CSS on every page; GitHub Pages deployment of ae48c01 succeeded; live page itself could not be opened from the cloud",
-    "note": "planned with Arnav on 19 Dec. Ask Verbatra removed from caption and image on 21 Dec: no confirmation that the chat answers on the live site, and no chat calls in the available Supabase logs (20 Dec 09:00 IST onwards). Next in queue: Ask Verbatra chat widget, commit 7579d6f, only after the chat is confirmed working; then Section 138 tool India and INR only, commit ae48c01. Companion video in _content/video/2026-12-21-new-theme-2027, posted by Arnav manually, still shows Ask Verbatra",
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540612222662914048/"
-  },
-  {
-    "date": "2026-12-21",
-    "type": "video",
-    "slug": "new-theme-2027",
-    "angle": "58s tour of the new Theme B site: Ask Verbatra, Playbook Creator, Contract Risk Review, tools, courses, badge and certificate",
-    "headline": "Verbatra has a new look. Ready for 2027.",
-    "link": "https://www.verbatra.com/",
-    "status": "delivered to Arnav for manual posting"
-  },
-  {
-    "date": "2026-12-21",
-    "type": "video",
-    "slug": "offer-letter-labour-codes",
-    "angle": "5 things to fix in an offer letter under the Labour Codes: written letter, old hires, 50 percent rule, fixed-term gratuity, exit wages in two working days",
-    "headline": "Is your offer letter out of date?",
-    "link": "https://www.verbatra.com/blog-appointment-letter-labour-codes.html",
-    "status": "delivered to Arnav for manual posting"
-  },
-  {
-    "date": "2026-12-22",
-    "slug": "worker-title-labour-codes",
-    "status": "posted",
-    "angle": "site update: Indian Employment Law course rewritten on the four Labour Codes; worker vs non-worker under IR Code s.2(zr), job title is not the test, Rs 18,000 cut-off only for supervisors; split comparison card",
-    "headline": "The title doesn't decide. The work does.",
-    "first_line": "Your \"Manager\" may still be a worker in law.",
-    "link": "https://www.verbatra.com/course-employment-law.html",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "LabourCodes",
-      "EmploymentLaw",
-      "HumanResources",
-      "Startups",
-      "Founders"
-    ],
-    "image": "social/2026-12-22-worker-title-labour-codes.jpg",
-    "caption_file": "_content/social_plan/2026-12-22-worker-title-labour-codes.txt",
-    "site_update": "course-employment-law rewritten on the four Labour Codes, commit 71489e3, 22 Dec 2026; one line on UPI at checkout, commit 676aad0",
-    "note": "Zapier returned 'Could not find entity' but the post published, confirmed via LinkedIn posts API; not retried, so no duplicate. Queued unposted site updates: DPDP course law corrections 9fd1c6f, 22 Dec. Blog appointment-letter-labour-codes 6ff1b77 went out only as a video delivered to Arnav for manual posting.",
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540975144039776256/"
-  },
-  {
-    "date": "2026-12-23",
-    "slug": "cert-in-six-hours",
-    "status": "posted",
-    "angle": "site update: new blog on CERT-In 6-hour cyber incident reporting; who must report, Annexure I examples incl. social media takeover, first report with available facts, PoC, 180-day logs, DPDP second clock from 13 May 2027; timeline card",
-    "headline": "Hacked at 11 pm? Report by 5 am.",
-    "first_line": "Noticed a hack at midnight? The clock started then.",
-    "link": "https://www.verbatra.com/blog-cert-in-6-hour-cyber-incident-reporting.html",
-    "hashtags": [
-      "LegalTech",
-      "IndianLaw",
-      "CyberSecurity",
-      "CERTIn",
-      "DPDPAct",
-      "DataProtection",
-      "Startups"
-    ],
-    "site_update": "new blog blog-cert-in-6-hour-cyber-incident-reporting, commit 0e2d2b7, 22 Dec 2026",
-    "image": "social/2026-12-23-cert-in-six-hours.jpg",
-    "caption_file": "_content/social_plan/2026-12-23-cert-in-six-hours.txt",
-    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7541337227218333697/",
-    "note": "posted 23 Dec 08:31 IST via Zapier, single attempt. Queued unposted site updates: Ask Verbatra chat now holds a conversation and answers in Hindi or Hinglish, commits 39f242c/f5a6dff/1da5db4, 23 Dec, Gemini key on small quota; DPDP course law corrections 9fd1c6f, 22 Dec; share preview images og per page aacb2ae, 22 Dec; Legal Tech track Coming Soon cards b1cdc4d, post when the first course goes live 24 Dec."
-  }
+ {
+  "date": "2026-12-13",
+  "slug": "certificates",
+  "angle": "certificates and free badge launch",
+  "headline": "Learn it free. Prove it with a certificate.",
+  "first_line": "Most people learn contract law the hard way. After a deal goes wrong.",
+  "link": "https://www.verbatra.com/courses.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "ContractLaw",
+   "DPDP",
+   "Startups",
+   "Upskilling",
+   "LegalEducation",
+   "Verbatra"
+  ],
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537715724845465600/"
+ },
+ {
+  "date": "2026-12-13",
+  "type": "video",
+  "slug": "section-138-60s",
+  "angle": "Section 138 cheque bounce timeline in 60 seconds",
+  "headline": "Your client's cheque just bounced.",
+  "link": "https://www.verbatra.com/section-138-notice.html",
+  "status": "delivered to Arnav for manual posting"
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "msme-45-day-rule",
+  "angle": "new blog: MSME 45-day payment rule, buyer vs supplier, timeline graphic",
+  "headline": "Your PO says 60 days. The law says 45.",
+  "first_line": "Your PO says \"payment in 60 days.\" The law says 45.",
+  "link": "https://www.verbatra.com/blog-msme-delayed-payment-45-day-rule.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "MSME",
+   "SmallBusiness",
+   "Startups"
+  ],
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538075799883563009/"
+ },
+ {
+  "date": "2026-12-15",
+  "slug": "non-compete-section-27",
+  "angle": "myth vs fact: post-employment non-competes and Section 27 Contract Act, links Employment Law course",
+  "headline": "That non-compete may not stop them.",
+  "first_line": "That 2-year non-compete in your offer letter? Likely void.",
+  "link": "https://www.verbatra.com/course-employment-law.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "EmploymentLaw",
+   "ContractLaw",
+   "Startups",
+   "HumanResources",
+   "Founders"
+  ],
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538436785689743360/"
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "free-courses-badge",
+  "angle": "certification: list of all 10 free courses, free completion badge, optional verified certificate (Arnav's 15 Dec request)",
+  "headline": "10 free law courses. The badge is free too.",
+  "first_line": "10 law courses. Zero fees. The badge is free too.",
+  "link": "https://www.verbatra.com/courses.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "LegalEducation",
+   "Upskilling",
+   "Startups",
+   "ContractLaw"
+  ],
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538798926259314689/",
+  "note": "Zapier returned 'Could not find entity' on both attempts but both published; duplicate urn:li:share:7538798990054809600 to be deleted manually"
+ },
+ {
+  "date": "2026-12-19",
+  "type": "video",
+  "slug": "rent-agreement-11-months",
+  "angle": "why rent agreements are exactly 11 months: s.17 registration trigger, s.49 proof, s.35 stamp, deposit + exit terms",
+  "headline": "Why is your rent agreement exactly 11 months?",
+  "link": "https://www.verbatra.com/rent.html",
+  "status": "delivered to Arnav for manual posting"
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "trademark-letter-checks",
+  "status": "posted",
+  "angle": "new blog: receiving a trademark cease-and-desist, 3 checks before replying, ss. 27, 28, 34 plus s.142 groundless threats; checklist card",
+  "headline": "Don't rebrand yet. Check three things.",
+  "first_line": "Got a trademark letter? Don't rebrand in a panic.",
+  "link": "https://www.verbatra.com/blog-trademark-cease-and-desist-reply.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "Trademark",
+   "IntellectualProperty",
+   "Startups",
+   "D2C",
+   "SmallBusiness"
+  ],
+  "site_update": "new blog blog-trademark-cease-and-desist-reply, live 16 Dec 2026, commit 404aa02",
+  "image": "social/2026-12-20-trademark-letter-checks.jpg",
+  "caption_file": "_content/social_plan/2026-12-20-trademark-letter-checks.txt",
+  "verified": "19 Dec 2026: ss. 27, 28, 34, 142 Trade Marks Act checked on India Code text as on 1 June 2026; live blog page checked; re-verified 20 Dec 2026 on India Code PDF as on 1 June 2026, no 2026 amendments to ss. 27, 28, 34, 142; live page fetch not allowed from cloud, repo page content matched caption",
+  "note": "planned on 19 Dec after the 17-19 Dec runs left no post; next in queue: Ask Verbatra chat widget, commit 7579d6f, check the chat answers on the live site before posting; image restyled to Theme B dark palette on 19 Dec night",
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540249586045681664/"
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "new-theme-2027",
+  "status": "posted",
+  "angle": "site update: new Theme B look ahead of 2027, featuring Playbook Creator, Contract Risk Review Report and the new badge and certificate design",
+  "headline": "A new look, ready for 2027.",
+  "first_line": "Verbatra has a new look, just in time for 2027.",
+  "link": "https://www.verbatra.com/",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "ContractManagement",
+   "Startups",
+   "Founders",
+   "ProductUpdate",
+   "NewYear2027"
+  ],
+  "site_update": "Theme B dark redesign d5abe00 and badge/certificate redesign a09426a, e5bff81, all 16 Dec 2026; Playbook Creator 13 Dec",
+  "image": "social/2026-12-21-new-theme-2027.jpg",
+  "caption_file": "_content/social_plan/2026-12-21-new-theme-2027.txt",
+  "verified": "19 Dec 2026: counts checked in the repo: 14 tools, 10 courses, Playbook Creator 12 contract types, 18 regimes, 45 jurisdictions; prices and credits as in STATE.md; re-checked 21 Dec 2026 in the repo: 14 tools, 10 courses, 12 contract types, 18 regimes, 45 jurisdictions, theme CSS on every page; GitHub Pages deployment of ae48c01 succeeded; live page itself could not be opened from the cloud",
+  "note": "planned with Arnav on 19 Dec. Ask Verbatra removed from caption and image on 21 Dec: no confirmation that the chat answers on the live site, and no chat calls in the available Supabase logs (20 Dec 09:00 IST onwards). Next in queue: Ask Verbatra chat widget, commit 7579d6f, only after the chat is confirmed working; then Section 138 tool India and INR only, commit ae48c01. Companion video in _content/video/2026-12-21-new-theme-2027, posted by Arnav manually, still shows Ask Verbatra",
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540612222662914048/"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "video",
+  "slug": "new-theme-2027",
+  "angle": "58s tour of the new Theme B site: Ask Verbatra, Playbook Creator, Contract Risk Review, tools, courses, badge and certificate",
+  "headline": "Verbatra has a new look. Ready for 2027.",
+  "link": "https://www.verbatra.com/",
+  "status": "delivered to Arnav for manual posting"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "video",
+  "slug": "offer-letter-labour-codes",
+  "angle": "5 things to fix in an offer letter under the Labour Codes: written letter, old hires, 50 percent rule, fixed-term gratuity, exit wages in two working days",
+  "headline": "Is your offer letter out of date?",
+  "link": "https://www.verbatra.com/blog-appointment-letter-labour-codes.html",
+  "status": "delivered to Arnav for manual posting"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "worker-title-labour-codes",
+  "status": "posted",
+  "angle": "site update: Indian Employment Law course rewritten on the four Labour Codes; worker vs non-worker under IR Code s.2(zr), job title is not the test, Rs 18,000 cut-off only for supervisors; split comparison card",
+  "headline": "The title doesn't decide. The work does.",
+  "first_line": "Your \"Manager\" may still be a worker in law.",
+  "link": "https://www.verbatra.com/course-employment-law.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "LabourCodes",
+   "EmploymentLaw",
+   "HumanResources",
+   "Startups",
+   "Founders"
+  ],
+  "image": "social/2026-12-22-worker-title-labour-codes.jpg",
+  "caption_file": "_content/social_plan/2026-12-22-worker-title-labour-codes.txt",
+  "site_update": "course-employment-law rewritten on the four Labour Codes, commit 71489e3, 22 Dec 2026; one line on UPI at checkout, commit 676aad0",
+  "note": "Zapier returned 'Could not find entity' but the post published, confirmed via LinkedIn posts API; not retried, so no duplicate. Queued unposted site updates: DPDP course law corrections 9fd1c6f, 22 Dec. Blog appointment-letter-labour-codes 6ff1b77 went out only as a video delivered to Arnav for manual posting.",
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540975144039776256/"
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "cert-in-six-hours",
+  "status": "posted",
+  "angle": "site update: new blog on CERT-In 6-hour cyber incident reporting; who must report, Annexure I examples incl. social media takeover, first report with available facts, PoC, 180-day logs, DPDP second clock from 13 May 2027; timeline card",
+  "headline": "Hacked at 11 pm? Report by 5 am.",
+  "first_line": "Noticed a hack at midnight? The clock started then.",
+  "link": "https://www.verbatra.com/blog-cert-in-6-hour-cyber-incident-reporting.html",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "CyberSecurity",
+   "CERTIn",
+   "DPDPAct",
+   "DataProtection",
+   "Startups"
+  ],
+  "site_update": "new blog blog-cert-in-6-hour-cyber-incident-reporting, commit 0e2d2b7, 22 Dec 2026",
+  "image": "social/2026-12-23-cert-in-six-hours.jpg",
+  "caption_file": "_content/social_plan/2026-12-23-cert-in-six-hours.txt",
+  "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7541337227218333697/",
+  "note": "posted 23 Dec 08:31 IST via Zapier, single attempt. Queued unposted site updates: Ask Verbatra chat now holds a conversation and answers in Hindi or Hinglish, commits 39f242c/f5a6dff/1da5db4, 23 Dec, Gemini key on small quota; DPDP course law corrections 9fd1c6f, 22 Dec; share preview images og per page aacb2ae, 22 Dec; Legal Tech track Coming Soon cards b1cdc4d, post when the first course goes live 24 Dec."
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "ask-verbatra-hinglish",
+  "status": "planned",
+  "angle": "site update: Ask Verbatra chat now understands English, Hinglish and Hindi, keeps the conversation across pages, and suggests the right tool plus related courses by keyword; live probe 'cheque bounce ho gaya, kya karun?' returned a Hinglish answer, Section 138 tool card, 2 courses, 1 blog; chat mock card",
+  "headline": "Ask in Hinglish. Get the right tool.",
+  "first_line": "You don't need legal words to find the right legal document.",
+  "link": "https://www.verbatra.com/",
+  "hashtags": [
+   "LegalTech",
+   "IndianLaw",
+   "AI",
+   "Hinglish",
+   "Startups",
+   "ProductUpdate"
+  ],
+  "site_update": "Ask Verbatra conversation + Hindi/Hinglish + keyword tool suggestions, commits 39f242c, f5a6dff, 1da5db4, 5f7eacd, 8fccf89, 98c7394, 23 Dec 2026; chat v23 525e0cc",
+  "image": "social/2026-12-24-ask-verbatra-hinglish.jpg",
+  "caption_file": "_content/social_plan/2026-12-24-ask-verbatra-hinglish.txt"
+ }
 ]
