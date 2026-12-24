@@ -20,6 +20,8 @@ Not in run_all (slower; output is meant to be looked at): `python3 _qa/qc_export
 
 `sql/upi_check.sql` (run with the Supabase tool, every QA run): asks Razorpay whether UPI is live for certificates and plans.
 
+`sql/live_site_check.sql` (run with the Supabase tool when WebFetch is refused): the database fetches the live pages through pg_net and checks status 200 + key strings.
+
 `sql/chat_check.sql` (run with the Supabase tool, every QA run): asks the LIVE Ask Verbatra `chat` function a real question; fails on an error or `degraded:true`. The browser QC mocks the network, so this is the only check that sees the real chatbot.
 
 This folder starts with `_`, so GitHub Pages does not publish it.
