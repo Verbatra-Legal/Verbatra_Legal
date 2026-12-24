@@ -221,5 +221,26 @@
     "caption_file": "_content/social_plan/2026-12-24-ask-verbatra-hinglish.txt",
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7541699563829678080/",
     "note": "posted 24 Dec ~08:31 IST via Zapier, single attempt. Live chat probe before posting: status 200, gemini-3.5-flash-lite, not degraded. Queued unposted site updates: DPDP course law corrections 9fd1c6f, 22 Dec; rent.html registration law fix 56c2682, 23 Dec; share preview images aacb2ae, 22 Dec; Legal Tech track course 1 ai-legal-work planned for 24 Dec, post it the day after it goes live."
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "ai-legal-work-course",
+    "status": "planned",
+    "angle": "site update: new course 11, AI for Legal Work: Safe, Accurate, Ethical, Legal Tech track 1/5; hook from the Supreme Court's 2 July 2026 judgment, 2026 INSC 668, on AI-generated fake precedents; course outline card",
+    "headline": "Use AI for legal work. Verify every citation.",
+    "first_line": "An AI tool can hand you a Supreme Court case that was never decided.",
+    "link": "https://www.verbatra.com/course-ai-legal-work.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "AI",
+      "LegalEducation",
+      "LawStudents",
+      "SupremeCourt"
+    ],
+    "site_update": "new course course-ai-legal-work, commit 0ae39ad, 24 Dec 2026; course share previews in the dark theme, 24 Dec 2026",
+    "image": "social/2026-12-25-ai-legal-work-course.jpg",
+    "caption_file": "_content/social_plan/2026-12-25-ai-legal-work-course.txt",
+    "note": "prepared 24 Dec with Arnav (\"uska post bhi banana hai kal\"); facts in the caption checked on the judgment at api.sci.gov.in on 24 Dec. Queued unposted site updates after this: DPDP course law corrections 9fd1c6f, 22 Dec; rent.html registration law fix 56c2682, 23 Dec; the blog planned for 25 Dec in the Legal Tech track, post it the day after it goes live."
   }
 ]

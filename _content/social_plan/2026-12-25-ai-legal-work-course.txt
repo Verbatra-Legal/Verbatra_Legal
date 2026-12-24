@@ -1,0 +1,25 @@
+An AI tool can hand you a Supreme Court case that was never decided.
+
+In July 2026 the Supreme Court set aside NCLT and NCLAT orders that had relied on six authorities nobody could trace. Three citations did not exist at all. Two were real citations, quoted with paragraphs that are not in the judgments.
+
+The Court said it is misconduct for an advocate to cite such judgments without verification, and asked the Bar Council of India to set up a committee and frame guiding principles, with disciplinary action for breaches.
+
+So we built a course on using AI without inventing law or leaking a client's secrets.
+
+AI for Legal Work: Safe, Accurate, Ethical covers:
+
+- why AI makes up cases and quotes old section numbers
+- what never goes into a public AI tool, under the BSA and the DPDP Act
+- four checks on India Code and the courts' own sites before you cite
+- contract review with AI against a negotiation playbook
+- a one-page AI policy for a legal team
+
+Six modules, three quizzes. The course is free to study, passing the final quiz earns a free badge, and a verified certificate is optional.
+
+It is course 1 of our Legal Tech track. Four more follow by early January.
+
+Start here: https://www.verbatra.com/course-ai-legal-work.html
+
+How does your team check AI research before it goes out?
+
+#LegalTech #IndianLaw #AI #LegalEducation #LawStudents #SupremeCourt

@@ -6,14 +6,15 @@ website's general picture. This script makes one 1200x630 JPEG per page in /og/ 
 og:image / twitter:image (and the blog Article JSON-LD image) at it.
 
 - Blogs come from _content/registry.json; the picture shows the blog's own headline (its <h1>).
-- Tools and main pages are listed below. Courses keep their og-course-<id>.png (module and quiz pages
-  reuse them); the homepage keeps og-image.png.
+- Tools and main pages are listed below. Courses (from the registry) get og/course-<id>.jpg, shared by the
+  landing page and all its module and quiz pages (24 Dec 2026; the old og-course-<id>.png were the pre-redesign
+  green theme). The homepage keeps og-image.png.
 - Run:  python3 _content/build_og.py          (makes missing/changed pictures, updates the tags)
         python3 _content/build_og.py --check  (no changes; exit 1 if a page is out of date) — QA check 35
 - _content/sync_nav.py runs it after every blog/course build, so a new blog gets its picture by itself.
 Pictures are only re-made when their text changes (hash in _content/og_manifest.json).
 """
-import hashlib, html, io, json, os, re, sys
+import glob, hashlib, html, io, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.verbatra.com"
@@ -73,6 +74,18 @@ def specs():
         meta = "By Verbatra team · " + fmt_date(b.get("date", "")) + (" · %s min read" % rt.group(1) if rt else "")
         out[b["file"]] = {"img": "og/blog-%s.jpg" % b["slug"], "label": "VERBATRA BLOG · " + b.get("category", "").upper(),
                           "head": head, "sub": meta}
+    # courses (24 Dec 2026, Arnav: course previews were still the old green theme): one dark picture per course,
+    # used by its landing page and by every module and quiz page of that course
+    for c in reg["courses"]:
+        land = "course-%s.html" % c["id"]
+        if not os.path.exists(os.path.join(ROOT, land)): continue
+        eb = text(c.get("eyebrow", ""))
+        cat = eb.split("\u2014")[-1].strip() if "\u2014" in eb else (eb.split("\u00b7")[0].strip() or "Course")
+        nm = len(glob.glob(os.path.join(ROOT, "course-%s-m[0-9]*.html" % c["id"])))
+        sp = {"img": "og/course-%s.jpg" % c["id"], "label": "VERBATRA COURSE · " + cat.upper(), "head": text(c["title"]),
+              "sub": "%d modules · 3 quizzes · free badge on passing · verified certificate" % nm, "foot": "Free to study"}
+        for f in [land] + sorted(os.path.basename(x) for x in glob.glob(os.path.join(ROOT, "course-%s-[mq][0-9]*.html" % c["id"]))):
+            out[f] = sp
     for f, (l, h, sub) in TOOLS.items():
         out[f] = {"img": "og/tool-%s.jpg" % f[:-5], "label": "VERBATRA · " + l, "head": h, "sub": sub, "foot": "Draft in minutes · Word and PDF"}
     for f, (l, h, sub) in PAGES.items():
