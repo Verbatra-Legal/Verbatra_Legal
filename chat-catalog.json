@@ -890,6 +890,20 @@
  ],
  "blogs": [
   {
+   "slug": "check-ai-case-citations",
+   "title": "AI gave you a case citation. Check it before anyone else does",
+   "url": "/blog-check-ai-case-citations.html",
+   "keywords": [
+    "gave",
+    "case",
+    "citation",
+    "check",
+    "anyone",
+    "else",
+    "does"
+   ]
+  },
+  {
    "slug": "cert-in-6-hour-cyber-incident-reporting",
    "title": "Hacked or Leaked? How to Report a Cyber Incident to CERT-In Within Six Hours",
    "url": "/blog-cert-in-6-hour-cyber-incident-reporting.html",

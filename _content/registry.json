@@ -326,6 +326,45 @@
     "https://egazette.gov.in/WriteReadData/2025/267650.pdf",
     "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655"
    ]
+  },
+  {
+   "slug": "check-ai-case-citations",
+   "file": "blog-check-ai-case-citations.html",
+   "title": "AI gave you a case citation. Check it before anyone else does",
+   "ticker_title": "AI gave you a case citation. Check it before anyone else does",
+   "nav_label": "Check AI case citations",
+   "category": "Legal Tech",
+   "date": "2026-12-25",
+   "keywords": [
+    "verify AI legal citations India",
+    "fake case citations AI",
+    "neutral citation INSC",
+    "SCR portal Supreme Court",
+    "2026 INSC 668",
+    "AI hallucination legal research"
+   ],
+   "sections": [
+    "What went wrong in a real case this year",
+    "Read a citation as five separate claims",
+    "The ten-minute check, in order",
+    "Sections and Acts need the same care",
+    "If you are a founder or in-house, not a litigator",
+    "Why the responsibility sits with the person citing",
+    "Build the habit once"
+   ],
+   "summary": "AI tools invent judgments and paragraphs. How to check any case citation or section on official Indian sites in ten minutes, using the Supreme Court's 2026 case.",
+   "sources": [
+    "https://www.sci.gov.in/sci-get-pdf/?diary_no=523382025&from=latest_judgements_order&order_date=2026-07-02&type=j",
+    "https://www.livelaw.in/pdf_upload/press-note-23-feb-2023-460422.pdf",
+    "https://main.sci.gov.in/pdf/LU/27042023_135802.pdf",
+    "https://hcmimphal.nic.in/Documents/eSCR%20and%20DigiSCR_0001.pdf",
+    "https://scr.sci.gov.in/scrsearch/",
+    "https://judgments.ecourts.gov.in/pdfsearch/index.php",
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2198646&reg=3&lang=1",
+    "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2039055",
+    "https://allahabadhighcourt.in/Final_draft_with_Notice_v2.pdf"
+   ]
   }
  ],
  "courses": [
