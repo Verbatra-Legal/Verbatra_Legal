@@ -62,6 +62,9 @@ def sync(check=False):
         fp = os.path.join(ROOT, p); s = io.open(fp, encoding="utf-8").read(); o = s
         for pid, inner in M.items():
             s = re.sub(r'(<div class="vbdd-panel" id="%s">)(.*?)(\n\s*</div>)' % pid, lambda m: m.group(1) + inner + m.group(3), s, count=1, flags=re.S)
+        if p == "index.html":  # homepage stat "Certified courses" follows the registry (it said 10 after course 11 went live)
+            n_courses = len(json.load(io.open(os.path.join(ROOT, "_content", "registry.json"), encoding="utf-8")).get("courses", []))
+            s = re.sub(r'(<div class="n" data-n=")\d+(">[^<]*</div><div class="l">Certified courses</div>)', lambda m: m.group(1) + str(n_courses) + m.group(2), s, count=1)
         if s != o:
             changed.append(p)
             if not check: io.open(fp, "w", encoding="utf-8").write(s)
