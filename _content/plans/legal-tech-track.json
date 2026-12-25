@@ -94,7 +94,7 @@
  ],
  "backup_course": {"id": "legal-research-databases", "cert_code": "LRD", "title": "Legal Research with Free Official Databases", "note": "India Code, Supreme Court judgments, eCourts, NJDG. Use only if a planned course loses its core after verification."},
  "blogs": [
-  {"date": "2026-12-25", "status": "done", "url": "https://www.verbatra.com/blog-check-ai-case-citations.html", "commit": "PENDING", "title": "AI gave you a case citation. Check it before anyone else does", "keyword": "verify AI legal citations India", "links": ["/course-ai-legal-work.html"]},
+  {"date": "2026-12-25", "status": "done", "url": "https://www.verbatra.com/blog-check-ai-case-citations.html", "commit": "359203f", "title": "AI gave you a case citation. Check it before anyone else does", "keyword": "verify AI legal citations India", "links": ["/course-ai-legal-work.html"]},
   {"date": "2026-12-28", "status": "planned", "title": "Documents you can't sign electronically in India, and what to do instead", "keyword": "documents not valid with e-signature India", "links": ["/course-e-signatures-india.html", "one document tool"]},
   {"date": "2026-12-31", "status": "planned", "title": "Where are your contracts? Build a contract register before renewal season", "keyword": "contract register template India", "links": ["/course-contract-lifecycle-management.html", "/playbook.html"]},
   {"date": "2027-01-01", "status": "planned", "title": "Proving a WhatsApp chat or email in court: the BSA section 63 certificate", "keyword": "section 63 BSA certificate electronic evidence", "links": ["/course-e-signatures-india.html"]},
