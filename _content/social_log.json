@@ -243,5 +243,26 @@
     "caption_file": "_content/social_plan/2026-12-25-ai-legal-work-course.txt",
     "note": "prepared 24 Dec with Arnav (\"uska post bhi banana hai kal\"); facts in the caption checked on the judgment at api.sci.gov.in on 24 Dec. Queued unposted site updates after this: DPDP course law corrections 9fd1c6f, 22 Dec; rent.html registration law fix 56c2682, 23 Dec; the blog planned for 25 Dec in the Legal Tech track, post it the day after it goes live.",
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7542061687500292096/"
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "real-citation-fake-quote",
+    "status": "planned",
+    "angle": "site update: new blog blog-check-ai-case-citations, Legal Tech track blog 1/5; how fake citations fail at different points, from 2026 INSC 668 para 15, a citation read as five claims, the ten-minute check in five steps, and old Evidence Act s.65B vs BSA s.63; step diagram card",
+    "headline": "A real citation can hide a fake quote.",
+    "first_line": "A real citation can still carry a fake quote.",
+    "link": "https://www.verbatra.com/blog-check-ai-case-citations.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "AI",
+      "LegalResearch",
+      "Lawyers",
+      "Compliance"
+    ],
+    "site_update": "new blog blog-check-ai-case-citations, commit 359203f, 25 Dec 2026",
+    "image": "social/2026-12-26-real-citation-fake-quote.jpg",
+    "caption_file": "_content/social_plan/2026-12-26-real-citation-fake-quote.txt",
+    "note": "Facts from the live repo page and STATE.md; the blog run checked them on sci.gov.in and egazette on 25 Dec. On 26 Dec WebFetch was blocked in this unattended run (permission prompt unanswered); web search the same day confirmed the judgment 2026 INSC 668 of 2 July 2026 on AI-generated fake precedents and BSA s.63 on electronic records. Queued unposted site updates: DPDP course law corrections 9fd1c6f, 22 Dec; rent.html registration law fix 56c2682, 23 Dec."
   }
 ]

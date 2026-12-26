@@ -1,0 +1,23 @@
+A real citation can still carry a fake quote.
+
+That was the trap in a Supreme Court case this July. An NCLT order had relied on six authorities that could not be traced. Only three were pure inventions. Two were real judgments quoted with paragraphs that are not in them. One was a real citation that belongs to a different case.
+
+A check that stops at "the citation exists" would have passed three of the six.
+
+So read a citation as five claims: who the parties are, which court decided it, where it is reported, which paragraph, and what that paragraph says.
+
+Our new blog sets out a ten-minute check, in order:
+
+1. Find it on an official site, by citation and then by party names
+2. Match the cover page: parties, case number, date, bench
+3. Open the cited paragraph and search for the exact words
+4. Read the paragraphs around it
+5. Check it is still good law
+
+Sections need the same care. AI answers still quote section 65B of the Evidence Act. The Bharatiya Sakshya Adhiniyam replaced that Act from 1 July 2024. For electronic records, look at section 63.
+
+Read the full guide: https://www.verbatra.com/blog-check-ai-case-citations.html
+
+Which of these five steps does your team skip most often?
+
+#LegalTech #IndianLaw #AI #LegalResearch #Lawyers #Compliance
