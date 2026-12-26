@@ -265,5 +265,14 @@
     "caption_file": "_content/social_plan/2026-12-26-real-citation-fake-quote.txt",
     "note": "Facts from the live repo page and STATE.md; the blog run checked them on sci.gov.in and egazette on 25 Dec. On 26 Dec WebFetch was blocked in this unattended run (permission prompt unanswered); web search the same day confirmed the judgment 2026 INSC 668 of 2 July 2026 on AI-generated fake precedents and BSA s.63 on electronic records. Queued unposted site updates: DPDP course law corrections 9fd1c6f, 22 Dec; rent.html registration law fix 56c2682, 23 Dec. Zapier create_company_update returned 'Could not find entity' but the post went live; confirmed through the LinkedIn posts API, so it was not retried.",
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7542424273244655616/"
+  },
+  {
+    "date": "2026-12-26",
+    "type": "video",
+    "slug": "ai-paste-3-rules",
+    "angle": "Legal Tech track video 1: 3 rules before you paste a client contract into AI: is it yours to share (BSA s.132), strip personal data (DPDP s.2(t)), the business stays responsible and up to Rs 250 crore for failing security safeguards (DPDP ss.8(1), 8(5), PIB 17 Nov 2025), approved tool only under a valid contract (s.8(2)), traffic-light test, two myths (BSA ss.132, 134); 64s",
+    "headline": "Pasting a client contract into AI?",
+    "link": "https://www.verbatra.com/course-ai-legal-work.html",
+    "status": "delivered to Arnav for manual posting"
   }
 ]

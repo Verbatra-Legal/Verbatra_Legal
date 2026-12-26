@@ -108,7 +108,7 @@
   {"date": "2027-01-06", "status": "planned", "angle": "Course 5 launch plus track wrap: one carousel-style card with all 5 courses.", "headline": "The Legal Tech track is complete.", "link": "https://www.verbatra.com/courses.html"}
  ],
  "videos": [
-  {"date": "2026-12-26", "status": "planned", "topic": "3 rules before you paste a client contract into AI", "link": "https://www.verbatra.com/course-ai-legal-work.html"},
+  {"date": "2026-12-26", "status": "delivered", "topic": "3 rules before you paste a client contract into AI", "link": "https://www.verbatra.com/course-ai-legal-work.html"},
   {"date": "2027-01-02", "status": "planned", "topic": "Signed on a screen: is it valid?", "link": "https://www.verbatra.com/course-e-signatures-india.html"}
  ]
 }
