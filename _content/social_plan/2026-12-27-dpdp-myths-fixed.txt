@@ -1,0 +1,24 @@
+We found 4 DPDP myths in our own course.
+
+So we cut them.
+
+Last week we rechecked our DPDP Act 2023 course line by line, against the Act and the DPDP Rules, 2025.
+
+Four lines did not hold up:
+
+1. "Deemed consent." The Act never uses the term. Section 7 calls it "certain legitimate uses", and the list is closed.
+
+2. "Old consent needs no fresh notice." Section 5, sub-section 2 says send a notice as soon as reasonably practicable. You may keep processing until the person withdraws.
+
+3. "Only serious breaches get reported." Section 8, sub-section 6 sets no harm threshold. The Board and each affected person must be told.
+
+4. "A Rs 10,000 crore overall cap." The Schedule gives each type of breach its own maximum. The highest is Rs 250 crore, for failing to keep reasonable security safeguards.
+
+Most of these duties start on 13 May 2027. That is your runway to fix notices, contracts and breach plans.
+
+The updated course is free to learn, six modules with quizzes:
+https://www.verbatra.com/course-dpdp-compliance.html
+
+Which of these four did your team believe?
+
+#LegalTech #IndianLaw #DPDPAct #DataPrivacy #Compliance #Startups
