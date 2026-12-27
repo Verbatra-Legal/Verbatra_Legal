@@ -24,7 +24,7 @@
    "verify": "BSA 2023 sections on professional communications; DPDP Act for personal data in prompts; any High Court or Supreme Court order or policy on AI use and fake citations, only if found on the court's own site (otherwise module 5 explains how to check, without naming cases)"
   },
   {
-   "n": 2, "date": "2026-12-27", "status": "done", "url": "https://www.verbatra.com/course-e-signatures-india.html", "commit": "PENDING",
+   "n": 2, "date": "2026-12-27", "status": "done", "url": "https://www.verbatra.com/course-e-signatures-india.html", "commit": "a5a460a",
    "id": "e-signatures-india", "cert_code": "ESI",
    "title": "E-Contracts, E-Signatures and E-Stamping in India",
    "nav_label": "E-Signatures and E-Stamping",
