@@ -42,7 +42,8 @@
    ],
    "courses": [
     "nda-drafting",
-    "contract-law-essentials"
+    "contract-law-essentials",
+    "e-signatures-india"
    ],
    "blogs": [
     "nda-india-guide"
@@ -85,7 +86,8 @@
    ],
    "courses": [
     "msa-india",
-    "contract-law-essentials"
+    "contract-law-essentials",
+    "e-signatures-india"
    ],
    "blogs": [
     "saas-msa-india-clauses"
@@ -175,7 +177,8 @@
    ],
    "courses": [
     "contract-law-essentials",
-    "msa-india"
+    "msa-india",
+    "e-signatures-india"
    ],
    "blogs": []
   },
@@ -225,7 +228,8 @@
     "naukri letter"
    ],
    "courses": [
-    "employment-law"
+    "employment-law",
+    "e-signatures-india"
    ],
    "blogs": [
     "appointment-letter-labour-codes"
@@ -289,7 +293,8 @@
    ],
    "courses": [
     "contract-law-essentials",
-    "sale-deed"
+    "sale-deed",
+    "e-signatures-india"
    ],
    "blogs": []
   },
@@ -885,6 +890,37 @@
     "safe",
     "accurate",
     "ethical"
+   ]
+  },
+  {
+   "id": "e-signatures-india",
+   "title": "E-Contracts, E-Signatures and E-Stamping in India",
+   "url": "/course-e-signatures-india.html",
+   "summary": "Free course on e-contracts in India: IT Act e-signatures and Aadhaar eSign, documents that still need paper, e-stamping, and proving e-signed contracts under the BSA.",
+   "modules": 6,
+   "keywords": [
+    "e-signature",
+    "e signature",
+    "esign",
+    "e-sign",
+    "digital signature",
+    "dsc",
+    "aadhaar esign",
+    "electronic signature",
+    "e-stamp",
+    "e-stamping",
+    "estamp",
+    "online contract",
+    "e-contract",
+    "clickwrap",
+    "sign online",
+    "digital sign kaise kare",
+    "online sign kaise kare",
+    "डिजिटल सिग्नेचर",
+    "ई-स्टांप",
+    "ई-साइन",
+    "signatures",
+    "stamping"
    ]
   }
  ],

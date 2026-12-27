@@ -590,6 +590,34 @@
     "https://allahabadhighcourt.in/Final_draft_with_Notice_v2.pdf",
     "https://pib.gov.in/PressReleasePage.aspx?PRID=2198646"
    ]
+  },
+  {
+   "id": "e-signatures-india",
+   "title": "E-Contracts, E-Signatures and E-Stamping in India",
+   "nav_label": "E-Signatures and E-Stamping",
+   "number": 12,
+   "eyebrow": "Course 12 &mdash; Legal Tech",
+   "cert_code": "ESI",
+   "items": [
+    "When an Online Contract Is a Valid Contract",
+    "Digital Signatures, Electronic Signatures and Aadhaar eSign",
+    "Documents the IT Act Keeps Out of Electronic Signing",
+    "Stamp Duty on E-Contracts: E-Stamping and State Acts",
+    "Proving an E-Signed Document: Audit Trail and the BSA Certificate",
+    "Clickwrap, Email and WhatsApp Acceptances: An Execution Checklist"
+   ],
+   "summary": "Free course on e-contracts in India: IT Act e-signatures and Aadhaar eSign, documents that still need paper, e-stamping, and proving e-signed contracts under the BSA.",
+   "date": "2026-12-27",
+   "sources": [
+    "https://www.indiacode.nic.in/handle/123456789/1999",
+    "https://cca.gov.in/sites/files/pdf/ACT/SO4720.pdf",
+    "https://cca.gov.in/sites/files/pdf/ACT/SO3472.pdf",
+    "https://cca.gov.in/eSign.html",
+    "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf",
+    "https://indiacode.nic.in/bitstream/123456789/14645/1/a1899-2.pdf",
+    "https://igrodisha.gov.in/pdf/Odisha_eStamp_Rules_2015_GN.pdf",
+    "https://revenue.py.gov.in/downloads/notification/Permission-to-SHCIL-to-issue-digital-e-stamping-for-DDE.pdf"
+   ]
   }
  ],
  "linkedin": [],

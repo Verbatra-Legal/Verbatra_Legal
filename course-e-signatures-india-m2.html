@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="/verbatra-learn.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2: Digital Signatures, Electronic Signatures and Aadhaar eSign | Verbatra Courses</title>
+<meta name="description" content="Digital signatures, DSC tokens, Aadhaar and e-KYC eSign, remote signing and why a typed or scanned signature is not an IT Act electronic signature.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#8fbcff">
+<link rel="canonical" href="https://www.verbatra.com/course-e-signatures-india-m2.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.verbatra.com/course-e-signatures-india-m2.html">
+<meta property="og:image" content="https://www.verbatra.com/og/course-e-signatures-india.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="E-Contracts, E-Signatures and E-Stamping in India | Verbatra">
+<meta property="og:title" content="Module 2: Digital Signatures, Electronic Signatures and Aadhaar eSign | Verbatra Courses">
+<meta property="og:description" content="Digital signatures, DSC tokens, Aadhaar and e-KYC eSign, remote signing and why a typed or scanned signature is not an IT Act electronic signature.">
+<meta property="og:site_name" content="Verbatra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Module 2: Digital Signatures, Electronic Signatures and Aadhaar eSign | Verbatra Courses">
+<meta name="twitter:description" content="Digital signatures, DSC tokens, Aadhaar and e-KYC eSign, remote signing and why a typed or scanned signature is not an IT Act electronic signature.">
+<meta name="twitter:image" content="https://www.verbatra.com/og/course-e-signatures-india.jpg">
+<meta name="twitter:image:alt" content="E-Contracts, E-Signatures and E-Stamping in India | Verbatra">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#8fbcff;--green-2:#8fbcff;--green-soft:#8fbcff;--oxblood:#7a2e26;--cream:#070b16;--cream-2:#0e1526;--gold:#a8843f;--gold-soft:#c4a064;--ink:#eaf0ff;--ink-soft:#9aa4c2;--line:#d9d3c0;--paper:#0e1526;--paper-2:#070b16;--card:#0e1526;}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.course-nav{position:sticky;top:0;z-index:30;background:rgba(12,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.course-nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--green);text-decoration:none;letter-spacing:-.01em}
+.course-nav .logo span{color:var(--oxblood)}
+.course-nav .nav-links{display:flex;gap:24px;align-items:center}
+.course-nav .nav-links a{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;letter-spacing:.015em}
+.course-nav .nav-links a:hover{color:var(--green)}
+.course-nav .nav-cta{border:1px solid var(--green);border-radius:7px;padding:7px 15px;color:var(--green)!important;transition:.15s}
+.course-nav .nav-cta:hover{background:var(--green);color:var(--cream)!important}
+@media(max-width:880px){.course-nav .nav-links a:not(.nav-cta){display:none}}
+.vbdd{position:relative}
+.vbdd-trigger{background:none;border:none;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.015em;padding:0;display:flex;align-items:center;gap:5px}
+.vbdd-trigger:hover{color:var(--green)}
+.vbdd-trigger::after{content:'';display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.6;transition:.15s}
+.vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg)}
+.vbdd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px -8px rgba(31,61,48,.18);padding:10px 0;min-width:210px;z-index:100}
+.vbdd-panel.open{display:block}
+.vbdd-panel a{display:block;padding:8px 18px;font-size:13px;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:.12s}
+.vbdd-panel a:hover{color:var(--green);background:rgba(31,61,48,.04)}
+.vbdd-h{display:block;padding:8px 18px 4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);opacity:.6}
+.crumb{font-size:12.5px;color:var(--ink-soft);margin:30px auto 0;max-width:720px;padding:0 7vw;letter-spacing:.01em}
+.crumb a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.crumb a:hover{color:var(--green);text-decoration:underline}
+.crumb .sep{opacity:.4;margin:0 8px}
+.module-reading{max-width:720px;margin:0 auto;padding:30px 7vw 60px;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.78;color:var(--ink)}
+.module-reading p{margin-bottom:22px}
+.module-reading p.lead{font-size:21px;line-height:1.55;color:var(--ink);font-weight:500;margin-bottom:30px}
+.module-reading h2{font-family:'Fraunces',serif;font-weight:500;font-size:28px;letter-spacing:-.015em;color:var(--green);margin:42px 0 16px;line-height:1.2}
+.module-reading h3{font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--ink);margin:30px 0 8px;letter-spacing:.005em}
+.module-reading b,.module-reading strong{color:var(--green-2);font-weight:600}
+.module-reading ul,.module-reading ol{margin:0 0 22px 24px}
+.module-reading li{margin-bottom:8px}
+.module-reading blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:24px 0;font-style:italic;color:var(--ink-soft);font-size:17px;line-height:1.65}
+.module-reading .callout{background:linear-gradient(180deg,rgba(168,132,63,.06),rgba(168,132,63,.1));border:1px solid rgba(168,132,63,.3);border-left:4px solid var(--gold);border-radius:10px;padding:20px 24px;margin:28px 0;font-family:'Hanken Grotesk',sans-serif;font-size:15.5px;line-height:1.65;color:var(--ink)}
+.module-reading .callout .ct{font-family:'Fraunces',serif;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood);margin-bottom:8px;display:block}
+.module-footer{max-width:720px;margin:50px auto 0;padding:0 7vw;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mod-nav-btn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 22px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;transition:.15s;font-family:inherit}
+.mod-nav-btn:hover{border-color:var(--green);background:var(--cream)}
+.mod-nav-btn.primary{background:var(--green);color:var(--cream);border-color:var(--green)}
+.mod-nav-btn.primary:hover{background:var(--green-2)}
+.mod-nav-btn .ico{font-size:16px;line-height:1}
+.mod-nav-btn .label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
+.mod-nav-btn .label small{font-size:10.5px;color:var(--ink-soft);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.mod-nav-btn.primary .label small{color:rgba(12,18,32,.7)}
+.course-footer{text-align:center;padding:40px 7vw;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);margin-top:60px}
+.course-footer a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.course-footer a:hover{color:var(--green)}
+.course-footer .fdisclaim{max-width:680px;margin:16px auto 0;font-size:12px;opacity:.75;line-height:1.6}
+
+/* === Mobile hamburger nav (added 2026-06-04) === */
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink,#1a1a17);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+@media (max-width:860px){
+  .nav-toggle{display:flex;align-items:center;justify-content:center}
+  .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#070b16) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
+  .nav-links:not(.open){box-shadow:none!important}.nav-links.open{transform:translateX(0) !important}
+  .vbdd{display:block !important;border-bottom:1px solid var(--line,#d8cfbc);padding:14px 0;width:100%}
+  .vbdd:last-child{border-bottom:none}
+  .vbdd-trigger{font-size:14px !important;color:var(--oxblood,#7a2e26) !important;font-weight:600 !important;letter-spacing:.08em !important;text-transform:uppercase !important;cursor:default !important;padding:4px 0 8px !important;pointer-events:none !important;width:auto !important;background:none !important;display:block !important}
+  .vbdd-trigger::after{display:none !important}
+  .vbdd-panel{position:static !important;display:block !important;transform:none !important;opacity:1 !important;visibility:visible !important;pointer-events:auto !important;background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;min-width:0 !important;width:auto !important;max-height:none !important;overflow:visible !important;margin:0 !important;left:auto !important;right:auto !important;top:auto !important}
+  .vbdd-panel::before{display:none !important}
+  .vbdd-h{font-size:9.5px !important;color:var(--ink-soft,#5a5a52) !important;margin:10px 0 2px !important;border-bottom:none !important;padding:0 !important;letter-spacing:.14em !important;font-weight:600 !important;opacity:.8 !important}
+  .vbdd-h:first-child{margin-top:4px !important}
+  .vbdd-panel a{padding:9px 0 !important;font-size:15px !important;color:var(--ink,#1a1a17) !important;background:transparent !important;display:block !important}
+  .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#8fbcff) !important}
+  .nav-overlay{display:block}
+  .nav-overlay.open{opacity:1;visibility:visible}
+  body.nav-locked{overflow:hidden}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Module 2: Digital Signatures, Electronic Signatures and Aadhaar eSign", "description": "Digital signatures, DSC tokens, Aadhaar and e-KYC eSign, remote signing and why a typed or scanned signature is not an IT Act electronic signature.", "isPartOf": {"@type": "Course", "name": "E-Contracts, E-Signatures and E-Stamping in India", "url": "https://www.verbatra.com/course-e-signatures-india.html"}, "learningResourceType": "Reading", "inLanguage": "en", "isAccessibleForFree": true, "url": "https://www.verbatra.com/course-e-signatures-india-m2.html"}</script>
+<style id="verbatra-mobile-nav-fix">
+@media (max-width:860px){
+  nav:not(.foot-links), .course-nav, .vb-toolnav{
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    background:rgba(12,18,32,.97) !important;
+    z-index:400 !important;
+  }
+  .nav-overlay{z-index:380 !important}
+  .nav-links{z-index:1 !important}
+  .nav-toggle{z-index:2 !important}
+}
+</style>
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
+<!-- vb-theme-b -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<link rel="stylesheet" href="/verbatra-skin.css">
+</head>
+<body>
+<nav class="course-nav">
+  <a class="logo" href="/">Verbatra<span>.</span></a>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div class="nav-links" id="vb-nav-links">
+    <div class="vbdd" data-vbdd="vbdd-tools">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Tools</button>
+      <div class="vbdd-panel" id="vbdd-tools">
+          <span class="vbdd-h">Contract Intelligence</span>
+          <a href="/redline.html">Contract Risk Review Report</a>
+          <a href="/playbook.html">Playbook Creator</a>
+          <span class="vbdd-h">Contracts</span>
+          <a href="/nda.html">NDA — Non-Disclosure</a>
+          <a href="/msa.html">Master Service Agreement</a>
+          <a href="/dpa.html">Data Processing Agreement</a>
+          <a href="/consultancy.html">Consultancy Agreement</a>
+          <a href="/employment.html">Employment Contract</a>
+          <a href="/rent.html">Rent / Lease Agreement</a>
+          <a href="/saledeed.html">Sale Deed</a>
+          <a href="/poa.html">Power of Attorney</a>
+          <span class="vbdd-h">Notices & Pre-Litigation</span>
+          <a href="/legal-warning.html">Legal Warning</a>
+          <a href="/legal-notice.html">Legal Notice</a>
+          <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
+          <a href="/trademark-cease-desist.html">Trademark Cease & Desist</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-courses">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Courses</button>
+      <div class="vbdd-panel" id="vbdd-courses">
+          <span class="vbdd-h">Browse</span>
+          <a href="/courses.html">All Courses</a>
+          <a href="/course-verify.html">Verify a Certificate</a>
+          <span class="vbdd-h">Available Now</span>
+          <a href="/course-contract-law-essentials.html">Indian Contract Law Essentials</a>
+          <a href="/course-nda-drafting.html">NDA Drafting Masterclass</a>
+          <a href="/course-msa-india.html">MSAs for Indian Businesses</a>
+          <a href="/course-dpdp-compliance.html">DPDP Act 2023 Compliance</a>
+          <a href="/course-employment-law.html">Indian Employment Law</a>
+          <a href="/course-poa-drafting.html">Power of Attorney</a>
+          <a href="/course-sale-deed.html">Sale Deeds &amp; Conveyance</a>
+          <a href="/course-legal-notices.html">Legal Notices &amp; Pre-Litigation</a>
+          <a href="/course-section-138.html">Negotiable Instruments &amp; S.138</a>
+          <a href="/course-founders-agreement.html">Founders&rsquo; Agreements</a>
+          <a href="/course-ai-legal-work.html">AI for Legal Work</a>
+          <a href="/course-e-signatures-india.html">E-Signatures and E-Stamping</a>
+          <span class="vbdd-h">Coming Soon</span>
+          <a href="/courses.html#coming-soon">Legal Tech track, DORA &amp; more</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-blog">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Blog</button>
+      <div class="vbdd-panel" id="vbdd-blog">
+          <span class="vbdd-h">Latest Guides</span>
+          <a href="/blog-check-ai-case-citations.html">Check AI case citations</a>
+          <a href="/blog-cert-in-6-hour-cyber-incident-reporting.html">CERT-In 6-hour incident reporting</a>
+          <a href="/blog-appointment-letter-labour-codes.html">Appointment letters: Labour Codes</a>
+          <a href="/blog-trademark-cease-and-desist-reply.html">Replying to a trademark C&amp;D</a>
+          <a href="/blog-msme-delayed-payment-45-day-rule.html">MSME 45-day payment rule</a>
+          <a href="/blog-section-138-notice-india.html">Section 138 Notice Guide</a>
+          <a href="/blog-saas-msa-india-clauses.html">SaaS MSA in India</a>
+          <a href="/blog-why-startups-skip-legal.html">Why Startups Skip Legal</a>
+          <a href="/blog-nda-india-guide.html">NDA India Guide</a>
+          <a href="/blog-legal-operations-without-a-team.html">Legal Ops Without a Team</a>
+          <span class="vbdd-h">More</span>
+          <a href="/blog.html">All Blog Posts (12)</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-about">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">About</button>
+      <div class="vbdd-panel" id="vbdd-about">
+          <span class="vbdd-h">Verbatra</span>
+          <a href="/">Home</a>
+          <a href="/founder.html">Founder — Arnav Bhardwaj</a>
+          <a href="/contact.html">Contact</a>
+          <span class="vbdd-h">Policies</span>
+          <a href="/pricing.html">Pricing</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/refund-policy.html">Cancellation &amp; Refunds</a>
+      </div>
+    </div>
+    <a class="nav-cta" href="/#tools">All Tools</a>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<div class="crumb">
+  <a href="/">Home</a><span class="sep">›</span>
+  <a href="/courses.html">Courses</a><span class="sep">›</span>
+  <a href="/course-e-signatures-india.html">E-Contracts, E-Signatures and E-Stamping in India</a><span class="sep">›</span>
+  Module 2
+</div>
+
+<article class="module-reading">
+<span style="font-family:'Fraunces',serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);margin-bottom:12px;display:block">Module 2 of 6 — E-Contracts, E-Signatures and E-Stamping in India</span>
+<h1 style="font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px">Digital Signatures, Electronic Signatures and Aadhaar eSign</h1>
+<p style="font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-bottom:32px"><b>Reading module</b> &middot; approx 13 min</p>
+
+<p class="lead">"Just e-sign it" can mean a USB token with a Digital Signature Certificate, an Aadhaar OTP, a name typed in a cursive font or a scanned signature pasted on a PDF. The law treats these very differently. This module explains which ones the IT Act recognises as signatures, how they work and when each is good enough.</p>
+
+<h2>Two definitions that do most of the work</h2>
+<p>The IT Act uses two terms that people often mix up.</p>
+<p>A <strong>digital signature</strong>, under section 2(1)(p), is authentication of an electronic record by a subscriber by means of an electronic method or procedure in accordance with section 3. Section 3 then says how: by the use of an asymmetric crypto system and a hash function. This is the original technology the Act was written for in 2000.</p>
+<p>An <strong>electronic signature</strong>, under section 2(1)(ta), inserted in 2009, means authentication of any electronic record by a subscriber by means of the electronic technique specified in the Second Schedule, and it includes a digital signature. So "electronic signature" is the wider family, and the digital signature is one member of it.</p>
+<p>The important word is "specified". An electronic signature in the legal sense is not any electronic mark of assent. It is a technique the Central Government has listed in the Second Schedule, or a digital signature under section 3. Section 5, which lets an electronic signature satisfy a legal requirement to sign, works only with signatures of that kind.</p>
+
+<h2>How a digital signature actually works</h2>
+<p>A digital signature rests on a pair of mathematically linked keys. The <strong>private key</strong> stays with the signer. The <strong>public key</strong> is shared with the world inside a certificate. When you sign a PDF, the software first runs the document through a hash function, which produces a short fixed-length string unique to that exact file. Change one comma and the hash changes completely. The software then uses your private key to sign that hash.</p>
+<p>Anyone who receives the file can use your public key to check two things at once: that the signature was made with your private key, and that the document has not changed since. That is why a digitally signed PDF shows a warning if someone edits even a page number after signing.</p>
+<p>The public key is trusted because it sits in a <strong>Digital Signature Certificate</strong> (DSC) issued by a Certifying Authority. The Controller of Certifying Authorities, appointed under section 17, licenses and regulates these authorities, and section 35 deals with how a Certifying Authority issues an electronic signature certificate. The CCA's website at cca.gov.in lists the licensed Certifying Authorities. The CCA's framework document describes end-user certificates issued in a hardware crypto token, usually a USB device, for a period of one to three years.</p>
+<p>If your company already files returns or forms on government portals, someone in your team probably holds a DSC on a token. The same token can sign a commercial contract.</p>
+
+<h2>Section 3A and the Second Schedule</h2>
+<p>Section 3A, added in 2009, opened the door to signing methods other than the classic DSC. A subscriber may authenticate an electronic record by an electronic signature or authentication technique which is considered reliable and which may be specified in the Second Schedule.</p>
+<p>Section 3A(2) sets out when a technique is considered reliable:</p>
+<ul>
+  <li>the signature creation data is linked to the signatory and to no other person;</li>
+  <li>at the time of signing, that data was under the control of the signatory and no other person;</li>
+  <li>any alteration to the electronic signature after it is affixed is detectable;</li>
+  <li>any alteration to the information after it is authenticated is detectable; and</li>
+  <li>it fulfils any other conditions that may be prescribed.</li>
+</ul>
+<p>Under section 3A(4) the Central Government adds techniques to the Second Schedule by notification. Two entries matter today, both published by the Ministry of Electronics and Information Technology and listed on the CCA's gazette notifications page:</p>
+<ol>
+  <li><strong>e-authentication using Aadhaar or other e-KYC services.</strong> The Aadhaar-based technique was added in January 2015, together with the Electronic Signature or Electronic Authentication Technique and Procedure Rules, 2015. Notification S.O. 1119(E) of 1 March 2019 widened it by inserting the words "or other" after "Aadhaar", so other e-KYC services can be used too.</li>
+  <li><strong>Signature keys held by a trusted third party.</strong> Notification S.O. 3472(E) of 29 September 2020 added a second entry: a technique for creating and accessing the subscriber's signature key facilitated by a trusted third party. The Certifying Authority must ensure identity verification, secure storage of the keys and the subscriber's sole authentication control over the signature key. This is the legal basis for remote signing, where your key lives in secure hardware with a provider instead of on a USB token in your drawer.</li>
+</ol>
+
+<h2>Aadhaar eSign, step by step</h2>
+<p>eSign is the service most people meet first, because it needs no token. The CCA describes it as an online electronic signature service that can be integrated with applications through an API. It is provided by licensed Certifying Authorities acting as eSign service providers. A typical eSign goes like this:</p>
+<ol>
+  <li>You upload or open the document in an application that offers eSign.</li>
+  <li>The application computes the document's hash. Only this thumbprint goes to the eSign service, not the whole document.</li>
+  <li>You authenticate with an OTP or biometric through Aadhaar e-KYC, or through another e-KYC method the provider supports. The CCA framework lists options such as offline and online Aadhaar authentication, PAN and bank KYC.</li>
+  <li>The provider generates a key pair in a hardware security module, issues a short-validity certificate (the framework mentions 30 minutes), signs the hash, and then destroys the private key after that one use.</li>
+  <li>The signature and certificate are embedded in your PDF.</li>
+</ol>
+<p>Because the key exists only for one signing, nobody can later reuse it. Because the hash is sent rather than the document, the provider never needs to see your contract's contents.</p>
+
+<figure style="margin:34px 0;padding:0">
+<svg viewBox="0 0 400 430" width="100%" style="max-width:520px;height:auto;display:block;margin:0 auto" role="img" aria-labelledby="esi2t esi2d" xmlns="http://www.w3.org/2000/svg"><title id="esi2t">Three ways to sign on a screen, compared</title><desc id="esi2d">DSC on a token: digital signature under section 3, certificate from a licensed Certifying Authority valid one to three years, can be a secure electronic signature. Aadhaar or e-KYC eSign: Second Schedule entry one, one-time key and short-validity certificate. Typed name, scanned image or click: not an electronic signature under the IT Act; may still show agreement, but identity must be proved by other evidence.</desc><rect width="400" height="430" rx="14" fill="#0e1526" stroke="#26304d"/><text x="24" y="40" font-family="Fraunces,Georgia,serif" font-size="19" fill="#eaf0ff">Signing on a screen: three routes</text><rect x="24" y="60" width="352" height="104" rx="10" fill="#141d33" stroke="#2a3658"/><text x="42" y="86" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#d8b36a">DSC ON A TOKEN</text><text x="42" y="108" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">Digital signature, IT Act s.3</text><text x="42" y="128" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">Certificate from a licensed CA</text><text x="42" y="148" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">Reusable for 1 to 3 years</text><rect x="24" y="176" width="352" height="104" rx="10" fill="#141d33" stroke="#2a3658"/><text x="42" y="202" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#6ea8ff">AADHAAR / e-KYC eSIGN</text><text x="42" y="224" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">Second Schedule, entry 1</text><text x="42" y="244" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">OTP or biometric, hash only</text><text x="42" y="264" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">One-time key, then destroyed</text><rect x="24" y="292" width="352" height="104" rx="10" fill="#141d33" stroke="#2a3658"/><text x="42" y="318" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#9b7bff">TYPED NAME · SCAN · CLICK</text><text x="42" y="340" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">Not an IT Act "electronic signature"</text><text x="42" y="360" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">Can still show agreement</text><text x="42" y="380" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="13.5" fill="#eaf0ff">Identity proved by other evidence</text><text x="24" y="418" font-family="Hanken Grotesk,Inter,Arial,sans-serif" font-size="12.5" fill="#8e98b5">Higher on the list = easier to prove later.</text></svg>
+<figcaption style="font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;line-height:1.55;color:var(--ink-soft);text-align:center;margin-top:12px">The first two routes are electronic signatures under the IT Act. The third is evidence of assent, not a statutory signature.</figcaption>
+</figure>
+
+<h2>Typed names, scanned signatures and "sign here" boxes</h2>
+<p>Many signing platforms let you draw your signature with a mouse, type your name in a handwriting font or paste a scanned image. The platform then records your email, IP address and timestamps. None of these marks is a technique listed in the Second Schedule, and none is a digital signature under section 3, unless the platform also applies an eSign or a DSC behind the scenes. Some platforms offer both, so check which one your plan actually uses.</p>
+<p>Does that make such a contract invalid? Usually not. Most contracts do not need a signature at all; the Contract Act asks for agreement, not a signature. A drawn signature plus a clean audit trail is good evidence that a particular person agreed. What you lose is the statutory status. Section 5 cannot be used to say a legal signature requirement has been met, and you do not get the presumptions that the BSA gives secure electronic signatures. Under section 66 of the BSA, unless it is a secure electronic signature, the fact that an electronic signature is the subscriber's must be proved. You would prove it with the platform's logs, emails and witness evidence. Module 5 covers this.</p>
+<p>The practical rule is simple. Where a law requires a signature, or the contract is large enough that a dispute is plausible, use a DSC or eSign. Where you only need evidence of agreement on routine terms, a platform signature with a good audit trail is often enough.</p>
+
+<h2>Secure electronic signatures</h2>
+<p>Section 15 of the IT Act describes a <strong>secure electronic signature</strong>. An electronic signature is deemed secure if, at the time it was affixed, the signature creation data was under the exclusive control of the signatory and no other person, and it was stored and affixed in the manner prescribed. For a digital signature, the signature creation data is the subscriber's private key.</p>
+<p>Why care? Because the BSA gives secure electronic signatures and secure electronic records stronger presumptions in court (Module 5). If a token sits in an office drawer with the PIN written on a sticky note, the "exclusive control" condition is hard to show. Keep tokens with their owners, never share PINs, and revoke a certificate through the issuing Certifying Authority the day an employee who holds one leaves.</p>
+
+<div class="callout">
+  <span class="ct">DSC hygiene for a small team</span>
+  Keep a list of who holds which DSC, its expiry date and what it may be used for. One person, one token, one PIN that nobody else knows. Revoke on exit. Never let a junior "just sign it with the director's token" to save time; that is the fastest way to lose both the presumption and your argument on authority.
+</div>
+
+<h2>Choosing a method for your documents</h2>
+<p>A Bengaluru design studio sending a standard client engagement letter can reasonably use a platform signature, keep the audit trail and move on. The same studio signing a three-year licence of its brand to a distributor should use eSign or a DSC for both sides, because the stakes justify the extra step and the stronger evidence. A company entering a loan document with a bank will usually find the bank prescribes the method; follow it.</p>
+<p>Whatever method you choose, the document must be complete and final before anyone signs. Signing a draft and "fixing it later" breaks the hash in a digitally signed file, which is exactly what the technology is designed to catch.</p>
+</article>
+
+<div class="module-footer">
+  <a class="mod-nav-btn" href="/course-e-signatures-india-m1.html">
+    <span class="ico">&larr;</span>
+    <span class="label"><small>Previous</small>Module 01</span>
+  </a>
+  <a class="mod-nav-btn primary" href="/course-e-signatures-india-m3.html" id="nextBtn">
+    <span class="label"><small>Next</small>Module 03</span>
+    <span class="ico">&rarr;</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  var courseId="e-signatures-india",moduleId="module-2",marked=false;
+  function markComplete(){if(marked)return;marked=true;try{var state=JSON.parse(localStorage.getItem("verbatra_courses")||"{}");if(!state[courseId])state[courseId]={started_at:new Date().toISOString(),modules_completed:[],quizzes:{},completed_at:null,certificate_id:null,name_on_certificate:null};if(!state[courseId].modules_completed.includes(moduleId)){state[courseId].modules_completed.push(moduleId);localStorage.setItem("verbatra_courses",JSON.stringify(state));}}catch(e){console.warn("module mark failed",e);}}
+  var nextBtn=document.getElementById("nextBtn");if(nextBtn)nextBtn.addEventListener("click",markComplete);
+  var loadedAt=Date.now();window.addEventListener("scroll",function(){if(marked)return;if((window.innerHeight+window.scrollY)>=(document.body.offsetHeight-200)&&(Date.now()-loadedAt)>5000)markComplete();});
+})();
+</script>
+
+<footer class="course-footer">
+  <div><a href="/">Home</a> · <a href="/courses.html">All Courses</a> · <a href="/blog.html">Blog</a> · <a href="/founder.html">Founder</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund-policy.html">Refunds</a> · <a href="/pricing.html">Pricing</a></div>
+  <p class="fdisclaim">Verbatra is a legal-documents and education platform built by a corporate lawyer. Course content is for educational purposes only and is not legal advice. Reading a Verbatra course does not create a lawyer-client relationship. For advice on your specific situation, consult a qualified lawyer admitted in the relevant jurisdiction.</p>
+  <p style="margin-top:14px">&copy; 2026 Verbatra. All rights reserved.</p>
+</footer>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.vbdd');if(!dds.length)return;
+  function closeAll(except){dds.forEach(function(d){var panel=d.querySelector('.vbdd-panel');var trig=d.querySelector('.vbdd-trigger');if(d!==except){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var trig=d.querySelector('.vbdd-trigger');var panel=d.querySelector('.vbdd-panel');trig.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var isOpen=panel.classList.contains('open');closeAll(d);if(isOpen){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}else{panel.classList.add('open');trig.setAttribute('aria-expanded','true');}});});
+  document.addEventListener('click',function(e){var inside=false;dds.forEach(function(d){if(d.contains(e.target))inside=true;});if(!inside)closeAll(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+})();
+</script>
+<script>
+/* Verbatra hamburger nav controller */
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var navLinks = document.querySelector('.nav-links');
+  var overlay = document.querySelector('.nav-overlay');
+  if(!toggle || !navLinks || !overlay) return;
+  function setOpen(open){
+    navLinks.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('nav-locked', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    var svg = toggle.querySelector('svg');
+    if(svg){ svg.innerHTML = open ? '<path d="M6 6l12 12M6 18L18 6"/>' : '<path d="M3 6h18M3 12h18M3 18h18"/>'; }
+  }
+  toggle.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setOpen(!navLinks.classList.contains('open')); });
+  overlay.addEventListener('click', function(){ setOpen(false); });
+  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false); });
+  // Close drawer when resizing to desktop
+  if(typeof window.matchMedia === 'function'){
+    var mq = window.matchMedia('(min-width:861px)');
+    function onResize(){ if(mq.matches) setOpen(false); }
+    if(mq.addEventListener) mq.addEventListener('change', onResize);
+    else if(mq.addListener) mq.addListener(onResize);
+  }
+})();
+</script>
+<!-- vb-theme-b -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/verbatra-motion.js"></script>
+<script src="/verbatra-chat.js" defer></script>
+</body>
+</html>
