@@ -455,6 +455,31 @@ else:
     except Exception as e_: bad.append("matcher test could not run: %s" % e_)
 check("36. Ask Verbatra suggests the right tool + courses for keywords", bad[:8])
 
+# 37 tab icon + browser bar follow Theme B on every page (Arnav, 27 Dec 2026: the tab icon was still the old green V).
+# One icon block per page (?v= busts browser caches when the icon changes), navy theme-color, navy manifest, no old green.
+bad=[]
+ICON_BLOCK=['<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">','<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">',
+ '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">','<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=3">',
+ '<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=3">','<link rel="manifest" href="/manifest.json?v=3">','<meta name="theme-color" content="#070b16">']
+for f_ in html:
+    s_=io.open(f_,encoding="utf-8").read(); h_=s_[:s_.find("</head>")]
+    if "\n".join(ICON_BLOCK) not in h_: bad.append(rel(f_)+": icon block missing or changed")
+    if len(re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)"|<meta name="theme-color"', h_))!=len(ICON_BLOCK): bad.append(rel(f_)+": extra icon/theme-color tags")
+for f_ in ("favicon.ico","favicon.svg","favicon-16.png","favicon-32.png","favicon-48.png","favicon-180.png","favicon-192.png","favicon-512.png"):
+    if not os.path.exists(os.path.join(REPO,f_)): bad.append(f_+" missing")
+fs_=io.open(os.path.join(REPO,"favicon.svg"),encoding="utf-8").read().lower()
+if "#1f3d30" in fs_ or "#070b16" not in fs_ or "#d8b36a" not in fs_: bad.append("favicon.svg is not the Theme B navy + gold icon")
+mf_=json.load(io.open(os.path.join(REPO,"manifest.json"),encoding="utf-8"))
+if mf_.get("theme_color")!="#070b16" or mf_.get("background_color")!="#070b16": bad.append("manifest.json colours are not Theme B navy")
+for ic_ in mf_.get("icons",[]):
+    if not os.path.exists(os.path.join(REPO,ic_["src"].split("?")[0].lstrip("/"))): bad.append("manifest icon missing: "+ic_["src"])
+try:
+    from PIL import Image
+    px_=Image.open(os.path.join(REPO,"favicon-32.png")).convert("RGB").getpixel((16,4))
+    if px_[1]>px_[2]: bad.append("favicon-32.png still looks green %s" % (px_,))
+except Exception as e_: bad.append("could not read favicon-32.png: %s" % e_)
+check("37. tab icon, app icon and browser bar colour follow Theme B on every page", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
