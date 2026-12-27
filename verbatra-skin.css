@@ -134,3 +134,58 @@ body .vbc>h3{color:#eaf0ff}body .vbc>.vbc-sub{color:#c9d3ec}
   .doc .covermeta b,.doc h2.docsec,.doc .pos.p1 .plab{color:#1f3d30 !important}
   .doc .matrix th{background:#f4efe4 !important;color:#1f3d30 !important}
 }
+
+/* ------------------------------------------------------------
+   DESKTOP LAYOUT (27 Dec 2026, Arnav: "desktop pe faila faila
+   aana chahiye, phone pe jaisa hai waisa"). Screens 1100px and
+   wider only; phones and tablets keep the layout above. Pages
+   kept a 680-880px column with 7vw side padding, so a 1920px
+   screen showed a ~450-600px strip. Here: one wide container
+   (max 1240px, 48px sides), reading pages get a sticky "On this
+   page" rail (built by verbatra-motion.js), grids get more columns.
+   ------------------------------------------------------------ */
+.vb-rail{display:none}
+@media screen and (min-width:1100px){
+  /* course landing, module, quiz, verify */
+  .crumb,.crumb-standalone,.progress-bar-wrap,.course-head,.course-body,.module-reading,.module-footer{max-width:1240px;padding-left:48px;padding-right:48px}
+  .course-head .crumb{padding-left:0;padding-right:0;max-width:none}
+  .course-head .lede{max-width:860px}
+  .course-body > p{max-width:900px}
+  .course-body .module-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .course-faq{max-width:1240px;padding-left:48px;padding-right:48px}
+  .course-faq details{max-width:980px}
+  .course-footer .fdisclaim{max-width:900px}
+  .quiz-body{max-width:1040px;padding-left:48px;padding-right:48px}
+  .quiz-options{display:grid !important;grid-template-columns:1fr 1fr;gap:12px}
+  /* blog */
+  .article-head,.article-body,.author-bio,.related{max-width:1240px;padding-left:48px;padding-right:48px}
+  .article-head > *{max-width:960px}
+  .article-head .crumb{padding-left:0;padding-right:0}
+  .author-bio-card{max-width:820px}
+  .hero,.posts,.subscribe{max-width:1240px;padding-left:48px;padding-right:48px}
+  /* policy, pricing, contact, founder, account, tool FAQ */
+  section.head,section.body{max-width:1040px;padding-left:48px;padding-right:48px}
+  .vision,.founder,section.cta{max-width:1100px;padding-left:48px;padding-right:48px}
+  .wrap:has(> #signedOut){max-width:1100px}
+  .content-section{max-width:1040px}
+  .courses-grid,.vb-how,.vb-faq,.vb-wall{max-width:1240px;padding-left:48px;padding-right:48px}
+
+  /* reading pages with the rail: prose column + sticky rail */
+  .module-reading.vb-has-rail,.article-body.vb-has-rail{display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:64px;align-items:start}
+  .vb-has-rail > .vb-prose{min-width:0;max-width:820px}
+  .vb-has-rail .vb-prose figure svg{max-width:600px !important}
+  .vb-rail{display:block;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:22px 22px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(14,21,38,.72);font-family:'Inter',system-ui,sans-serif;font-size:13.5px;line-height:1.45}
+  .vb-rail .vr-k{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d8b36a;margin:0 0 12px}
+  .vb-rail ol{list-style:none;margin:0 0 4px;padding:0;counter-reset:vr}
+  .vb-rail li{margin:0;padding:0}
+  .vb-rail ol a{display:block;padding:7px 0 7px 12px;border-left:2px solid rgba(255,255,255,.11);color:#9aa4c2 !important;text-decoration:none !important;transition:color .15s,border-color .15s}
+  .vb-rail ol a:hover{color:#eaf0ff !important}
+  .vb-rail ol a.on{color:#eaf0ff !important;border-left-color:#6ea8ff}
+  .vb-rail .vr-foot{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.11);display:flex;flex-direction:column;gap:8px}
+  .vb-rail .vr-meta{color:#9aa4c2;font-size:12.5px}
+  .vb-rail .vr-next{display:block;text-align:center;padding:10px 12px;border-radius:9px;background:#6ea8ff;color:#070b16 !important;font-weight:600;text-decoration:none !important}
+  .vb-rail .vr-next:hover{background:#8fbcff}
+  .vb-rail .vr-back{color:#8fbcff !important;text-decoration:none !important;font-size:12.5px}
+}
+@media screen and (min-width:1400px){.posts,.related-grid{grid-template-columns:repeat(3,1fr)}}
+@media print{.vb-rail{display:none !important}}

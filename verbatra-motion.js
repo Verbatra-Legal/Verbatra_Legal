@@ -25,6 +25,7 @@
   var lenis;
   if(hasLenis){
     lenis=new Lenis({duration:1.1,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},smoothWheel:true});
+    window.__vbLenis=lenis;
     if(hasGSAP){
       lenis.on('scroll',function(){ScrollTrigger.update();});
       gsap.ticker.add(function(t){lenis.raf(t*1000);}); gsap.ticker.lagSmoothing(0);
@@ -168,4 +169,56 @@
 
   if(document.querySelector('.vb-loader')) document.body.classList.add('vb-lock');
   addEventListener('load',function(){setTimeout(intro,200);});
+})();
+
+/* ---- desktop "On this page" rail for course modules and blog posts (27 Dec 2026) ----
+   Wraps the article's own content in .vb-prose (layout-neutral on phones) and adds a sticky
+   rail with the article's h2 sections. The rail is shown only on screens 1100px+ (verbatra-skin.css). */
+(function(){
+  try{
+    var art=document.querySelector('article.module-reading')||document.querySelector('.article-body');
+    if(!art||art.querySelector('.vb-rail')) return;
+    var hs=[].slice.call(art.querySelectorAll('h2')).filter(function(h){return !/^sources\b/i.test(h.textContent.trim());});
+    if(hs.length<2) return;
+    var prose=document.createElement('div'); prose.className='vb-prose';
+    while(art.firstChild) prose.appendChild(art.firstChild);
+    art.appendChild(prose);
+    var rail=document.createElement('aside'); rail.className='vb-rail'; rail.setAttribute('aria-label','On this page');
+    var k=document.createElement('p'); k.className='vr-k'; k.textContent='On this page'; rail.appendChild(k);
+    var ol=document.createElement('ol'); var links=[];
+    hs.forEach(function(h,i){
+      if(!h.id) h.id='sec-'+(i+1)+'-'+h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48);
+      h.style.scrollMarginTop='96px';
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.href='#'+h.id; a.textContent=h.textContent.trim(); li.appendChild(a); ol.appendChild(li); links.push(a);
+      a.addEventListener('click',function(e){e.preventDefault(); if(window.__vbLenis){window.__vbLenis.scrollTo(h,{offset:-90});} else {h.scrollIntoView({behavior:'smooth',block:'start'});} try{history.replaceState(null,'','#'+h.id);}catch(_){} });
+    });
+    rail.appendChild(ol);
+    var foot=document.createElement('div'); foot.className='vr-foot';
+    var mod=document.querySelector('article.module-reading > .vb-prose > span'); // "Module N of 6 - Course"
+    if(art.classList.contains('module-reading')){
+      var mm=mod&&mod.textContent.match(/Module\s+\d+\s+of\s+\d+/i);
+      if(mm){var m=document.createElement('span'); m.className='vr-meta'; m.textContent=mm[0]; foot.appendChild(m);}
+      var nx=document.getElementById('nextBtn');
+      if(nx&&nx.getAttribute('href')){var b=document.createElement('a'); b.className='vr-next'; b.href=nx.getAttribute('href');
+        var lab=nx.querySelector('.label'); b.textContent='Next: '+(lab?lab.textContent.replace(/^\s*Next\s*/i,'').trim():'continue'); foot.appendChild(b);}
+      var crumbs=document.querySelectorAll('.crumb a, .crumb-standalone a'); var back=crumbs.length?crumbs[crumbs.length-1]:null;
+      if(back){var c=document.createElement('a'); c.className='vr-back'; c.href=back.getAttribute('href'); c.textContent='\u2190 Course overview'; foot.appendChild(c);}
+    } else {
+      var t=document.createElement('a'); t.className='vr-back'; t.href='#top'; t.textContent='\u2191 Back to top';
+      t.addEventListener('click',function(e){e.preventDefault(); if(window.__vbLenis){window.__vbLenis.scrollTo(0);} else {window.scrollTo({top:0,behavior:'smooth'});}}); foot.appendChild(t);
+    }
+    if(foot.childNodes.length) rail.appendChild(foot);
+    art.appendChild(rail); art.classList.add('vb-has-rail');
+    if('IntersectionObserver' in window){
+      var vis={};
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){vis[e.target.id]=e.isIntersecting;});
+        var cur=null; for(var i=0;i<hs.length;i++){ if(hs[i].getBoundingClientRect().top<160) cur=i; }
+        links.forEach(function(a,i){a.classList.toggle('on',i===(cur===null?0:cur));});
+      },{rootMargin:'-80px 0px -60% 0px',threshold:[0,1]});
+      hs.forEach(function(h){io.observe(h);});
+      addEventListener('scroll',function(){var cur=0; for(var i=0;i<hs.length;i++){ if(hs[i].getBoundingClientRect().top<160) cur=i; } links.forEach(function(a,i){a.classList.toggle('on',i===cur);});},{passive:true});
+    }
+  }catch(e){}
 })();
