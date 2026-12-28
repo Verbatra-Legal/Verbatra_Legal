@@ -300,7 +300,7 @@
   {
     "date": "2026-12-28",
     "slug": "esign-list-changed",
-    "status": "publishing",
+    "status": "posted",
     "angle": "site update: new course 12, E-Contracts, E-Signatures and E-Stamping in India, Legal Tech track 2/5; paper vs e-sign checklist from IT Act First Schedule as amended by S.O. 4720(E) of 26 Sep 2022 (Gazette 4 Oct 2022): immovable property entry omitted, POA to RBI/NHB/SEBI/IRDAI/PFRDA-regulated entity and DPN to such entity carved out, wills, trusts and POA to a relative still excluded; registration and stamp duty still apply; checklist card with status pills",
     "headline": "Paper or e-sign? The list changed in 2022.",
     "first_line": "Your e-sign checklist may be four years out of date.",
@@ -316,6 +316,7 @@
     "image": "social/2026-12-28-esign-list-changed.jpg",
     "caption_file": "_content/social_plan/2026-12-28-esign-list-changed.txt",
     "site_update": "new course e-signatures-india, a5a460a/521b4ef, 27 Dec 2026",
-    "note": "Verified 28 Dec on cca.gov.in S.O. 4720(E) PDF and the IT Amendment Act 2008 First Schedule on indiacode.nic.in. verbatra.com is blocked from this sandbox, so page facts came from the repo copy on main, which GitHub Pages serves. Unposted visible updates queued: desktop layout with On this page rail for inner pages, ef7e50d, 27 Dec; Theme B tab icon, 41b4b85, 27 Dec, minor."
+    "note": "Verified 28 Dec on cca.gov.in S.O. 4720(E) PDF and the IT Amendment Act 2008 First Schedule on indiacode.nic.in. verbatra.com is blocked from this sandbox, so page facts came from the repo copy on main, which GitHub Pages serves. Unposted visible updates queued: desktop layout with On this page rail for inner pages, ef7e50d, 27 Dec; Theme B tab icon, 41b4b85, 27 Dec, minor. Posted 28 Dec ~08:31 IST via Zapier, single call; Zapier returned \"Could not find entity\" but the LinkedIn API shows the post PUBLISHED, public, with the image, so no retry.",
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7543149170099122176/"
   }
 ]
