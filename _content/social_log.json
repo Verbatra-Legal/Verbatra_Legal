@@ -296,5 +296,26 @@
     "caption_file": "_content/social_plan/2026-12-27-dpdp-myths-fixed.txt",
     "note": "Posted 27 Dec ~08:36 IST via Zapier, single attempt. No new user-visible site update since the 26 Dec post (only QA commits and the 26 Dec video). Facts from the repo pages (GitHub Pages, CNAME www.verbatra.com) and checked on 27 Dec on indiacode.nic.in Act text (ss.5(2), 7, 8(6), commencement footnote) and PIB 17 Nov 2025 (Rules notified 14 Nov 2025, Rs 250/200/50 crore). verbatra.com itself was not reachable from this run. Queued unposted site update: rent.html registration law fix 56c2682, 23 Dec. Legal Tech track course 2 e-signatures-india planned for 27 Dec, post it the day after it goes live.",
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7542786791565643776/"
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "esign-list-changed",
+    "status": "publishing",
+    "angle": "site update: new course 12, E-Contracts, E-Signatures and E-Stamping in India, Legal Tech track 2/5; paper vs e-sign checklist from IT Act First Schedule as amended by S.O. 4720(E) of 26 Sep 2022 (Gazette 4 Oct 2022): immovable property entry omitted, POA to RBI/NHB/SEBI/IRDAI/PFRDA-regulated entity and DPN to such entity carved out, wills, trusts and POA to a relative still excluded; registration and stamp duty still apply; checklist card with status pills",
+    "headline": "Paper or e-sign? The list changed in 2022.",
+    "first_line": "Your e-sign checklist may be four years out of date.",
+    "link": "https://www.verbatra.com/course-e-signatures-india.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "ESignature",
+      "ITAct",
+      "ContractLaw",
+      "Startups"
+    ],
+    "image": "social/2026-12-28-esign-list-changed.jpg",
+    "caption_file": "_content/social_plan/2026-12-28-esign-list-changed.txt",
+    "site_update": "new course e-signatures-india, a5a460a/521b4ef, 27 Dec 2026",
+    "note": "Verified 28 Dec on cca.gov.in S.O. 4720(E) PDF and the IT Amendment Act 2008 First Schedule on indiacode.nic.in. verbatra.com is blocked from this sandbox, so page facts came from the repo copy on main, which GitHub Pages serves. Unposted visible updates queued: desktop layout with On this page rail for inner pages, ef7e50d, 27 Dec; Theme B tab icon, 41b4b85, 27 Dec, minor."
   }
 ]

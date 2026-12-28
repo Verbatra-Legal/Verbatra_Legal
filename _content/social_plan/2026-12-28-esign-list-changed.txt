@@ -1,0 +1,22 @@
+Your e-sign checklist may be four years out of date.
+
+Many templates still say an agreement to sell property cannot be signed electronically.
+
+That stopped being true in October 2022.
+
+A MeitY notification dated 26 September 2022 changed the IT Act's First Schedule, the short list of documents the Act does not cover:
+
+- the immovable property entry was dropped
+- a power of attorney to your bank, broker or insurer is now outside the list
+- so is a demand promissory note given to a bank or an RBI-regulated NBFC
+
+Still on paper: wills, trust deeds, and a power of attorney to the cousin who manages your flat.
+
+Two things did not change. Registration law still governs property documents. And an e-signed agreement still needs its stamp duty, paid before anyone signs.
+
+Our new course, E-Contracts, E-Signatures and E-Stamping in India, covers all of this in six modules with quizzes. Free to learn:
+https://www.verbatra.com/course-e-signatures-india.html
+
+Does your team still print and sign NDAs, or has everything moved to e-sign?
+
+#LegalTech #IndianLaw #ESignature #ITAct #ContractLaw #Startups
