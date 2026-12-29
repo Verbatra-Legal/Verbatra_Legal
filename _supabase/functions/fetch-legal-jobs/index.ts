@@ -32,6 +32,8 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 const KEYWORDS = "legal counsel,company secretary,compliance,paralegal,advocate,litigation,contract manager,legal associate,general counsel,law clerk,legal analyst";
+const JOOBLE_QUERIES = ["legal counsel", "advocate lawyer", "company secretary compliance", "paralegal", "litigation", "legal manager", "contract manager legal"];
+const LEGAL_RE = /\b(legal|law|lawyer|advocate|counsel|attorney|litigation|complian|paralegal|company secretary|contract|solicitor|regulatory)\b/i;
 
 function stripHtml(s: string): string {
   return (s || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
@@ -71,7 +73,7 @@ async function fromAdzuna(): Promise<any[]> {
   for (const u of urls) {
     try {
       const r = await fetch(u);
-      if (!r.ok) continue;
+      if (!r.ok) { console.log("adzuna status " + r.status); continue; }
       const d = await r.json();
       for (const j of (d.results || [])) {
         const title = j.title ? stripHtml(j.title) : "";
@@ -91,37 +93,42 @@ async function fromAdzuna(): Promise<any[]> {
       }
     } catch (_e) { /* skip this pass */ }
   }
+  console.log("adzuna total " + out.length);
   return out;
 }
 
 async function fromJooble(): Promise<any[]> {
   if (!JOOBLE_KEY) return [];
-  try {
-    const r = await fetch("https://jooble.org/api/" + JOOBLE_KEY, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ keywords: "legal counsel compliance advocate paralegal", location: "India" }),
-    });
-    if (!r.ok) return [];
-    const d = await r.json();
-    return (d.jobs || []).map((j: any) => {
-      const title = stripHtml(j.title || "");
-      const company = stripHtml(j.company || "");
-      const location = stripHtml(j.location || "");
-      return {
-        id: "jooble-" + (j.id || title + company),
-        title, company, location,
-        type: classify(title, company, location, j.snippet || ""),
-        snippet: clip(j.snippet || "", 170),
-        salary: stripHtml(j.salary || ""),
-        url: j.link || "",
-        source: "Jooble",
-        posted: (j.updated || "").slice(0, 10),
-      };
-    }).filter((j: any) => j.title && j.url);
-  } catch (_e) {
-    return [];
+  const out: any[] = [];
+  for (const kw of JOOBLE_QUERIES) {
+    try {
+      const r = await fetch("https://jooble.org/api/" + JOOBLE_KEY, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keywords: kw, location: "India" }),
+      });
+      if (!r.ok) { console.log("jooble '" + kw + "' status " + r.status); continue; }
+      const d = await r.json();
+      for (const j of (d.jobs || [])) {
+        const title = stripHtml(j.title || "");
+        const company = stripHtml(j.company || "");
+        const location = stripHtml(j.location || "");
+        if (!title || !j.link) continue;
+        out.push({
+          id: "jooble-" + (j.id || title + company),
+          title, company, location,
+          type: classify(title, company, location, j.snippet || ""),
+          snippet: clip(j.snippet || "", 170),
+          salary: stripHtml(j.salary || ""),
+          url: j.link,
+          source: "Jooble",
+          posted: (j.updated || "").slice(0, 10),
+        });
+      }
+    } catch (_e) { console.log("jooble '" + kw + "' error"); }
   }
+  console.log("jooble total " + out.length);
+  return out;
 }
 
 async function readCache(): Promise<any | null> {
@@ -150,14 +157,18 @@ async function writeCache(data: unknown): Promise<void> {
 
 async function refresh(): Promise<any> {
   const [adz, joo] = await Promise.all([fromAdzuna(), fromJooble()]);
+  console.log("counts adz=" + adz.length + " joo=" + joo.length);
   const all = [...adz, ...joo];
   const seen = new Set<string>();
-  const jobs = all.filter((j) => {
+  const deduped = all.filter((j) => {
     const k = (j.title + "|" + j.company).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     if (!k || seen.has(k)) return false;
     seen.add(k);
     return true;
   });
+  // keep only roles that read as legal/compliance; fall back to all if that would empty the list
+  const relevant = deduped.filter((j) => LEGAL_RE.test((j.title || "") + " " + (j.snippet || "")));
+  const jobs = relevant.length ? relevant : deduped;
   jobs.sort((a, b) => (b.posted || "").localeCompare(a.posted || ""));
   const trimmed = jobs.slice(0, 60);
   const source = [adz.length ? "Adzuna" : null, joo.length ? "Jooble" : null].filter(Boolean).join(" & ") || "Adzuna";
