@@ -318,5 +318,25 @@
     "site_update": "new course e-signatures-india, a5a460a/521b4ef, 27 Dec 2026",
     "note": "Verified 28 Dec on cca.gov.in S.O. 4720(E) PDF and the IT Amendment Act 2008 First Schedule on indiacode.nic.in. verbatra.com is blocked from this sandbox, so page facts came from the repo copy on main, which GitHub Pages serves. Unposted visible updates queued: desktop layout with On this page rail for inner pages, ef7e50d, 27 Dec; Theme B tab icon, 41b4b85, 27 Dec, minor. Posted 28 Dec ~08:31 IST via Zapier, single call; Zapier returned \"Could not find entity\" but the LinkedIn API shows the post PUBLISHED, public, with the image, so no retry.",
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7543149170099122176/"
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "paper-route",
+    "status": "planned",
+    "angle": "site update: new blog blog-documents-you-cannot-e-sign-india, Legal Tech track blog 2/5; paper route for documents e-sign cannot finish: will under Indian Succession Act s.63, two witnesses each signing in the testator's presence, not necessarily at the same time; POA to a relative stamp, ink, notarise or register; family loan e-sign the agreement, private promissory note on paper; lease over one year still compulsorily registrable under Registration Act s.17; 2x2 step card",
+    "headline": "Can't e-sign it? Here's the paper route.",
+    "first_line": "Your will's two witnesses don't need to come together.",
+    "link": "https://www.verbatra.com/blog-documents-you-cannot-e-sign-india.html",
+    "hashtags": [
+      "#LegalTech",
+      "#IndianLaw",
+      "#ESignature",
+      "#ContractLaw",
+      "#Startups",
+      "#SmallBusiness"
+    ],
+    "image": "social/2026-12-29-paper-route.jpg",
+    "caption_file": "_content/social_plan/2026-12-29-paper-route.txt",
+    "site_update": "new blog blog-documents-you-cannot-e-sign-india, commit c4c284c, 28 Dec 2026; one line on the desktop layout with On this page rail, ef7e50d, 27 Dec 2026"
   }
 ]
