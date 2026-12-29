@@ -341,5 +341,27 @@
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7543511429409337344/",
     "note": "Posted 29 Dec ~08:31 IST via Zapier, single call, returned PUBLISHED, public, with the image. Facts from the repo page on main (blog c4c284c, checked on cca.gov.in and India Code by the 28 Dec blog run). On 29 Dec WebFetch was blocked in this unattended run (permission prompt unanswered); web search the same day found S.O. 4720(E) on cca.gov.in and Succession Act s.63 listings, and showed 2026 MeitY IT changes are to the Intermediary Rules, not the First Schedule. Unposted visible updates queued: Theme B tab icon 41b4b85, 27 Dec, minor; desktop layout ef7e50d got only one line today. Legal Tech track: next course and blog per _content/plans/legal-tech-track.json, post the day after each goes live. Arnav flagged the same day that the image was the old green brand (the task prompt still named it); a Theme B copy is at theme_b_copy, card _content/social_template/cards/2026-12-29-paper-route.html. Arnav chose to keep the live post as it is. From 30 Dec every post image goes through make_card.py and QA check 38.",
     "theme_b_copy": "social/2026-12-29-paper-route-themeb.jpg"
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "legal-openings",
+    "status": "planned",
+    "angle": "new feature: Legal Openings job board at /openings.html; legal and compliance roles across India pulled from Adzuna and Jooble, refreshed daily, each role links out to apply; also teases Verbatra's own internships and founding-team roles. 2x2 category card.",
+    "headline": "Your next legal role, refreshed daily.",
+    "first_line": "Finding a legal job in India usually means ten browser tabs, and half of them are already filled.",
+    "link": "https://www.verbatra.com/openings.html",
+    "hashtags": [
+      "LegalTech",
+      "IndianLaw",
+      "LegalJobs",
+      "LegalCareers",
+      "Compliance",
+      "LawStudents",
+      "Hiring"
+    ],
+    "image": "social/2026-12-30-legal-openings.jpg",
+    "caption_file": "_content/social_plan/2026-12-30-legal-openings.txt",
+    "site_update": "new feature Legal Openings job board (openings.html + fetch-legal-jobs Edge Function + daily cache), 29 Dec 2026",
+    "note": "Prepared with Arnav on 29 Dec. Image built via make_card.py and passed qc_theme_images (QA 38). Post to Verbatra company page 123094237 via Zapier LinkedInCLIAPI create_company_update, image_type post_media, raw URL https://raw.githubusercontent.com/Verbatra-Legal/Verbatra_Legal/main/social/2026-12-30-legal-openings.jpg, comment = caption_file. Caption linted: no em dashes, no 'free', no founder first name, no rupee figures, no jurisdiction or no-login claims. Feature is live: ADZUNA_APP_ID/KEY and JOOBLE_KEY set in Supabase, 46 roles cached (40 Adzuna + 6 Jooble). On publish, add post_url and set status to posted."
   }
 ]
