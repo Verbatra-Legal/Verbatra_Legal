@@ -321,11 +321,18 @@ nav{display:flex;justify-content:space-between;align-items:center}
  }
  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;type=b.getAttribute('data-type')||'';chips.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===b);});render();});
  q.addEventListener('input',function(){term=q.value.trim().toLowerCase();render();});
- fetch('/openings.json?v='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){
+ var FN='https://cgjlfxyhyesxrqvcvlyh.supabase.co/functions/v1/fetch-legal-jobs';
+ var ANON='sb_publishable_08MVwyP_KBAkcWQykYhEGA_YrbvSsM3';
+ function use(d){
  JOBS=(d&&Array.isArray(d.jobs))?d.jobs:[];
  if(d&&d.generated){var dt=new Date(d.generated);if(!isNaN(dt))document.querySelector('.updated').textContent='Legal and compliance roles across India. Last refreshed '+dt.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'.';}
  render();
- }).catch(function(){JOBS=[];render();});
+ }
+ function fallback(){fetch('/openings.json?v='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(use).catch(function(){JOBS=[];render();});}
+ fetch(FN,{method:'POST',headers:{'apikey':ANON,'Authorization':'Bearer '+ANON,'Content-Type':'application/json'},body:'{}'})
+ .then(function(r){return r.ok?r.json():Promise.reject();})
+ .then(function(d){if(d&&Array.isArray(d.jobs)&&d.jobs.length){use(d);}else{fallback();}})
+ .catch(fallback);
 })();
 </script>
 

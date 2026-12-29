@@ -1,23 +1,28 @@
 // Supabase Edge Function: fetch-legal-jobs
-// Returns current legal / compliance job openings in India for the Verbatra "Legal Openings" page.
-// verify_jwt OFF; the caller sends the anon publishable key (same as the chat function).
+// Current legal / compliance job openings in India for the Verbatra "Legal Openings" page.
+// verify_jwt OFF; the page calls it with the anon publishable key (same as the chat function).
 // Source of truth for the deployed function (this folder starts with "_", so GitHub Pages does not publish it).
+//
+// LIVE + DAILY CACHE: the page calls this directly from the browser. Results are cached one row in
+// public.legal_openings_cache and only refreshed from the source when the cache is older than ~20h, so
+// the page is fast and the Adzuna free tier (~1,000 calls/month) is barely touched. Add ?force=1 to refresh now.
 //
 // Sources (link-out, publisher-permitted):
 //  - ADZUNA: https://api.adzuna.com/v1/api/jobs/in/search/... with ADZUNA_APP_ID + ADZUNA_APP_KEY secrets.
 //    Adzuna's terms permit publishing its listings with a "Jobs by Adzuna" label and a link back (redirect_url).
 //  - JOOBLE (optional): POST https://jooble.org/api/<JOOBLE_KEY>, if the JOOBLE_KEY secret is set. Also link-out.
 //
-// Output: { generated, source, count, jobs:[{id,title,company,location,type,snippet,salary,url,source,posted}] }
+// Output: { generated, source, count, jobs:[{id,title,company,location,type,snippet,salary,url,source,posted}], cached }
 // Verbatra never stores applicant data; the page only links out to the original listing.
-//
-// The daily refresh task invokes this and commits the result to /openings.json (static, served by GitHub Pages),
-// so the page stays fast and uses almost no API quota.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const ADZUNA_APP_ID = Deno.env.get("ADZUNA_APP_ID") || "";
 const ADZUNA_APP_KEY = Deno.env.get("ADZUNA_APP_KEY") || "";
 const JOOBLE_KEY = Deno.env.get("JOOBLE_KEY") || "";
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
+const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+const CACHE_URL = SUPABASE_URL + "/rest/v1/legal_openings_cache";
+const MAX_AGE_MS = 20 * 3600 * 1000; // refresh at most ~once a day
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -26,7 +31,6 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
-// Keywords that bring back legal / compliance roles; Adzuna's "what_or" matches any of them.
 const KEYWORDS = "legal counsel,company secretary,compliance,paralegal,advocate,litigation,contract manager,legal associate,general counsel,law clerk,legal analyst";
 
 function stripHtml(s: string): string {
@@ -60,7 +64,6 @@ function money(min: number, max: number): string {
 async function fromAdzuna(): Promise<any[]> {
   if (!ADZUNA_APP_ID || !ADZUNA_APP_KEY) return [];
   const out: any[] = [];
-  // Two passes: the Legal category, and a keyword sweep — merged and deduped later.
   const urls = [
     `https://api.adzuna.com/v1/api/jobs/in/search/1?app_id=${ADZUNA_APP_ID}&app_key=${ADZUNA_APP_KEY}&results_per_page=50&category=legal-jobs&sort_by=date&content-type=application/json`,
     `https://api.adzuna.com/v1/api/jobs/in/search/1?app_id=${ADZUNA_APP_ID}&app_key=${ADZUNA_APP_KEY}&results_per_page=50&what_or=${encodeURIComponent(KEYWORDS)}&sort_by=date&content-type=application/json`,
@@ -121,16 +124,33 @@ async function fromJooble(): Promise<any[]> {
   }
 }
 
-serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (!ADZUNA_APP_ID || !ADZUNA_APP_KEY) {
-    return json({ error: "ADZUNA_APP_ID / ADZUNA_APP_KEY not set in Supabase secrets", generated: new Date().toISOString(), source: "Adzuna", count: 0, jobs: [] }, 200);
+async function readCache(): Promise<any | null> {
+  if (!SERVICE_ROLE || !SUPABASE_URL) return null;
+  try {
+    const r = await fetch(CACHE_URL + "?id=eq.1&select=data,fetched_at", {
+      headers: { apikey: SERVICE_ROLE, Authorization: "Bearer " + SERVICE_ROLE },
+    });
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return rows[0] || null;
+  } catch (_e) {
+    return null;
   }
+}
+async function writeCache(data: unknown): Promise<void> {
+  if (!SERVICE_ROLE || !SUPABASE_URL) return;
+  try {
+    await fetch(CACHE_URL + "?id=eq.1", {
+      method: "PATCH",
+      headers: { apikey: SERVICE_ROLE, Authorization: "Bearer " + SERVICE_ROLE, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ data, fetched_at: new Date().toISOString() }),
+    });
+  } catch (_e) { /* best effort */ }
+}
 
+async function refresh(): Promise<any> {
   const [adz, joo] = await Promise.all([fromAdzuna(), fromJooble()]);
   const all = [...adz, ...joo];
-
-  // Dedupe by normalized title + company; keep the first (Adzuna-first order).
   const seen = new Set<string>();
   const jobs = all.filter((j) => {
     const k = (j.title + "|" + j.company).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -138,11 +158,31 @@ serve(async (req) => {
     seen.add(k);
     return true;
   });
-
-  // Newest first; blanks sink to the bottom.
   jobs.sort((a, b) => (b.posted || "").localeCompare(a.posted || ""));
   const trimmed = jobs.slice(0, 60);
-
   const source = joo.length ? "Adzuna & Jooble" : "Adzuna";
-  return json({ generated: new Date().toISOString(), source, count: trimmed.length, jobs: trimmed });
+  return { generated: new Date().toISOString(), source, count: trimmed.length, jobs: trimmed };
+}
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (!ADZUNA_APP_ID || !ADZUNA_APP_KEY) {
+    return json({ error: "ADZUNA_APP_ID / ADZUNA_APP_KEY not set in Supabase secrets", generated: null, source: "Adzuna", count: 0, jobs: [] });
+  }
+  const force = new URL(req.url).searchParams.get("force") === "1";
+  const cached = await readCache();
+  const fresh = cached && cached.fetched_at && (Date.now() - Date.parse(cached.fetched_at) < MAX_AGE_MS);
+  if (cached && fresh && !force && cached.data && Array.isArray(cached.data.jobs) && cached.data.jobs.length) {
+    return json({ ...cached.data, cached: true });
+  }
+  const payload = await refresh();
+  if (payload.jobs.length) {
+    await writeCache(payload);
+    return json({ ...payload, cached: false });
+  }
+  // refresh came back empty: keep serving the last good cache if we have one
+  if (cached && cached.data && Array.isArray(cached.data.jobs) && cached.data.jobs.length) {
+    return json({ ...cached.data, cached: true, note: "refresh empty; served cache" });
+  }
+  return json({ ...payload, cached: false });
 });
