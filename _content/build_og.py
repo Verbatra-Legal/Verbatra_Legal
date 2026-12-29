@@ -37,6 +37,7 @@ TOOLS = {
     "trademark-cease-desist.html": ("NOTICE TOOL", "Trademark Cease & Desist", "Stop the use of a mark that infringes your registered trademark"),
 }
 PAGES = {
+    "openings.html": ("CAREERS", "Legal Openings", "Legal & compliance roles across India · refreshed daily · apply at the source"),
     "courses.html": ("VERBATRA COURSES", "Courses on commercial law & compliance", "Short modules · final quiz · completion badge · verified certificate"),
     "blog.html": ("THE VERBATRA BLOG", "Legal writing for the people who actually run businesses", "Contracts, compliance and disputes in plain English"),
     "pricing.html": ("PRICING", "Simple plans", "5 free credits a month · plans from ₹999 · cancel anytime"),
