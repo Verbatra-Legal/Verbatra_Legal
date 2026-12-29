@@ -290,7 +290,7 @@ nav{display:flex;justify-content:space-between;align-items:center}
  if(j.snippet)parts.push('<p class="jsnip">'+esc(j.snippet)+'</p>');
  parts.push('<div class="jfoot">');
  var a=ago(j.posted);parts.push('<span class="jposted">'+(a?a:'&nbsp;')+'</span>');
- if(j.url)parts.push('<a class="japply" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">Apply</a>');
+ if(j.url&&/^https?:\/\//i.test(j.url))parts.push('<a class="japply" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">Apply</a>');
  parts.push('</div></article>');
  return parts.join('');
  }

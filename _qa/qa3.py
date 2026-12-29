@@ -512,6 +512,17 @@ for p in html:
         bad.append(rel(p)+": missing the Careers link to /openings.html")
 check("39. full nav + Careers link to openings on every non-redirect page", bad)
 
+# 40 Legal Openings (29 Dec 2026): job listings come from outside sources (Adzuna / Jooble), so the page must escape
+# every field and only link http(s) URLs (a "javascript:" link from a feed must never become a clickable Apply button).
+bad=[]
+try:
+    s_=io.open(os.path.join(REPO,"openings.html"),encoding="utf-8").read()
+    if "function esc(" not in s_: bad.append("openings.html: no esc() for job fields")
+    if "/^https?:\\/\\//i.test(j.url)" not in s_: bad.append("openings.html: Apply link not limited to http(s) URLs")
+    if "esc(j.title)" not in s_ or "esc(j.snippet)" not in s_: bad.append("openings.html: job title/snippet not escaped")
+except Exception as e_: bad=["openings check could not run: %s" % e_]
+check("40. Legal Openings escapes job fields and links only http(s) URLs", bad)
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

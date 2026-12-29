@@ -18,18 +18,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hanken Grotesk',Inter,Arial,sans-serif;background:#070b16;color:#eaf0ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
-main{width:100%;max-width:400px;background:#0e1526;border:1px solid #2a3658;border-radius:16px;padding:30px 24px;text-align:center}
+body{font-family:'Hanken Grotesk',Inter,Arial,sans-serif;background:#070b16;color:#eaf0ff;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:0 0 24px}
+main{width:calc(100% - 32px);max-width:400px;margin:max(24px,8vh) auto 0;background:#0e1526;border:1px solid #2a3658;border-radius:16px;padding:30px 24px;text-align:center}
 .mark{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;color:#8fbcff;margin-bottom:18px}.mark span{color:#d8b36a}
 h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:24px;line-height:1.25}
 .amt{font-size:32px;font-weight:700;color:#d8b36a;margin:12px 0 2px}
 p{font-size:15px;line-height:1.6;color:#c9d3ec;margin-top:8px}
-button{font:inherit;font-size:16px;font-weight:700;width:100%;padding:15px;border-radius:10px;border:0;background:#8fbcff;color:#070b16;margin-top:20px;cursor:pointer}
-button:disabled{opacity:.55}
+main button{font:inherit;font-size:16px;font-weight:700;width:100%;padding:15px;border-radius:10px;border:0;background:#8fbcff;color:#070b16;margin-top:20px;cursor:pointer}
+main button:disabled{opacity:.55}
 .small{font-size:13px;color:#9aa4c2;margin-top:16px}a{color:#8fbcff}
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/verbatra-skin.css">
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
 <style id="vb-nav-ported">
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7vw;border-bottom:1px solid var(--line,#d8cfbc);position:sticky;top:0;z-index:20;background:rgba(12,18,32,.85);backdrop-filter:blur(10px)}
 .logo{font-family:'Fraunces',serif;font-weight:600;font-size:23px;color:var(--green,#8fbcff);text-decoration:none}
