@@ -496,6 +496,22 @@ try:
 except Exception as e_: bad=["theme image check could not run: %s" % e_]
 check("38. LinkedIn posts, share previews and LinkedIn page images are Theme B (no old green)", bad[:8])
 
+# 39 full nav on every real page (Arnav, 29 Dec 2026: the hamburger menu was missing on some pages and the
+# Careers item did nothing on tap). Every page that is not a redirect stub must carry the hamburger nav AND a
+# Careers item that is a DIRECT link to /openings.html (never the old one-item dropdown). Redirect stubs are exempt.
+bad=[]
+for p in html:
+    s_=io.open(p,encoding="utf-8").read()
+    if "vbdd-careers" in s_:
+        bad.append(rel(p)+": leftover one-item Careers dropdown (must be a direct link)")
+    stub = ('http-equiv="refresh"' in s_) or ('location.replace(' in s_)
+    if stub: continue
+    if "nav-toggle" not in s_:
+        bad.append(rel(p)+": missing the hamburger nav")
+    elif 'vbnav-link" href="/openings.html"' not in s_:
+        bad.append(rel(p)+": missing the Careers link to /openings.html")
+check("39. full nav + Careers link to openings on every non-redirect page", bad)
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
