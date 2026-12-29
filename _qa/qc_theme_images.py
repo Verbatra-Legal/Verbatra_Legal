@@ -70,7 +70,7 @@ def targets():
         if m and m.group(1) >= FIRST_DAY and r not in LEGACY: out.append(f)
     out += sorted(glob.glob(os.path.join(REPO, "og", "*.jpg")))
     out += [os.path.join(REPO, "og-image.png")] + sorted(glob.glob(os.path.join(REPO, "og-course-*.png")))
-    out += sorted(glob.glob(os.path.join(REPO, "_content", "brand", "linkedin", "*.png")))
+    out += sorted(glob.glob(os.path.join(REPO, "_content", "brand", "linkedin", "*.png")) + glob.glob(os.path.join(REPO, "_content", "brand", "linkedin", "*.jpg")))
     return out
 
 
@@ -92,7 +92,7 @@ def text_checks():
         bad.append("build_og.py does not use the Theme B fonts from _content/brand/themeb.py")
     for f in ("fraunces-latin-600-normal.woff2", "space-grotesk-latin-700-normal.woff2", "inter-latin-400-normal.woff2"):
         if not os.path.exists(os.path.join(REPO, "_content", "fonts", f)): bad.append("_content/fonts/%s missing" % f)
-    if not glob.glob(os.path.join(REPO, "_content", "brand", "linkedin", "logo-400.png")): bad.append("LinkedIn logo missing")
+    if not glob.glob(os.path.join(REPO, "_content", "brand", "linkedin", "logo-*-1600.png")): bad.append("LinkedIn logo missing")
     return bad
 
 
