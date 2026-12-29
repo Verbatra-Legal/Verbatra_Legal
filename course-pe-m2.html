@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contract Review and Risk Analysis Prompts - Prompt Engineering | Verbatra</title>
+<meta name="description" content="Contract Review and Risk Analysis Prompts - Free prompt engineering course for legal professionals by Verbatra.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f3d30">
+<link rel="canonical" href="https://www.verbatra.com/course-pe-m2.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f3d30;--green-2:#2d5240;--green-soft:#3a5d4a;--oxblood:#7a2e26;
+  --cream:#f4efe4;--cream-2:#ebe4d5;--gold:#a8843f;--gold-soft:#c4a064;
+  --ink:#23211c;--ink-soft:#5a564c;--line:#d9d3c0;--paper:#fffdf7;
+  --paper-2:#f4efe4;--card:#fffdf7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.course-nav{position:sticky;top:0;z-index:30;background:rgba(244,239,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.course-nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--green);text-decoration:none;letter-spacing:-.01em}
+.course-nav .logo span{color:var(--oxblood)}
+.course-nav .nav-links{display:flex;gap:24px;align-items:center}
+.course-nav .nav-links a{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;letter-spacing:.015em}
+.course-nav .nav-links a:hover{color:var(--green)}
+.course-nav .nav-cta{border:1px solid var(--green);border-radius:7px;padding:7px 15px;color:var(--green)!important;transition:.15s}
+.course-nav .nav-cta:hover{background:var(--green);color:var(--cream)!important}
+.vbdd{position:relative}
+.vbdd-trigger{background:none;border:none;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.015em;padding:0;display:flex;align-items:center;gap:5px}
+.vbdd-trigger:hover{color:var(--green)}
+.vbdd-trigger::after{content:'';display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.6;transition:.15s}
+.vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg)}
+.vbdd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px -8px rgba(31,61,48,.18);padding:10px 0;min-width:210px;z-index:100}
+.vbdd-panel.open{display:block}
+.vbdd-panel a{display:block;padding:8px 18px;font-size:13px;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:.12s}
+.vbdd-panel a:hover{color:var(--green);background:rgba(31,61,48,.04)}
+.vbdd-h{display:block;padding:8px 18px 4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);opacity:.6}
+.crumb-standalone{font-size:12.5px;color:var(--ink-soft);margin:30px auto 0;max-width:720px;padding:0 7vw;letter-spacing:.01em}
+.crumb-standalone a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.crumb-standalone a:hover{color:var(--green);text-decoration:underline}
+.crumb-standalone .sep{opacity:.4;margin:0 8px}
+.module-reading{max-width:720px;margin:0 auto;padding:30px 7vw 60px;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.78;color:var(--ink)}
+.module-reading p{margin-bottom:22px}
+.module-reading p.lead{font-size:21px;line-height:1.55;color:var(--ink);font-weight:500;margin-bottom:30px}
+.module-reading h2{font-family:'Fraunces',serif;font-weight:500;font-size:28px;letter-spacing:-.015em;color:var(--green);margin:42px 0 16px;line-height:1.2}
+.module-reading h3{font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--ink);margin:30px 0 8px;letter-spacing:.005em}
+.module-reading b,.module-reading strong{color:var(--green-2);font-weight:600}
+.module-reading ul,.module-reading ol{margin:0 0 22px 24px}
+.module-reading li{margin-bottom:8px}
+.module-reading blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:24px 0;font-style:italic;color:var(--ink-soft);font-size:17px;line-height:1.65}
+.module-reading .callout{background:linear-gradient(180deg,rgba(168,132,63,.06),rgba(168,132,63,.1));border:1px solid rgba(168,132,63,.3);border-left:4px solid var(--gold);border-radius:10px;padding:20px 24px;margin:28px 0;font-family:'Hanken Grotesk',sans-serif;font-size:15.5px;line-height:1.65;color:var(--ink)}
+.module-reading .callout .ct{font-family:'Fraunces',serif;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood);margin-bottom:8px;display:block}
+.prompt-box{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:20px 24px;margin:24px 0;font-family:'Source Code Pro',monospace;font-size:14.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.prompt-box .label{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:block}
+.module-footer{max-width:720px;margin:50px auto 0;padding:0 7vw;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mod-nav-btn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 22px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;transition:.15s;font-family:inherit}
+.mod-nav-btn:hover{border-color:var(--green);background:var(--cream)}
+.mod-nav-btn.primary{background:var(--green);color:var(--cream);border-color:var(--green)}
+.mod-nav-btn.primary:hover{background:var(--green-2)}
+.mod-nav-btn .ico{font-size:16px;line-height:1}
+.mod-nav-btn .label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
+.mod-nav-btn .label small{font-size:10.5px;color:var(--ink-soft);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.mod-nav-btn.primary .label small{color:rgba(244,239,228,.7)}
+.course-footer{text-align:center;padding:40px 7vw;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);margin-top:60px}
+.course-footer a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.course-footer a:hover{color:var(--green)}
+.course-footer .fdisclaim{max-width:680px;margin:16px auto 0;font-size:12px;opacity:.75;line-height:1.6}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+@media(max-width:860px){
+  .nav-toggle{display:flex;align-items:center;justify-content:center}
+  .nav-links{position:fixed!important;top:0!important;right:0!important;left:auto!important;width:min(340px,88vw)!important;height:100vh!important;background:var(--cream)!important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:78px 26px 40px!important;gap:0!important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto!important;z-index:400!important}
+  .nav-links.open{transform:translateX(0)!important}
+  .vbdd{display:block!important;border-bottom:1px solid var(--line);padding:14px 0;width:100%}
+  .vbdd:last-child{border-bottom:none}
+  .vbdd-trigger{font-size:14px!important;color:var(--oxblood)!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;cursor:default!important;padding:4px 0 8px!important;pointer-events:none!important;display:block!important}
+  .vbdd-trigger::after{display:none!important}
+  .vbdd-panel{position:static!important;display:block!important;transform:none!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-width:0!important}
+  .vbdd-h{font-size:9.5px!important;color:var(--ink-soft)!important;margin:10px 0 2px!important;padding:0!important}
+  .vbdd-panel a{padding:9px 0!important;font-size:15px!important;color:var(--ink)!important;background:transparent!important}
+  .nav-overlay{display:block}
+  .nav-overlay.open{opacity:1;visibility:visible}
+  body.nav-locked{overflow:hidden}
+}
+@media(max-width:680px){
+  .module-reading{padding:24px 6vw 50px;font-size:17px}
+  .module-reading h2{font-size:24px}
+  .module-footer{padding:0 6vw}
+}
+</style>
+</head>
+<body>
+<nav class="course-nav">
+  <a href="/" class="logo">Verbatra<span>.</span></a>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div class="nav-links" id="vb-nav-links">
+    <div class="vbdd" data-vbdd="vbdd-tools">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Tools</button>
+      <div class="vbdd-panel" id="vbdd-tools">
+        <span class="vbdd-h">Contracts</span>
+        <a href="/nda.html">NDA - Non-Disclosure</a>
+        <a href="/msa.html">Master Service Agreement</a>
+        <a href="/dpa.html">Data Processing Agreement</a>
+        <a href="/consultancy.html">Consultancy Agreement</a>
+        <a href="/employment.html">Employment Contract</a>
+        <a href="/rent.html">Rent / Lease Agreement</a>
+        <a href="/saledeed.html">Sale Deed</a>
+        <a href="/poa.html">Power of Attorney</a>
+        <span class="vbdd-h">Notices and Pre-Litigation</span>
+        <a href="/legal-warning.html">Legal Warning</a>
+        <a href="/legal-notice.html">Legal Notice</a>
+        <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
+        <a href="/trademark-cease-desist.html">Trademark Cease and Desist</a>
+        <span class="vbdd-h">Review</span>
+        <a href="/redline.html">Contract Risk Review</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-courses">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Courses</button>
+      <div class="vbdd-panel" id="vbdd-courses">
+        <span class="vbdd-h">Browse</span>
+        <a href="/courses.html">All Courses</a>
+        <a href="/course-verify.html">Verify a Certificate</a>
+        <span class="vbdd-h">Available Now</span>
+        <a href="/course-prompt-engineering.html">Prompt Engineering for Legal</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-about">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">About</button>
+      <div class="vbdd-panel" id="vbdd-about">
+        <span class="vbdd-h">Verbatra</span>
+        <a href="/">Home</a>
+        <a href="/founder.html">Founder - Arnav Bhardwaj</a>
+        <a href="/#contact">Contact</a>
+        <span class="vbdd-h">Policies</span>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <a class="nav-cta" href="/#tools">Free Tools</a>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<div class="crumb-standalone">
+  <a href="/">Home</a><span class="sep">&rsaquo;</span>
+  <a href="/courses.html">Courses</a><span class="sep">&rsaquo;</span>
+  <a href="/course-prompt-engineering.html">Prompt Engineering</a><span class="sep">&rsaquo;</span>
+  Module 2
+</div>
+
+<div class="module-reading">
+<h2>Contract Review and Risk Analysis Prompts</h2>
+
+<p class="lead">This module gives you ready-to-use prompt templates for reviewing contracts, identifying risks and producing structured analyses. Each template follows the Role + Context + Task + Format framework from Module 1.</p>
+
+<h2>The Standard Contract Review Prompt</h2>
+
+<p>This is your workhorse template. Use it for any contract that lands on your desk when you need a first-pass risk assessment.</p>
+
+<div class="prompt-box"><span class="label">Prompt Template - Full Contract Review</span>You are a senior corporate lawyer reviewing a [contract type] between [Party A description] and [Party B description]. The contract is governed by [jurisdiction] law.
+
+Review the attached contract and provide:
+
+1. EXECUTIVE SUMMARY (3-4 sentences covering the deal structure and key commercial terms)
+
+2. HIGH-RISK CLAUSES (identify every clause that creates significant legal, financial or operational risk for [your client]):
+   - Clause number and title
+   - Exact text of the problematic language
+   - Why it is risky
+   - Risk rating: Critical / High / Medium
+   - Recommended alternative language
+
+3. MISSING PROTECTIONS (standard provisions that should be included but are absent):
+   - What is missing
+   - Why it matters
+   - Suggested language to add
+
+4. AMBIGUOUS TERMS (language that could be interpreted in more than one way):
+   - Clause number
+   - The ambiguous text
+   - Possible interpretations
+   - Clearer alternative
+
+5. COMPLIANCE FLAGS (any provisions that may conflict with applicable regulations):
+   - The clause
+   - The regulation it may conflict with
+   - Required changes
+
+[Paste the contract text here]</div>
+
+<div class="callout"><span class="ct">Pro Tip</span>Always paste the actual contract text rather than asking the AI to work from memory. This eliminates the risk of the model fabricating clause numbers or misquoting text.</div>
+
+<h2>Clause-Specific Review Prompts</h2>
+
+<h3>Indemnity Clause Review</h3>
+
+<div class="prompt-box"><span class="label">Prompt Template - Indemnity Analysis</span>You are in-house counsel for [your company type]. Review the following indemnity clause from a [contract type]:
+
+[Paste the indemnity clause]
+
+Analyse:
+1. Is the indemnity mutual or one-sided? If one-sided, which party bears the risk?
+2. What triggers the indemnity obligation? Are the triggers clearly defined?
+3. Is there a cap on indemnity liability? If not, what cap would you recommend?
+4. Are there any carve-outs or exclusions? Are they reasonable?
+5. Does the clause include a defence and control mechanism?
+6. Is there a notice requirement? Is the timeline reasonable?
+7. Does this clause survive termination?
+
+For each issue, rate the risk as Critical / High / Medium / Low and provide recommended alternative language.</div>
+
+<h3>Limitation of Liability Review</h3>
+
+<div class="prompt-box"><span class="label">Prompt Template - Liability Cap Analysis</span>You are a commercial lawyer advising [party type]. Review this limitation of liability clause:
+
+[Paste the clause]
+
+Assess:
+1. What is the liability cap and how is it calculated?
+2. What is excluded from the cap (carve-outs)?
+3. Are consequential damages excluded? If so, is the exclusion mutual?
+4. Does the clause address wilful misconduct, gross negligence or fraud?
+5. Is there an adequate exclusion for IP infringement and data breach?
+6. How does this clause interact with the indemnity provisions?
+
+Provide a risk rating and suggest specific amendments to protect [your client].</div>
+
+<h3>Termination Clause Review</h3>
+
+<div class="prompt-box"><span class="label">Prompt Template - Termination Analysis</span>Review the following termination provisions from a [contract type]:
+
+[Paste the termination clauses]
+
+Analyse:
+1. What are the termination triggers for each party?
+2. Are the cure periods reasonable?
+3. What happens to obligations upon termination (survival clause)?
+4. Is there a termination for convenience right? For which party?
+5. What are the post-termination obligations (data return, transition assistance)?
+6. Are there any termination fees or penalties?
+7. How does termination interact with the payment and IP ownership clauses?
+
+Flag any provisions that disproportionately favour one party and suggest balanced alternatives.</div>
+
+<h2>Risk Matrix Generation</h2>
+
+<p>After reviewing individual clauses, use this prompt to generate a risk matrix that you can present to business stakeholders.</p>
+
+<div class="prompt-box"><span class="label">Prompt Template - Risk Matrix</span>Based on the [contract type] between [parties], create a risk matrix in table format with the following columns:
+
+| Clause | Section | Risk Description | Likelihood (1-5) | Impact (1-5) | Risk Score | Recommended Action |
+
+Include all identified risks. Sort by Risk Score (highest first). Add a summary row at the bottom showing the overall risk level as Low / Medium / High / Critical.
+
+Below the table, provide a 3-sentence recommendation on whether to proceed, negotiate or reject the contract.</div>
+
+<h2>Comparing Two Versions of a Contract</h2>
+
+<div class="prompt-box"><span class="label">Prompt Template - Version Comparison</span>You are reviewing two versions of a [contract type]. Version 1 is the draft we sent. Version 2 is the counterparty's markup.
+
+Compare the two versions and provide:
+1. A table of all changes with columns: Clause | Our Version | Their Change | Impact Assessment | Accept / Reject / Negotiate
+2. Flag any changes that shift risk materially to our side
+3. Identify any new provisions added by the counterparty
+4. Identify any of our provisions that were deleted
+
+VERSION 1:
+[Paste version 1]
+
+VERSION 2:
+[Paste version 2]</div>
+
+<h2>Indian Law-Specific Review Prompts</h2>
+
+<div class="prompt-box"><span class="label">Prompt Template - Indian Contract Act Compliance</span>Review the following contract clauses against the Indian Contract Act, 1872:
+
+[Paste the clauses]
+
+Check for:
+1. Any provision that may render the contract void under Sections 23-30 (unlawful consideration or object, wagering agreements)
+2. Penalty clauses that may be unenforceable under Section 74 (only reasonable compensation is recoverable)
+3. Restraint of trade clauses that may violate Section 27
+4. Any provision requiring performance that may become impossible under Section 56
+5. Coercion, undue influence or misrepresentation issues under Sections 15-18
+
+For each finding, cite the specific section, explain the risk and suggest compliant alternative language.</div>
+
+<h2>Module Summary</h2>
+
+<p>You now have a library of prompt templates for contract review. The key patterns are: always specify your role and which party you represent, paste the actual contract text, ask for structured output with risk ratings, and request alternative language for every identified issue. In the next module, you will learn prompts for drafting, negotiation and redlining.</p>
+</div>
+
+<div class="module-footer">
+  <a class="mod-nav-btn" href="/course-pe-m1.html">
+    <span class="ico">&larr;</span>
+    <span class="label"><small>Previous</small>Module 1</span>
+  </a>
+  <a class="mod-nav-btn primary" href="/course-pe-q1.html">
+    <span class="label"><small>Next</small>Quiz 1</span>
+    <span class="ico">&rarr;</span>
+  </a>
+</div>
+
+<footer class="course-footer">
+  <div>
+    <a href="/">Home</a> &middot;
+    <a href="/courses.html">All Courses</a> &middot;
+    <a href="/blog.html">Blog</a> &middot;
+    <a href="/founder.html">Founder</a> &middot;
+    <a href="/privacy.html">Privacy</a>
+  </div>
+  <p class="fdisclaim">
+    Verbatra is a free legal-documents and education platform built by a corporate lawyer.
+    Course content is for educational purposes only and is not legal advice.
+  </p>
+  <p style="margin-top:14px">&copy; 2026 Verbatra. All rights reserved.</p>
+</footer>
+<script>
+(function(){
+  try {
+    var state = JSON.parse(localStorage.getItem("verbatra_courses") || "{}");
+    if(!state["prompt-engineering"]) state["prompt-engineering"] = {};
+    var s = state["prompt-engineering"];
+    if(!s.modules_completed) s.modules_completed = [];
+    if(!s.modules_completed.includes("module-2")){
+      s.modules_completed.push("module-2");
+    }
+    localStorage.setItem("verbatra_courses", JSON.stringify(state));
+  } catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.vbdd');if(!dds.length)return;
+  function closeAll(except){dds.forEach(function(d){var panel=d.querySelector('.vbdd-panel');var trig=d.querySelector('.vbdd-trigger');if(d!==except){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var trig=d.querySelector('.vbdd-trigger');var panel=d.querySelector('.vbdd-panel');trig.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var isOpen=panel.classList.contains('open');closeAll(d);if(isOpen){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}else{panel.classList.add('open');trig.setAttribute('aria-expanded','true');}});});
+  document.addEventListener('click',function(e){var inside=false;dds.forEach(function(d){if(d.contains(e.target))inside=true;});if(!inside)closeAll(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+})();
+</script>
+<script>
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var navLinks=document.querySelector('.nav-links');
+  var overlay=document.querySelector('.nav-overlay');
+  if(!toggle||!navLinks||!overlay)return;
+  function setOpen(open){
+    navLinks.classList.toggle('open',open);overlay.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('nav-locked',open);
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    var svg=toggle.querySelector('svg');
+    if(svg){svg.innerHTML=open?'<path d="M6 6l12 12M6 18L18 6"/>':'<path d="M3 6h18M3 12h18M3 18h18"/>';}
+  }
+  toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setOpen(!navLinks.classList.contains('open'));});
+  overlay.addEventListener('click',function(){setOpen(false);});
+  navLinks.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navLinks.classList.contains('open'))setOpen(false);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz 1 - Foundations and Contract Review - Prompt Engineering | Verbatra</title>
+<meta name="description" content="Quiz 1 - Foundations and Contract Review - Test your prompt engineering knowledge for legal work.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f3d30">
+<link rel="canonical" href="https://www.verbatra.com/course-pe-q1.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f3d30;--green-2:#2d5240;--green-soft:#3a5d4a;--oxblood:#7a2e26;
+  --cream:#f4efe4;--cream-2:#ebe4d5;--gold:#a8843f;--gold-soft:#c4a064;
+  --ink:#23211c;--ink-soft:#5a564c;--line:#d9d3c0;--paper:#fffdf7;
+  --paper-2:#f4efe4;--card:#fffdf7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.course-nav{position:sticky;top:0;z-index:30;background:rgba(244,239,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.course-nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--green);text-decoration:none;letter-spacing:-.01em}
+.course-nav .logo span{color:var(--oxblood)}
+.course-nav .nav-links{display:flex;gap:24px;align-items:center}
+.course-nav .nav-links a{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;letter-spacing:.015em}
+.course-nav .nav-links a:hover{color:var(--green)}
+.course-nav .nav-cta{border:1px solid var(--green);border-radius:7px;padding:7px 15px;color:var(--green)!important;transition:.15s}
+.course-nav .nav-cta:hover{background:var(--green);color:var(--cream)!important}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+.vbdd{position:relative}
+.vbdd-trigger{background:none;border:none;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.015em;padding:0;display:flex;align-items:center;gap:5px}
+.vbdd-trigger:hover{color:var(--green)}
+.vbdd-trigger::after{content:'';display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.6;transition:.15s}
+.vbdd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px -8px rgba(31,61,48,.18);padding:10px 0;min-width:210px;z-index:100}
+.vbdd-panel.open{display:block}
+.vbdd-panel a{display:block;padding:8px 18px;font-size:13px;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:.12s}
+.vbdd-panel a:hover{color:var(--green);background:rgba(31,61,48,.04)}
+.vbdd-h{display:block;padding:8px 18px 4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);opacity:.6}
+.quiz-head{max-width:720px;margin:0 auto;padding:40px 7vw 22px}
+.quiz-head .crumb{font-size:12.5px;color:var(--ink-soft);margin-bottom:24px}
+.quiz-head .crumb a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.quiz-head .crumb a:hover{color:var(--green);text-decoration:underline}
+.quiz-head .crumb .sep{opacity:.4;margin:0 8px}
+.quiz-head h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-bottom:10px}
+.quiz-head .qlede{font-size:16px;color:var(--ink-soft);line-height:1.6}
+.quiz-body{max-width:720px;margin:0 auto;padding:24px 7vw 50px}
+.quiz-q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 28px;margin-bottom:16px}
+.quiz-q.answered{opacity:.85}
+.quiz-q.answered .quiz-opt{pointer-events:none}
+.qq-num{font-family:'Fraunces',serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.qq-text{font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.qq-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:.15s;line-height:1.5}
+.quiz-opt:hover{border-color:var(--green);background:rgba(31,61,48,.04)}
+.quiz-opt.correct{background:rgba(31,61,48,.12);border-color:var(--green);color:var(--green)}
+.quiz-opt.wrong{background:rgba(122,46,38,.08);border-color:var(--oxblood);color:var(--oxblood)}
+.qq-feedback{margin-top:12px;font-size:14px;line-height:1.6;display:none}
+.qq-feedback.show{display:block}
+.quiz-result{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px;text-align:center;margin-top:20px;display:none}
+.quiz-result.show{display:block}
+.quiz-result h2{font-family:'Fraunces',serif;font-weight:500;font-size:28px;color:var(--green);margin-bottom:10px}
+.quiz-result .score{font-size:48px;font-family:'Fraunces',serif;font-weight:600;margin:16px 0}
+.quiz-result .score.pass{color:var(--green)}
+.quiz-result .score.fail{color:var(--oxblood)}
+.quiz-result p{font-size:15px;color:var(--ink-soft);margin-bottom:16px}
+.quiz-result .qr-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.quiz-result .qr-btns a{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;transition:.15s}
+.quiz-result .qr-btns .btn-primary{background:var(--green);color:var(--cream);border:1px solid var(--green)}
+.quiz-result .qr-btns .btn-primary:hover{background:var(--green-2)}
+.quiz-result .qr-btns .btn-secondary{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.quiz-result .qr-btns .btn-secondary:hover{border-color:var(--green)}
+.module-footer{max-width:720px;margin:50px auto 0;padding:0 7vw;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mod-nav-btn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 22px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;transition:.15s;font-family:inherit}
+.mod-nav-btn:hover{border-color:var(--green);background:var(--cream)}
+.mod-nav-btn.primary{background:var(--green);color:var(--cream);border-color:var(--green)}
+.mod-nav-btn.primary:hover{background:var(--green-2)}
+.mod-nav-btn .ico{font-size:16px;line-height:1}
+.mod-nav-btn .label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
+.mod-nav-btn .label small{font-size:10.5px;color:var(--ink-soft);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.mod-nav-btn.primary .label small{color:rgba(244,239,228,.7)}
+.course-footer{text-align:center;padding:40px 7vw;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);margin-top:60px}
+.course-footer a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.course-footer a:hover{color:var(--green)}
+.course-footer .fdisclaim{max-width:680px;margin:16px auto 0;font-size:12px;opacity:.75;line-height:1.6}
+@media(max-width:860px){
+  .nav-toggle{display:flex;align-items:center;justify-content:center}
+  .nav-links{position:fixed!important;top:0!important;right:0!important;width:min(340px,88vw)!important;height:100vh!important;background:var(--cream)!important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:78px 26px 40px!important;gap:0!important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto!important;z-index:400!important}
+  .nav-links.open{transform:translateX(0)!important}
+  .vbdd{display:block!important;border-bottom:1px solid var(--line);padding:14px 0;width:100%}
+  .vbdd:last-child{border-bottom:none}
+  .vbdd-trigger{font-size:14px!important;color:var(--oxblood)!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;cursor:default!important;padding:4px 0 8px!important;pointer-events:none!important;display:block!important}
+  .vbdd-trigger::after{display:none!important}
+  .vbdd-panel{position:static!important;display:block!important;transform:none!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-width:0!important}
+  .vbdd-h{font-size:9.5px!important;color:var(--ink-soft)!important;margin:10px 0 2px!important;padding:0!important}
+  .vbdd-panel a{padding:9px 0!important;font-size:15px!important;color:var(--ink)!important;background:transparent!important}
+  .nav-overlay{display:block}
+  .nav-overlay.open{opacity:1;visibility:visible}
+  body.nav-locked{overflow:hidden}
+}
+@media(max-width:680px){
+  .quiz-head{padding:26px 6vw 22px}
+  .quiz-head h1{font-size:28px}
+  .quiz-body{padding:24px 6vw 50px}
+  .quiz-q{padding:22px 22px}
+  .module-footer{padding:0 6vw}
+}
+</style>
+</head>
+<body>
+<nav class="course-nav">
+  <a href="/" class="logo">Verbatra<span>.</span></a>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div class="nav-links">
+    <a class="nav-cta" href="/course-prompt-engineering.html">Back to Course</a>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<div class="quiz-head">
+  <div class="crumb">
+    <a href="/">Home</a><span class="sep">&rsaquo;</span>
+    <a href="/courses.html">Courses</a><span class="sep">&rsaquo;</span>
+    <a href="/course-prompt-engineering.html">Prompt Engineering</a><span class="sep">&rsaquo;</span>
+    Quiz 1 - Foundations and Contract Review
+  </div>
+  <h1>Quiz 1 - Foundations and Contract Review</h1>
+  <p class="qlede">Test your understanding of prompt engineering fundamentals and contract review techniques from Modules 1 and 2.</p>
+</div>
+
+<div class="quiz-body">
+    <div class="quiz-q" data-q="1">
+      <div class="qq-num">Q1</div>
+      <div class="qq-text">What are the four components of an effective legal prompt?</div>
+      <div class="qq-opts">
+      <button class="quiz-opt">Question, Answer, Format, Source</button>
+      <button class="quiz-opt" data-correct="true">Role, Context, Task, Format</button>
+      <button class="quiz-opt">Input, Process, Output, Verify</button>
+      <button class="quiz-opt">Subject, Verb, Object, Modifier</button>
+      </div>
+      <div class="qq-feedback"></div>
+    </div>
+    <div class="quiz-q" data-q="2">
+      <div class="qq-num">Q2</div>
+      <div class="qq-text">Why is pasting the actual contract text into your prompt important?</div>
+      <div class="qq-opts">
+      <button class="quiz-opt">It makes the prompt longer which improves quality</button>
+      <button class="quiz-opt" data-correct="true">It eliminates the risk of the AI fabricating clause numbers or misquoting text</button>
+      <button class="quiz-opt">AI tools require text input and cannot work with file uploads</button>
+      <button class="quiz-opt">It helps the AI learn your drafting style</button>
+      </div>
+      <div class="qq-feedback"></div>
+    </div>
+    <div class="quiz-q" data-q="3">
+      <div class="qq-num">Q3</div>
+      <div class="qq-text">What is the most reliable way to handle AI-generated case citations?</div>
+      <div class="qq-opts">
+      <button class="quiz-opt">Trust them if the AI provides full case names and years</button>
+      <button class="quiz-opt">Ask the AI to double-check its own citations</button>
+      <button class="quiz-opt" data-correct="true">Independently verify every citation in a legal database</button>
+      <button class="quiz-opt">Only use citations from paid AI tools</button>
+      </div>
+      <div class="qq-feedback"></div>
+    </div>
+    <div class="quiz-q" data-q="4">
+      <div class="qq-num">Q4</div>
+      <div class="qq-text">In the contract review prompt template, what should you include for each high-risk clause identified?</div>
+      <div class="qq-opts">
+      <button class="quiz-opt">Just the clause number and a one-word risk label</button>
+      <button class="quiz-opt" data-correct="true">Clause number, risk description, rating and recommended alternative language</button>
+      <button class="quiz-opt">A complete rewrite of the entire contract section</button>
+      <button class="quiz-opt">The name of the lawyer who should handle the negotiation</button>
+      </div>
+      <div class="qq-feedback"></div>
+    </div>
+    <div class="quiz-q" data-q="5">
+      <div class="qq-num">Q5</div>
+      <div class="qq-text">What temperature setting is generally best for legal work in AI tools?</div>
+      <div class="qq-opts">
+      <button class="quiz-opt">High (0.7-1.0) for creative and varied output</button>
+      <button class="quiz-opt">Maximum (1.0) for the most comprehensive analysis</button>
+      <button class="quiz-opt" data-correct="true">Low (0-0.3) for predictable and conservative output</button>
+      <button class="quiz-opt">It does not matter because all settings produce the same legal output</button>
+      </div>
+      <div class="qq-feedback"></div>
+    </div>
+
+  <div class="quiz-result" id="quizResult">
+    <h2 id="resultTitle">Quiz Complete</h2>
+    <div class="score" id="resultScore">0%</div>
+    <p id="resultMsg"></p>
+    <div class="qr-btns">
+      <a class="btn-secondary" href="/course-pe-m2.html">&larr; Module 2</a>
+      <a class="btn-primary" href="/course-pe-m3.html">Module 3 &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<div class="module-footer">
+  <a class="mod-nav-btn" href="/course-pe-m2.html">
+    <span class="ico">&larr;</span>
+    <span class="label"><small>Previous</small>Module 2</span>
+  </a>
+  <a class="mod-nav-btn primary" href="/course-pe-m3.html">
+    <span class="label"><small>Next</small>Module 3</span>
+    <span class="ico">&rarr;</span>
+  </a>
+</div>
+
+<footer class="course-footer">
+  <div>
+    <a href="/">Home</a> &middot;
+    <a href="/courses.html">All Courses</a> &middot;
+    <a href="/founder.html">Founder</a> &middot;
+    <a href="/privacy.html">Privacy</a>
+  </div>
+  <p class="fdisclaim">Course content is for educational purposes only and is not legal advice.</p>
+  <p style="margin-top:14px">&copy; 2026 Verbatra. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var total=5, correct=0, answered=0;
+  var pass=70;
+  document.querySelectorAll(".quiz-opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest(".quiz-q");
+      if(card.classList.contains("answered")) return;
+      card.classList.add("answered");
+      answered++;
+      var isCorrect=btn.hasAttribute("data-correct");
+      if(isCorrect){
+        btn.classList.add("correct");
+        correct++;
+      } else {
+        btn.classList.add("wrong");
+        card.querySelector('[data-correct]').classList.add("correct");
+      }
+      if(answered===total){
+        var pct=Math.round(100*correct/total);
+        var passed=pct>=pass;
+        var el=document.getElementById("quizResult");
+        el.classList.add("show");
+        document.getElementById("resultScore").textContent=pct+"%";
+        document.getElementById("resultScore").className="score "+(passed?"pass":"fail");
+        document.getElementById("resultTitle").textContent=passed?"You passed!":"Not quite";
+        document.getElementById("resultMsg").textContent=passed
+          ?"You scored "+correct+" out of "+total+". Well done!"
+          :"You scored "+correct+" out of "+total+". You need "+pass+"% to pass. Review the modules and try again.";
+        if(passed){
+          try{
+            var state=JSON.parse(localStorage.getItem("verbatra_courses")||"{}");
+            if(!state["prompt-engineering"]) state["prompt-engineering"]={};
+            if(!state["prompt-engineering"].quizzes) state["prompt-engineering"].quizzes={};
+            state["prompt-engineering"].quizzes["quiz-1"]={passed:true,score:pct,date:new Date().toISOString()};
+            localStorage.setItem("verbatra_courses",JSON.stringify(state));
+          }catch(e){}
+        }
+        el.scrollIntoView({behavior:"smooth",block:"center"});
+      }
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var navLinks=document.querySelector('.nav-links');
+  var overlay=document.querySelector('.nav-overlay');
+  if(!toggle||!navLinks||!overlay)return;
+  function setOpen(open){
+    navLinks.classList.toggle('open',open);overlay.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('nav-locked',open);
+    var svg=toggle.querySelector('svg');
+    if(svg){svg.innerHTML=open?'<path d="M6 6l12 12M6 18L18 6"/>':'<path d="M3 6h18M3 12h18M3 18h18"/>';}
+  }
+  toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setOpen(!navLinks.classList.contains('open'));});
+  overlay.addEventListener('click',function(){setOpen(false);});
+})();
+</script>
+</body>
+</html>

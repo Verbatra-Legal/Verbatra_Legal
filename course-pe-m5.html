@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compliance, Due Diligence and Workflow Prompts - Prompt Engineering | Verbatra</title>
+<meta name="description" content="Compliance, Due Diligence and Workflow Prompts - Free prompt engineering course for legal professionals by Verbatra.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f3d30">
+<link rel="canonical" href="https://www.verbatra.com/course-pe-m5.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f3d30;--green-2:#2d5240;--green-soft:#3a5d4a;--oxblood:#7a2e26;
+  --cream:#f4efe4;--cream-2:#ebe4d5;--gold:#a8843f;--gold-soft:#c4a064;
+  --ink:#23211c;--ink-soft:#5a564c;--line:#d9d3c0;--paper:#fffdf7;
+  --paper-2:#f4efe4;--card:#fffdf7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.course-nav{position:sticky;top:0;z-index:30;background:rgba(244,239,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.course-nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--green);text-decoration:none;letter-spacing:-.01em}
+.course-nav .logo span{color:var(--oxblood)}
+.course-nav .nav-links{display:flex;gap:24px;align-items:center}
+.course-nav .nav-links a{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;letter-spacing:.015em}
+.course-nav .nav-links a:hover{color:var(--green)}
+.course-nav .nav-cta{border:1px solid var(--green);border-radius:7px;padding:7px 15px;color:var(--green)!important;transition:.15s}
+.course-nav .nav-cta:hover{background:var(--green);color:var(--cream)!important}
+.vbdd{position:relative}
+.vbdd-trigger{background:none;border:none;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.015em;padding:0;display:flex;align-items:center;gap:5px}
+.vbdd-trigger:hover{color:var(--green)}
+.vbdd-trigger::after{content:'';display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.6;transition:.15s}
+.vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg)}
+.vbdd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px -8px rgba(31,61,48,.18);padding:10px 0;min-width:210px;z-index:100}
+.vbdd-panel.open{display:block}
+.vbdd-panel a{display:block;padding:8px 18px;font-size:13px;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:.12s}
+.vbdd-panel a:hover{color:var(--green);background:rgba(31,61,48,.04)}
+.vbdd-h{display:block;padding:8px 18px 4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);opacity:.6}
+.crumb-standalone{font-size:12.5px;color:var(--ink-soft);margin:30px auto 0;max-width:720px;padding:0 7vw;letter-spacing:.01em}
+.crumb-standalone a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.crumb-standalone a:hover{color:var(--green);text-decoration:underline}
+.crumb-standalone .sep{opacity:.4;margin:0 8px}
+.module-reading{max-width:720px;margin:0 auto;padding:30px 7vw 60px;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.78;color:var(--ink)}
+.module-reading p{margin-bottom:22px}
+.module-reading p.lead{font-size:21px;line-height:1.55;color:var(--ink);font-weight:500;margin-bottom:30px}
+.module-reading h2{font-family:'Fraunces',serif;font-weight:500;font-size:28px;letter-spacing:-.015em;color:var(--green);margin:42px 0 16px;line-height:1.2}
+.module-reading h3{font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--ink);margin:30px 0 8px;letter-spacing:.005em}
+.module-reading b,.module-reading strong{color:var(--green-2);font-weight:600}
+.module-reading ul,.module-reading ol{margin:0 0 22px 24px}
+.module-reading li{margin-bottom:8px}
+.module-reading blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:24px 0;font-style:italic;color:var(--ink-soft);font-size:17px;line-height:1.65}
+.module-reading .callout{background:linear-gradient(180deg,rgba(168,132,63,.06),rgba(168,132,63,.1));border:1px solid rgba(168,132,63,.3);border-left:4px solid var(--gold);border-radius:10px;padding:20px 24px;margin:28px 0;font-family:'Hanken Grotesk',sans-serif;font-size:15.5px;line-height:1.65;color:var(--ink)}
+.module-reading .callout .ct{font-family:'Fraunces',serif;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood);margin-bottom:8px;display:block}
+.prompt-box{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:20px 24px;margin:24px 0;font-family:'Source Code Pro',monospace;font-size:14.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.prompt-box .label{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:block}
+.module-footer{max-width:720px;margin:50px auto 0;padding:0 7vw;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mod-nav-btn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 22px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;transition:.15s;font-family:inherit}
+.mod-nav-btn:hover{border-color:var(--green);background:var(--cream)}
+.mod-nav-btn.primary{background:var(--green);color:var(--cream);border-color:var(--green)}
+.mod-nav-btn.primary:hover{background:var(--green-2)}
+.mod-nav-btn .ico{font-size:16px;line-height:1}
+.mod-nav-btn .label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
+.mod-nav-btn .label small{font-size:10.5px;color:var(--ink-soft);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.mod-nav-btn.primary .label small{color:rgba(244,239,228,.7)}
+.course-footer{text-align:center;padding:40px 7vw;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);margin-top:60px}
+.course-footer a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.course-footer a:hover{color:var(--green)}
+.course-footer .fdisclaim{max-width:680px;margin:16px auto 0;font-size:12px;opacity:.75;line-height:1.6}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+@media(max-width:860px){
+  .nav-toggle{display:flex;align-items:center;justify-content:center}
+  .nav-links{position:fixed!important;top:0!important;right:0!important;left:auto!important;width:min(340px,88vw)!important;height:100vh!important;background:var(--cream)!important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:78px 26px 40px!important;gap:0!important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto!important;z-index:400!important}
+  .nav-links.open{transform:translateX(0)!important}
+  .vbdd{display:block!important;border-bottom:1px solid var(--line);padding:14px 0;width:100%}
+  .vbdd:last-child{border-bottom:none}
+  .vbdd-trigger{font-size:14px!important;color:var(--oxblood)!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;cursor:default!important;padding:4px 0 8px!important;pointer-events:none!important;display:block!important}
+  .vbdd-trigger::after{display:none!important}
+  .vbdd-panel{position:static!important;display:block!important;transform:none!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-width:0!important}
+  .vbdd-h{font-size:9.5px!important;color:var(--ink-soft)!important;margin:10px 0 2px!important;padding:0!important}
+  .vbdd-panel a{padding:9px 0!important;font-size:15px!important;color:var(--ink)!important;background:transparent!important}
+  .nav-overlay{display:block}
+  .nav-overlay.open{opacity:1;visibility:visible}
+  body.nav-locked{overflow:hidden}
+}
+@media(max-width:680px){
+  .module-reading{padding:24px 6vw 50px;font-size:17px}
+  .module-reading h2{font-size:24px}
+  .module-footer{padding:0 6vw}
+}
+</style>
+</head>
+<body>
+<nav class="course-nav">
+  <a href="/" class="logo">Verbatra<span>.</span></a>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div class="nav-links" id="vb-nav-links">
+    <div class="vbdd" data-vbdd="vbdd-tools">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Tools</button>
+      <div class="vbdd-panel" id="vbdd-tools">
+        <span class="vbdd-h">Contracts</span>
+        <a href="/nda.html">NDA - Non-Disclosure</a>
+        <a href="/msa.html">Master Service Agreement</a>
+        <a href="/dpa.html">Data Processing Agreement</a>
+        <a href="/consultancy.html">Consultancy Agreement</a>
+        <a href="/employment.html">Employment Contract</a>
+        <a href="/rent.html">Rent / Lease Agreement</a>
+        <a href="/saledeed.html">Sale Deed</a>
+        <a href="/poa.html">Power of Attorney</a>
+        <span class="vbdd-h">Notices and Pre-Litigation</span>
+        <a href="/legal-warning.html">Legal Warning</a>
+        <a href="/legal-notice.html">Legal Notice</a>
+        <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
+        <a href="/trademark-cease-desist.html">Trademark Cease and Desist</a>
+        <span class="vbdd-h">Review</span>
+        <a href="/redline.html">Contract Risk Review</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-courses">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Courses</button>
+      <div class="vbdd-panel" id="vbdd-courses">
+        <span class="vbdd-h">Browse</span>
+        <a href="/courses.html">All Courses</a>
+        <a href="/course-verify.html">Verify a Certificate</a>
+        <span class="vbdd-h">Available Now</span>
+        <a href="/course-prompt-engineering.html">Prompt Engineering for Legal</a>
+      </div>
+    </div>
+    <div class="vbdd" data-vbdd="vbdd-about">
+      <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">About</button>
+      <div class="vbdd-panel" id="vbdd-about">
+        <span class="vbdd-h">Verbatra</span>
+        <a href="/">Home</a>
+        <a href="/founder.html">Founder - Arnav Bhardwaj</a>
+        <a href="/#contact">Contact</a>
+        <span class="vbdd-h">Policies</span>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <a class="nav-cta" href="/#tools">Free Tools</a>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<div class="crumb-standalone">
+  <a href="/">Home</a><span class="sep">&rsaquo;</span>
+  <a href="/courses.html">Courses</a><span class="sep">&rsaquo;</span>
+  <a href="/course-prompt-engineering.html">Prompt Engineering</a><span class="sep">&rsaquo;</span>
+  Module 5
+</div>
+
+<div class="module-reading">
+<h2>Compliance, Due Diligence and Workflow Prompts</h2>
+
+<p class="lead">This final module covers prompt templates for compliance audits, policy drafting, workflow automation and advanced techniques like chain-of-thought prompting and prompt chaining. These templates help you build repeatable AI-assisted processes for your legal practice.</p>
+
+<h2>Compliance Audit Prompts</h2>
+
+<div class="prompt-box"><span class="label">Prompt Template - Compliance Gap Analysis</span>You are a compliance officer conducting a gap analysis for [company type] against [regulation/standard, e.g., DPDP Act 2023, GDPR, ISO 27001].
+
+Our current practices:
+[Describe current state or paste relevant policy excerpts]
+
+Provide:
+1. COMPLIANCE SCORECARD
+   | Requirement | Section/Article | Current Status | Gap | Priority | Remediation Steps |
+
+2. CRITICAL GAPS (issues requiring immediate attention)
+   - The requirement
+   - Our current state
+   - What needs to change
+   - Recommended timeline
+
+3. QUICK WINS (items that can be addressed within 2 weeks)
+
+4. MEDIUM-TERM ITEMS (1-3 months to implement)
+
+5. REMEDIATION ROADMAP (sequenced action plan with dependencies)
+
+Sort all items by risk level (Critical, High, Medium, Low).</div>
+
+<h3>DPDP Act 2023 Compliance</h3>
+
+<div class="prompt-box"><span class="label">Prompt Template - DPDP Compliance Check</span>You are a data protection lawyer advising an Indian company.
+
+Review the following data processing activities against the Digital Personal Data Protection Act, 2023:
+
+[Describe the data processing activities]
+
+Check for:
+1. Is there a valid legal basis for each processing activity? (consent, legitimate use, employment)
+2. Does the consent mechanism meet DPDP Act requirements? (free, specific, informed, unambiguous, withdrawable)
+3. Is there a privacy notice that meets Section 5 requirements?
+4. Are data principal rights properly implemented? (access, correction, erasure, grievance redressal)
+5. Are there adequate security safeguards under Section 8?
+6. If cross-border transfer is involved, does it comply with Section 16?
+7. Is a Data Protection Impact Assessment required?
+8. What are the Data Fiduciary obligations under Section 8?
+
+For each finding, cite the specific DPDP Act section and provide actionable recommendations.</div>
+
+<h2>Policy Drafting Prompts</h2>
+
+<div class="prompt-box"><span class="label">Prompt Template - Policy Draft</span>Draft a [policy type, e.g., Data Protection Policy, Anti-Bribery Policy, Whistleblower Policy] for [company type] operating in India.
+
+The policy must:
+- Comply with [relevant statutes]
+- Be written in clear, accessible language (not legalese)
+- Include practical guidance that employees can follow
+- Specify roles and responsibilities
+- Include a reporting mechanism
+- Specify consequences of non-compliance
+
+Structure:
+1. Purpose and scope
+2. Definitions
+3. Policy statement
+4. Roles and responsibilities
+5. Procedures and guidelines
+6. Reporting and escalation
+7. Training requirements
+8. Monitoring and audit
+9. Consequences of breach
+10. Review and amendment
+
+Length: 1500-2500 words. Tone: Professional but accessible to non-legal staff.</div>
+
+<h2>Advanced Prompting Techniques</h2>
+
+<h3>Chain-of-Thought Prompting</h3>
+
+<p>Instead of asking for a direct answer, ask the AI to reason through the problem step by step. This produces more accurate analysis for complex legal questions.</p>
+
+<div class="prompt-box"><span class="label">Prompt Template - Chain of Thought</span>Analyse whether [specific legal question] step by step:
+
+Step 1: Identify the applicable legal framework and relevant provisions
+Step 2: State the legal test or elements that must be satisfied
+Step 3: Apply each element to the facts provided below
+Step 4: Consider counter-arguments for each element
+Step 5: Assess the strength of each counter-argument
+Step 6: Reach a conclusion with a confidence level (High / Medium / Low)
+
+Facts: [Provide the facts]
+
+Show your reasoning for each step. Do not skip to the conclusion.</div>
+
+<h3>Prompt Chaining</h3>
+
+<p>Break complex tasks into a sequence of prompts where each builds on the previous output. This is especially useful for long documents or multi-step analyses.</p>
+
+<div class="callout"><span class="ct">Prompt Chain Example - Contract Review Workflow</span>
+<strong>Prompt 1:</strong> Read this contract and list every defined term with its definition. Flag any defined terms that are used inconsistently.<br><br>
+<strong>Prompt 2:</strong> Using the defined terms identified above, review the obligations section. For each obligation, state: who must do what, by when, and what happens if they fail.<br><br>
+<strong>Prompt 3:</strong> Now review the liability and indemnity provisions. Cross-reference them with the obligations from your previous analysis. Flag any obligation that has no corresponding remedy if breached.<br><br>
+<strong>Prompt 4:</strong> Generate a final risk summary combining all findings from the previous three analyses. Rank by severity and provide a go/no-go recommendation.</div>
+
+<h3>Few-Shot Prompting for Consistent Output</h3>
+
+<p>Give the AI an example of the output format you want. This is useful when you need consistent formatting across multiple reviews.</p>
+
+<div class="prompt-box"><span class="label">Prompt Template - Few-Shot Example</span>Review the following clause and provide analysis in this exact format:
+
+EXAMPLE:
+Clause: "The Vendor shall indemnify the Client against all losses arising from the Vendor's breach of this Agreement."
+Risk Level: HIGH
+Issue: One-sided indemnity with no cap, no exclusions, and no notice requirement
+Impact: Unlimited financial exposure for Vendor
+Recommendation: Add mutual indemnity, cap at contract value, exclude consequential damages, add 30-day notice requirement
+Alternative: "Each Party shall indemnify the other against direct losses arising from its material breach of this Agreement, subject to the liability cap in Clause [X]. The indemnifying Party must receive written notice within 30 days of the indemnified Party becoming aware of the claim."
+
+NOW ANALYSE THIS CLAUSE:
+[Paste your clause]
+
+Use the exact same format as the example above.</div>
+
+<h2>Building Reusable Prompt Libraries</h2>
+
+<p>The most effective legal teams do not write prompts from scratch every time. They build libraries of tested prompts organised by task type.</p>
+
+<h3>How to Organise Your Prompt Library</h3>
+
+<ol>
+<li><strong>By contract type:</strong> NDA, MSA, SaaS agreement, employment contract, vendor agreement</li>
+<li><strong>By task:</strong> First review, redline, drafting, negotiation prep, compliance check</li>
+<li><strong>By clause:</strong> Indemnity, liability, termination, IP, data protection, force majeure</li>
+<li><strong>By jurisdiction:</strong> India, UK, US, multi-jurisdictional</li>
+</ol>
+
+<p>Save your best-performing prompts with notes on what works well and what to modify. Over time, your prompt library becomes a knowledge base that codifies your legal team's expertise and standards.</p>
+
+<div class="callout"><span class="ct">Final Tip</span>Start small. Pick the three tasks you do most often (contract review, clause drafting and compliance checks are good starting points). Build and test your prompts for those three tasks. Once they are reliable, expand to other areas. A small library of proven prompts is worth more than a large collection of untested ones.</div>
+
+<h2>Module Summary</h2>
+
+<p>You now have templates for compliance audits, DPDP Act checks, policy drafting, and advanced techniques including chain-of-thought prompting, prompt chaining and few-shot learning. Combined with the templates from earlier modules, you have a complete prompt engineering toolkit for legal practice.</p>
+
+<p>Complete Quiz 2 and the Final Assessment to earn your certificate.</p>
+</div>
+
+<div class="module-footer">
+  <a class="mod-nav-btn" href="/course-pe-q2.html">
+    <span class="ico">&larr;</span>
+    <span class="label"><small>Previous</small>Quiz 2</span>
+  </a>
+  <a class="mod-nav-btn primary" href="/course-pe-q3.html">
+    <span class="label"><small>Next</small>Final Assessment</span>
+    <span class="ico">&rarr;</span>
+  </a>
+</div>
+
+<footer class="course-footer">
+  <div>
+    <a href="/">Home</a> &middot;
+    <a href="/courses.html">All Courses</a> &middot;
+    <a href="/blog.html">Blog</a> &middot;
+    <a href="/founder.html">Founder</a> &middot;
+    <a href="/privacy.html">Privacy</a>
+  </div>
+  <p class="fdisclaim">
+    Verbatra is a free legal-documents and education platform built by a corporate lawyer.
+    Course content is for educational purposes only and is not legal advice.
+  </p>
+  <p style="margin-top:14px">&copy; 2026 Verbatra. All rights reserved.</p>
+</footer>
+<script>
+(function(){
+  try {
+    var state = JSON.parse(localStorage.getItem("verbatra_courses") || "{}");
+    if(!state["prompt-engineering"]) state["prompt-engineering"] = {};
+    var s = state["prompt-engineering"];
+    if(!s.modules_completed) s.modules_completed = [];
+    if(!s.modules_completed.includes("module-5")){
+      s.modules_completed.push("module-5");
+    }
+    localStorage.setItem("verbatra_courses", JSON.stringify(state));
+  } catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.vbdd');if(!dds.length)return;
+  function closeAll(except){dds.forEach(function(d){var panel=d.querySelector('.vbdd-panel');var trig=d.querySelector('.vbdd-trigger');if(d!==except){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var trig=d.querySelector('.vbdd-trigger');var panel=d.querySelector('.vbdd-panel');trig.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var isOpen=panel.classList.contains('open');closeAll(d);if(isOpen){panel.classList.remove('open');trig.setAttribute('aria-expanded','false');}else{panel.classList.add('open');trig.setAttribute('aria-expanded','true');}});});
+  document.addEventListener('click',function(e){var inside=false;dds.forEach(function(d){if(d.contains(e.target))inside=true;});if(!inside)closeAll(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+})();
+</script>
+<script>
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var navLinks=document.querySelector('.nav-links');
+  var overlay=document.querySelector('.nav-overlay');
+  if(!toggle||!navLinks||!overlay)return;
+  function setOpen(open){
+    navLinks.classList.toggle('open',open);overlay.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('nav-locked',open);
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    var svg=toggle.querySelector('svg');
+    if(svg){svg.innerHTML=open?'<path d="M6 6l12 12M6 18L18 6"/>':'<path d="M3 6h18M3 12h18M3 18h18"/>';}
+  }
+  toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setOpen(!navLinks.classList.contains('open'));});
+  overlay.addEventListener('click',function(){setOpen(false);});
+  navLinks.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navLinks.classList.contains('open'))setOpen(false);});
+})();
+</script>
+</body>
+</html>
