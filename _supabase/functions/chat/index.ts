@@ -157,11 +157,14 @@ async function generate(contents: Turn[], deadline: number): Promise<{ text: str
   // Flash-Lite model at the END of the list was tried, so the visitor got degraded:true. Flash-Lite is fast and has
   // its own quota, and the key's Flash quota is used up most of the time (answers came from Flash-Lite all day):
   // try the newest Flash-Lite FIRST (after a model that just answered or the GEMINI_GEN_MODEL secret), then Flash.
-  const lites = candidates.filter((m) => /lite/.test(m));
+  // QA 29 Dec 11:43: the newest Flash-Lite answered 503 "high demand" and the Flash models after it timed out (12 s
+  // each), so the probe got degraded:true while older Flash-Lite models (fast, separate capacity) were never tried.
+  // Now EVERY Flash-Lite (newest first, up to 3) is tried before the full Flash models; a 503 costs only a few seconds.
+  const lites = candidates.filter((m) => /lite/.test(m)).slice(0, 3);
   if (lites.length) {
     const head = [cachedModel, PINNED_MODEL].filter(Boolean);
-    const rest = candidates.filter((m) => m !== lites[0] && !head.includes(m));
-    candidates = [...head, ...(head.includes(lites[0]) ? [] : [lites[0]]), ...rest];
+    const rest = candidates.filter((m) => !lites.includes(m) && !head.includes(m));
+    candidates = [...head, ...lites.filter((m) => !head.includes(m)), ...rest];
   }
   let lastErr = "";
   for (let round = 0; round < 3; round++) {

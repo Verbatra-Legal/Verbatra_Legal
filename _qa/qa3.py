@@ -360,6 +360,9 @@ if os.path.exists(cf_):
     c_=io.open(cf_,encoding="utf-8").read()
     if "stamp duty is STILL payable" not in c_ or "s.17(1)(d)" not in c_: bad.append("chat function lost the rent registration / stamp duty facts in SITE_FACTS")
     if "try the newest Flash-Lite FIRST" not in c_: bad.append("chat function no longer tries Flash-Lite first")
+    # QA 29 Dec 2026 11:43: the newest Flash-Lite was busy (503) and only slow Flash models were tried after it:
+    # every Flash-Lite (up to 3) must be tried before the full Flash models
+    if 'filter((m) => /lite/.test(m)).slice(0, 3)' not in c_: bad.append("chat function no longer tries every Flash-Lite (up to 3) before the Flash models")
     m_=WRONG.search(c_)
     if m_: bad.append("chat function: %r" % m_.group(0))
     # QA 24 Dec 2026 11:43: Flash-Lite again said "stamp duty ... bacha sakte hain" despite SITE_FACTS, so every answer
