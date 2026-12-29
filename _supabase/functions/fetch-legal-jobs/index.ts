@@ -160,14 +160,15 @@ async function refresh(): Promise<any> {
   });
   jobs.sort((a, b) => (b.posted || "").localeCompare(a.posted || ""));
   const trimmed = jobs.slice(0, 60);
-  const source = joo.length ? "Adzuna & Jooble" : "Adzuna";
+  const source = [adz.length ? "Adzuna" : null, joo.length ? "Jooble" : null].filter(Boolean).join(" & ") || "Adzuna";
   return { generated: new Date().toISOString(), source, count: trimmed.length, jobs: trimmed };
 }
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (!ADZUNA_APP_ID || !ADZUNA_APP_KEY) {
-    return json({ error: "ADZUNA_APP_ID / ADZUNA_APP_KEY not set in Supabase secrets", generated: null, source: "Adzuna", count: 0, jobs: [] });
+  const haveAdzuna = ADZUNA_APP_ID && ADZUNA_APP_KEY;
+  if (!haveAdzuna && !JOOBLE_KEY) {
+    return json({ error: "No job source configured: set ADZUNA_APP_ID/ADZUNA_APP_KEY and/or JOOBLE_KEY in Supabase secrets", generated: null, source: "none", count: 0, jobs: [] });
   }
   const force = new URL(req.url).searchParams.get("force") === "1";
   const cached = await readCache();

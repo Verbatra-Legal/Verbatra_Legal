@@ -275,7 +275,7 @@ nav{display:flex;justify-content:space-between;align-items:center}
  <div class="ops-meta" id="meta"></div>
  <div class="ops-grid" id="grid"></div>
  <div class="ops-empty" id="empty" hidden></div>
- <p class="ops-attr"><b>Jobs by Adzuna.</b> Verbatra lists these openings as a free service for the legal community and is not the employer. We do not post, screen or process applications; each role links out to the original listing, where you apply directly. Listings are gathered automatically and refreshed daily, so details can change at the source.</p>
+ <p class="ops-attr"><b id="opsSrc">Jobs by Adzuna.</b> Verbatra lists these openings as a free service for the legal community and is not the employer. We do not post, screen or process applications; each role links out to the original listing, where you apply directly. Listings are gathered automatically and refreshed daily, so details can change at the source.</p>
 </section>
 
 <script>
@@ -326,6 +326,7 @@ nav{display:flex;justify-content:space-between;align-items:center}
  function use(d){
  JOBS=(d&&Array.isArray(d.jobs))?d.jobs:[];
  if(d&&d.generated){var dt=new Date(d.generated);if(!isNaN(dt))document.querySelector('.updated').textContent='Legal and compliance roles across India. Last refreshed '+dt.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'.';}
+ if(d&&d.source&&d.source!=='none'){var e=document.getElementById('opsSrc');if(e)e.textContent=(d.source==='Adzuna'?'Jobs by Adzuna.':'Jobs via '+d.source+'.');}
  render();
  }
  function fallback(){fetch('/openings.json?v='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(use).catch(function(){JOBS=[];render();});}
