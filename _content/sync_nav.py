@@ -28,10 +28,6 @@ TOOLS = """
           <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
           <a href="/trademark-cease-desist.html">Trademark Cease & Desist</a>"""
 
-CAREERS = """
-          <span class="vbdd-h">Opportunities</span>
-          <a href="/openings.html">Legal Openings</a>"""
-
 ABOUT = """
           <span class="vbdd-h">Verbatra</span>
           <a href="/">Home</a>
@@ -56,7 +52,7 @@ def menus():
     b = '\n          <span class="vbdd-h">Latest Guides</span>'
     b += "".join('\n          <a href="/blog-%s.html">%s</a>' % (x["slug"], x.get("nav_label") or x["title"]) for x in blogs[:BLOG_LIMIT])
     b += '\n          <span class="vbdd-h">More</span>\n          <a href="/blog.html">All Blog Posts (%d)</a>' % len(blogs)
-    return {"vbdd-tools": TOOLS, "vbdd-courses": c, "vbdd-careers": CAREERS, "vbdd-blog": b, "vbdd-about": ABOUT}
+    return {"vbdd-tools": TOOLS, "vbdd-courses": c, "vbdd-blog": b, "vbdd-about": ABOUT}
 
 
 def sync(check=False):
@@ -64,16 +60,14 @@ def sync(check=False):
     for p in sorted(os.listdir(ROOT)):
         if not p.endswith(".html"): continue
         fp = os.path.join(ROOT, p); s = io.open(fp, encoding="utf-8").read(); o = s
-        if 'id="vbdd-careers"' not in s:  # insert the Careers dropdown (once) right before Courses' neighbour, the Blog menu
+        # Careers is a direct top-level link to the openings page (was a one-item dropdown).
+        # Remove any old Careers dropdown block, then ensure the plain link sits before the Blog menu.
+        s = re.sub(r'\s*<div class="vbdd" data-vbdd="vbdd-careers">.*?</div>\s*</div>', '', s, flags=re.S)
+        if 'vbnav-link' not in s:
             mi = re.search(r'([ \t]*)<div class="vbdd" data-vbdd="vbdd-blog">', s)
             if mi:
                 ws = mi.group(1)
-                block = (ws + '<div class="vbdd" data-vbdd="vbdd-careers">\n'
-                         + ws + '<button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Careers</button>\n'
-                         + ws + '<div class="vbdd-panel" id="vbdd-careers">' + CAREERS + '\n'
-                         + ws + '</div>\n'
-                         + ws + '</div>\n')
-                s = s[:mi.start()] + block + s[mi.start():]
+                s = s[:mi.start()] + ws + '<a class="vbnav-link" href="/openings.html">Careers</a>\n' + s[mi.start():]
         for pid, inner in M.items():
             s = re.sub(r'(<div class="vbdd-panel" id="%s">)(.*?)(\n\s*</div>)' % pid, lambda m: m.group(1) + inner + m.group(3), s, count=1, flags=re.S)
         if p == "index.html":  # homepage stat "Certified courses" follows the registry (it said 10 after course 11 went live)
