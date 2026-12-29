@@ -322,7 +322,7 @@
   {
     "date": "2026-12-29",
     "slug": "paper-route",
-    "status": "planned",
+    "status": "posted",
     "angle": "site update: new blog blog-documents-you-cannot-e-sign-india, Legal Tech track blog 2/5; paper route for documents e-sign cannot finish: will under Indian Succession Act s.63, two witnesses each signing in the testator's presence, not necessarily at the same time; POA to a relative stamp, ink, notarise or register; family loan e-sign the agreement, private promissory note on paper; lease over one year still compulsorily registrable under Registration Act s.17; 2x2 step card",
     "headline": "Can't e-sign it? Here's the paper route.",
     "first_line": "Your will's two witnesses don't need to come together.",
@@ -337,6 +337,8 @@
     ],
     "image": "social/2026-12-29-paper-route.jpg",
     "caption_file": "_content/social_plan/2026-12-29-paper-route.txt",
-    "site_update": "new blog blog-documents-you-cannot-e-sign-india, commit c4c284c, 28 Dec 2026; one line on the desktop layout with On this page rail, ef7e50d, 27 Dec 2026"
+    "site_update": "new blog blog-documents-you-cannot-e-sign-india, commit c4c284c, 28 Dec 2026; one line on the desktop layout with On this page rail, ef7e50d, 27 Dec 2026",
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7543511429409337344/",
+    "note": "Posted 29 Dec ~08:31 IST via Zapier, single call, returned PUBLISHED, public, with the image. Facts from the repo page on main (blog c4c284c, checked on cca.gov.in and India Code by the 28 Dec blog run). On 29 Dec WebFetch was blocked in this unattended run (permission prompt unanswered); web search the same day found S.O. 4720(E) on cca.gov.in and Succession Act s.63 listings, and showed 2026 MeitY IT changes are to the Intermediary Rules, not the First Schedule. Unposted visible updates queued: Theme B tab icon 41b4b85, 27 Dec, minor; desktop layout ef7e50d got only one line today. Legal Tech track: next course and blog per _content/plans/legal-tech-track.json, post the day after each goes live."
   }
 ]
