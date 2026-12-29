@@ -94,9 +94,10 @@ def specs():
 
 
 TEMPLATE = """<!doctype html><html><head><meta charset="utf-8"><style>
+__FONTS__
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#070b16;font-family:Inter,'Liberation Sans',Arial,sans-serif;color:#eaf0ff;position:relative}
+body{background:#070b16;font-family:'Inter',sans-serif;color:#eaf0ff;position:relative}
 .bg{position:absolute;inset:0;background:
  radial-gradient(620px 420px at 92% 8%,rgba(64,102,170,.55),transparent 70%),
  radial-gradient(520px 380px at 4% 100%,rgba(86,62,140,.45),transparent 70%),
@@ -104,11 +105,11 @@ body{background:#070b16;font-family:Inter,'Liberation Sans',Arial,sans-serif;col
 .wrap{position:absolute;left:80px;right:80px;top:56px;bottom:56px;display:flex;flex-direction:column}
 .main{margin:auto 0;padding-bottom:10px}
 .label{font-size:19px;font-weight:600;letter-spacing:.26em;color:#6ea8ff;text-transform:uppercase}
-.head{margin-top:30px;font-family:'Liberation Serif','Times New Roman',serif;font-weight:700;line-height:1.12;color:#f1f4ff;max-height:300px}
+.head{margin-top:30px;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.14;color:#f1f4ff;max-height:300px}
 .rule{width:120px;height:3px;background:#d8b36a;margin:28px 0 22px}
 .sub{font-size:25px;color:#a9b4cc;line-height:1.35}
 .foot{display:flex;justify-content:space-between;align-items:flex-end}
-.mark{font-family:'Liberation Serif','Times New Roman',serif;font-weight:700;font-size:40px;color:#f1f4ff}
+.mark{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em;font-size:40px;color:#f1f4ff}
 .mark i{font-style:normal;color:#d8b36a}
 .url{font-size:21px;color:#d8b36a;font-weight:600}
 .f2{font-size:19px;color:#8f9bb5;margin-bottom:4px}
@@ -117,21 +118,23 @@ body{background:#070b16;font-family:Inter,'Liberation Sans',Arial,sans-serif;col
 <div class="main"><div class="label">__LABEL__</div><div class="head" id="h">__HEAD__</div><div class="rule"></div><div class="sub">__SUB__</div></div>
 <div class="foot"><div class="mark">Verbatra<i>.</i></div>__FOOT__<div class="url">verbatra.com</div></div>
 </div><div class="bar"></div>
-<script>var h=document.getElementById('h'),s=72;h.style.fontSize=s+'px';
-while(h.scrollHeight>h.clientHeight+2&&s>38){s-=2;h.style.fontSize=s+'px';}
-document.title='ok';</script></body></html>"""
+<script>document.fonts.ready.then(function(){var h=document.getElementById('h'),s=72;h.style.fontSize=s+'px';
+while(h.scrollHeight>h.clientHeight+8&&s>38){s-=2;h.style.fontSize=s+'px';}
+document.title='ok';});</script></body></html>"""
 
 
 def render(items):
     from playwright.sync_api import sync_playwright
     os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
+    sys.path.insert(0, os.path.join(ROOT, "_content", "brand")); import themeb
+    FONTS = themeb.font_css()  # Theme B fonts (29 Dec 2026, Arnav: previews in the new theme, real fonts too)
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
         for f, sp in items:
             e = lambda x: html.escape(x)
             doc = (TEMPLATE.replace("__LABEL__", e(sp["label"])).replace("__HEAD__", e(sp["head"]))
                    .replace("__SUB__", e(sp["sub"])).replace("__FOOT__", '<div class="f2">%s</div>' % e(sp["foot"]) if sp.get("foot") else ""))
-            pg.set_content(doc); pg.wait_for_function("document.title==='ok'")
+            pg.set_content(doc.replace("__FONTS__", FONTS)); pg.evaluate("document.fonts.ready"); pg.wait_for_function("document.title==='ok'")
             pg.screenshot(path=os.path.join(ROOT, sp["img"]), type="jpeg", quality=86)
         b.close()
 

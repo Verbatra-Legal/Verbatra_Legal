@@ -5,7 +5,8 @@
 
 Run `bash _qa/run_all.sh` from the repo root. It runs:
 
-- `qa3.py`: static checks (share preview per page — check 35, payment code gone, tool gate on the 14 tools, links, scripts, JSON, structure, copy, secrets, sitemap)
+- `qc_theme_images.py`: Theme B guard (check 38 in qa3.py): LinkedIn post images from 29 Dec 2026, every share preview, og-image.png, the LinkedIn page logo and covers must be navy Theme B with no old green; card template, brand kit, build_og.py and video scenes must not use the old green hex codes. Run it on a new post image before pushing: `python3 -I _qa/qc_theme_images.py social/<file>.jpg`.
+- `qa3.py`: static checks (share preview per page — check 35, Theme B pictures — check 38, payment code gone, tool gate on the 14 tools, links, scripts, JSON, structure, copy, secrets, sitemap)
 - JavaScript syntax for every `.js` file and every inline script
 - `qc3.py`: headless Chrome with the real supabase-js SDK and mocked Supabase network: login gate, email OTP, magic link, logout, open-redirect attempts, XSS, certificate verify, certificate auto-download on all final quizzes, JS errors on every page
 - `qc_exports.py`: every generator's Word download and Save-as-PDF, the download (lead) form, email pre-fill, and the Contract Risk Review upload -> scan -> Word/PDF report

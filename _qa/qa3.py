@@ -483,6 +483,19 @@ try:
 except Exception as e_: bad.append("could not read favicon-32.png: %s" % e_)
 check("37. tab icon, app icon and browser bar colour follow Theme B on every page", bad[:8])
 
+# 38 every picture outside the pages is Theme B (Arnav, 29 Dec 2026: the LinkedIn post image was still the old
+# green brand; "Saare posts new theme pe banenge. Preview se lekr posts ... Roz qa qc me bhi add kr").
+# LinkedIn post images from 29 Dec, share previews, og-image, LinkedIn page logo/covers; templates and video scenes
+# without the old green hex codes; og previews drawn with the Theme B fonts. Details in _qa/qc_theme_images.py.
+bad=[]
+try:
+    import importlib.util as ilu_
+    sp_=ilu_.spec_from_file_location("qc_theme_images", os.path.join(REPO,"_qa","qc_theme_images.py")); m_=ilu_.module_from_spec(sp_); sp_.loader.exec_module(m_)
+    import contextlib as cl_
+    with cl_.redirect_stdout(io.StringIO()): bad=m_.main([])
+except Exception as e_: bad=["theme image check could not run: %s" % e_]
+check("38. LinkedIn posts, share previews and LinkedIn page images are Theme B (no old green)", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))

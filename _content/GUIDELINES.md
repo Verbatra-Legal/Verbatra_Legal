@@ -37,6 +37,7 @@ Every legal statement must be checked against a primary or official source **on 
 - Make graphics with code: inline SVG in the page (diagrams, timelines, checklists, comparison tables) using the Verbatra "Intelligence" dark palette: near-black navy base `#070b16` / `#0a1020`, card `#0e1526`, gold `#d8b36a`, electric-blue `#6ea8ff`, violet `#9b7bff`, light text `#eaf0ff`, muted `#8e98b5`, hairline borders `rgba(255,255,255,.11)`. Fonts: Fraunces + Hanken Grotesk.
 - Each SVG has a `<title>` and the `<figure>` has a `<figcaption>`; text in SVG must stay readable on a 390px-wide phone (use a `viewBox`, width 100%).
 - No photos of real people, no third-party logos, no copyrighted images.
+- Pictures OUTSIDE the pages (LinkedIn post images, share previews, LinkedIn page logo and covers, video frames) use the same Theme B look, never the old forest-green brand (#1f3d30, #142a20, #7a2e26, cream #f4efe4, #d7b979). The kit is `_content/brand/themeb.py`: palette, the real fonts embedded from `_content/fonts` (Space Grotesk 700 headlines, Fraunces 600 "Verbatra." wordmark, Inter body), background with blue and violet glows, blue eyebrow, gold accent and dot, gradient bar. QA check 38 (`_qa/qc_theme_images.py`) fails any picture that is not Theme B (Arnav, 29 Dec 2026).
 
 ## 6. Blogs (every 3 days)
 - 1,200–2,000 words, 4–7 `<h2>` sections, at least one figure, a Sources section with at least two official sources.
@@ -56,6 +57,8 @@ Every legal statement must be checked against a primary or official source **on 
 - Caption: a hook in the first two lines (under 200 characters, no clickbait lies), then a short story or example, then the practical takeaway, then one soft CTA to a Verbatra page (blog, tool, course or certificate). 120–220 words. Line breaks for mobile reading. 3–5 relevant hashtags at the end, mixing broad (#Startups, #LegalTech) and specific (#DPDPAct, #ContractLaw).
 - Educational only (see section 1). Same legal accuracy rules (section 3).
 - Record every post in `registry.json` → `linkedin`.
+- Post image: 1200x1200 JPG made ONLY with `python3 _content/social_template/make_card.py <card.html> social/<date>-<slug>.jpg` from a card file in `_content/social_template/cards/` (copy the latest, change the content). Then `python3 -I _qa/qc_theme_images.py social/<file>.jpg` must print OK before the image is pushed or posted.
+- LinkedIn page logo and covers: `_content/brand/linkedin/` (built by `_content/brand/build_linkedin_assets.py`), uploaded by hand in the Page admin view.
 
 ## 9. Before every push
 Run `bash _qa/run_all.sh`. Push only if it ends with `ALL PASSED`.
