@@ -345,7 +345,7 @@
   {
     "date": "2026-12-30",
     "slug": "legal-openings",
-    "status": "planned",
+    "status": "posted",
     "angle": "new feature: Legal Openings job board at /openings.html; legal and compliance roles across India pulled from Adzuna and Jooble, refreshed daily, each role links out to apply; also teases Verbatra's own internships and founding-team roles. 2x2 category card.",
     "headline": "Your next legal role, refreshed daily.",
     "first_line": "Finding a legal job in India usually means ten browser tabs, and half of them are already filled.",
@@ -362,6 +362,7 @@
     "image": "social/2026-12-30-legal-openings.jpg",
     "caption_file": "_content/social_plan/2026-12-30-legal-openings.txt",
     "site_update": "new feature Legal Openings job board (openings.html + fetch-legal-jobs Edge Function + daily cache), 29 Dec 2026",
-    "note": "Prepared with Arnav on 29 Dec. Image built via make_card.py and passed qc_theme_images (QA 38). Post to Verbatra company page 123094237 via Zapier LinkedInCLIAPI create_company_update, image_type post_media, raw URL https://raw.githubusercontent.com/Verbatra-Legal/Verbatra_Legal/main/social/2026-12-30-legal-openings.jpg, comment = caption_file. Caption linted: no em dashes, no 'free', no founder first name, no rupee figures, no jurisdiction or no-login claims. Feature is live: ADZUNA_APP_ID/KEY and JOOBLE_KEY set in Supabase, 46 roles cached (40 Adzuna + 6 Jooble). On publish, add post_url and set status to posted."
+    "note": "Prepared with Arnav on 29 Dec. Image built via make_card.py and passed qc_theme_images (QA 38). Post to Verbatra company page 123094237 via Zapier LinkedInCLIAPI create_company_update, image_type post_media, raw URL https://raw.githubusercontent.com/Verbatra-Legal/Verbatra_Legal/main/social/2026-12-30-legal-openings.jpg, comment = caption_file. Caption linted: no em dashes, no 'free', no founder first name, no rupee figures, no jurisdiction or no-login claims. Feature is live: ADZUNA_APP_ID/KEY and JOOBLE_KEY set in Supabase, 46 roles cached (40 Adzuna + 6 Jooble). On publish, add post_url and set status to posted. Posted 30 Dec ~08:30 IST via Zapier, single call, returned PUBLISHED, public, with the image. Before posting: qc_theme_images OK, caption re-linted, openings.html on main 8193ac1 checked (refreshed daily, Apply links out, no login), Supabase legal_openings_cache holds 46 roles fetched 29 Dec 17:27 UTC. No legal claims in this post to re-verify. verbatra.com and WebFetch blocked in this unattended run. Unposted, not yet live: Prompt Engineering for Legal Professionals modules course-pe-m1..m5 and quizzes q1..q3, commit 9fb3f68, 30 Dec 00:33; no course-pe.html landing page, not in registry.json or courses.html, so post the day after it is listed. The page does not yet mention Verbatra's own internships or founding-team roles; the caption says opening soon.",
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7543873466706513920/"
   }
 ]
