@@ -172,7 +172,7 @@
    rail with the article's h2 sections. The rail is shown only on screens 1100px+ (verbatra-skin.css). */
 (function(){
   try{
-    var art=document.querySelector('article.module-reading')||document.querySelector('.article-body');
+    var art=document.querySelector('article.module-reading')||document.querySelector('.article-body')||document.querySelector('section.body');
     if(!art||art.querySelector('.vb-rail')) return;
     var hs=[].slice.call(art.querySelectorAll('h2')).filter(function(h){return !/^sources\b/i.test(h.textContent.trim());});
     if(hs.length<2) return;

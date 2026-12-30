@@ -15,6 +15,7 @@ Last updated: 2026-12-31 (Contract Redlining Practice live: 4 exercises, badge; 
   `_content/build_blog.py` / `_content/build_course.py`. Nav menus on every page come from
   `_content/sync_nav.py` (QA check 23 fails if any page is out of sync).
 - Final quizzes = every page with `"isFinal":true` (one per course). New courses add more.
+- Desktop frame (31 Dec 2026, Arnav: no empty halves on the left or right of ANY page): from 1100px the menu and all content share one edge, `--vbx` (40px, more only above 1760px), set at the end of verbatra-skin.css and verbatra-theme.css (homepage). New pages must not set their own narrower max-width on desktop. Policy, pricing and contact pages also get the "On this page" rail. QC: _qa/qc_width.py.
 - Scrolling is the browser's own (31 Dec 2026, Arnav: wheel was jammed). Lenis was removed from every page; never add a scroll library back. QC: _qa/qc_scroll.py.
 - Contract Redlining Practice (31 Dec 2026, Arnav): /redline-practice.html, a learning page, NOT one of the 14 gated tools; no credits.
   Files: verbatra-practice-engine.js (word diff + fixed-rule marking, no AI), verbatra-practice-exercises.js (NDA for the Recipient,

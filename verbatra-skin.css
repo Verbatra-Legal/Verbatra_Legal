@@ -227,3 +227,58 @@ html.vb-locked .vb-intro{display:block;max-width:1060px;margin:0 auto;padding:52
 @media (max-width:760px){.vbi-cols{grid-template-columns:1fr}html.vb-locked .vb-intro{padding:34px 18px 8px}}
 @media print{.vb-intro,.vb-do{display:none!important}}
 @media (min-width:1100px){.vb-do{max-width:1240px;padding:0 48px}}
+
+/* ==== ONE DESKTOP FRAME (31 Dec 2026, Arnav: "aadhi screen left pe khali, right pe khali", every page) ====
+   On screens 1100px+ the menu and every content block share the same left and right edge: --vbx. Content fills the screen
+   up to 1760px. Do not give a page its own narrower max-width; use columns or bigger text instead. QC: _qa/qc_width.py.
+   The homepage has the same rule in verbatra-theme.css. Phones and print are not touched. */
+@media screen and (min-width:1100px){
+  :root{--vbx:max(40px,calc((100vw - 1760px)/2))}
+  body > nav,nav.vb-toolnav{padding-left:var(--vbx) !important;padding-right:var(--vbx) !important}
+  .crumb-standalone,.progress-bar-wrap,.course-head,.course-body,.module-reading,.module-footer,.course-faq,.quiz-body,
+  .article-head,.article-body,.author-bio,.related,.hero,.posts,.subscribe,section.head,section.body,.vision,.founder,section.cta,
+  .content-section,.courses-grid,.upcoming-head,.vb-how,.vb-faq,.vb-wall,.ops,.rp,.vb-do,html.vb-locked .vb-intro,
+  .wrap:has(> #signedOut),.wrap:has(#signedOut){max-width:none !important;padding-left:var(--vbx) !important;padding-right:var(--vbx) !important}
+  .course-head .crumb,.article-head .crumb{padding-left:0 !important;padding-right:0 !important}
+  body > header{padding-left:var(--vbx);padding-right:var(--vbx)}
+  .redline-shell{max-width:none;padding-left:var(--vbx);padding-right:var(--vbx)}
+
+  /* text blocks may use the frame */
+  .course-head .lede,.course-body > p,.course-faq details,.article-head > *,.author-bio-card,.hero h1,.hero .lede,header .disclaimer,
+  .content-section .cs-lede,.redline-shell .lede,.redline-shell > div > p,.redline-shell > p,.vbi-lead,.vb-intro h1,.ops-attr,
+  .rp-story,.rp-top p,.rp-fine,.course-footer .fdisclaim{max-width:none !important}
+  .hero h1,.article-head h1,.course-head h1{text-wrap:balance}
+
+  /* reading pages: wide text column + the "On this page" rail, larger type so long lines stay comfortable */
+  .module-reading.vb-has-rail,.article-body.vb-has-rail,section.body.vb-has-rail{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:56px;align-items:start}
+  .vb-has-rail > .vb-prose{max-width:none}
+  .vb-has-rail > .vb-prose p,.vb-has-rail > .vb-prose li{font-size:clamp(18px,1.25vw,21px);line-height:1.8}
+  .vb-has-rail .vb-prose figure svg{max-width:980px !important}
+  .vb-rail{font-size:14.5px}
+
+  /* lists and cards in columns */
+  .course-faq details,.vb-faq details,.faq-list details{margin:0 0 12px !important;break-inside:avoid}
+  .faq-list{display:block;columns:2;column-gap:20px}
+  .quiz-body .quiz-options{gap:14px}
+  .founder .founder-card{max-width:none}
+  .vision p{max-width:none}
+  .related-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  /* drafting tools: the preview fills its half, and the form stays beside it while the document scrolls */
+  .doc{max-width:none}
+  .wrap > .form-panel{padding-left:var(--vbx);position:sticky;top:0;align-self:start;height:100vh;max-height:100vh;overflow-y:auto}
+  .wrap > .preview-panel{padding-right:var(--vbx)}
+
+  #certIdInput{display:block;max-width:720px;margin-left:auto;margin-right:auto}
+
+  /* redlining practice */
+  .rp-desk{grid-template-columns:clamp(320px,26vw,460px) minmax(0,1fr) !important}
+  .rp-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .rp-about{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .rp-bar{padding-left:var(--vbx) !important;padding-right:var(--vbx) !important}
+  nav .vb-acct,nav #navAccountLink{text-decoration:none !important}
+}
+@media screen and (min-width:1400px){
+  .course-body .module-list{grid-template-columns:repeat(3,1fr)}
+  .rp-cards{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+}

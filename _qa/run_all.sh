@@ -71,6 +71,9 @@ grep -E "FAIL|PRACTICE PAGE:|Error|Traceback" /tmp/vb_practice.log
 echo; echo "== QC: mouse-wheel scrolling"
 (cd /tmp && timeout 200 python3 -I "$QA_DIR/qc_scroll.py") 2>&1 | grep SCROLL; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
 
+echo; echo "== QC: every page fills the desktop screen"
+(cd /tmp && timeout 580 python3 -I "$QA_DIR/qc_width.py") 2>&1 | grep WIDTH; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
+
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log
