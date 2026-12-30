@@ -206,3 +206,23 @@ body .vbc>h3{color:#eaf0ff}body .vbc>.vbc-sub{color:#c9d3ec}
 html:has(body.nav-locked),html:has(body.vb-lock){overflow:hidden}
 body.nav-locked,body.vb-lock{overflow-y:visible !important;overflow-x:clip !important}
 body.nav-locked nav{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:#0c1220 !important;z-index:401 !important}
+
+/* ---- Tool pages, signed out: public intro instead of the tool (verbatra-gate.js sets html.vb-locked) ---- */
+.vb-intro{display:none}
+html.vb-locked .wrap,html.vb-locked .redline-shell,html.vb-locked header>.disclaimer,html.vb-locked #leadModal{display:none!important}
+html.vb-locked .vb-intro{display:block;max-width:1060px;margin:0 auto;padding:52px 28px 20px}
+.vb-intro h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(30px,4.6vw,48px);line-height:1.12;letter-spacing:-.02em;color:#eaf0ff;margin:0 0 16px;max-width:20ch}
+.vbi-lead{font-size:17px;line-height:1.65;color:#c9d3ec;max-width:68ch;margin:0 0 24px}
+.vbi-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 40px;font-size:14px;color:#9aa4c2}
+.vbi-btn{display:inline-block;background:#6ea8ff;color:#06122b;border-radius:10px;padding:14px 24px;font-weight:600;font-size:15.5px;text-decoration:none}
+.vbi-btn:hover{background:#8fbcff}
+.vbi-btn:focus-visible,.vb-do a:focus-visible{outline:2px solid #d8b36a;outline-offset:3px}
+.vbi-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;border-top:1px solid var(--line);padding-top:28px}
+.vb-intro h2{font-family:'Inter',system-ui,sans-serif;font-size:16px;font-weight:600;color:#eaf0ff;margin:0 0 10px}
+.vb-intro ul,.vb-intro ol{margin:0 0 22px;padding-left:20px;color:#c9d3ec;font-size:15px;line-height:1.75}
+.vb-intro li a{color:#8fbcff}
+.vb-do{display:flex;flex-wrap:wrap;gap:12px;max-width:780px;margin:24px auto 0;padding:0 7vw}
+.vb-do a{border:1px solid rgba(110,168,255,.5);border-radius:10px;padding:12px 18px;color:#8fbcff;font-size:15px;font-weight:600;text-decoration:none}
+.vb-do a:hover{background:rgba(110,168,255,.12)}
+@media (max-width:760px){.vbi-cols{grid-template-columns:1fr}html.vb-locked .vb-intro{padding:34px 18px 8px}.vb-do{padding:0 18px}}
+@media print{.vb-intro,.vb-do{display:none!important}}

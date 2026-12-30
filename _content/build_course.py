@@ -129,7 +129,7 @@ def build(spec, reg):
     made = []
     # ---------------- landing
     T = rename(r("course-%s.html" % TPL_ID), cid, title)
-    T = set_meta(T, "%s — Free Course | Verbatra" % title, spec["description"], base + "course-%s.html" % cid)
+    T = set_meta(T, "%s: Free Course | Verbatra" % title, spec["description"], base + "course-%s.html" % cid)
     T = set_ld(T, {"@context": "https://schema.org", "@type": "Course", "name": title, "description": spec["description"],
                    "provider": {"@type": "Organization", "name": "Verbatra", "url": "https://www.verbatra.com"},
                    "url": base + "course-%s.html" % cid, "educationalLevel": spec["level"], "inLanguage": "en", "isAccessibleForFree": True,

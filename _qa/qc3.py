@@ -106,13 +106,16 @@ with sync_playwright() as pw:
     bad = []
     for tl in TOOLS:
         p.goto(BASE + "/%s.html" % tl); p.wait_for_load_state("domcontentloaded"); p.wait_for_timeout(250)
-        if "/login.html?redirect=%2F" + tl + ".html" not in p.url: bad.append((tl, p.url))
-    t("A. all 14 tools redirect to login when signed out", not bad, bad)
+        st = p.evaluate("""() => { const v = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0; };
+            const b = document.querySelector('.vb-intro .vbi-btn');
+            return { tool: v('.wrap') || v('.redline-shell'), intro: v('.vb-intro h1'), faq: v('.faq-list'), href: b ? b.getAttribute('href') : '' }; }""")
+        if st["tool"] or not st["intro"] or not st["faq"] or st["href"] != "/login.html?redirect=%2F" + tl + ".html": bad.append((tl, p.url, st))
+    t("A. all 14 tools locked when signed out: intro + FAQ shown, button goes to login", not bad, bad)
     c.close()
 
     # B. full round trip with the REAL supabase SDK: tool -> login -> OTP -> back to tool
     c = ctx(); p = c.new_page()
-    p.goto(BASE + "/nda.html"); p.wait_for_url("**/login.html**"); p.wait_for_timeout(600)
+    p.goto(BASE + "/nda.html"); p.click(".vb-intro .vbi-btn"); p.wait_for_url("**/login.html**"); p.wait_for_timeout(600)
     p.fill("#emailInput", "QA@Verbatra.com "); p.click("#sendBtn"); p.wait_for_timeout(1200)
     t("B1. code pane shown after send", p.is_visible("#paneCode"))
     otp = json.loads(net["otp"][-1]) if net["otp"] else {}
@@ -132,7 +135,7 @@ with sync_playwright() as pw:
     t("B8. account shows signed-in email", "qa@verbatra.com" in p.content().lower())
     if p.is_visible("#signOutBtn"): p.click("#signOutBtn"); p.wait_for_timeout(1500)
     p.goto(BASE + "/msa.html"); p.wait_for_timeout(600)
-    t("B9. after logout, tools are locked again", "/login.html" in p.url, p.url)
+    t("B9. after logout, tools are locked again", p.evaluate("() => document.documentElement.classList.contains('vb-locked') && getComputedStyle(document.querySelector('.wrap')).display === 'none'"), p.url)
     c.close()
 
     # C. open-redirect attempts end on account page

@@ -93,6 +93,8 @@ def sync(check=False):
         try:
             import build_og
             changed += build_og.build()
+            import build_seo
+            changed += build_seo.build()
         except Exception as e:
             print("share previews not rebuilt (%s): run python3 _content/build_og.py" % e)
     return changed

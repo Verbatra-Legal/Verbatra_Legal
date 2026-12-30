@@ -534,6 +534,25 @@ for need in ("html:has(body.nav-locked)","body.nav-locked,body.vb-lock{overflow-
     if need not in _sk: bad.append("verbatra-skin.css: missing open-menu rule "+need)
 check("41. open mobile menu is locked to the screen and above its overlay", bad)
 
+# 42 SEO (30 Dec 2026): search titles, public tool intros, breadcrumbs and the sitemap come from _content/build_seo.py.
+# The tool gate must never redirect: Googlebot is always signed out, so a redirect to the noindex login page keeps
+# all 14 tool pages out of Google. The sitemap lists only pages a signed-out visitor can read.
+bad=[]
+r_=subprocess.run([sys.executable, os.path.join(REPO,"_content","build_seo.py"), "--check"], capture_output=True, text=True)
+if r_.returncode!=0: bad.append((r_.stdout.strip() or r_.stderr.strip())[-200:])
+_g=io.open(os.path.join(REPO,"verbatra-gate.js"),encoding="utf-8").read()
+if "location.replace" in _g or 'classList.add("vb-locked")' not in _g: bad.append("verbatra-gate.js redirects again: tool pages drop out of Google")
+_ti={}
+for u_ in re.findall(r"<loc>https://www\.verbatra\.com/([^<]*)</loc>", io.open(os.path.join(REPO,"sitemap.xml"),encoding="utf-8").read()):
+    f_=u_ or "index.html"; s_=io.open(os.path.join(REPO,f_),encoding="utf-8").read()
+    if re.search(r'name="robots" content="[^"]*noindex', s_): bad.append("sitemap lists a noindex page "+f_)
+    if re.search(r"-(m[2-9]|q\d+)\.html$", f_): bad.append("sitemap lists a page behind sign-in "+f_)
+    t_=re.search(r"<title>(.*?)</title>", s_, re.S).group(1)
+    if t_ in _ti: bad.append("same title on %s and %s" % (_ti[t_], f_))
+    _ti[t_]=f_
+    if f_[:-5] in TOOLS and s_.count('class="vb-intro"')!=1: bad.append(f_+": public intro missing")
+check("42. SEO layer current, tools readable signed out, sitemap public pages only", bad[:8])
+
 print()
 print("="*60)
 print("QA: %s" % ("ALL CHECKS PASSED" if not fails else "%d FAILED"%len(fails)))
