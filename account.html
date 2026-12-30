@@ -188,6 +188,7 @@ nav{display:flex;justify-content:space-between;align-items:center}
  <div class="vbdd-panel" id="vbdd-courses">
           <span class="vbdd-h">Browse</span>
           <a href="/courses.html">All Courses</a>
+          <a href="/redline-practice.html">Redlining Practice</a>
           <a href="/course-verify.html">Verify a Certificate</a>
           <span class="vbdd-h">Available Now</span>
           <a href="/course-contract-law-essentials.html">Indian Contract Law Essentials</a>
@@ -616,10 +617,20 @@ nav{display:flex;justify-content:space-between;align-items:center}
               '<a class="go" href="' + escH(c.url) + '">' + next + ' &rarr;</a></div>';
     });
     $("learnStats").innerHTML = '<div class="stat"><b>' + completed + '</b><span>completed</span></div><div class="stat"><b>' + started + '</b><span>in progress</span></div><div class="stat"><b>' + modsDone + '</b><span>modules read</span></div>';
+    var pr = catalog.practice, pq = pr ? (prog[pr.id] || {}).quizzes || {} : {};
+    if (pr) {
+      var pn = pr.exercises.filter(function (e) { return pq[e.id] && pq[e.id].passed; }).length, tried = Object.keys(pq).length > 0;
+      html = '<div class="crow"><div class="crow-top"><div><b>' + escH(pr.title) + '</b><div class="meta">' + pn + ' of ' + pr.exercises.length + ' exercises passed at Senior level</div></div>' +
+             (pn === pr.exercises.length ? '<span class="tag done">Completed</span>' : tried ? '<span class="tag">In progress</span>' : '<span class="tag new">Not started</span>') + '</div>' +
+             (tried ? '<div class="bar"><div class="bar-fill" style="width:' + Math.round(100 * pn / pr.exercises.length) + '%"></div></div>' : '') +
+             '<a class="go" href="' + escH(pr.url) + '">' + (tried ? 'Continue practising' : 'Start practising') + ' &rarr;</a></div>' + html;
+    }
     $("courseList").innerHTML = html || '<p class="plans-sub">No courses yet.</p>';
   }
   function renderBadges(catalog, prog) {
     var list = catalog.courses.filter(function (c) { return courseState(c, prog[c.id]).passed; });
+    var pr = catalog.practice;
+    if (pr && pr.exercises.length && pr.exercises.every(function (e) { var q = ((prog[pr.id] || {}).quizzes || {})[e.id]; return q && q.passed; })) list = [pr].concat(list);
     if (!list.length) { $("badgeList").innerHTML = '<p class="plans-sub">Pass a course&rsquo;s final assessment to earn its badge. <a href="/courses.html">Browse courses</a></p>'; return; }
     $("badgeList").innerHTML = list.map(function (c, i) {
       return '<div class="cert-row"><div><b>' + escH(c.title) + '</b><div class="meta">Completed on Verbatra &middot; ' + escH(monthYear((prog[c.id] || {}).completed_at)) + '</div></div>' +

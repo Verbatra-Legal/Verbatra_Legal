@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="/verbatra-learn.js"></script>
+<title>Contract Redlining Practice: Scored Exercises | Verbatra</title>
+<meta name="description" content="Practise contract redlining on realistic NDA, MSA, employment and consultancy drafts. Edit clauses, add comments, get a score and compare with model answers." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://www.verbatra.com/redline-practice.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+ :root{--ink:#1a1a17;--ink-soft:#4a4a42;--paper:#070b16;--paper-2:#ece5d6;--card:#0a1020;--green:#8fbcff;--green-2:#2c5443;--oxblood:#7a2e26;--line:#d8cfbc;--gold:#a8843f}
+ *{box-sizing:border-box;margin:0;padding:0}
+ html{scroll-behavior:smooth}
+ body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(circle at 8% 6%,rgba(31,61,48,.05),transparent 40%)}
+ ::selection{background:var(--green);color:var(--paper)}
+ nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7vw;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(12,18,32,.85);backdrop-filter:blur(10px)}
+ .logo{font-family:'Fraunces',serif;font-weight:600;font-size:23px;color:var(--green);text-decoration:none}
+ .logo .dot{color:var(--oxblood)}
+ .back{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none}
+ .back:hover{color:var(--green)}
+ .head{max-width:800px;margin:0 auto;padding:70px 7vw 18px}
+ .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);display:flex;align-items:center;gap:0;margin-bottom:22px}
+ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(32px,5vw,52px);letter-spacing:-.02em;margin-bottom:10px}
+ .updated{font-size:13px;color:var(--ink-soft)}
+ .body{max-width:800px;margin:0 auto;padding:20px 7vw 40px}
+ .body h2{font-family:'Fraunces',serif;font-weight:500;font-size:21px;color:var(--green);margin:34px 0 10px}
+ .body p.body li{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.7;color:var(--ink);margin-bottom:12px}
+ .body ul{margin:0 0 14px 22px}
+ .body li{margin-bottom:7px}
+ .body b{color:var(--green-2)}
+ .body a{color:var(--green);font-weight:600}
+ .callout{background:rgba(31,61,48,.05);border:1px solid rgba(31,61,48,.14);border-radius:12px;padding:20px 24px;margin:22px 0}
+ .callout p{margin:0;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--ink-soft)}
+ .contact-line{font-family:'Hanken Grotesk',sans-serif;font-size:14.5px;line-height:1.9}
+ .contact-line b{color:var(--green)}
+ footer{border-top:1px solid var(--line);padding:34px 7vw;background:var(--paper-2);text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:40px}
+ footer a{color:var(--ink-soft);text-decoration:none;margin:0 8px}
+ footer a:hover{color:var(--green)}
+
+
+
+/* === Verbatra nav dropdowns (themed, single nav) === */
+.vbdd{position:relative;display:inline-block}
+.vbdd-trigger{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft,#5a5a52);background:none;border:none;cursor:pointer;letter-spacing:.02em;padding:6px 2px;display:inline-flex;align-items:center;gap:5px;transition:color .15s}
+.vbdd-trigger::after{content:"\25BE";font-size:8px;opacity:.5;transition:transform .2s,opacity .2s}
+.vbdd-trigger:hover,.vbdd-trigger[aria-expanded="true"]{color:var(--green,#8fbcff)}
+.vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg);opacity:1}
+.vbdd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:248px;background:var(--cream,#070b16);border:1px solid var(--line,#d8cfbc);border-radius:13px;box-shadow:0 18px 44px -12px rgba(26,26,23,.26);padding:13px 15px 15px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s;z-index:300}
+.vbdd-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.vbdd-panel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--cream,#070b16);border-left:1px solid var(--line,#d8cfbc);border-top:1px solid var(--line,#d8cfbc)}
+.vbdd-h{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:10px;color:var(--oxblood,#7a2e26);letter-spacing:.16em;text-transform:uppercase;margin:11px 0 5px;padding-bottom:5px;border-bottom:1px solid var(--line,#d8cfbc)}
+.vbdd-h:first-child{margin-top:0}
+.vbdd-panel a{display:block;padding:6px 0;color:var(--ink,#1a1a17);text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:500;line-height:1.35;transition:color .12s,padding-left .12s;letter-spacing:0;text-transform:none}
+.vbdd-panel a:hover{color:var(--green,#8fbcff);padding-left:4px}
+.vbdd-panel a::after{display:none}
+
+
+.nav-links{display:flex;gap:24px;align-items:center}
+nav{display:flex;justify-content:space-between;align-items:center}
+
+/* === Mobile hamburger nav (added 2026-06-04) === */
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink,#1a1a17);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+@media (max-width:860px){
+ .nav-toggle{display:flex;align-items:center;justify-content:center}
+ .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#070b16) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
+ .nav-links:not(.open){box-shadow:none!important}.nav-links.open{transform:translateX(0) !important}
+ .vbdd{display:block !important;border-bottom:1px solid var(--line,#d8cfbc);padding:14px 0;width:100%}
+ .vbdd:last-child{border-bottom:none}
+ .vbdd-trigger{font-size:14px !important;color:var(--oxblood,#7a2e26) !important;font-weight:600 !important;letter-spacing:.08em !important;text-transform:uppercase !important;cursor:default !important;padding:4px 0 8px !important;pointer-events:none !important;width:auto !important;background:none !important;display:block !important}
+ .vbdd-trigger::after{display:none !important}
+ .vbdd-panel{position:static !important;display:block !important;transform:none !important;opacity:1 !important;visibility:visible !important;pointer-events:auto !important;background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;min-width:0 !important;width:auto !important;max-height:none !important;overflow:visible !important;margin:0 !important;left:auto !important;right:auto !important;top:auto !important}
+ .vbdd-panel::before{display:none !important}
+ .vbdd-h{font-size:9.5px !important;color:var(--ink-soft,#5a5a52) !important;margin:10px 0 2px !important;border-bottom:none !important;padding:0 !important;letter-spacing:.14em !important;font-weight:600 !important;opacity:.8 !important}
+ .vbdd-h:first-child{margin-top:4px !important}
+ .vbdd-panel a{padding:9px 0 !important;font-size:15px !important;color:var(--ink,#1a1a17) !important;background:transparent !important;display:block !important}
+ .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#8fbcff) !important}
+ .nav-overlay{display:block}
+ .nav-overlay.open{opacity:1;visibility:visible}
+ body.nav-locked{overflow:hidden}
+}
+</style>
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=3">
+<link rel="manifest" href="/manifest.json?v=3">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.verbatra.com/redline-practice.html">
+<meta property="og:image" content="https://www.verbatra.com/og/page-redline-practice.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contract Redlining Practice | Verbatra">
+<meta property="og:title" content="Contract Redlining Practice: Scored Exercises | Verbatra">
+<meta property="og:description" content="Practise contract redlining on realistic NDA, MSA, employment and consultancy drafts. Edit clauses, add comments, get a score and compare with model answers.">
+<meta property="og:site_name" content="Verbatra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contract Redlining Practice: Scored Exercises | Verbatra">
+<meta name="twitter:description" content="Practise contract redlining on realistic NDA, MSA, employment and consultancy drafts. Edit clauses, add comments, get a score and compare with model answers.">
+<meta name="twitter:image" content="https://www.verbatra.com/og/page-redline-practice.jpg">
+<meta name="twitter:image:alt" content="Contract Redlining Practice | Verbatra">
+
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
+<!-- vb-theme-b -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/verbatra-skin.css">
+<style id="vb-practice-css">
+ [hidden]{display:none!important}
+ nav .vb-acct{text-decoration:none!important;font-size:14px}
+ .rp{max-width:1120px;margin:0 auto;padding:0 6vw 40px;font-family:Inter,system-ui,sans-serif;color:#eaf0ff;font-size:16px;line-height:1.55;
+  --pi:#1b2130;--ps:#5a6377;--pr:#dfe3ec;--pin:#0b5bd3;--pdel:#b3261e;--pok:#17714a;--pwarn:#8a5a00}
+ .rp *{min-width:0}.rp button,.rp textarea{font:inherit}.rp button{cursor:pointer}
+ .rp :focus-visible{outline:3px solid #6ea8ff;outline-offset:2px}.rp [tabindex="-1"]:focus{outline:none}
+ .rp ul{list-style:none;margin:0;padding:0}.rp h2,.rp h3,.rp h4,.rp p{margin:0}
+ .rp a.in,.rp-goal a,#rp-next a{color:#8fbcff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+ .rp-goal{color:#a3adc9;margin:0 0 18px!important}
+ .rp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+ .rp-cards a{display:grid;gap:4px;height:100%;padding:22px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:#0e1526;color:#a3adc9;text-decoration:none;font-size:15px}
+ .rp-cards a:hover{border-color:#6ea8ff}.rp-cards b{font:500 23px/1.25 Fraunces,Georgia,serif;color:#eaf0ff}.rp-side{color:#d8b36a;font-weight:600;font-size:14px}
+ .rp-cards em{font-style:normal;font-weight:600;color:#8fbcff;margin-top:8px}.rp-st{color:#eaf0ff}.rp-st.ok{color:#7fe0b0}
+ .rp-badge{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:center;margin-bottom:22px;padding:22px;border:1px solid rgba(216,179,106,.5);border-radius:14px;background:#0e1526}
+ .rp-badge img{width:100%;border-radius:10px}.rp-badge h2{font:500 25px/1.2 Fraunces,Georgia,serif;margin-bottom:6px}.rp-badge p{color:#a3adc9}
+ .rp-b{min-height:46px;padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#eaf0ff;font-weight:600!important}
+ .rp-b.p{background:#6ea8ff;border-color:#6ea8ff;color:#06122b}.rp-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+ .rp-about{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px}
+ .rp-about h2{font:500 22px/1.25 Fraunces,Georgia,serif;margin-bottom:8px}.rp-about p{color:#a3adc9}
+ .rp-h{font:500 clamp(27px,4.4vw,38px)/1.12 Fraunces,Georgia,serif;margin:14px 0 8px!important;text-wrap:balance}.rp-story{color:#a3adc9;max-width:64ch}
+ .rp-lv{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:18px 0 26px}
+ .rp-lv button{text-align:left;padding:12px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:#0e1526;color:#eaf0ff;line-height:1.4}
+ .rp-lv b{display:block}.rp-lv span{font-size:14px;color:#a3adc9}.rp-lv [aria-pressed=true]{border-color:#6ea8ff;box-shadow:inset 0 0 0 1px #6ea8ff}
+ .rp-desk{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start}
+ .rp-card{position:sticky;top:96px;background:#0e1526;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:20px}
+ .rp-card h2{font:500 20px Fraunces,Georgia,serif;margin-bottom:12px}.rp-card li{padding:9px 0;border-top:1px solid rgba(255,255,255,.13);font-size:15px;color:#cfd7ec}
+ .rp-card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14px;margin:0 0 14px}.rp-card dt{color:#a3adc9}.rp-card dd{margin:0}
+ .rp-paper{background:#fff;color:var(--pi);border-radius:6px;padding:clamp(20px,5vw,50px) clamp(16px,5vw,52px)}
+ .rp-paper>h2{font:600 25px/1.2 "Source Serif 4",Georgia,serif;text-align:center;color:var(--pi);margin-bottom:14px}.rp-paper>p{font:17px/1.6 "Source Serif 4",Georgia,serif;margin-bottom:14px;color:var(--pi)}
+ .rp-c{border-top:1px solid var(--pr);padding:18px 0 16px}.rp-c h3{font:600 17px/1.4 "Source Serif 4",Georgia,serif;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--pi)}
+ .rp-t{font:17px/1.65 "Source Serif 4",Georgia,serif;margin:6px 0 12px!important;overflow-wrap:anywhere;color:var(--pi)}
+ .rp-paper ins{color:var(--pin);text-decoration:underline;text-underline-offset:3px;background:none}.rp-paper del{color:var(--pdel);background:none}
+ .rp-tag{font:600 13px Inter,system-ui,sans-serif;margin-left:auto}.rp-tag.ok{color:var(--pok)}.rp-tag.fl{color:var(--pwarn)}.rp-tag.ed{color:var(--pin)}.rp-tag.no{color:var(--pdel)}
+ .rp-hint{font-size:14px;font-weight:500;color:var(--pwarn)!important}
+ .rp-a{display:flex;gap:8px;flex-wrap:wrap}.rp-a button{min-height:44px;padding:8px 15px;border-radius:9px;border:1px solid #c6ccd9;background:#fff;color:var(--pi);font-size:15px;font-weight:500}
+ .rp-a [aria-pressed=true]{background:var(--pi);border-color:var(--pi);color:#fff}
+ .rp-e{margin-top:12px;display:grid;gap:6px}.rp-e label{font-size:14px;font-weight:600;color:var(--ps)}.rp-e .rp-a{margin-bottom:8px}
+ .rp-e textarea{width:100%;border:1px solid #aeb6c6;border-radius:9px;padding:11px 12px;background:#fff!important;color:var(--pi)!important;border-color:#aeb6c6!important;resize:vertical;line-height:1.55}
+ .rp-e textarea.x{font-family:"Source Serif 4",Georgia,serif;font-size:17px}.rp-paper :focus-visible{outline-color:#1d5fd1}
+ .rp-bar{position:fixed;left:0;right:0;bottom:0;background:#0a1020;border-top:1px solid rgba(255,255,255,.13);padding:10px 6vw;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:Inter,system-ui,sans-serif;color:#eaf0ff}
+ .rp-bar p{font-size:15px;margin:0;line-height:1.4}.rp-bar small{display:block;color:#a3adc9;font-size:13px}.rp-bar .rp-b{white-space:nowrap;flex:none;font:600 16px Inter,system-ui,sans-serif}
+ .rp-busy .vbc-fab{display:none!important}.rp-busy footer{padding-bottom:110px}
+ .rp-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 44px;align-items:center;padding:14px 0 32px}
+ .rp-score{font:600 clamp(84px,17vw,140px)/.9 "Space Grotesk",Inter,sans-serif;letter-spacing:-.05em;color:#eaf0ff}.rp-score small{font-size:.24em;letter-spacing:0;color:#a3adc9}
+ .rp-top h2{font:500 clamp(22px,3.4vw,30px)/1.2 Fraunces,Georgia,serif;margin-bottom:8px}.rp-top p{color:#a3adc9;max-width:62ch}.rp-top .rp-score{color:#eaf0ff}#rp-next{margin-top:10px}
+ .rp-axes{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 28px}
+ .rp-axes p{display:flex;justify-content:space-between;color:#eaf0ff;font-size:15px}.rp-axes i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}.rp-axes i b{display:block;height:100%;background:#6ea8ff}
+ .rp-risk{font-size:16px;margin:6px 0 0!important;color:var(--pi)}.rp-k{font-size:15px;display:grid;gap:5px;margin:12px 0!important}.rp-k li{padding-left:24px;position:relative;color:var(--pi)}
+ .rp-k li::before{content:"\2715";position:absolute;left:2px;color:var(--pdel);font-weight:600}.rp-k li.y::before{content:"\2713";color:var(--pok)}.rp-k li.h::before{content:"\00BD";color:var(--pwarn)}
+ .rp-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}.rp-pair>:only-child{grid-column:1/-1}.rp-pair h4{font:600 14px Inter,system-ui,sans-serif;color:var(--ps)}.rp-pair .rp-t{margin:4px 0 8px!important;font-size:16px}
+ .rp-q{font-size:15px;color:#343c4f;border-left:3px solid #a8843f;padding-left:11px}.rp-n{font-size:14px;color:var(--ps);margin-top:8px!important}
+ .rp-fine{font-size:14px;color:#a3adc9;margin-top:22px!important;max-width:75ch}
+ @media(max-width:880px){.rp-desk{grid-template-columns:minmax(0,1fr);gap:18px}.rp-card{position:static}}
+ @media(max-width:700px){.rp{padding-inline:12px}.rp-pair,.rp-top,.rp-badge{grid-template-columns:minmax(0,1fr)}.rp-badge img{max-width:220px}.rp-bar{padding-inline:14px}}
+</style>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css"></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Contract Redlining Practice", "url": "https://www.verbatra.com/redline-practice.html", "description": "Practise contract redlining on realistic NDA, MSA, employment and consultancy drafts. Edit clauses, add comments, get a score and compare with model answers.", "learningResourceType": "Practice exercise", "educationalUse": "Practice", "inLanguage": "en", "provider": {"@type": "Organization", "name": "Verbatra", "url": "https://www.verbatra.com/"}}</script>
+<!-- VB-CRUMBS -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verbatra", "item": "https://www.verbatra.com/"}, {"@type": "ListItem", "position": 2, "name": "Contract Redlining Practice", "item": "https://www.verbatra.com/redline-practice.html"}]}</script>
+<!-- /VB-CRUMBS -->
+</head>
+<body>
+<nav>
+ <a href="/" class="logo">Verbatra<span class="dot">.</span></a>
+ <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <div class="nav-links" id="vb-nav-links">
+ <div class="vbdd" data-vbdd="vbdd-tools">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Tools</button>
+ <div class="vbdd-panel" id="vbdd-tools">
+          <span class="vbdd-h">Contract Intelligence</span>
+          <a href="/redline.html">Contract Risk Review Report</a>
+          <a href="/playbook.html">Playbook Creator</a>
+          <span class="vbdd-h">Contracts</span>
+          <a href="/nda.html">NDA — Non-Disclosure</a>
+          <a href="/msa.html">Master Service Agreement</a>
+          <a href="/dpa.html">Data Processing Agreement</a>
+          <a href="/consultancy.html">Consultancy Agreement</a>
+          <a href="/employment.html">Employment Contract</a>
+          <a href="/rent.html">Rent / Lease Agreement</a>
+          <a href="/saledeed.html">Sale Deed</a>
+          <a href="/poa.html">Power of Attorney</a>
+          <span class="vbdd-h">Notices & Pre-Litigation</span>
+          <a href="/legal-warning.html">Legal Warning</a>
+          <a href="/legal-notice.html">Legal Notice</a>
+          <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
+          <a href="/trademark-cease-desist.html">Trademark Cease & Desist</a>
+ </div>
+ </div>
+ <div class="vbdd" data-vbdd="vbdd-courses">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Courses</button>
+ <div class="vbdd-panel" id="vbdd-courses">
+          <span class="vbdd-h">Browse</span>
+          <a href="/courses.html">All Courses</a>
+          <a href="/redline-practice.html">Redlining Practice</a>
+          <a href="/course-verify.html">Verify a Certificate</a>
+          <span class="vbdd-h">Available Now</span>
+          <a href="/course-contract-law-essentials.html">Indian Contract Law Essentials</a>
+          <a href="/course-nda-drafting.html">NDA Drafting Masterclass</a>
+          <a href="/course-msa-india.html">MSAs for Indian Businesses</a>
+          <a href="/course-dpdp-compliance.html">DPDP Act 2023 Compliance</a>
+          <a href="/course-employment-law.html">Indian Employment Law</a>
+          <a href="/course-poa-drafting.html">Power of Attorney</a>
+          <a href="/course-sale-deed.html">Sale Deeds &amp; Conveyance</a>
+          <a href="/course-legal-notices.html">Legal Notices &amp; Pre-Litigation</a>
+          <a href="/course-section-138.html">Negotiable Instruments &amp; S.138</a>
+          <a href="/course-founders-agreement.html">Founders&rsquo; Agreements</a>
+          <a href="/course-ai-legal-work.html">AI for Legal Work</a>
+          <a href="/course-e-signatures-india.html">E-Signatures and E-Stamping</a>
+          <a href="/course-contract-lifecycle-management.html">Contract Lifecycle Management</a>
+          <span class="vbdd-h">Coming Soon</span>
+          <a href="/courses.html#coming-soon">Legal Tech track, DORA &amp; more</a>
+ </div>
+ </div>
+ <a class="vbnav-link" href="/openings.html">Legal Openings</a>
+ <div class="vbdd" data-vbdd="vbdd-blog">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Blog</button>
+ <div class="vbdd-panel" id="vbdd-blog">
+          <span class="vbdd-h">Latest Guides</span>
+          <a href="/blog-contract-playbook-template.html">Contract playbook template</a>
+          <a href="/blog-documents-you-cannot-e-sign-india.html">Documents you can&#x27;t e-sign</a>
+          <a href="/blog-check-ai-case-citations.html">Check AI case citations</a>
+          <a href="/blog-cert-in-6-hour-cyber-incident-reporting.html">CERT-In 6-hour incident reporting</a>
+          <a href="/blog-appointment-letter-labour-codes.html">Appointment letters: Labour Codes</a>
+          <a href="/blog-trademark-cease-and-desist-reply.html">Replying to a trademark C&amp;D</a>
+          <a href="/blog-msme-delayed-payment-45-day-rule.html">MSME 45-day payment rule</a>
+          <a href="/blog-section-138-notice-india.html">Section 138 Notice Guide</a>
+          <a href="/blog-saas-msa-india-clauses.html">SaaS MSA in India</a>
+          <a href="/blog-why-startups-skip-legal.html">Why Startups Skip Legal</a>
+          <span class="vbdd-h">More</span>
+          <a href="/blog.html">All Blog Posts (14)</a>
+ </div>
+ </div>
+ <div class="vbdd" data-vbdd="vbdd-about">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">About</button>
+ <div class="vbdd-panel" id="vbdd-about">
+          <span class="vbdd-h">Verbatra</span>
+          <a href="/">Home</a>
+          <a href="/founder.html">Founder — Arnav Bhardwaj</a>
+          <a href="/contact.html">Contact</a>
+          <span class="vbdd-h">Policies</span>
+          <a href="/pricing.html">Pricing</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/refund-policy.html">Cancellation &amp; Refunds</a>
+ </div>
+ </div>
+ </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+
+<section class="head">
+ <h1>Contract redlining practice</h1>
+ <p class="updated">Mark up a realistic draft for your client, explain each change, and see how your redline compares with a model answer.</p>
+</section>
+
+<main class="rp" id="rp">
+ <section id="rp-list">
+  <div class="rp-badge" id="rp-badge" hidden><img id="rp-badge-img" alt="Contract Redlining Practice completion badge"><div><h2>Your redlining badge</h2><p>You passed all four exercises at Senior level.</p><div class="rp-acts"><button type="button" class="rp-b p" id="rp-share">Share my badge</button><button type="button" class="rp-b" id="rp-dl">Download badge</button></div><p id="rp-tip" class="rp-n" style="color:#a3adc9"></p></div></div>
+  <p class="rp-goal" id="rp-goal"></p>
+  <ul class="rp-cards" id="rp-cards"></ul>
+  <noscript><p>Turn on JavaScript to start an exercise.</p></noscript>
+ </section>
+ <section class="rp-about" id="rp-about">
+  <div><h2>How it works</h2><p>Read the client's instructions, then go through the contract clause by clause. Accept what is fine, flag what worries you, and redline what must change. Your edits show as tracked changes, and each one can carry a comment to the other side.</p></div>
+  <div><h2>What the score measures</h2><p>Whether you found the risks, how well your wording fixes them, how clearly your comments explain them, and whether you left good clauses alone. The pass mark is 70, with every critical risk fixed at least in part.</p></div>
+  <div><h2>Junior and Senior</h2><p>Junior marks the risky clauses so that you can work on the wording. Senior marks nothing. Each draft also leaves out one thing your client needs. Pass all four at Senior level to earn a badge you can share.</p></div>
+  <div><h2>Learn the law first</h2><p>Start with <a class="in" href="/course-nda-drafting.html">NDA drafting</a>, <a class="in" href="/course-msa-india.html">MSAs</a>, <a class="in" href="/course-employment-law.html">employment law</a> or <a class="in" href="/course-contract-law-essentials.html">contract law essentials</a>.</p></div>
+ </section>
+ <section id="rp-work" hidden>
+  <a class="in" href="#">All exercises</a>
+  <h2 class="rp-h" id="rp-title"></h2><p class="rp-story" id="rp-story"></p>
+  <div class="rp-lv" id="rp-levels"><button type="button" data-l="junior"><b>Junior</b><span>Risky clauses are marked</span></button><button type="button" data-l="senior"><b>Senior</b><span>Find the risks yourself</span></button></div>
+  <div class="rp-desk">
+   <aside class="rp-card"><h2>Your client's instructions</h2><dl id="rp-facts"></dl><ul id="rp-brief"></ul></aside>
+   <div class="rp-paper"><h2 id="rp-doc"></h2><p id="rp-parties"></p><div id="rp-clauses"></div>
+    <div class="rp-c"><h3>Is anything missing?</h3><p class="rp-hint" id="rp-addhint" hidden></p><div class="rp-e"><label for="add-text">Add a clause, if the draft needs one</label><textarea class="x" id="add-text" rows="4" data-lenis-prevent></textarea><label for="add-comment">Comment to the other side</label><textarea id="add-comment" rows="2" data-lenis-prevent></textarea></div></div>
+   </div>
+  </div>
+ </section>
+ <section id="rp-report" hidden>
+  <a class="in" href="#">All exercises</a>
+  <div class="rp-top"><p class="rp-score" id="rp-score"></p><div><h2 id="rp-verdict" tabindex="-1"></h2><p id="rp-advice"></p><p id="rp-next"></p></div><div class="rp-axes" id="rp-axes"></div></div>
+  <div class="rp-paper"><h2>Clause by clause</h2><div id="rp-review"></div></div>
+  <div class="rp-acts"><button type="button" class="rp-b p" id="rp-fix">Improve this answer</button><button type="button" class="rp-b" id="rp-fresh">Start again</button></div>
+  <p class="rp-fine">Marking follows fixed rules written for each contract. It looks for specific legal points in your wording, so an unusual but valid answer can be marked low. Compare it with the model answer. People and companies in the exercises are invented. This is practice, not legal advice.</p>
+ </section>
+</main>
+<div class="rp-bar" id="rp-bar" hidden><p><span id="rp-count"></span><small id="rp-note"></small></p><button type="button" class="rp-b p" id="rp-submit">Get my score</button></div>
+<script src="/verbatra-practice-engine.js"></script>
+<script src="/verbatra-practice-exercises.js"></script>
+<script src="/verbatra-practice.js"></script>
+
+<footer>
+ <span>&copy; <span id="yr"></span> Verbatra. Not a substitute for legal advice.</span><br><br>
+ <a href="/">Home</a> <a href="founder.html">Founder</a> <a href="privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund-policy.html">Refunds</a> <a href="/pricing.html">Pricing</a>
+</footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+
+<script>
+/* Verbatra nav dropdown controller */
+(function(){
+ var dds = document.querySelectorAll('.vbdd');
+ if(!dds.length) return;
+ function closeAll(except){
+ dds.forEach(function(d){
+ var panel = d.querySelector('.vbdd-panel');
+ var trig = d.querySelector('.vbdd-trigger');
+ if(d !== except){ panel.classList.remove('open'); trig.setAttribute('aria-expanded','false'); }
+ });
+ }
+ dds.forEach(function(d){
+ var trig = d.querySelector('.vbdd-trigger');
+ var panel = d.querySelector('.vbdd-panel');
+ trig.addEventListener('click', function(e){
+ e.preventDefault(); e.stopPropagation();
+ var isOpen = panel.classList.contains('open');
+ closeAll(d);
+ if(isOpen){ panel.classList.remove('open'); trig.setAttribute('aria-expanded','false'); }
+ else { panel.classList.add('open'); trig.setAttribute('aria-expanded','true'); }
+ });
+ });
+ document.addEventListener('click', function(e){
+ var inside = false;
+ dds.forEach(function(d){ if(d.contains(e.target)) inside = true; });
+ if(!inside) closeAll(null);
+ });
+ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(null); });
+})();
+</script>
+<script>
+/* Verbatra hamburger nav controller */
+(function(){
+ var toggle = document.querySelector('.nav-toggle');
+ var navLinks = document.querySelector('.nav-links');
+ var overlay = document.querySelector('.nav-overlay');
+ if(!toggle || !navLinks || !overlay) return;
+ function setOpen(open){
+ navLinks.classList.toggle('open', open);
+ overlay.classList.toggle('open', open);
+ toggle.setAttribute('aria-expanded', String(open));
+ document.body.classList.toggle('nav-locked', open);
+ toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+ var svg = toggle.querySelector('svg');
+ if(svg){ svg.innerHTML = open ? '<path d="M6 6l12 12M6 18L18 6"/>' : '<path d="M3 6h18M3 12h18M3 18h18"/>'; }
+ }
+ toggle.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setOpen(!navLinks.classList.contains('open')); });
+ overlay.addEventListener('click', function(){ setOpen(false); });
+ navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
+ document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false); });
+ // Close drawer when resizing to desktop
+ if(typeof window.matchMedia === 'function'){
+ var mq = window.matchMedia('(min-width:861px)');
+ function onResize(){ if(mq.matches) setOpen(false); }
+ if(mq.addEventListener) mq.addEventListener('change', onResize);
+ else if(mq.addListener) mq.addListener(onResize);
+ }
+})();
+</script>
+<!-- vb-theme-b -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="/verbatra-motion.js" defer></script>
+<script src="/verbatra-chat.js" defer></script>
+</body>
+</html>

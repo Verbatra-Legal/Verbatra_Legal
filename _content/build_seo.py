@@ -123,6 +123,8 @@ PAGES = {
   "Create NDAs, MSAs, DPAs, rent agreements, legal notices and more, review contract risk, and take free law courses. Built by a corporate lawyer. 45 jurisdictions."),
  "openings.html": ("Legal Jobs in India: Law and Compliance Openings | Verbatra",
   "Legal and compliance jobs across India, refreshed daily. Browse in-house, law firm, internship and remote roles, and apply on the original listing."),
+ "redline-practice.html": ("Contract Redlining Practice: Scored Exercises | Verbatra",
+  "Practise contract redlining on realistic NDA, MSA, employment and consultancy drafts. Edit clauses, add comments, get a score and compare with model answers."),
  "courses.html": ("Free Law Courses in India with Verified Certificates | Verbatra",
   "Free online law courses on contract drafting, the DPDP Act, employment law, cheque bounce, AI and legal tech. Quizzes, a free badge and optional verified certificates."),
  "blog.html": ("Legal Guides for Indian Businesses and Founders | Verbatra",
@@ -183,7 +185,7 @@ GUIDE_TOOL = {
  "blog-section-138-notice-india.html": [("/section-138-notice.html", "Draft a cheque bounce notice"), ("/course-section-138.html", "Take the free Section 138 course")],
  "blog-appointment-letter-labour-codes.html": [("/employment.html", "Create an appointment letter"), ("/course-employment-law.html", "Take the free employment law course")],
 }
-CRUMB = {"openings.html": "Legal Openings", "pricing.html": "Pricing", "contact.html": "Contact", "terms.html": "Terms of Use",
+CRUMB = {"redline-practice.html": "Contract Redlining Practice", "openings.html": "Legal Openings", "pricing.html": "Pricing", "contact.html": "Contact", "terms.html": "Terms of Use",
          "refund-policy.html": "Cancellation and Refunds", "privacy.html": "Privacy Policy", "courses.html": "Courses", "blog.html": "Blog",
          "course-verify.html": "Verify a Certificate"}
 

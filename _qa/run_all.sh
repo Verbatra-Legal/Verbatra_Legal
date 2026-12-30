@@ -63,6 +63,11 @@ echo; echo "== QC: Ask Verbatra chat widget (conversation, sources, errors, phon
 (cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_chat.py") > /tmp/vb_chat.log 2>&1 || FAIL=1
 grep -E "FAIL|CHAT:|Error|Traceback" /tmp/vb_chat.log
 
+echo; echo "== QC: redlining practice (marking rules, then the page in a browser)"
+node "$QA_DIR/qc_practice.js" | grep -E "FAIL|PRACTICE" ; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
+(cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_practice.py") > /tmp/vb_practice.log 2>&1 || FAIL=1
+grep -E "FAIL|PRACTICE PAGE:|Error|Traceback" /tmp/vb_practice.log
+
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log

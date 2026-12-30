@@ -38,6 +38,7 @@ TOOLS = {
 }
 PAGES = {
     "openings.html": ("CAREERS", "Legal Openings", "Legal & compliance roles across India · refreshed daily · apply at the source"),
+    "redline-practice.html": ("PRACTICE", "Contract Redlining Practice", "Mark up a real-style draft · get a score · compare with model answers"),
     "courses.html": ("VERBATRA COURSES", "Courses on commercial law & compliance", "Short modules · final quiz · completion badge · verified certificate"),
     "blog.html": ("THE VERBATRA BLOG", "Legal writing for the people who actually run businesses", "Contracts, compliance and disputes in plain English"),
     "pricing.html": ("PRICING", "Simple plans", "5 free credits a month · plans from ₹999 · cancel anytime"),

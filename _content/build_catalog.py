@@ -22,7 +22,11 @@ def build():
                         "modules": ["module-%d" % n for n in mods], "final_quiz": final})
     blogs = [{"slug": b["slug"], "title": plain(b["title"]), "url": "/" + b["file"], "date": b.get("date", "")}
              for b in sorted(reg["blogs"], key=lambda b: b.get("date", ""), reverse=True)]
-    return json.dumps({"courses": courses, "blogs": blogs}, ensure_ascii=False, indent=1) + "\n"
+    # redlining practice (/redline-practice.html): My Account shows its scores and badge
+    src = io.open(os.path.join(ROOT, "verbatra-practice-exercises.js"), encoding="utf-8").read()
+    ex = [{"id": i, "title": d} for i, d in re.findall(r"id: '([a-z0-9-]+)', doc: '([^']+)'", src)]
+    practice = {"id": "redlining-practice", "title": "Contract Redlining Practice", "url": "/redline-practice.html", "exercises": ex}
+    return json.dumps({"courses": courses, "practice": practice, "blogs": blogs}, ensure_ascii=False, indent=1) + "\n"
 
 def write(check=False):
     path = os.path.join(ROOT, "learn-catalog.json"); new = build()

@@ -180,6 +180,29 @@
    "final_quiz": "quiz-2"
   }
  ],
+ "practice": {
+  "id": "redlining-practice",
+  "title": "Contract Redlining Practice",
+  "url": "/redline-practice.html",
+  "exercises": [
+   {
+    "id": "nda-recipient-01",
+    "title": "Non-Disclosure Agreement"
+   },
+   {
+    "id": "msa-customer-01",
+    "title": "Master Service Agreement"
+   },
+   {
+    "id": "employment-employee-01",
+    "title": "Employment Agreement"
+   },
+   {
+    "id": "consultancy-consultant-01",
+    "title": "Consultancy Agreement"
+   }
+  ]
+ },
  "blogs": [
   {
    "slug": "contract-playbook-template",

@@ -232,6 +232,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
   function monthYear(){ return new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); }
   function shareCaption(t, url){
     t = t || title(); url = url || courseUrl();
+    if(/redline-practice/.test(url)) return 'I passed all four exercises in Verbatra\'s Contract Redlining Practice at Senior level: an NDA, an MSA, an employment agreement and a consultancy agreement.\n\n' + url + '\n\n#ContractLaw #Redlining #LegalTech #LawStudents';
     return 'I just completed the "' + t + '" course on Verbatra and earned my completion badge.\n\n' +
       'Short, practical law & compliance courses you can finish in one sitting — each with a shareable badge and a verifiable certificate.\n\n' +
       url + '\n\n#Law #LegalTech #ContractLaw #Compliance #ContinuingEducation';

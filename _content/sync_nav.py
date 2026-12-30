@@ -44,7 +44,7 @@ def menus():
     reg = json.load(io.open(os.path.join(ROOT, "_content", "registry.json"), encoding="utf-8"))
     courses = sorted(reg["courses"], key=lambda c: c.get("number", 999))
     c = ('\n          <span class="vbdd-h">Browse</span>\n          <a href="/courses.html">All Courses</a>\n'
-         '          <a href="/course-verify.html">Verify a Certificate</a>\n          <span class="vbdd-h">Available Now</span>')
+         '          <a href="/redline-practice.html">Redlining Practice</a>\n          <a href="/course-verify.html">Verify a Certificate</a>\n          <span class="vbdd-h">Available Now</span>')
     c += "".join('\n          <a href="/course-%s.html">%s</a>' % (x["id"], x.get("nav_label") or x["title"]) for x in courses)
     if reg.get("coming_soon_nav"):
         c += '\n          <span class="vbdd-h">Coming Soon</span>\n          <a href="/courses.html#coming-soon">%s</a>' % reg["coming_soon_nav"]
