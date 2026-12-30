@@ -68,6 +68,9 @@ node "$QA_DIR/qc_practice.js" | grep -E "FAIL|PRACTICE" ; [ "${PIPESTATUS[0]}" =
 (cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_practice.py") > /tmp/vb_practice.log 2>&1 || FAIL=1
 grep -E "FAIL|PRACTICE PAGE:|Error|Traceback" /tmp/vb_practice.log
 
+echo; echo "== QC: mouse-wheel scrolling"
+(cd /tmp && timeout 200 python3 -I "$QA_DIR/qc_scroll.py") 2>&1 | grep SCROLL; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
+
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log

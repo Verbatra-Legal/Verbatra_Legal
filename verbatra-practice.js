@@ -45,7 +45,7 @@
 
   /* ---------- views ---------- */
   function show(v) { ['rp-list', 'rp-work', 'rp-report'].forEach(function (i) { $(i).hidden = i !== v; }); $('rp-bar').hidden = v !== 'rp-work'; $('rp-about').hidden = v !== 'rp-list'; document.body.classList.toggle('rp-busy', v === 'rp-work'); }
-  function top() { var y = $('rp').getBoundingClientRect().top + window.pageYOffset - 104; y = Math.max(0, y); window.scrollTo({ top: y, behavior: 'instant' }); var L = window.__vbLenis; if (L && L.scrollTo) L.scrollTo(y, { immediate: true, force: true }); }
+  function top() { var y = $('rp').getBoundingClientRect().top + window.pageYOffset - 104; y = Math.max(0, y); window.scrollTo({ top: y, behavior: 'instant' }); }
 
   function drawList() {
     $('rp-cards').innerHTML = IDS.map(function (id) {
@@ -77,9 +77,9 @@
       [['accept', 'Accept'], ['flag', 'Flag'], ['redline', 'Redline']].map(function (b) { return '<button type="button" data-id="' + c.id + '" data-do="' + b[0] + '" aria-pressed="' + (s === b[0]) + '">' + b[1] + '</button>'; }).join('') + '</div>';
     if (s === 'redline' || s === 'flag') {
       h += '<div class="rp-e">';
-      if (s === 'redline') h += '<label for="x-' + c.id + '">Edit the clause. Your changes are tracked above.</label><textarea class="x" id="x-' + c.id + '" data-id="' + c.id + '" data-f="text" rows="7" data-lenis-prevent>' + esc(a.text) + '</textarea>' +
+      if (s === 'redline') h += '<label for="x-' + c.id + '">Edit the clause. Your changes are tracked above.</label><textarea class="x" id="x-' + c.id + '" data-id="' + c.id + '" data-f="text" rows="7">' + esc(a.text) + '</textarea>' +
         '<div class="rp-a"><button type="button" data-id="' + c.id + '" data-do="strike">Delete whole clause</button><button type="button" data-id="' + c.id + '" data-do="undo">Undo my edits</button></div>';
-      h += '<label for="m-' + c.id + '">Comment to the other side: why, and what you propose</label><textarea id="m-' + c.id + '" data-id="' + c.id + '" data-f="comment" rows="3" data-lenis-prevent>' + esc(a.comment) + '</textarea></div>';
+      h += '<label for="m-' + c.id + '">Comment to the other side: why, and what you propose</label><textarea id="m-' + c.id + '" data-id="' + c.id + '" data-f="comment" rows="3">' + esc(a.comment) + '</textarea></div>';
     }
     return h;
   }

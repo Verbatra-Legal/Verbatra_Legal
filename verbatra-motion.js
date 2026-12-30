@@ -1,11 +1,11 @@
 /* ============================================================
    VERBATRA — Motion system (Theme B)
    Requires (load before this file, via CDN):
-     lenis.min.js, gsap.min.js, ScrollTrigger.min.js
+     gsap.min.js, ScrollTrigger.min.js
    Safe to include on every page. Every effect is feature-guarded.
    ============================================================ */
 (function(){
-  var hasGSAP = window.gsap, hasLenis = window.Lenis;
+  var hasGSAP = window.gsap;
   if(hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
   var touch = matchMedia('(hover:none)').matches;
@@ -16,33 +16,28 @@
   if(!document.querySelector('.vb-grain')) el('vb-grain');
   if(!document.querySelector('.vb-mesh')) el('vb-mesh','<i class="g1"></i><i class="g2"></i><i class="g3"></i>');
   var cur,dot,trails=[];
-  if(!touch){
+  /* the cursor is drawn only where verbatra-theme.css styles it (the homepage) */
+  if(!touch && getComputedStyle(document.querySelector('.vb-prog')).position==='fixed'){
     cur=el('vb-cur'); dot=el('vb-dot');
     for(var i=0;i<3;i++) trails.push(el('vb-trail'));
   }
 
-  /* ---- smooth scroll ---- */
-  var lenis;
-  if(hasLenis){
-    lenis=new Lenis({duration:1.1,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},smoothWheel:true});
-    window.__vbLenis=lenis;
-    if(hasGSAP){
-      lenis.on('scroll',function(){ScrollTrigger.update();});
-      gsap.ticker.add(function(t){lenis.raf(t*1000);}); gsap.ticker.lagSmoothing(0);
-    } else { (function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(); }
-  }
+  /* ---- scrolling is the browser's own ----
+     Do NOT add Lenis or any other scroll library back. With html{scroll-behavior:smooth} on the pages it froze the mouse
+     wheel: the page did not move until the wheel stopped (Arnav, 31 Dec 2026). Guarded by _qa/qc_scroll.py. */
 
   /* ---- cursor + trail ---- */
   if(cur){
     var mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,tp=trails.map(function(){return{x:mx,y:my};});
-    addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)';});
-    (function loop(){
+    var idle=true;
+    addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(idle){idle=false;requestAnimationFrame(loop);}dot.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)';});
+    function loop(){
       cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';
       var px=mx,py=my;
       tp.forEach(function(p,i){p.x+=(px-p.x)*(.3-i*.06);p.y+=(py-p.y)*(.3-i*.06);
         trails[i].style.transform='translate('+p.x+'px,'+p.y+'px) translate(-50%,-50%)';trails[i].style.opacity=.4-i*.1;px=p.x;py=p.y;});
-      requestAnimationFrame(loop);
-    })();
+      if(Math.abs(mx-cx)+Math.abs(my-cy)+Math.abs(mx-px)+Math.abs(my-py)<.5) idle=true; else requestAnimationFrame(loop); // rest when the mouse rests
+    }
     document.querySelectorAll('a,button,.card,.tchip,.course,.mag').forEach(function(x){
       x.addEventListener('mouseenter',function(){cur.classList.add('big');});
       x.addEventListener('mouseleave',function(){cur.classList.remove('big');});
@@ -82,8 +77,9 @@
   var nav=document.querySelector('nav[role="navigation"]'),prog=document.querySelector('.vb-prog');
   function onScroll(y){y=(y==null)?(scrollY||document.documentElement.scrollTop):y;
     if(nav) nav.classList.toggle('vb-scrolled',y>30);
-    if(prog) prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';}
-  if(lenis) lenis.on('scroll',function(e){onScroll(e.scroll);}); else addEventListener('scroll',function(){onScroll();});
+    if(prog) prog.style.width=(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';}
+  var queued=false;
+  addEventListener('scroll',function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;onScroll();});},{passive:true});
   onScroll(0);
 
   /* ---- mesh mouse parallax ---- */
@@ -94,9 +90,9 @@
   /* ---- marquee (scroll-reactive) ---- */
   var track=document.getElementById('track');
   if(track){
-    var mpos=0,half=track.scrollWidth/2,vel=0;
+    var mpos=0,half=track.scrollWidth/2,vel=0,lastY=scrollY;
     addEventListener('resize',function(){half=track.scrollWidth/2;});
-    if(lenis) lenis.on('scroll',function(e){vel=e.velocity;});
+    addEventListener('scroll',function(){vel=clamp(scrollY-lastY,-40,40);lastY=scrollY;},{passive:true});
     (function marq(){mpos-=(0.6+Math.abs(vel)*.15);if(-mpos>=half)mpos+=half;
       track.style.transform='translateX('+mpos+'px)';vel*=.9;requestAnimationFrame(marq);})();
   }
@@ -191,7 +187,7 @@
       h.style.scrollMarginTop='96px';
       var li=document.createElement('li'), a=document.createElement('a');
       a.href='#'+h.id; a.textContent=h.textContent.trim(); li.appendChild(a); ol.appendChild(li); links.push(a);
-      a.addEventListener('click',function(e){e.preventDefault(); if(window.__vbLenis){window.__vbLenis.scrollTo(h,{offset:-90});} else {h.scrollIntoView({behavior:'smooth',block:'start'});} try{history.replaceState(null,'','#'+h.id);}catch(_){} });
+      a.addEventListener('click',function(e){e.preventDefault(); h.scrollIntoView({behavior:'smooth',block:'start'}); try{history.replaceState(null,'','#'+h.id);}catch(_){} });
     });
     rail.appendChild(ol);
     var foot=document.createElement('div'); foot.className='vr-foot';
@@ -206,7 +202,7 @@
       if(back){var c=document.createElement('a'); c.className='vr-back'; c.href=back.getAttribute('href'); c.textContent='\u2190 Course overview'; foot.appendChild(c);}
     } else {
       var t=document.createElement('a'); t.className='vr-back'; t.href='#top'; t.textContent='\u2191 Back to top';
-      t.addEventListener('click',function(e){e.preventDefault(); if(window.__vbLenis){window.__vbLenis.scrollTo(0);} else {window.scrollTo({top:0,behavior:'smooth'});}}); foot.appendChild(t);
+      t.addEventListener('click',function(e){e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'});}); foot.appendChild(t);
     }
     if(foot.childNodes.length) rail.appendChild(foot);
     art.appendChild(rail); art.classList.add('vb-has-rail');

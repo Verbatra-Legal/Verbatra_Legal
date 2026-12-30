@@ -15,6 +15,7 @@ Last updated: 2026-12-31 (Contract Redlining Practice live: 4 exercises, badge; 
   `_content/build_blog.py` / `_content/build_course.py`. Nav menus on every page come from
   `_content/sync_nav.py` (QA check 23 fails if any page is out of sync).
 - Final quizzes = every page with `"isFinal":true` (one per course). New courses add more.
+- Scrolling is the browser's own (31 Dec 2026, Arnav: wheel was jammed). Lenis was removed from every page; never add a scroll library back. QC: _qa/qc_scroll.py.
 - Contract Redlining Practice (31 Dec 2026, Arnav): /redline-practice.html, a learning page, NOT one of the 14 gated tools; no credits.
   Files: verbatra-practice-engine.js (word diff + fixed-rule marking, no AI), verbatra-practice-exercises.js (NDA for the Recipient,
   MSA for the Customer, Employment for the Employee, Consultancy for the Consultant), verbatra-practice.js (page). The first exercise is
