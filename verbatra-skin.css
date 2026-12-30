@@ -274,7 +274,7 @@ html.vb-locked .vb-intro{display:block;max-width:1060px;margin:0 auto;padding:52
   /* redlining practice */
   .rp-desk{grid-template-columns:clamp(320px,26vw,460px) minmax(0,1fr) !important}
   .rp-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-  .rp-about{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .rp-about{grid-template-columns:repeat(auto-fit,minmax(250px,1fr)) !important}
   .rp-bar{padding-left:var(--vbx) !important;padding-right:var(--vbx) !important}
   nav .vb-acct,nav #navAccountLink{text-decoration:none !important}
 }

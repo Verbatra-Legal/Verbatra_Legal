@@ -66,7 +66,7 @@
               present: [/(?:except|other than|save|retain|keep|not (?:be )?(?:required|appl|extend)|exclud|need not|provided that)[^.]{0,170}back-?\s?ups?/i, /back-?\s?ups?[^.]{0,120}(?:retain|kept|exclud|exempt|not (?:be )?required|need not|ordinary|normal)/i] },
             { label: 'Copies the law requires can be kept', w: 2, strip: [/including[^.]{0,40}any copy that the recipient is required by law to keep/],
               present: [/(?:except|other than|save|retain|keep|not (?:be )?(?:required|appl)|exclud|need not)[^.]{0,170}(?:by law|law\b|legal|regulat|statut|complian)/i, /(?:by law|legal|regulat|statut|complian)[^.]{0,100}(?:retain|kept|keep|exclud|exempt)/i] },
-            { label: 'A workable deadline replaces 24 hours', w: 1, absent: [/twenty[- ]four|\b24\b/i, /\b(?:immediately|forthwith)\b/i] }
+            { label: 'A workable deadline replaces 24 hours', w: 1, absent: [/twenty[- ]four|\b24\b|\bhours?\b/i, /\b(?:immediately|forthwith)\b/i] }
           ],
           why: [/back-?\s?up/i, /law|legal|regulat|statut|retention/i, /24|hours|time|deadline|practical|feasible|possible/i],
           model: "Within thirty (30) days of the Discloser's request, the Recipient shall return or destroy all Confidential Information and every copy of it, except automatic backups and any copy that the Recipient is required by law to keep, which stay subject to this Agreement.",
@@ -202,7 +202,7 @@
           strike: { credit: 0.8, note: 'Deleting it works, since fees then stay as agreed. The brief allows a capped yearly increase, which the Provider will accept faster.' },
           checks: [
             { label: 'Any increase is capped or needs agreement', w: 2,
-              present: [/not exceed|(?:no|not) more than|\bup to\b|\bcap(?:ped)?\b|\bmaximum\b|\d+ ?(?:%|per ?cent)|consumer price|inflation/i, /(?:customer's|both parties|mutual)[^.]{0,40}(?:consent|agree|approv)|agreed (?:in writing )?by (?:both|the) part/i], absent: [/by any amount/i] },
+              present: [/not exceed|(?:no|not) more than|\bup to\b|\bcap(?:ped)?\b|\bmaximum\b|\d+ ?(?:%|per ?cent)|consumer price|inflation/i, /(?:customer(?:'s)?|both parties|mutual)[^.]{0,40}(?:consent|agree|approv)|agreed (?:in writing )?by (?:both|the) part/i], absent: [/by any amount/i] },
             { label: 'It cannot happen at any time', w: 1, absent: [/at any time/i] },
             { label: 'The Customer gets advance notice', w: 1, present: [/(?:day|week|month)s?'?[^.]{0,40}(?:notice|notif|written|before|prior)/i, /(?:notice|notif)[^.]{0,40}(?:day|week|month)/i, /(?:prior|advance)[^.]{0,20}notice/i] }
           ],
@@ -345,7 +345,7 @@
     facts: { Industry: 'Consumer technology', Law: 'India', 'Your side': 'Employee' },
     story: 'Ira Venkat has an offer to join Halvonix Labs in Bengaluru as a senior product designer. She has asked you to check the contract before she signs.',
     brief: [
-      'She is happy with the salary, the probation period and the working location.',
+      'She was offered a fixed salary of INR 24,00,000 and 3 months of probation, in Bengaluru.',
       'The company promised a joining bonus of INR 2,00,000 by email, payable with the first salary.',
       'She can give up to 3 months of notice, if the company gives the same.',
       'She illustrates children\'s books at weekends and wants to keep those rights.',
@@ -384,7 +384,7 @@
           checks: [
             { label: 'The Company also gives notice', w: 2, strip: [/without (?:any )?notice/],
               present: [/(?:either|each|both) part(?:y|ies)[^.]{0,100}notice/i, /company[^.]{0,100}(?:notice|salary in lieu|pay in lieu)/i], absent: [/company may end the employment at any time without notice/i] },
-            { label: 'Her notice is 3 months or less', w: 2, maxYears: 0.25, halfYears: 0.34, absent: [/six/i] }
+            { label: 'Her notice is 3 months or less', w: 2, maxYears: 0.25, halfYears: 0.34 }
           ],
           why: [/equal|same|mutual|both|one[- ]sided|balance/i, /six|6 months|long/i, /new (?:job|employer|role)|leave|resign/i, /notice/i],
           model: "After probation, either party may end the employment by giving two (2) months' written notice, or salary in place of notice. The Company may end it without notice only for proven serious misconduct.",
@@ -392,10 +392,10 @@
       { id: 'bond', title: 'Early exit payment',
         text: 'If the Employee leaves within three (3) years for any reason, the Employee shall pay the Company INR 10,00,000 as a penalty.',
         issue: { severity: 'critical',
-          risk: "A flat penalty with no link to any cost, payable even if the Company pushes her out. Section 74 of the Indian Contract Act limits recovery to reasonable compensation. Do not assume every bond fails: the Supreme Court upheld a bank's INR 2 lakh service bond in Vijaya Bank v. Prashant B. Narnaware (2025 INSC 691).",
+          risk: "A flat penalty with no link to any cost, payable even if the Company pushes her out. Section 74 of the Indian Contract Act limits recovery to reasonable compensation. Do not assume every bond fails: the Supreme Court upheld a bank's service bond in Vijaya Bank v. Prashant B. Narnaware (2025 INSC 691).",
           strike: { credit: 1, note: 'Correct. The brief rejects penalties, so deleting it is a clean opening position.' },
           checks: [
-            { label: 'Only real training costs can be recovered', w: 2, absent: [/penalty/i, /INR 10,00,000|10 lakh/i], present: [/(?:actual|proven|documented|reasonable|real|direct)[^.]{0,70}(?:cost|expense|training|spent)/i, /training[^.]{0,30}(?:cost|expense|fee)/i], half: [/training/i] },
+            { label: 'Only real training costs can be recovered', w: 2, absent: [/penalty/i, /INR \d\d,00,000|\d\d lakh/i], present: [/(?:actual|proven|documented|reasonable|real|direct)[^.]{0,70}(?:cost|expense|training|spent)/i, /training[^.]{0,30}(?:cost|expense|fee)/i], half: [/training/i] },
             { label: 'It lasts 1 year or less, or reduces over time', w: 1, any: [{ maxYears: 1 }, { present: [/pro[- ]?rata|reduc|proportion|declin/i] }] },
             { label: 'It applies only if she resigns', w: 1, present: [/resign|voluntar/i, /not (?:apply|payable)[^.]{0,100}(?:company|terminat|redundan)/i], absent: [/for any reason/i] }
           ],
@@ -439,7 +439,7 @@
           risk: 'Section 17 of the Code on Wages, 2019 requires wages to be paid within two working days when an employee leaves. Ninety days at the Company\'s discretion is far outside that.',
           strike: { credit: 0.6, note: 'The legal deadline then applies on its own. Stating it in the contract avoids an argument later.' },
           checks: [
-            { label: 'Paid within the legal time limit', w: 2, present: [/(?:two|\b2\b)[^.]{0,8}(?:working )?days/i, /code on wages/i, /(?:within|by)[^.]{0,40}(?:time|period|deadline|limit)[^.]{0,40}law/i, /as (?:required|prescribed) by (?:applicable )?law/i], absent: [/ninety|\b90\b/i], half: [/(?:seven|\b7\b|\bten\b|\b10\b|fifteen|\b15\b|thirty|\b30\b)[^.]{0,10}days/i] },
+            { label: 'Paid within the legal time limit', w: 2, present: [/(?:two|\b2\b)[^.]{0,8}(?:working )?days/i, /code on wages/i, /(?:within|by)[^.]{0,40}(?:time|period|deadline|limit)[^.]{0,40}law/i, /as (?:required|prescribed) by (?:applicable )?law/i], absent: [/ninety|\b90\b|sixty|\b60\b|forty-five|\b45\b/i], half: [/(?:seven|\b7\b|\bten\b|\b10\b|fifteen|\b15\b|thirty|\b30\b)[^.]{0,10}days/i] },
             { label: 'No open right to hold money back', w: 2, absent: [/hold back|withh[eo]ld|until it is satisfied/i], unless: [/(?:not|no right to) (?:be )?(?:hold back|withh[eo]ld)|(?:only|except)[^.]{0,60}(?:permitted|allowed|required) by law/i] }
           ],
           why: [/code on wages|section 17|\blaw\b|legal|statut/i, /two|2 (?:working )?days|90|ninety|delay/i, /earned|salary|wages/i, /discretion|satisf/i],
@@ -472,7 +472,7 @@
         gateNote: 'Your wording mentions the bonus but does not oblige the Company to pay it.',
         checks: [
           { label: 'The joining bonus is named', w: 1, present: [/bonus/i] },
-          { label: 'The amount is stated', w: 2, present: [/2,00,000|200,?000|(?:2|two) lakh/i] },
+          { label: 'The amount is stated', w: 2, lit: ['2,00,000', '200000', '2 lakh', 'two lakh'] },
           { label: 'The payment date is stated', w: 1, present: [/first (?:month|salary|pay)|within [^.]{0,30}(?:day|month)|on (?:the )?(?:date of )?joining|on her (?:start|joining)|with (?:the|her) first/i] }
         ],
         why: [/promis|email|offer|agreed/i, /missing|omit|not (?:in|includ)|left out/i, /bonus/i],

@@ -8,6 +8,7 @@
      present  any of these must match          absent   none of these may match
      strip    removed from the text first      unless   if one matches, "absent" is satisfied
      half     if the check fails but one of these matches, it earns half
+     lit      any of these exact words must appear (the builder changes amounts here)
      maxYears a period must be stated and be no longer than this (halfYears earns half)
      any      list of checks, the best one counts */
 (function (root) {
@@ -77,6 +78,7 @@
     var ok = true;
     if (c.present && !hit(c.present, t)) ok = false;
     if (c.absent && hit(c.absent, t) && !hit(c.unless, t)) ok = false;
+    if (c.lit) { var low = t.toLowerCase(); if (!c.lit.some(function (x) { return low.indexOf(x.toLowerCase()) >= 0; })) ok = false; }
     if (c.maxYears) {
       var y = longestYears(t);
       if (y === null) ok = false;

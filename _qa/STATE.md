@@ -15,9 +15,18 @@ Last updated: 2026-12-31 (Contract Redlining Practice live: 4 exercises, badge; 
   `_content/build_blog.py` / `_content/build_course.py`. Nav menus on every page come from
   `_content/sync_nav.py` (QA check 23 fails if any page is out of sync).
 - Final quizzes = every page with `"isFinal":true` (one per course). New courses add more.
+- DAILY MUST-CHECK LIST (31 Dec 2026, Arnav: add the problems he reported to the daily QA). All run inside _qa/run_all.sh; a FAIL here is fixed and pushed the same run:
+  1. Tab icon is the navy V with a gold dot on every page, never the old green (qa3 check 37). On the live site also open https://www.verbatra.com/favicon.ico and look.
+     If only Arnav's own browser shows green, it is his browser cache: do not change the files.
+  2. Mouse-wheel scrolling moves the page at once (qc_scroll.py). No scroll library on any page.
+  3. No empty halves on desktop: every page fills 1366, 1536 and 1920 px (qc_width.py).
+  4. Redlining practice gives a new contract every time, never repeats, and marks correctly (qc_practice.js, qc_practice.py).
+  run_all.sh can take over 10 minutes: run it in the background and read the log. A run cut off by a time limit is NOT a pass.
 - Desktop frame (31 Dec 2026, Arnav: no empty halves on the left or right of ANY page): from 1100px the menu and all content share one edge, `--vbx` (40px, more only above 1760px), set at the end of verbatra-skin.css and verbatra-theme.css (homepage). New pages must not set their own narrower max-width on desktop. Policy, pricing and contact pages also get the "On this page" rail. QC: _qa/qc_width.py.
 - Scrolling is the browser's own (31 Dec 2026, Arnav: wheel was jammed). Lenis was removed from every page; never add a scroll library back. QC: _qa/qc_scroll.py.
 - Contract Redlining Practice (31 Dec 2026, Arnav): /redline-practice.html, a learning page, NOT one of the 14 gated tools; no credits.
+  EVERY ATTEMPT IS A NEW CONTRACT (31 Dec 2026, Arnav: "never repeat"): verbatra-practice-bank.js builds each draft from a seed (risky or fair clauses,
+  what is missing, parties, industry, city, amounts). A scored contract never comes back. Never go back to fixed exercises.
   Files: verbatra-practice-engine.js (word diff + fixed-rule marking, no AI), verbatra-practice-exercises.js (NDA for the Recipient,
   MSA for the Customer, Employment for the Employee, Consultancy for the Consultant), verbatra-practice.js (page). The first exercise is
   open to all; the others need sign-in. Scores live in learning_progress.courses["redlining-practice"].quizzes (Junior attempts under

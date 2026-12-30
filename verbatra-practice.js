@@ -1,11 +1,13 @@
 /* Verbatra redlining practice: the page (/redline-practice.html). Marking is in verbatra-practice-engine.js.
+   EVERY ATTEMPT IS A NEW CONTRACT, built by verbatra-practice-bank.js. An unfinished one is kept as a draft; once it is
+   scored it is done and never comes back. The seeds a learner has had are kept in modules_completed ("<id>:<number>:<seed>").
    Rules: the first exercise is open to everyone; the others need sign-in. Scores are saved ONLY for signed-in learners, in
    the same place as course progress (courses["redlining-practice"].quizzes), so verbatra-learn.js syncs them to the account.
    A Senior pass is stored under the exercise id, a Junior attempt under "<id>-junior". All Senior passes = badge. */
 (function () {
   'use strict';
-  var P = window.VBPractice, ALL = window.VBExercises || {}, IDS = Object.keys(ALL);
-  if (!P || !IDS.length) return;
+  var P = window.VBPractice, ALL = window.VBExercises || {}, K = window.VBPracticeBank, IDS = Object.keys(ALL);
+  if (!P || !K || !IDS.length) return;
   var SET = 'redlining-practice', STORE = 'verbatra_courses', BADGE = 'Contract Redlining Practice';
   var OPEN = IDS[0], signed = !!(window.VBLearn && window.VBLearn.signedIn), X = null, S = null;
   var $ = function (i) { return document.getElementById(i); };
@@ -16,7 +18,22 @@
   function owner() { try { return signed ? (localStorage.getItem('verbatra_progress_owner') || 'me') : 'guest'; } catch (e) { return 'guest'; } }
   function draftKey(id) { return 'vb_practice_' + owner() + '_' + id; }
   function blank(l) { return { level: l || 'junior', clauses: {}, added: { text: '', comment: '' } }; }
-  function loadDraft(id) { try { var v = JSON.parse(localStorage.getItem(draftKey(id))); if (v && v.clauses && v.added) return v; } catch (e) {} return blank(); }
+  function loadDraft(id) { try { var v = JSON.parse(localStorage.getItem(draftKey(id))); if (v && v.clauses && v.added && /^[0-9a-f]{6}$/.test(v.seed)) return v; } catch (e) {} return null; }
+  function dropDraft(id) { try { localStorage.removeItem(draftKey(id)); } catch (e) {} }
+  /* contracts already given to this learner: account for signed-in learners, this browser for guests */
+  function seen(id) {
+    var l = []; try { l = signed ? progress().modules_completed || [] : JSON.parse(localStorage.getItem('vb_practice_seen') || '[]'); } catch (e) {}
+    return l.filter(function (x) { return String(x).indexOf(id + ':') === 0; }).sort().map(function (x) { return x.split(':').pop(); });
+  }
+  function markSeen(id, seed) {
+    var tag = id + ':' + ('0000' + (seen(id).length + 1)).slice(-4) + ':' + seed;   // numbered, because syncing sorts the list
+    try {
+      if (!signed) { var g = JSON.parse(localStorage.getItem('vb_practice_seen') || '[]'); g.push(tag); localStorage.setItem('vb_practice_seen', JSON.stringify(g)); return; }
+      var all = JSON.parse(localStorage.getItem(STORE) || '{}') || {}, c = all[SET] || fresh(); c.modules_completed = (c.modules_completed || []).concat([tag]); all[SET] = c; localStorage.setItem(STORE, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function fresh() { return { started_at: new Date().toISOString(), modules_completed: [], quizzes: {}, completed_at: null }; }
+  function newContract(id, level) { var s = blank(level); s.seed = K.next(id, seen(id)); markSeen(id, s.seed); X = K.build(id, s.seed); S = s; save(); }
   function save() { try { localStorage.setItem(draftKey(X.id), JSON.stringify(S)); } catch (e) {} }
 
   /* ---------- scores: account ---------- */
@@ -26,7 +43,7 @@
   function record(r) {
     if (!signed) return;
     try {
-      var all = JSON.parse(localStorage.getItem(STORE) || '{}') || {}, c = all[SET] || { started_at: new Date().toISOString(), modules_completed: [], quizzes: {}, completed_at: null };
+      var all = JSON.parse(localStorage.getItem(STORE) || '{}') || {}, c = all[SET] || fresh();
       var k = r.level === 'senior' ? X.id : X.id + '-junior', q = (c.quizzes = c.quizzes || {})[k] || { best_score: 0, attempts: 0, passed: false };
       q.best_score = Math.max(q.best_score || 0, r.score); q.attempts = (q.attempts || 0) + 1; q.passed = !!(q.passed || r.passed); q.last_total = 100;
       c.quizzes[k] = q;
@@ -49,10 +66,10 @@
 
   function drawList() {
     $('rp-cards').innerHTML = IDS.map(function (id) {
-      var x = ALL[id], b = best(id), j = best(id + '-junior'), locked = !signed && id !== OPEN;
+      var x = ALL[id], b = best(id), j = best(id + '-junior'), draft = loadDraft(id), n = draft && Object.keys(draft.clauses).length, locked = !signed && id !== OPEN;
       var st = b ? (b.passed ? 'Passed at Senior, best ' + b.best_score : 'Best Senior score ' + b.best_score) : j ? 'Best Junior score ' + j.best_score : '';
-      return '<li><a href="' + (locked ? esc(login(id)) : '#' + id) + '"><span class="rp-side">You act for the ' + esc(x.facts['Your side']) + '</span><b>' + esc(x.doc) + '</b><span>' + esc(x.facts.Industry) + ', ' + esc(x.facts.Law) + ' law, ' + x.clauses.length + ' clauses</span>' +
-        (st ? '<span class="rp-st' + (b && b.passed ? ' ok' : '') + '">' + st + '</span>' : '') + '<em>' + (locked ? 'Log in to start' : st ? 'Practise again' : 'Start') + '</em></a></li>';
+      return '<li><a href="' + (locked ? esc(login(id)) : '#' + id) + '"><span class="rp-side">You act for the ' + esc(x.facts['Your side']) + '</span><b>' + esc(x.doc) + '</b><span>' + 'A new draft every time, under Indian law</span>' +
+        (st ? '<span class="rp-st' + (b && b.passed ? ' ok' : '') + '">' + st + '</span>' : '') + '<em>' + (locked ? 'Log in to start' : n ? 'Continue your draft' : st ? 'New contract' : 'Start') + '</em></a></li>';
     }).join('');
     var n = IDS.filter(function (id) { var b = best(id); return b && b.passed; }).length;
     $('rp-goal').innerHTML = !signed ? 'Start with the NDA now. <a href="' + esc(login()) + '">Log in</a> to open the other three and save your scores.'
@@ -99,11 +116,11 @@
     [].forEach.call($('rp-levels').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === S.level); });
     status();
   }
-  function open(id) { X = ALL[id]; S = loadDraft(id); drawWork(); show('rp-work'); top(); }
+  function open(id) { S = loadDraft(id); if (S) X = K.build(id, S.seed); else newContract(id); drawWork(); show('rp-work'); top(); }
 
   var AX = { spot: 'Risks found', fix: 'Quality of the fix', comment: 'Comments', precision: 'Left good clauses alone' };
   function report() {
-    var had = complete(), r = P.grade(X, S); record(r); save();
+    var had = complete(), r = P.grade(X, S); record(r); dropDraft(X.id);   // scored: this contract is finished
     var val = function (k) { return k === 'precision' ? r.leftAlone : r.axes[k]; };
     $('rp-score').innerHTML = r.score + '<small> / 100</small>';
     $('rp-verdict').textContent = r.passed ? 'Passed. This draft is safe to send back.' : r.missedCritical.length && r.score >= r.passMark ? 'Good score, but a critical risk is still open.' : 'Not ready to send yet.';
@@ -145,8 +162,9 @@
   });
   ['text', 'comment'].forEach(function (f) { $('add-' + f).addEventListener('input', function (e) { S.added[f] = e.target.value; save(); }); });
   $('rp-submit').addEventListener('click', report);
-  $('rp-fix').addEventListener('click', function () { drawWork(); show('rp-work'); top(); });
-  $('rp-fresh').addEventListener('click', function () { S = blank(S.level); save(); drawWork(); show('rp-work'); top(); });
+  function another() { newContract(X.id, S.level); drawWork(); show('rp-work'); top(); }
+  $('rp-fresh').addEventListener('click', another);
+  $('rp-swap').addEventListener('click', another);
   $('rp-share').addEventListener('click', function () { if (badgeCanvas) window.VBCertFlow.shareBadge(badgeCanvas, BADGE, location.origin + '/redline-practice.html', $('rp-tip')); });
   $('rp-dl').addEventListener('click', function () { if (badgeCanvas) window.VBCertFlow.downloadBadge(badgeCanvas, BADGE); });
 
