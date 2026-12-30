@@ -224,5 +224,6 @@ html.vb-locked .vb-intro{display:block;max-width:1060px;margin:0 auto;padding:52
 .vb-do{display:flex;flex-wrap:wrap;gap:12px;max-width:780px;margin:24px auto 0;padding:0 7vw}
 .vb-do a{border:1px solid rgba(110,168,255,.5);border-radius:10px;padding:12px 18px;color:#8fbcff;font-size:15px;font-weight:600;text-decoration:none}
 .vb-do a:hover{background:rgba(110,168,255,.12)}
-@media (max-width:760px){.vbi-cols{grid-template-columns:1fr}html.vb-locked .vb-intro{padding:34px 18px 8px}.vb-do{padding:0 18px}}
+@media (max-width:760px){.vbi-cols{grid-template-columns:1fr}html.vb-locked .vb-intro{padding:34px 18px 8px}}
 @media print{.vb-intro,.vb-do{display:none!important}}
+@media (min-width:1100px){.vb-do{max-width:1240px;padding:0 48px}}

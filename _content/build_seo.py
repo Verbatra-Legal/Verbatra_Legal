@@ -18,7 +18,7 @@ GATED = re.compile(r"^(course-[a-z0-9-]+-(m([2-9]|[1-9]\d)|q\d+)|module-[2-9]|qu
 # file: title, description, H1, intro, what the draft covers, how-to line, guide links, target phrases
 TOOLS = {
  "nda": ("NDA Format India: Free NDA Generator (Word, PDF)",
-  "Create a mutual or one-way NDA for India in the right format. Confidentiality period, governing law, data protection and dispute clauses. Download in Word or PDF.",
+  "Create a mutual or one-way NDA for India in the right format. Confidentiality period, governing law, data protection and dispute clauses. Download Word or PDF.",
   "NDA format for India, ready to fill in",
   "A non-disclosure agreement (NDA) sets out what is confidential, who may see it and for how long. Fill in the parties and the purpose, and the format adapts to a mutual or one-way arrangement and to the jurisdiction you choose.",
   ["Mutual or one-way confidentiality", "Purpose of disclosure and confidentiality period", "Courts or arbitration", "Optional data-protection clause", "Optional non-circumvention and non-solicitation"],
@@ -102,7 +102,7 @@ TOOLS = {
   [("/blog-trademark-cease-and-desist-reply.html", "Guide: how to reply to a cease-and-desist letter"), ("/course-legal-notices.html", "Free course: Legal Notices")],
   ["trademark cease and desist letter format india", "trademark infringement notice format"]),
  "redline": ("Contract Risk Review Tool: NDA, MSA and More",
-  "Check an NDA, MSA, consultancy or employment contract for risky clauses. Use a guided checklist or paste the text, and get severity flags and suggested redlines.",
+  "Check an NDA, MSA, consultancy or employment contract for risky clauses. Use a guided checklist or paste the text to see severity flags and redlines.",
   "Contract risk review tool for Indian businesses",
   "Find the clauses that could cost you before you sign. Walk through a guided checklist, or give the Smart Scanner your contract, and get a report with severity flags and suggested redlines.",
   ["Guided checklist or Smart Scanner", "NDA, MSA, consultancy and employment contracts", "Severity flags for each issue", "Suggested redline wording", "Report in Word or PDF"],
@@ -113,7 +113,7 @@ TOOLS = {
   "Contract negotiation playbook generator",
   "Give your team one agreed answer for every clause: the position to open with, two fallbacks in order, and the point where you walk away or escalate. Built for your contract type, your side of the deal and your industry.",
   ["Preferred position for each clause", "Fallback 1 and Fallback 2", "Walk-away and escalation point", "Regimes such as the DPDP Act, GDPR and DORA", "Word or PDF output"],
-  [("/course-contract-lifecycle-management.html", "Free course: Contract Lifecycle Management"), ("/redline.html", "Check a contract with the Risk Review")],
+  [("/blog-contract-playbook-template.html", "Guide: contract playbook template with 5 examples"), ("/course-contract-lifecycle-management.html", "Free course: Contract Lifecycle Management")],
   ["contract negotiation playbook generator", "contract playbook template", "fallback positions contract"]),
 }
 
@@ -134,6 +134,27 @@ PAGES = {
  "blog-legal-operations-without-a-team.html": ("Legal Operations Without a Legal Team: A Playbook | Verbatra",
   "How a founder can run contracts, compliance, notices and records without a legal team: a practical playbook to use until you can hire counsel."),
  "blog-why-startups-skip-legal.html": ("Why Founders Skip Legal, and What It Costs Later | Verbatra", None),
+}
+EXTRA = {
+ "blog-appointment-letter-labour-codes.html": ("Appointment Letter Rules Under the Labour Codes | Verbatra", None),
+ "blog-cert-in-6-hour-cyber-incident-reporting.html": ("CERT-In 6-Hour Cyber Incident Reporting Guide | Verbatra", None),
+ "blog-check-ai-case-citations.html": ("How to Verify AI Legal Citations in India | Verbatra", "AI tools invent judgments and paragraphs. How to check any case citation or section on official Indian sites in ten minutes, with a 2026 Supreme Court example."),
+ "blog-trademark-cease-and-desist-reply.html": ("How to Reply to a Trademark Cease-and-Desist | Verbatra", None),
+ "course-ai-legal-work.html": (None, "Free course on using AI in Indian legal work: fake citations, privilege, the DPDP Act, checking official sources, and the 2026 Supreme Court ruling."),
+ "course-contract-law-essentials.html": (None, "Free six-module course on Indian contract law: offer, consideration, capacity, void agreements, breach and remedies, with three quizzes and a free badge."),
+ "course-e-signatures-india.html": (None, "Free course on e-contracts in India: e-signatures and Aadhaar eSign, documents that still need paper, e-stamping, and proving e-signed contracts in court."),
+ "course-nda-drafting.html": (None, "Free six-module course on drafting and reviewing NDAs under Indian law, for lawyers and non-lawyers. Includes three quizzes and a free badge."),
+ "course-ai-legal-work-m1.html": ("How Generative AI Works, and Why It Invents Cases | Verbatra", None),
+ "course-contract-lifecycle-management-m1.html": ("Contract Lifecycle Stages, Request to Renewal | Verbatra", None),
+ "course-employment-law-m1.html": ("Worker vs Non-Worker Under the Labour Codes | Verbatra", None),
+ "course-section-138-m1.html": ("Negotiable Instruments Act: Cheques, Dishonour | Verbatra", None),
+ "course-dpdp-compliance-m1.html": ("DPDP Act 2023 Overview: Key Terms and Scope | Verbatra", "A plain-English overview of the Digital Personal Data Protection Act, 2023. Module 1 of the free DPDP Act compliance course from Verbatra."),
+ "course-msa-india-m1.html": (None, "What a Master Service Agreement does, and why a business needs one. Module 1 of the free course on MSAs for Indian businesses from Verbatra."),
+ "course-poa-drafting-m1.html": (None, "The difference between a general and a special power of attorney in India. Module 1 of the free Power of Attorney course from Verbatra."),
+ "course-sale-deed-m1.html": (None, "The legal framework for transferring property in India. Module 1 of the free course on sale deeds and property conveyance from Verbatra."),
+ "course-verify.html": (None, "Check a Verbatra course certificate by its ID. Employers and clients can confirm who earned it, for which course and when, from any device."),
+ "courses.html": (None, "Free online law courses on contract drafting, the DPDP Act, employment law, cheque bounce, AI and legal tech. With quizzes and a free completion badge."),
+ "refund-policy.html": (None, "How to cancel a Verbatra subscription, when a payment can be refunded, and how to ask for help with billing or course certificates."),
 }
 COURSES = {
  "ai-legal-work": "AI for Lawyers: Free Online Course India | Verbatra",
@@ -247,11 +268,14 @@ def page(fn, s):
         s = block(s, "CRUMBS", body, lambda x: x.index("</head>"))
     if fn in GUIDE_TOOL:
         links = "".join('<a href="%s">%s</a>' % (u, esc(n)) for u, n in GUIDE_TOOL[fn])
-        s = block(s, "DO", '<nav class="vb-do" aria-label="Put this guide to work">%s</nav>' % links, lambda x: x.index("</article>") + len("</article>\n"))
+        s = block(s, "DO", '<div class="vb-do">%s</div>' % links, lambda x: x.index("</article>") + len("</article>\n"))
+    elif "<!-- VB-DO -->" in s:  # copied from the blog template: these buttons belong to that guide only
+        s = re.sub(r"<!-- VB-DO -->.*?<!-- /VB-DO -->\n?", "", s, flags=re.S)
     if fn == "index.html":
         # crawlers read the page before the counter animation runs: ship the real number, not 0
         s = re.sub(r'(<div class="n" data-n="(\d+)"(?: data-suf="([^"]*)")?>)[^<]*', lambda k: k.group(1) + k.group(2) + (k.group(3) or ""), s)
         s = s.replace('"url": "https://www.verbatra.com/logo.png", "width": 200, "height": 60', '"url": "https://www.verbatra.com/favicon-512.png", "width": 512, "height": 512')
+    if fn in EXTRA: s = meta(s, *EXTRA[fn])
     # house rule: no em dashes in what search engines and shared links show
     if not GATED.match(fn):
         hd, rest = s.split("</head>", 1)
