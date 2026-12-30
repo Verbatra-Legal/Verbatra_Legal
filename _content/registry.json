@@ -652,6 +652,32 @@
     "https://igrodisha.gov.in/pdf/Odisha_eStamp_Rules_2015_GN.pdf",
     "https://revenue.py.gov.in/downloads/notification/Permission-to-SHCIL-to-issue-digital-e-stamping-for-DDE.pdf"
    ]
+  },
+  {
+   "id": "contract-lifecycle-management",
+   "title": "Contract Lifecycle Management for Small Legal Teams",
+   "nav_label": "Contract Lifecycle Management",
+   "number": 13,
+   "eyebrow": "Course 13 &mdash; Legal Tech",
+   "cert_code": "CLM",
+   "items": [
+    "The Contract Lifecycle, From Request to Renewal or Exit",
+    "Templates, Clause Libraries and Negotiation Playbooks",
+    "Intake and Approvals: Who Can Sign for the Company",
+    "The Contract Register: The Fields That Matter",
+    "Obligations, Renewals, Notice Periods and Limitation",
+    "Choosing CLM Software and Measuring Legal Operations"
+   ],
+   "summary": "Free course on contract lifecycle management in India: templates, playbooks, who can sign, a contract register, notice dates, limitation and CLM software.",
+   "date": "2026-12-30",
+   "sources": [
+    "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "https://www.thc.nic.in/Central%20Governmental%20Acts/Limitation%20Act,%202019.pdf",
+    "https://indiacode.nic.in/handle/123456789/2114?locale=en",
+    "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf",
+    "https://indiacode.nic.in/bitstream/123456789/14645/1/a1899-2.pdf",
+    "https://www.dcmsme.gov.in/publications/LegalFramework.pdf"
+   ]
   }
  ],
  "linkedin": [],

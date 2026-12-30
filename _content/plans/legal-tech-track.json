@@ -41,7 +41,7 @@
    "verify": "IT Act 2000 ss.3, 3A, 10A, s.1(4) and the First and Second Schedules; Controller of Certifying Authorities rules; Indian Stamp Act and two or three state e-stamping rules; BSA 2023 ss.61-63. Keep BSA to e-signed contracts (course 4 covers evidence in court)."
   },
   {
-   "n": 3, "date": "2026-12-30", "status": "planned",
+   "n": 3, "date": "2026-12-30", "status": "done", "url": "https://www.verbatra.com/course-contract-lifecycle-management.html", "commit": "",
    "id": "contract-lifecycle-management", "cert_code": "CLM",
    "title": "Contract Lifecycle Management for Small Legal Teams",
    "nav_label": "Contract Lifecycle Management",

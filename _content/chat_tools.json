@@ -44,7 +44,8 @@
    "courses": [
     "nda-drafting",
     "contract-law-essentials",
-    "e-signatures-india"
+    "e-signatures-india",
+    "contract-lifecycle-management"
    ],
    "blogs": [
     "nda-india-guide"
@@ -88,7 +89,8 @@
    "courses": [
     "msa-india",
     "contract-law-essentials",
-    "e-signatures-india"
+    "e-signatures-india",
+    "contract-lifecycle-management"
    ],
    "blogs": [
     "saas-msa-india-clauses"
@@ -626,7 +628,8 @@
     "contract-law-essentials",
     "msa-india",
     "nda-drafting",
-    "ai-legal-work"
+    "ai-legal-work",
+    "contract-lifecycle-management"
    ],
    "blogs": []
   },
@@ -665,7 +668,8 @@
    "courses": [
     "msa-india",
     "contract-law-essentials",
-    "ai-legal-work"
+    "ai-legal-work",
+    "contract-lifecycle-management"
    ],
    "blogs": [
     "legal-operations-without-a-team"
@@ -820,6 +824,23 @@
    "डिजिटल सिग्नेचर",
    "ई-स्टांप",
    "ई-साइन"
+  ],
+  "contract-lifecycle-management": [
+   "contract management",
+   "contract lifecycle",
+   "clm",
+   "contract register",
+   "contract tracker",
+   "auto renewal",
+   "notice deadline",
+   "legal ops",
+   "legal operations",
+   "clause library",
+   "approval matrix",
+   "authorised signatory",
+   "limitation period",
+   "contract kaise manage kare",
+   "कॉन्ट्रैक्ट मैनेजमेंट"
   ]
  }
 }
