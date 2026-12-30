@@ -60,14 +60,16 @@ def sync(check=False):
     for p in sorted(os.listdir(ROOT)):
         if not p.endswith(".html"): continue
         fp = os.path.join(ROOT, p); s = io.open(fp, encoding="utf-8").read(); o = s
-        # Careers is a direct top-level link to the openings page (was a one-item dropdown).
+        # "Legal Openings" is a direct top-level link to the job board (was a one-item "Careers" dropdown, then a
+        # "Careers" link; renamed 30 Dec 2026 by Arnav: "Careers" is kept for Verbatra's own roles later).
         # Remove any old Careers dropdown block, then ensure the plain link sits before the Blog menu.
         s = re.sub(r'\s*<div class="vbdd" data-vbdd="vbdd-careers">.*?</div>\s*</div>', '', s, flags=re.S)
         if 'vbnav-link' not in s:
             mi = re.search(r'([ \t]*)<div class="vbdd" data-vbdd="vbdd-blog">', s)
             if mi:
                 ws = mi.group(1)
-                s = s[:mi.start()] + ws + '<a class="vbnav-link" href="/openings.html">Careers</a>\n' + s[mi.start():]
+                s = s[:mi.start()] + ws + '<a class="vbnav-link" href="/openings.html">Legal Openings</a>\n' + s[mi.start():]
+        s = s.replace('<a class="vbnav-link" href="/openings.html">Careers</a>', '<a class="vbnav-link" href="/openings.html">Legal Openings</a>')
         for pid, inner in M.items():
             s = re.sub(r'(<div class="vbdd-panel" id="%s">)(.*?)(\n\s*</div>)' % pid, lambda m: m.group(1) + inner + m.group(3), s, count=1, flags=re.S)
         if p == "index.html":  # homepage stat "Certified courses" follows the registry (it said 10 after course 11 went live)

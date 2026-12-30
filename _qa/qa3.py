@@ -509,8 +509,10 @@ for p in html:
     if "nav-toggle" not in s_:
         bad.append(rel(p)+": missing the hamburger nav")
     elif 'vbnav-link" href="/openings.html"' not in s_:
-        bad.append(rel(p)+": missing the Careers link to /openings.html")
-check("39. full nav + Careers link to openings on every non-redirect page", bad)
+        bad.append(rel(p)+": missing the Legal Openings link to /openings.html")
+    elif 'href="/openings.html">Careers</a>' in s_:
+        bad.append(rel(p)+": nav link still says Careers (it is Legal Openings; Careers is kept for Verbatra's own roles)")
+check("39. full nav + Legal Openings link to openings on every non-redirect page", bad)
 
 # 40 Legal Openings (29 Dec 2026): job listings come from outside sources (Adzuna / Jooble), so the page must escape
 # every field and only link http(s) URLs (a "javascript:" link from a feed must never become a clickable Apply button).
@@ -522,6 +524,15 @@ try:
     if "esc(j.title)" not in s_ or "esc(j.snippet)" not in s_: bad.append("openings.html: job title/snippet not escaped")
 except Exception as e_: bad=["openings check could not run: %s" % e_]
 check("40. Legal Openings escapes job fields and links only http(s) URLs", bad)
+
+# 41 open mobile menu stays on screen and on top (Arnav, 30 Dec 2026: on the phone the open menu turned grey, scrolled
+# away with the page and its links did nothing). Pages set html,body{overflow-x:clip}, so the lock must be on <html>,
+# body must stay a non-scroller, and the nav (which holds the drawer) must sit above the dim overlay while open.
+bad=[]
+_sk=io.open(os.path.join(REPO,"verbatra-skin.css"),encoding="utf-8").read().replace(" ","")
+for need in ("html:has(body.nav-locked)","body.nav-locked,body.vb-lock{overflow-y:visible!important;overflow-x:clip!important}","z-index:401!important"):
+    if need not in _sk: bad.append("verbatra-skin.css: missing open-menu rule "+need)
+check("41. open mobile menu is locked to the screen and above its overlay", bad)
 
 print()
 print("="*60)

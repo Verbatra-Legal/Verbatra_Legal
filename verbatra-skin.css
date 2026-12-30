@@ -190,10 +190,19 @@ body .vbc>h3{color:#eaf0ff}body .vbc>.vbc-sub{color:#c9d3ec}
 @media screen and (min-width:1400px){.posts,.related-grid{grid-template-columns:repeat(3,1fr)}}
 @media print{.vb-rail{display:none !important}}
 
-/* Careers: a plain top-level nav link (replaces the one-item dropdown) */
+/* Legal Openings: a plain top-level nav link (was "Careers"; replaces the one-item dropdown) */
 .vbnav-link{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft,#9aa4c2);text-decoration:none;letter-spacing:.02em;padding:6px 2px;display:inline-flex;align-items:center;transition:color .15s}
 .vbnav-link:hover{color:var(--green,#8fbcff)}
 @media (max-width:860px){
   .vbnav-link{display:block;width:100%;border-bottom:1px solid var(--line,rgba(255,255,255,.11));padding:14px 0;font-size:14px;color:var(--oxblood,#d8b36a);text-transform:uppercase;letter-spacing:.08em}
   .vbnav-link:hover{color:var(--green,#8fbcff)}
 }
+
+/* Mobile menu lock (30 Dec 2026): pages set html,body{overflow-x:clip}, so body{overflow:hidden} no longer reaches the
+   viewport; it turned body into a scroller, the sticky nav and its drawer then scrolled away with the page and the page
+   behind kept scrolling. Lock the page at the root, keep body a non-scroller, and drop the nav blur while the menu is
+   open so the drawer is fixed to the screen. The drawer (z 400) lives inside the nav (z 20), so the dim overlay (z 399)
+   sat on top of it: the menu looked grey and taps on its links hit the overlay. Lift the nav above the overlay while open. */
+html:has(body.nav-locked),html:has(body.vb-lock){overflow:hidden}
+body.nav-locked,body.vb-lock{overflow-y:visible !important;overflow-x:clip !important}
+body.nav-locked nav{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:#0c1220 !important;z-index:401 !important}

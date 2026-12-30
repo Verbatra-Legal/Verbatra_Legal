@@ -247,7 +247,7 @@ footer[role="contentinfo"]{border-top:1px solid var(--border);padding:28px 0 20p
 .cta h2{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:clamp(30px,4.5vw,54px);line-height:1.06;margin-bottom:20px;max-width:800px;margin-inline:auto}
 .cta p{color:var(--muted);font-size:17px;margin-bottom:32px}
 
-/* Careers: a plain top-level nav link (replaces the one-item dropdown) */
+/* Legal Openings: a plain top-level nav link (was "Careers"; replaces the one-item dropdown) */
 .vbnav-link{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft,#9aa4c2);text-decoration:none;letter-spacing:.02em;padding:6px 2px;display:inline-flex;align-items:center;transition:color .15s}
 .vbnav-link:hover{color:var(--green,#8fbcff)}
 @media (max-width:860px){
