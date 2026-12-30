@@ -1,0 +1,27 @@
+You read the whole NDA. Did you catch clause 7?
+
+It says all work the Recipient creates will vest in the Discloser.
+
+Your client only wanted to look at some sales data. They would walk out having handed over their own models, before any contract or fee exists.
+
+This is the part of contract work nobody lets you practise. You learn it on a live deal, with a real client, at 11 pm.
+
+So we built a place to get it wrong first.
+
+Contract Redlining Practice on Verbatra gives you a client, their instructions and a draft from the other side. You then:
+
+- accept what is fine
+- redline what is not, with your edits shown as tracked changes
+- comment on each change, the way you would to the other side
+- get a score, and see a model answer beside yours
+
+Start at Junior, where the risky clauses are marked. Then try Senior, where nothing is.
+
+Four contract types to begin with: NDA, MSA, employment and consultancy. You get a new contract every time, so you can't memorise the answers.
+
+Try the NDA:
+https://www.verbatra.com/redline-practice.html
+
+What was the worst clause you ever found hiding in a "standard" NDA?
+
+#LegalTech #ContractLaw #Redlining #LawStudents #LegalEducation #IndianLaw #NDA

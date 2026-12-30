@@ -364,5 +364,48 @@
     "site_update": "new feature Legal Openings job board (openings.html + fetch-legal-jobs Edge Function + daily cache), 29 Dec 2026",
     "note": "Prepared with Arnav on 29 Dec. Image built via make_card.py and passed qc_theme_images (QA 38). Post to Verbatra company page 123094237 via Zapier LinkedInCLIAPI create_company_update, image_type post_media, raw URL https://raw.githubusercontent.com/Verbatra-Legal/Verbatra_Legal/main/social/2026-12-30-legal-openings.jpg, comment = caption_file. Caption linted: no em dashes, no 'free', no founder first name, no rupee figures, no jurisdiction or no-login claims. Feature is live: ADZUNA_APP_ID/KEY and JOOBLE_KEY set in Supabase, 46 roles cached (40 Adzuna + 6 Jooble). On publish, add post_url and set status to posted. Posted 30 Dec ~08:30 IST via Zapier, single call, returned PUBLISHED, public, with the image. Before posting: qc_theme_images OK, caption re-linted, openings.html on main 8193ac1 checked (refreshed daily, Apply links out, no login), Supabase legal_openings_cache holds 46 roles fetched 29 Dec 17:27 UTC. No legal claims in this post to re-verify. verbatra.com and WebFetch blocked in this unattended run. Unposted, not yet live: Prompt Engineering for Legal Professionals modules course-pe-m1..m5 and quizzes q1..q3, commit 9fb3f68, 30 Dec 00:33; no course-pe.html landing page, not in registry.json or courses.html, so post the day after it is listed. The page does not yet mention Verbatra's own internships or founding-team roles; the caption says opening soon.",
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7543873466706513920/"
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "redlining-practice",
+    "status": "planned",
+    "angle": "site update: Contract Redlining Practice; hidden IP assignment in an NDA shown as a redlined clause with a comment",
+    "headline": "One line in this NDA gives your work away.",
+    "first_line": "You read the whole NDA. Did you catch clause 7?",
+    "link": "https://www.verbatra.com/redline-practice.html",
+    "hashtags": [
+      "LegalTech",
+      "ContractLaw",
+      "Redlining",
+      "LawStudents",
+      "LegalEducation",
+      "IndianLaw",
+      "NDA"
+    ],
+    "image": "social/2026-12-31-redlining-practice.jpg",
+    "caption_file": "_content/social_plan/2026-12-31-redlining-practice.txt",
+    "note": "Prepared 31 Dec 2026 with Arnav for the morning post (8:23 task). It outranks the New Year's Eve festival post. A second post, practical-learning, goes out at 13:11 IST the same day through its own one-time task: do not post it in the morning run.",
+    "site_update": "new feature Contract Redlining Practice, commits b6853fb and 6d8337c, 31 Dec 2026"
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "practical-learning",
+    "status": "scheduled-13:11",
+    "angle": "practical learning: spotting the missing clause, leaving good clauses alone, explaining redlines; checklist card with a dashed missing row",
+    "headline": "Don't just read contracts. Practise on them.",
+    "first_line": "The hardest clause to spot is the one that isn't there.",
+    "link": "https://www.verbatra.com/redline-practice.html",
+    "hashtags": [
+      "LegalTech",
+      "LawStudents",
+      "LegalEducation",
+      "ContractDrafting",
+      "YoungLawyers",
+      "ContractLaw",
+      "IndianLaw"
+    ],
+    "image": "social/2026-12-31-practical-learning.jpg",
+    "caption_file": "_content/social_plan/2026-12-31-practical-learning.txt",
+    "note": "Second post of the day, asked for by Arnav on 31 Dec 2026. Published ONLY by the one-time task at 13:11 IST. The daily 8:23 task must skip it."
   }
 ]
