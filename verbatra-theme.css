@@ -5,7 +5,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#070b16; --bg2:#0a1020; --surface:rgba(255,255,255,.045);
-  --text:#eaf0ff; --muted:#8e98b5; --faint:#5b6478;
+  --text:#eaf0ff; --muted:#8e98b5; --faint:#7a84a1;
   --brand:#d8b36a; --accent:#6ea8ff; --accent2:#9b7bff; --ox:#c66a5c;
   --border:rgba(255,255,255,.11); --radius:20px;
   --sans:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
