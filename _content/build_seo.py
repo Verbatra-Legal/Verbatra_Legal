@@ -80,7 +80,7 @@ TOOLS = {
   ["Client and recipient details", "Facts and cause of action", "Clear demand", "Time to respond", "Advocate's details, if one is sending it"],
   [("/course-legal-notices.html", "Free course: Legal Notices and Pre-Litigation Strategy"), ("/blog-msme-delayed-payment-45-day-rule.html", "Guide: the MSME 45-day payment rule")],
   ["legal notice format", "legal notice for recovery of money format", "legal notice format india word"]),
- "legal-warning": ("Legal Warning Letter Format: Create One Online",
+ "legal-warning": ("Legal Warning Notice and Letter Format, Online",
   "Draft a legal warning letter for breach of contract, payment default, IP misuse, confidentiality breach or harassment. A first step before a legal notice.",
   "Legal warning letter format",
   "A legal warning is a firm first letter, sent before a formal legal notice. State what happened, what must stop or be paid, and by when.",
@@ -138,6 +138,8 @@ PAGES = {
  "blog-why-startups-skip-legal.html": ("Why Founders Skip Legal, and What It Costs Later | Verbatra", None),
 }
 EXTRA = {
+ "blog-msme-delayed-payment-45-day-rule.html": ("MSME 45 Days Payment Rule: Is the Date Extended? | Verbatra", "Has the MSME 45 days payment date been extended? No, as of 31 December 2026. See the 15 and 45-day limits, section 37(2)(g), and work out your deadline."),
+ "blog-dpdp-dpa-checklist.html": ("DPDP Agreement (DPA) Checklist: 10 Key Clauses | Verbatra", None),
  "blog-appointment-letter-labour-codes.html": ("Appointment Letter Rules Under the Labour Codes | Verbatra", None),
  "blog-cert-in-6-hour-cyber-incident-reporting.html": ("CERT-In 6-Hour Cyber Incident Reporting Guide | Verbatra", None),
  "blog-check-ai-case-citations.html": ("How to Verify AI Legal Citations in India | Verbatra", "AI tools invent judgments and paragraphs. How to check any case citation or section on official Indian sites in ten minutes, with a 2026 Supreme Court example."),
@@ -152,7 +154,7 @@ EXTRA = {
  "course-section-138-m1.html": ("Negotiable Instruments Act: Cheques, Dishonour | Verbatra", None),
  "course-dpdp-compliance-m1.html": ("DPDP Act 2023 Overview: Key Terms and Scope | Verbatra", "A plain-English overview of the Digital Personal Data Protection Act, 2023. Module 1 of the free DPDP Act compliance course from Verbatra."),
  "course-msa-india-m1.html": (None, "What a Master Service Agreement does, and why a business needs one. Module 1 of the free course on MSAs for Indian businesses from Verbatra."),
- "course-poa-drafting-m1.html": (None, "The difference between a general and a special power of attorney in India. Module 1 of the free Power of Attorney course from Verbatra."),
+ "course-poa-drafting-m1.html": ("GPA vs SPA: General and Special Power of Attorney | Verbatra", "The difference between a general and a special power of attorney in India. Module 1 of the free Power of Attorney course from Verbatra."),
  "course-sale-deed-m1.html": (None, "The legal framework for transferring property in India. Module 1 of the free course on sale deeds and property conveyance from Verbatra."),
  "course-verify.html": (None, "Check a Verbatra course certificate by its ID. Employers and clients can confirm who earned it, for which course and when, from any device."),
  "courses.html": (None, "Free online law courses in India on contracts, DPDP, employment law and AI. Earn a free badge, or add a verified certificate for Rs 499 or with a plan."),
@@ -178,8 +180,8 @@ COURSES = {
 GUIDE_TOOL = {
  "blog-nda-india-guide.html": [("/nda.html", "Create an NDA"), ("/course-nda-drafting.html", "Take the free NDA drafting course")],
  "blog-dpdp-dpa-checklist.html": [("/dpa.html", "Draft a Data Processing Agreement"), ("/course-dpdp-compliance.html", "Take the free DPDP Act course")],
- "blog-saas-msa-india-clauses.html": [("/msa.html", "Draft a Master Service Agreement"), ("/course-msa-india.html", "Take the free MSA course")],
- "blog-legal-checklist-for-startups.html": [("/employment.html", "Create an offer letter"), ("/course-founders-agreement.html", "Take the free founders' agreement course")],
+ "blog-saas-msa-india-clauses.html": [("/msa.html", "Draft a Master Service Agreement"), ("/blog-msme-delayed-payment-45-day-rule.html#calculator", "Check an MSME payment deadline"), ("/course-msa-india.html", "Take the free MSA course")],
+ "blog-legal-checklist-for-startups.html": [("/employment.html", "Create an offer letter"), ("/blog-msme-delayed-payment-45-day-rule.html#calculator", "Check an MSME payment deadline"), ("/course-founders-agreement.html", "Take the free founders' agreement course")],
  "blog-legal-operations-without-a-team.html": [("/playbook.html", "Build a negotiation playbook"), ("/course-contract-lifecycle-management.html", "Take the free CLM course")],
  "blog-why-startups-skip-legal.html": [("/redline.html", "Check a contract for risk"), ("/course-contract-law-essentials.html", "Take the free contract law course")],
  "blog-section-138-notice-india.html": [("/section-138-notice.html", "Draft a cheque bounce notice"), ("/course-section-138.html", "Take the free Section 138 course")],
