@@ -23,6 +23,9 @@ Last updated: 2026-12-31 (Contract Redlining Practice live: 4 exercises, badge; 
   4. Redlining practice gives a new contract every time, never repeats, and marks correctly (qc_practice.js, qc_practice.py).
   run_all.sh can take over 10 minutes: run it in the background and read the log. A run cut off by a time limit is NOT a pass.
 - Desktop frame (31 Dec 2026, Arnav: no empty halves on the left or right of ANY page): from 1100px the menu and all content share one edge, `--vbx` (40px, more only above 1760px), set at the end of verbatra-skin.css and verbatra-theme.css (homepage). New pages must not set their own narrower max-width on desktop. Policy, pricing and contact pages also get the "On this page" rail. QC: _qa/qc_width.py.
+- AUTO-REDLINER (in development, NOT live, no page and no links yet; never announce it as live). Step 1 of 3 done 31 Dec 2026: `/verbatra-docx-engine.js`
+  edits a .docx in the browser with real Word tracked changes and comments (JSZip; nothing is uploaded). QC: _qa/qc_docx.py. Next: redline rules
+  (NDA, MSA), then the page (sign-in, 1 credit per Word download). First version without Gemini: the privacy policy says contracts stay on the user's device.
 - Scrolling is the browser's own (31 Dec 2026, Arnav: wheel was jammed). Lenis was removed from every page; never add a scroll library back. QC: _qa/qc_scroll.py.
 - Contract Redlining Practice (31 Dec 2026, Arnav): /redline-practice.html, a learning page, NOT one of the 14 gated tools; no credits.
   EVERY ATTEMPT IS A NEW CONTRACT (31 Dec 2026, Arnav: "never repeat"): verbatra-practice-bank.js builds each draft from a seed (risky or fair clauses,
