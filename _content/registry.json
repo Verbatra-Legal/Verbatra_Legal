@@ -149,8 +149,9 @@
     "cheque bounce demand notice"
    ],
    "sections": [
+    "Cheque bounce deadline calculator",
     "What Section 138 actually does",
-    "The timelines, in days",
+    "Section 138 timeline: 30 days, 15 days, one month",
     "What the notice must contain",
     "How to send the notice",
     "After the notice is sent",
@@ -159,7 +160,7 @@
     "What happens if the drawer issues a fresh cheque after the notice",
     "Closing thought"
    ],
-   "summary": "Most Section 138 cases die because the notice was bad, not the cheque. What the notice must contain, the timelines, and what kills cases.",
+   "summary": "What a cheque bounce notice must contain, a calculator for the 30-day, 15-day and one-month limits, and the mistakes that sink Section 138 cases.",
    "ticker_title": "How to Send a Section 138 Cheque Bounce Notice",
    "nav_label": "Section 138 Notice Guide"
   },

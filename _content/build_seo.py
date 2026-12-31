@@ -146,6 +146,7 @@ PAGES = {
 }
 EXTRA = {
  "blog-msme-delayed-payment-45-day-rule.html": ("MSME 45 Days Payment Rule: Is the Date Extended? | Verbatra", "Has the MSME 45 days payment date been extended? No, as of 31 December 2026. See the 15 and 45-day limits, section 37(2)(g), and work out your deadline."),
+ "blog-section-138-notice-india.html": ("Section 138 Notice: Timeline, Format, Calculator | Verbatra", "Cheque bounced? Work out the last safe date for a Section 138 notice, the 15 days to pay and the month to file, and see what the notice must say."),
  "blog-dpdp-dpa-checklist.html": ("DPDP Agreement (DPA) Checklist: 10 Key Clauses | Verbatra", None),
  "blog-appointment-letter-labour-codes.html": ("Appointment Letter Rules Under the Labour Codes | Verbatra", None),
  "blog-cert-in-6-hour-cyber-incident-reporting.html": ("CERT-In 6-Hour Cyber Incident Reporting Guide | Verbatra", None),
@@ -193,8 +194,8 @@ GUIDE_TOOL = {
  "blog-dpdp-dpa-checklist.html": [("/dpa.html", "Draft a Data Processing Agreement"), ("/course-dpdp-compliance.html", "Take the free DPDP Act course")],
  "blog-saas-msa-india-clauses.html": [("/msa.html", "Draft a Master Service Agreement"), ("/blog-msme-delayed-payment-45-day-rule.html#calculator", "Check an MSME payment deadline"), ("/course-msa-india.html", "Take the free MSA course")],
  "blog-legal-checklist-for-startups.html": [("/employment.html", "Create an offer letter"), ("/blog-msme-delayed-payment-45-day-rule.html#calculator", "Check an MSME payment deadline"), ("/course-founders-agreement.html", "Take the free founders' agreement course")],
- "blog-legal-operations-without-a-team.html": [("/playbook.html", "Build a negotiation playbook"), ("/course-contract-lifecycle-management.html", "Take the free CLM course")],
- "blog-why-startups-skip-legal.html": [("/redline.html", "Check a contract for risk"), ("/course-contract-law-essentials.html", "Take the free contract law course")],
+ "blog-legal-operations-without-a-team.html": [("/playbook.html", "Build a negotiation playbook"), ("/blog-section-138-notice-india.html#calculator", "Check cheque bounce deadlines"), ("/course-contract-lifecycle-management.html", "Take the free CLM course")],
+ "blog-why-startups-skip-legal.html": [("/redline.html", "Check a contract for risk"), ("/course-contract-law-essentials.html", "Take the free contract law course"), ("/courses.html", "See all free law courses")],
  "blog-section-138-notice-india.html": [("/section-138-notice.html", "Draft a cheque bounce notice"), ("/course-section-138.html", "Take the free Section 138 course")],
  "blog-appointment-letter-labour-codes.html": [("/employment.html", "Create an appointment letter"), ("/course-employment-law.html", "Take the free employment law course")],
 }
