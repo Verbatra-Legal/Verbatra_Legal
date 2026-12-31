@@ -1,4 +1,4 @@
-/* Auto Redliner rules (verbatra-redline-core.js + -rules.js). The practice grader marks the redliner's own work on 300 generated
+/* Contract Negotiator and Redliner rules (verbatra-redline-core.js + -rules.js). The practice grader marks the redliner's own work on 300 generated
    contracts (same standard as students), fair contracts must stay untouched, and house rules hold for all text. Run: node _qa/qc_redliner.js */
 const C = require('../verbatra-redline-core.js'), RL = require('../verbatra-redline-rules.js'), B = require('../verbatra-practice-bank.js'), G = require('../verbatra-practice-engine.js'), fs = require('fs');
 let bad = 0; const ok = (n, c, x) => { if (!c) { bad++; console.log('FAIL', n, x === undefined ? '' : x); } };

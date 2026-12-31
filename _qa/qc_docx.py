@@ -97,6 +97,11 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
 JS = """async ([b, edits, who]) => { const u = Uint8Array.from(atob(b), c => c.charCodeAt(0)); const d = await VBDocx.open(u.buffer); if (!edits) return d.paragraphs;
   const rep = d.apply(edits, who).map(r => r.changed); const o = await d.save('uint8array'); let s = ''; for (let i = 0; i < o.length; i += 9000) s += String.fromCharCode(...o.subarray(i, i + 9000)); return [btoa(s), rep]; }"""
+VF = """async ([a, b, who]) => { const u = x => Uint8Array.from(atob(x), c => c.charCodeAt(0)).buffer; return VBDocx.verify(u(a), u(b), who); }"""
+def tamper(b, a, c):
+    i, o = zipfile.ZipFile(io.BytesIO(b)), io.BytesIO(); z = zipfile.ZipFile(o, "w")
+    for n in i.namelist(): d = i.read(n); z.writestr(n, d.replace(a, c, 1) if n == "word/document.xml" else d); assert n != "word/document.xml" or a in d
+    z.close(); return o.getvalue()
 with sync_playwright() as pw:
     br = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"]); g = br.new_page(); g.goto("http://127.0.0.1:%d/" % srv.server_port)
     g.add_script_tag(path=JZ); g.add_script_tag(path=REPO + "/verbatra-docx-engine.js"); n = 0
@@ -115,6 +120,8 @@ with sync_playwright() as pw:
         nz = lambda a: [NZ(x) for x in a]
         got = [t for t, _ in paras(settle(body(o), True))]; ok(name + ": accept all = new text", nz(got) == nz(want), [(a, c) for a, c in zip(got, want) if a != c][:2] or (len(got), len(want)))
         if not any(True for _ in body(b).iter(W + "ins", W + "del")): rj = paras(settle(body(o), False)); ok(name + ": reject all = original text and formatting", rj == base, [(a[0], c[0]) for a, c in zip(rj, base) if a != c][:2])
+        dt = etree.fromstring(zipfile.ZipFile(io.BytesIO(o)).read("word/document.xml")); mine = next(({"author": e.get(W + "author"), "date": e.get(W + "date")} for e in dt.iter(W + "ins", W + "del")), None)
+        if mine: ok(name + ": the page's own check passes", g.evaluate(VF, [enc(b), enc(o), mine])["ok"])
         z = zipfile.ZipFile(io.BytesIO(o)); X = body(o); cm = [e for e, r in zip(edits, rep) if e.get("comment") and r]
         if cm:
             ids = [c.get(W + "id") for c in etree.fromstring(z.read("word/comments.xml"))]
@@ -137,6 +144,9 @@ with sync_playwright() as pw:
             elif a < .55 and q["text"] and not q["inTable"]: E.append(dict(p=q["i"], remove=True, **c))
             if not q["inTable"] and R.random() < .15: E.append(dict(after=q["i"], paras=[{"text": "**New clause.** " + " ".join(R.sample(WORDS, 6)), "like": 3}, {"text": "Second part."}], **c))
         return E
+    b0 = fixture("plain"); who0 = {"author": "A", "date": "2026-12-31T10:00:00Z"}; ok("own check: same file passes", g.evaluate(VF, [enc(b0), enc(b0), who0])["ok"])
+    for what, x, y in (("a lost bold", b"<w:b/>", b""), ("a changed word", b"thirty", b"ninety"), ("a changed colour", b"C80000", b"00C800"), ("a changed style", b"ListNumber", b"ListBullet")):
+        ok("own check: refuses " + what, not g.evaluate(VF, [enc(b0), enc(tamper(b0, x, y)), who0])["ok"])
     for kind in ("plain", "fragmented", "fields"):
         for k in range(60):
             b = fixture(kind); P = g.evaluate(JS, [enc(b), None, None]); o = check("%s %d" % (kind, k), b, edits_for(P, b), {"author": "Tarang (Recipient)", "initials": "TR"}); last[kind] = o

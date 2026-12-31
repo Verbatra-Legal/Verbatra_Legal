@@ -7,7 +7,7 @@
    doc.apply([ { p: 7, text: 'new text', comment: '...' },       change a paragraph (word-level redline)
                { p: 9, remove: true, comment: '...' },            delete a paragraph
                { after: 4, paras: [{ text: '...', like: 3 }], comment: '...' },   insert paragraphs, formatted like paragraph 3
-               { p: 2, comment: '...' } ],                        comment only
+               { p: 2, comment: '...' } ],                        comment only (comments: ['..', '..'] for more than one)
              { author: 'Acme Legal', initials: 'AL', date: '2026-12-31T10:00:00Z' });
    var blob = await doc.save();     // or doc.save('uint8array')
 
@@ -141,13 +141,15 @@
     }); return made;
   };
 
+  /* the run that carries most of the text: new words copy its look, not that of a bold number or a link beside it */
+  function main(runs) { var best = null, n = -1; runs.forEach(function (r) { var l = runText(r).replace(/\s/g, '').length || kids(r).map(function (c) { return is(c, 'delText') ? c.textContent : ''; }).join('').length; if (l > n) { n = l; best = r; } }); return best; }
   Doc.prototype.change = function (p, text) {
     var self = this, old = paraText(p), ops = changes(old, text), marks = [];
     ops.slice().reverse().forEach(function (o) {
       self.split(p, o.start); self.split(p, o.end);
       var at = 0, hit = [], before = null, next = null;
       runsOf(p).forEach(function (r) { var l = runText(r).length, a = at; at += l; if (!l) { if (a > o.start && a < o.end && !keepOut(r)) hit.push(r); return; } if (a >= o.start && at <= o.end) hit.push(r); else if (at <= o.start) before = r; else if (!next) next = r; });
-      var src = hit[0] || before || next, rPr = src ? kid(src, 'rPr') : null; if (!src) { var pp = kid(p, 'pPr'); rPr = pp && kid(pp, 'rPr'); }
+      var src = main(hit) || before || next, rPr = src ? kid(src, 'rPr') : null; if (!src) { var pp = kid(p, 'pPr'); rPr = pp && kid(pp, 'rPr'); }
       var dels = self.strike(hit), made = dels.slice();
       if (o.ins) {
         var w = el(self.xml, 'ins', self.meta()); w.appendChild(newRun(self.xml, o.ins, rPr));
@@ -175,11 +177,11 @@
     items.forEach(function (it) {
       var like = self.nodes[it.like === undefined ? ref : it.like], p = el(self.xml, 'p'), pPr = kid(like, 'pPr'), rs = runsOf(like).filter(function (r) { return runText(r).trim(); });
       if (pPr) { pPr = pPr.cloneNode(true); ['sectPr', 'pPrChange'].forEach(function (n) { var x = kid(pPr, n); if (x) pPr.removeChild(x); }); var q = kid(pPr, 'rPr'); if (q) ['ins', 'del', 'moveFrom', 'moveTo', 'rPrChange'].forEach(function (n) { var x = kid(q, n); if (x) q.removeChild(x); }); p.appendChild(pPr); }
+      var base0 = main(rs), title = rs.filter(function (r) { return /[A-Za-z]{2}/.test(runText(r)); })[0], tp = title && kid(title, 'rPr');
       markPara(self, p, 'ins'); var w = el(self.xml, 'ins', self.meta());
-      /* **words** come out bold, for defined terms and headings that share a line with the text */
+      /* **words** are a clause title on the same line as the text: they copy the look of the title in the clause they follow */
       String(it.text).split(/(\*\*[^*]+\*\*)/).forEach(function (s) {
-        if (!s) return; var bold = /^\*\*/.test(s), base = rs.length ? kid(rs[rs.length - 1], 'rPr') : null, r = newRun(self.xml, bold ? s.slice(2, -2) : s, base);
-        if (bold) { var rp = kid(r, 'rPr'); if (!rp) { rp = el(self.xml, 'rPr'); r.insertBefore(rp, r.firstChild); } if (!kid(rp, 'b')) { var f = kid(rp, 'rFonts') || kid(rp, 'rStyle'); rp.insertBefore(el(self.xml, 'b'), f ? f.nextSibling : rp.firstChild); } }
+        if (!s) return; var bold = /^\*\*/.test(s), r = newRun(self.xml, bold ? s.slice(2, -2) : s, bold ? tp : base0 && kid(base0, 'rPr'));
         w.appendChild(r); });
       p.appendChild(w); insertAfter(p, after); after.vbTail = p; after = p; made.push(w);
     });
@@ -210,7 +212,7 @@
       if (!p) throw fail('no_para', 'There is no paragraph ' + i + '.');
       if (e.p !== undefined && (e.remove || e.text !== undefined)) { if (used[i]) throw fail('same_para', 'Paragraph ' + i + ' was changed twice.'); used[i] = 1; }
       if (e.after !== undefined) marks = self.insert(e.after, e.paras); else if (e.remove) marks = self.remove(p); else if (e.text !== undefined) marks = self.change(p, e.text);
-      if (e.comment && (marks.length || (e.text === undefined && !e.remove))) self.note(marks, p, e.comment, e.remove);
+      if (e.comment && (marks.length || (e.text === undefined && !e.remove))) (e.comments || [e.comment]).forEach(function (c) { self.note(marks, p, c, e.remove); });
       report.push({ edit: e, changed: marks.length });
     });
     return report;
@@ -230,7 +232,7 @@
       var who = this.who;
       this.comments.forEach(function (c) {
         var x = el(C, 'comment', { id: c.id, author: who.author, date: who.date, initials: who.initials });
-        c.text.split('\n').forEach(function (line) { var p = el(C, 'p'); p.appendChild(newRun(C, line, null)); x.appendChild(p); }); C.documentElement.appendChild(x); });
+        c.text.split('\n').forEach(function (line) { var p = el(C, 'p'); var rp = el(C, 'rPr'); rp.appendChild(el(C, 'sz', { val: '20' })); p.appendChild(newRun(C, line, rp)); x.appendChild(p); }); C.documentElement.appendChild(x); });
       zip.file(this.cpath, serial(C));
     }
     Object.keys(zip.files).forEach(function (k) { if (zip.files[k].dir) delete zip.files[k]; });   // Word online refuses folder entries
@@ -257,5 +259,32 @@
     }
     return d;
   }
-  root.VBDocx = { open: open, changes: changes };
+  /* ---------- the check before a file is handed over ----------
+     Undo our own changes in the finished file and compare it with the original: same text, same formatting, same parts. */
+  function sign(n) {          // an element and everything in it, without the order of attributes or empty property blocks
+    if (n.nodeType === 3) return n.nodeValue; if (n.nodeType !== 1) return '';
+    var a = [].filter.call(n.attributes, function (x) { return x.prefix !== 'xmlns' && x.name !== 'xmlns'; }).map(function (x) { return x.localName + '=' + x.value; }).sort().join(','), k = kids(n).map(sign).join('');
+    return (is(n, 'rPr') || is(n, 'pPr')) && !k ? '' : '<' + n.localName + ' ' + a + '>' + k + '</>';
+  }
+  function outline(d, who) {
+    var ours = function (n) { return who && n.getAttributeNS(W, 'author') === who.author && n.getAttributeNS(W, 'date') === who.date; }, out = [];
+    function all(name) { return [].slice.call(d.getElementsByTagNameNS(W, name)); }
+    all('ins').filter(ours).forEach(function (x) { if (is(x.parentNode, 'rPr')) { var p = x.parentNode.parentNode.parentNode; p.parentNode.removeChild(p); } else if (x.parentNode) x.parentNode.removeChild(x); });
+    all('del').filter(ours).forEach(function (x) { if (is(x.parentNode, 'rPr')) x.parentNode.removeChild(x); else { while (x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.parentNode.removeChild(x); } });
+    all('p').forEach(function (p) {
+      var s = kid(p, 'pPr') ? sign(kid(p, 'pPr')) : '', last = null;
+      all2(p).forEach(function (r) {
+        if (kid(r, 'commentReference')) return; var f = kid(r, 'rPr') ? sign(kid(r, 'rPr')) : '';
+        kids(r).forEach(function (c) { if (c.nodeType !== 1 || is(c, 'rPr')) return; var t = is(c, 't') || is(c, 'delText') ? c.textContent : sign(c); if (!t) return; if (f !== last) { s += '\u0001' + f + '\u0002'; last = f; } s += t; });
+      }); out.push(s);
+    });
+    all('sectPr').concat(all('tblPr'), all('tcPr'), all('trPr')).forEach(function (x) { out.push(sign(x)); }); return out;
+  }
+  function all2(p) { return [].slice.call(p.getElementsByTagNameNS(W, 'r')).filter(function (r) { var n = r.parentNode; while (n && !is(n, 'p')) n = n.parentNode; return n === p; }); }
+  async function verify(before, after, who) {
+    var a = await open(before), b = await open(after), x = outline(a.xml), y = outline(b.xml, who);
+    var parts = Object.keys(a.zip.files).filter(function (k) { return !a.zip.files[k].dir && !b.zip.files[k]; });
+    return { ok: !parts.length && x.length === y.length && x.every(function (s, i) { return s === y[i]; }), paragraphs: a.nodes.length };
+  }
+  root.VBDocx = { open: open, changes: changes, verify: verify };
 })(window);

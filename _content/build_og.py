@@ -21,7 +21,7 @@ SITE = "https://www.verbatra.com"
 MANIFEST = os.path.join(ROOT, "_content", "og_manifest.json")
 
 TOOLS = {
-    "auto-redline.html": ("CONTRACT INTELLIGENCE", "Auto Contract Redliner", "Your side marked up in Word · tracked changes · a reason for each"),
+    "auto-redline.html": ("CONTRACT INTELLIGENCE", "Contract Negotiator and Redliner", "Your side marked up in Word · tracked changes · comments ready to send"),
     "redline.html": ("CONTRACT INTELLIGENCE", "Contract Risk Review Report", "Upload a contract · every risk graded by severity · Word and PDF report"),
     "playbook.html": ("CONTRACT INTELLIGENCE", "Playbook Creator", "Preferred, fallback and walk-away positions for every clause"),
     "nda.html": ("CONTRACT TOOL", "NDA Generator", "Mutual or one-way NDA · 45 jurisdictions · Word and PDF"),

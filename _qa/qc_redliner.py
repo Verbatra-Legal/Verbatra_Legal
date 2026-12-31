@@ -1,4 +1,4 @@
-"""Auto Redliner in a real browser (/auto-redline.html): locked when signed out, sample file, five other contracts in two numbering
+"""Contract Negotiator and Redliner in a real browser (/auto-redline.html): locked when signed out, sample file, five other contracts in two numbering
 styles, both sides, all three levels. For every download: a valid .docx, accept all = the text shown on the page, reject all = the
 original, every comment anchored, one credit per contract and none when nothing is downloaded. Contracts: _qa/redliner/*.txt"""
 import base64, http.server, io, json, os, re, sys, threading, time, zipfile
@@ -77,7 +77,7 @@ CASES = [("nda_us_oneway", "nda", "recv"), ("nda_us_oneway", "nda", "disc"), ("n
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     def ctx(signed, w=1280, h=860):
-        c = b.new_context(viewport={"width": w, "height": h}, accept_downloads=True); c.route("**/*", router)
+        c = b.new_context(viewport={"width": w, "height": h}, accept_downloads=True); c.route("**/*", router); c.add_init_script("document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{if(window.VBRedlinerTest)VBRedlinerTest.state.pace=window.__pace||0},0))")
         if signed: c.add_init_script("localStorage.setItem('sb-%s-auth-token', %s);" % (REF, json.dumps(json.dumps(SES))))
         p = c.new_page(); p.errs = []; p.on("pageerror", lambda e: p.errs.append(str(e))); return c, p
     def upload(p, data, name="contract.docx", wait=True):
@@ -86,16 +86,24 @@ with sync_playwright() as pw:
     def download(p):
         with p.expect_download(timeout=20000) as d: p.click("#ar-dl")
         return open(d.value.path(), "rb").read(), d.value.suggested_filename
+    def GO(p, who="Asha Rao, Alpha Foods"):
+        p.fill("#ar-author", who); p.click("#ar-go"); p.wait_for_selector("#ar-out:not([hidden])")
     c, p = ctx(False); p.goto(BASE + "/auto-redline.html"); p.wait_for_timeout(500)
     t("R1. signed out: intro and FAQ shown, tool hidden", p.is_visible(".vb-intro h1") and p.is_visible(".faq-list") and not p.is_visible("#ar-drop")); c.close()
 
     c, p = ctx(True); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); p.click("#ar-sample"); p.wait_for_selector("#ar-setup:not([hidden])")
     t("R2. sample: NDA recognised", p.get_attribute("#ar-type [data-v=nda]", "aria-pressed") == "true" and p.is_disabled("#ar-go"))
-    p.click("#ar-side [data-v=recv]"); p.click("#ar-go"); n = p.locator(".ar-c").count(); t("R3. sample: at least 8 changes, preview uses no credit", n >= 8 and CREDITS["n"] == 0, n)
+    p.click("#ar-side [data-v=recv]"); p.fill("#ar-author", ""); p.click("#ar-go"); t("R2b. no name: the tool asks for it and does not start", p.is_visible("#ar-name-err") and p.is_hidden("#ar-out") and p.is_hidden("#ar-work"))
+    p.evaluate("VBRedlinerTest.state.pace=400"); p.fill("#ar-author", "Asha Rao, Alpha Foods"); p.click("#ar-go"); p.wait_for_function("document.querySelectorAll('#ar-steps li.done').length==2 && document.querySelectorAll('#ar-steps li').length==3")
+    t("R2c. the steps are shown while it works", p.is_visible("#ar-work") and p.is_hidden("#ar-out") and p.is_disabled("#ar-go"))
+    if SHOT: p.screenshot(path=SHOT + "/work.png")
+    p.wait_for_selector("#ar-out:not([hidden])"); p.evaluate("VBRedlinerTest.state.pace=0"); n = p.locator(".ar-c").count(); t("R3. sample: at least 8 changes, preview uses no credit", n >= 8 and CREDITS["n"] == 0, n)
     if SHOT: p.wait_for_timeout(500); p.screenshot(path=SHOT + "/desk.png", full_page=True)
     p.locator(".ar-c textarea").first.fill("QA own comment <b>&"); p.locator(".ar-ck input").nth(2).uncheck(); p.wait_for_timeout(400)
     data, fn = download(p); xml = zipfile.ZipFile(io.BytesIO(data)).read("word/comments.xml").decode()
     t("R4. download works, own comment kept, one credit", fn == "Sample NDA - redlined.docx" and "QA own comment &lt;b&gt;&amp;" in xml and CREDITS["n"] == 1, (fn, CREDITS))
+    cx = etree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/comments.xml")); auth = {e.get(W + "author") for e in cx.iter(W + "comment")}; dx = etree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml")); auth |= {e.get(W + "author") for k in ("ins", "del") for e in dx.iter(W + k)}
+    t("R4b. every change and comment carries the name that was given", auth == {"Asha Rao, Alpha Foods"} and p.input_value("#ar-note").endswith("Regards,\nAsha Rao, Alpha Foods"), auth)
     data2, _ = download(p); t("R5. second download of the same contract is not charged", CREDITS["n"] == 1)
     orig = open(REPO + "/samples/sample-nda.docx", "rb").read(); t("R6. sample: reject all gives the original", paras(data, "reject") == paras(orig, "accept"))
     empty = [x for x in paras(data, "accept") if re.fullmatch(r"\s*\d+[.)]\s*", x)]; t("R7. sample: no empty numbers after accept all", not empty, empty)
@@ -106,16 +114,30 @@ with sync_playwright() as pw:
                 raw = make(name, auto); p.goto("about:blank"); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); upload(p, raw, name + ".docx")
                 lab = "%s %s level %s%s" % (name, role, lvl, " auto-numbered" if auto else "")
                 if p.get_attribute("#ar-type [data-v=%s]" % typ, "aria-pressed") != "true": t(lab + ": type recognised", False); continue
-                p.click("#ar-side [data-v=%s]" % role); p.check("input[name=ar-level][value='%s']" % lvl, force=True); p.click("#ar-go"); p.wait_for_selector("#ar-out:not([hidden])")
+                p.click("#ar-side [data-v=%s]" % role); p.check("input[name=ar-level][value='%s']" % lvl, force=True); GO(p)
                 k = p.evaluate("() => { const r = VBRedlinerTest.state.res; return { on: r.changes.filter(c => !c.off).length, all: r.changes.length, edits: r.edits } }")
                 if "fair" in name: t(lab + ": a fair contract is left alone", k["all"] == 0 and p.is_hidden("#ar-dl-box") if (role != "disc") else k["all"] <= 1, k["all"]); continue
                 if not k["on"]: continue
                 data, _ = download(p); acc, rej, o = [norm(x) for x in paras(data, "accept")], paras(data, "reject"), paras(raw, "accept")
                 want = [norm(e["text"]) for e in k["edits"] if e.get("text")] + [norm(q["text"].replace("**", "")) for e in k["edits"] if e.get("paras") for q in e["paras"]]; miss = [w for w in want if w not in acc]
-                cm, cn = comments_ok(data)
+                cm, cn = comments_ok(data); txt = ["".join(q.text or "" for q in e.iter(W + "t")) for e in etree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/comments.xml")).iter(W + "comment")]
+                short = [x for x in txt if not 14 <= len(x.split()) <= 75 or "undefined" in x or re.search(r"[{}]|\u2014", x)]; cm = cm and not short and (cn, short)
                 t(lab + ": %d changes, Word file correct" % k["on"], rej == o and not miss and cm, ("reject", rej == o, "missing", miss[:2], "comments", cm))
                 if SHOT: open("%s/%s-%s-%s%s.docx" % (SHOT, name, role, lvl, "-auto" if auto else ""), "wb").write(data)
-    CREDITS["allow"] = False; p.goto("about:blank"); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); p.click("#ar-sample"); p.wait_for_selector("#ar-setup:not([hidden])"); p.click("#ar-side [data-v=recv]"); p.click("#ar-go"); p.click("#ar-dl"); p.wait_for_selector("#vbbUpgrade"); t("R8. no credits left: upgrade box, no file", p.is_hidden("#ar-done")); p.click("#vbbClose"); CREDITS["allow"] = True
+    # a styled contract: "1.<tab>Title. text" with a coloured, underlined title. A new clause must look like its neighbours
+    from docx.shared import RGBColor
+    d = docx.Document()
+    for ln in ("NON-DISCLOSURE AGREEMENT", 'This Agreement is between Alpha Private Limited (the "Discloser") and Beta Private Limited (the "Recipient").', '1. Definition. "Confidential Information" means all information of any kind that the Discloser gives to the Recipient, whether or not it is marked as confidential.',
+               "2. Use. The Recipient shall use the Confidential Information only for the Purpose and shall not disclose it to any person.", "3. Return. The Recipient shall immediately return all Confidential Information and shall keep no copies.", "4. Term. The Recipient's obligations continue in perpetuity.", "5. Governing law. This Agreement is governed by the laws of India."):
+        m = re.match(r"^(\d+\.)\s+([A-Z][A-Za-z ,-]{2,50}\.)( .*)$", ln); q = d.add_paragraph()
+        if not m: q.add_run(ln); continue
+        q.add_run(m[1] + "\t").bold = True; r = q.add_run(m[2]); r.bold = r.underline = True; r.font.color.rgb = RGBColor(31, 58, 95); q.add_run(m[3])
+    bb = io.BytesIO(); d.save(bb); p.goto("about:blank"); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); upload(p, bb.getvalue()); p.click("#ar-side [data-v=recv]"); GO(p); data, _ = download(p)
+    if SHOT: open(SHOT + "/titles.docx", "wb").write(data)
+    x = etree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml")); new = [q for q in x.iter(W + "p") if q.find(W + "pPr/" + W + "rPr/" + W + "ins") is not None]
+    looks = [[("".join(t_.text or "" for t_ in r.iter(W + "t")), r.find(W + "tab") is not None, r.find(W + "rPr/" + W + "u") is not None) for r in q.iter(W + "r") if r.find(W + "t") is not None] for q in new]
+    t("R8a. new clauses copy the number, tab and title style of the contract", looks and all(len(l) >= 2 and l[0][1] and l[0][2] and not l[-1][2] for l in looks), looks)
+    CREDITS["allow"] = False; p.goto("about:blank"); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); p.click("#ar-sample"); p.wait_for_selector("#ar-setup:not([hidden])"); p.click("#ar-side [data-v=recv]"); GO(p); p.click("#ar-dl"); p.wait_for_selector("#vbbUpgrade"); t("R8. no credits left: upgrade box, no file", p.is_hidden("#ar-done")); p.click("#vbbClose"); CREDITS["allow"] = True
     for nm, buf, word in (("a.docx", b"hello", "not a Word"), ("b.doc", bytes.fromhex("d0cf11e0a1b11ae1") + b"0" * 600, "old .doc")):
         upload(p, buf, nm, False); p.wait_for_selector("#ar-err:not([hidden])"); t("R9. %s refused with a clear message" % nm, word in p.inner_text("#ar-err"), p.inner_text("#ar-err"))
     d = docx.Document(); d.add_paragraph("RENT AGREEMENT"); [d.add_paragraph("The Tenant shall pay the rent for the flat to the Landlord on the first day of every month without any delay.") for _ in range(6)]; bb = io.BytesIO(); d.save(bb); upload(p, bb.getvalue(), "rent.docx")
@@ -123,7 +145,7 @@ with sync_playwright() as pw:
     t("R11. contract text never leaves the browser", not [s for s in SENT if "Confidential Information" in s[1] or "Service Provider" in s[1]], SENT[:2]); errs = [e for e in p.errs if "localStorage" not in e]; t("R12. no script errors", not errs, errs); c.close()
     c, p = ctx(True, 390, 844); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); p.click("#ar-sample"); p.wait_for_selector("#ar-setup:not([hidden])"); p.click("#ar-side [data-v=recv]")
     if SHOT: p.screenshot(path=SHOT + "/ph1.png", full_page=True)
-    p.click("#ar-go"); p.wait_for_timeout(400); t("R13. phone: no sideways scrolling", p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+    GO(p); p.wait_for_timeout(400); t("R13. phone: no sideways scrolling", p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
     if SHOT: p.screenshot(path=SHOT + "/ph2.png", full_page=True)
     b.close()
 print("REDLINER PAGE:", "%d FAILED" % bad if bad else "ALL PASSED"); sys.exit(1 if bad else 0)

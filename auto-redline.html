@@ -4,8 +4,8 @@
 <script src="/verbatra-gate.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Auto Contract Redliner: NDA and MSA Redlines in Word | Verbatra</title>
-<meta name="description" content="Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report." />
+<title>Contract Negotiator and Redliner for NDAs and MSAs | Verbatra</title>
+<meta name="description" content="Upload an NDA or services agreement in Word. Get it back redlined for your side, with tracked changes and comments ready to send to the other party." />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://www.verbatra.com/auto-redline.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,15 +101,15 @@ nav{display:flex;justify-content:space-between;align-items:center}
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Auto Contract Redliner | Verbatra">
-<meta property="og:title" content="Auto Contract Redliner: NDA and MSA Redlines in Word | Verbatra">
-<meta property="og:description" content="Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.">
+<meta property="og:image:alt" content="Contract Negotiator and Redliner | Verbatra">
+<meta property="og:title" content="Contract Negotiator and Redliner for NDAs and MSAs | Verbatra">
+<meta property="og:description" content="Upload an NDA or services agreement in Word. Get it back redlined for your side, with tracked changes and comments ready to send to the other party.">
 <meta property="og:site_name" content="Verbatra">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Auto Contract Redliner: NDA and MSA Redlines in Word | Verbatra">
-<meta name="twitter:description" content="Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.">
+<meta name="twitter:title" content="Contract Negotiator and Redliner for NDAs and MSAs | Verbatra">
+<meta name="twitter:description" content="Upload an NDA or services agreement in Word. Get it back redlined for your side, with tracked changes and comments ready to send to the other party.">
 <meta name="twitter:image" content="https://www.verbatra.com/og/tool-auto-redline.jpg">
-<meta name="twitter:image:alt" content="Auto Contract Redliner | Verbatra">
+<meta name="twitter:image:alt" content="Contract Negotiator and Redliner | Verbatra">
 
 <style id="vb-xclip">html,body{overflow-x:clip}</style>
 <!-- vb-theme-b -->
@@ -133,7 +133,11 @@ nav{display:flex;justify-content:space-between;align-items:center}
  .faq-list summary:hover{color:#eaf0ff}
  nav .vb-acct{text-decoration:none!important;font-size:14px}
  html.vb-locked .ar,html.vb-locked .ar-head{display:none!important}
- #ar-setup,#ar-out,#ar-drop{scroll-margin-top:96px}.ar-head{border:0!important;background:none!important}.ar-head .updated{font-size:17px;line-height:1.5;max-width:70ch;color:#a3adc9}
+ .ar-name{width:100%;max-width:460px;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25)!important;background:#0e1526!important;color:#eaf0ff!important}
+ .ar .ar-steps{display:grid;gap:16px;margin:22px 0 60px}.ar-steps li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;color:#cfd7ec}.ar-steps b{display:block;font-weight:600;color:#eaf0ff}.ar-steps span{font-size:15px;color:#a3adc9}
+ .ar-steps i{width:24px;height:24px;border-radius:50%;border:3px solid rgba(143,188,255,.25);border-top-color:#6ea8ff;animation:ar-spin .8s linear infinite}.ar-steps li.done i{animation:none;border:0;background:#7fe0b0;display:grid;place-items:center}.ar-steps li.done i::after{content:"";width:6px;height:11px;border:solid #06122b;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+ @keyframes ar-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ar-steps i{animation-duration:4s}}
+ #ar-setup,#ar-out,#ar-work,#ar-drop{scroll-margin-top:96px}.ar-head{border:0!important;background:none!important}.ar-head .updated{font-size:17px;line-height:1.5;max-width:70ch;color:#a3adc9}
  .ar textarea{field-sizing:content;min-height:84px}
  .ar{max-width:1120px;margin:0 auto;padding:0 6vw 40px;font:16px/1.55 Inter,system-ui,sans-serif;color:#eaf0ff}
  .ar *{min-width:0}.ar button,.ar input,.ar select,.ar textarea{font:inherit}.ar button{cursor:pointer}.ar ul{list-style:none;margin:0;padding:0}.ar h2,.ar h3,.ar p{margin:0}
@@ -175,9 +179,9 @@ nav{display:flex;justify-content:space-between;align-items:center}
  @media(max-width:700px){.ar,.ar-head{padding-inline:14px!important}.ar-head{padding-top:36px!important}.ar-dl .ar-b,.ar-go .ar-b{width:100%}}
 </style>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css"></noscript>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Auto Contract Redliner", "url": "https://www.verbatra.com/auto-redline.html", "description": "Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any modern browser", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Verbatra", "url": "https://www.verbatra.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Contract Negotiator and Redliner", "url": "https://www.verbatra.com/auto-redline.html", "description": "Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any modern browser", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Verbatra", "url": "https://www.verbatra.com/"}}</script>
 <!-- VB-CRUMBS -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verbatra", "item": "https://www.verbatra.com/"}, {"@type": "ListItem", "position": 2, "name": "Auto Contract Redliner", "item": "https://www.verbatra.com/auto-redline.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verbatra", "item": "https://www.verbatra.com/"}, {"@type": "ListItem", "position": 2, "name": "Contract Negotiator and Redliner for NDAs and MSAs", "item": "https://www.verbatra.com/auto-redline.html"}]}</script>
 <!-- /VB-CRUMBS -->
 <script type="application/ld+json" data-vb="faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it really change my Word file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You get your own file back with the same formatting. Each edit is a real Word tracked change with a comment, so the other side can accept or reject it under the Review tab."}}, {"@type": "Question", "name": "Is my contract uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and edited in your browser on your own device. Verbatra does not receive or keep it."}}, {"@type": "Question", "name": "Which contracts does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Non-disclosure agreements and services agreements, including MSAs, vendor, consultancy and freelance contracts. It works with .docx files in English. If you have a PDF, open it in Word and save it as .docx first."}}, {"@type": "Question", "name": "How does it decide what to change?", "acceptedAnswer": {"@type": "Answer", "text": "It follows fixed rules written for Indian business contracts. The rules check each clause against common market positions for your side. No AI writes the changes, so the same contract and settings always give the same result."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "You can see every change before you pay anything. Downloading the Word file uses 1 credit for each contract, and later downloads of the same contract in the same visit use no more credits."}}, {"@type": "Question", "name": "Can I send the file without a lawyer?", "acceptedAnswer": {"@type": "Answer", "text": "For a routine, low-value contract, many businesses negotiate the standard points themselves. The tool can miss a risk and does not know your deal, so read every change first. Ask a lawyer when a point is marked 'Ask a lawyer', or when the contract is valuable or unusual."}}]}</script>
 </head>
@@ -191,7 +195,7 @@ nav{display:flex;justify-content:space-between;align-items:center}
  <div class="vbdd-panel" id="vbdd-tools">
           <span class="vbdd-h">Contract Intelligence</span>
           <a href="/redline.html">Contract Risk Review Report</a>
-          <a href="/auto-redline.html">Auto Contract Redliner</a>
+          <a href="/auto-redline.html">Contract Negotiator and Redliner</a>
           <a href="/playbook.html">Playbook Creator</a>
           <span class="vbdd-h">Contracts</span>
           <a href="/nda.html">NDA — Non-Disclosure</a>
@@ -273,16 +277,16 @@ nav{display:flex;justify-content:space-between;align-items:center}
 
 
 <header class="head ar-head">
- <h1>Auto Contract Redliner</h1>
+ <h1>Contract Negotiator and Redliner</h1>
  <p class="updated">Upload the contract you were sent. We mark the risky clauses for your side, explain each change, and give you a Word file with tracked changes that you can send back.</p>
 </header>
 <!-- VB-INTRO -->
 <section class="vb-intro" aria-labelledby="vb-intro-h">
-  <h1 id="vb-intro-h">Redline a contract automatically, in Word</h1>
-  <p class="vbi-lead">Someone has sent you an NDA or a services agreement and you have no lawyer on your team. Upload the Word file and tell us which side you are on. You get the same file back with the risky clauses changed as tracked changes and a short reason next to each one.</p>
+  <h1 id="vb-intro-h">Negotiate and redline a contract in Word</h1>
+  <p class="vbi-lead">Someone has sent you an NDA or a services agreement and you have no lawyer on your team. Upload the Word file and tell us which side you are on. You get the same file back, in the same formatting, with tracked changes. Each change has a comment that explains your position to the other party.</p>
   <p class="vbi-act"><a class="vbi-btn" href="/login.html?redirect=%2Fauto-redline.html" rel="nofollow">Log in to redline a contract</a><span>Sign in with a code sent to your email. 5 free credits a month.</span></p>
   <div class="vbi-cols">
-    <div><h2>What it covers</h2><ul><li>NDAs, for the side that shares or receives information</li><li>Services agreements, for the customer or the provider</li><li>A risk level and a plain-English reason for every change</li><li>Clauses that are missing, such as exclusions or a liability cap</li><li>An email to send with the marked-up file</li></ul></div>
+    <div><h2>What it covers</h2><ul><li>NDAs, for the side that shares or receives information</li><li>Services agreements, for the customer or the provider</li><li>A comment on every change, written for the other party and sent in your name</li><li>Clauses that are missing, such as exclusions or a liability cap</li><li>An email to send with the marked-up file</li></ul></div>
     <div><h2>How it works</h2><ol><li>Log in with your email.</li><li>Upload the Word file and choose your side.</li><li>Check every change, then download the Word file. Ask a lawyer to read it if the contract is valuable or unusual.</li></ol>
       <h2>Learn more</h2><ul><li><a href="/blog-saas-msa-india-clauses.html">Guide: SaaS MSA clauses in India</a></li><li><a href="/redline-practice.html">Learn to redline contracts yourself</a></li></ul></div>
   </div>
@@ -309,27 +313,29 @@ nav{display:flex;justify-content:space-between;align-items:center}
    <details><summary>Your own limits (optional)</summary>
     <div class="ar-grid" id="ar-n-nda"><label>Years of confidentiality<input id="ar-years" inputmode="numeric" maxlength="2"><small>Leave empty for our suggestion</small></label><label>Most you would pay for a breach, in rupees<input id="ar-cap" inputmode="numeric" maxlength="14"><small>If empty, no amount is stated</small></label></div>
     <div class="ar-grid" id="ar-n-msa"><label>Liability cap, in months of fees<input id="ar-months" inputmode="numeric" maxlength="2" placeholder="12"></label><label>Payment period, in days<input id="ar-days" inputmode="numeric" maxlength="3" placeholder="30"></label><label>Highest yearly price increase, in %<input id="ar-pct" inputmode="decimal" maxlength="4" placeholder="5"></label></div>
-    <div class="ar-grid"><label>Foreign law or courts<select id="ar-law"><option value="keep">Leave as it is</option><option value="india">Ask for Indian law and courts</option></select></label><label id="ar-city-box">City for the courts<input id="ar-city" maxlength="40" placeholder="Mumbai"></label><label>Name shown on your changes<input id="ar-author" maxlength="60" placeholder="Your company"><small>The other side sees this next to every change</small></label></div>
+    <div class="ar-grid"><label>Foreign law or courts<select id="ar-law"><option value="keep">Leave as it is</option><option value="india">Ask for Indian law and courts</option></select></label><label id="ar-city-box">City for the courts<input id="ar-city" maxlength="40" placeholder="Mumbai"></label></div>
    </details>
-   <div class="ar-go"><button type="button" class="ar-b p" id="ar-go" disabled>Redline my contract</button><p class="ar-hint" style="margin:0!important">You see every change before you use a credit.</p></div>
+   <div class="ar-q"><h2><label for="ar-author">Whose name should the comments show?</label></h2><p class="ar-hint">The other party sees this name on every change and comment. It can be your name or your company.</p><input class="ar-name" id="ar-author" maxlength="60" autocomplete="organization" aria-describedby="ar-name-err"><p class="ar-err" id="ar-name-err" role="alert" hidden>Enter the name that the other party should see.</p></div>
+   <div class="ar-go"><button type="button" class="ar-b p" id="ar-go" disabled>Negotiate and redline now</button><p class="ar-hint" style="margin:0!important">You see every change before you use a credit.</p></div>
   </div>
  </section>
+ <section class="ar-top" id="ar-work" hidden><h2 id="ar-work-h" tabindex="-1">Working on your contract</h2><ul class="ar-steps" id="ar-steps" aria-live="polite"></ul></section>
  <section class="ar-top" id="ar-out" hidden>
   <h2 id="ar-head" tabindex="-1"></h2><p id="ar-sum" role="status"></p><ul class="ar-count" id="ar-count"></ul><p class="ar-warn" id="ar-law-note" hidden></p>
-  <div class="ar-dl" id="ar-dl-box"><button type="button" class="ar-b p" id="ar-dl"></button><p id="ar-price"></p><p class="ar-done" id="ar-done" role="status" hidden>Your Word file has been saved. Open it, read each change under the Review tab, and then send it.</p></div>
+  <div class="ar-dl" id="ar-dl-box"><button type="button" class="ar-b p" id="ar-dl"></button><p id="ar-price"></p><p class="ar-done" id="ar-done" role="status" hidden></p></div>
   <ul class="ar-list" id="ar-list"></ul>
-  <div class="ar-sec" id="ar-note-box"><h2>Email to send with it</h2><label class="ar-hint" for="ar-note" style="display:block">Edit it as you like.</label><textarea class="ar-mail" id="ar-note" rows="14"></textarea><button type="button" class="ar-b" id="ar-copy">Copy the email</button></div>
+  <div class="ar-sec" id="ar-note-box"><h2>Email to send with it</h2><label class="ar-hint" for="ar-note" style="display:block">Ready to send with the file. Edit it as you like.</label><textarea class="ar-mail" id="ar-note" rows="14"></textarea><button type="button" class="ar-b" id="ar-copy">Copy the email</button></div>
   <div class="ar-sec"><h2>Clauses we read</h2><p class="ar-hint" id="ar-cl-sum"></p><ul class="ar-clauses" id="ar-clauses"></ul></div>
   <p class="ar-fine">This tool follows fixed rules written for Indian business contracts. It can miss a risk or change a clause that you are happy with, and it does not know the facts of your deal. It is not legal advice. For a high-value or unusual contract, ask a lawyer to read the file before you send it.</p>
-  <button type="button" class="ar-link" id="ar-again">Redline another contract</button>
+  <button type="button" class="ar-link" id="ar-again">Start with another contract</button>
  </section>
 </main>
 <section class="content-section" aria-labelledby="faq-heading">
  <h2 class="cs-h2" id="faq-heading">Questions about the redliner</h2>
  <div class="faq-list">
  <details>
- <summary>Does it really change my Word file?</summary>
- <div class="faq-answer">Yes. You get your own file back with the same formatting. Each edit is a real Word tracked change with a comment, so the other side can accept or reject it under the Review tab.</div>
+ <summary>Will my formatting stay the same?</summary>
+ <div class="faq-answer">Yes. You get your own file back with real Word tracked changes. Before you can download it, the tool undoes its own changes in a test copy and compares the text, numbering and formatting with your original. If anything differs, you do not get the file and no credit is used.</div>
  </details>
  <details>
  <summary>Is my contract uploaded or stored?</summary>
@@ -356,11 +362,11 @@ nav{display:flex;justify-content:space-between;align-items:center}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/verbatra-auth.js"></script>
 <script src="/verbatra-billing.js"></script>
-<script src="/verbatra-docx-engine.js"></script>
-<script src="/verbatra-redline-rules.js"></script>
-<script src="/verbatra-redline-core.js"></script>
+<script src="/verbatra-docx-engine.js?v=2"></script>
+<script src="/verbatra-redline-rules.js?v=2"></script>
+<script src="/verbatra-redline-core.js?v=2"></script>
 <!-- exports are charged through window.VBCharge in verbatra-redliner.js -->
-<script src="/verbatra-redliner.js"></script>
+<script src="/verbatra-redliner.js?v=2"></script>
 
 <footer>
  <span>&copy; <span id="yr"></span> Verbatra. Not a substitute for legal advice.</span><br><br>

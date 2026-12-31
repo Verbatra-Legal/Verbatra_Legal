@@ -1,4 +1,4 @@
-/* Verbatra Auto Redliner: the engine that decides WHAT to change. The Word file itself is edited by verbatra-docx-engine.js.
+/* Verbatra Contract Negotiator and Redliner: the engine that decides WHAT to change. The Word file itself is edited by verbatra-docx-engine.js.
    No AI and no server: fixed rules (verbatra-redline-rules.js) read each sentence and make the smallest change that fixes the risk.
 
    VBRedline.detect(paragraphs)            -> { type, terms:[...], roles:{recv,disc,buy,sell}, india, scores }
@@ -132,9 +132,14 @@
     function quotes(t) { return curly ? t.replace(/(^|[\s(\[])"/g, '$1\u201C').replace(/"/g, '\u201D').replace(/(\w)'/g, '$1\u2019') : t; }
 
     var changes = [], rules = R.rules.filter(function (r) { return r.on.indexOf(key) >= 0; }), count = {};
+    function comment(r, kind) {       // position first, then what we did: ready for the other side
+      var did = kind === 'comment' ? 'Please revise this clause on that basis, or tell us your concern so that we can agree the wording.'
+        : kind === 'delete' || kind === 'deleteClause' ? r.pos[2] || (r.del ? r.pos[1] : 'We have deleted this sentence because our change in this clause already covers it.') : r.pos[1];
+      return fill(r.pos[0]) + ' ' + fill(did);
+    }
     function record(r, where, kind, before, after) {
       var id = r.id + ':' + (where.p !== undefined ? where.p : 'new') + (count[r.id + where.p] = (count[r.id + where.p] || 0) + 1);
-      var c = { id: id, rule: r.id, sev: typeof r.sev === 'function' ? r.sev(D) : r.sev, title: r.title, p: where.p, kind: kind, before: before, after: after, risk: fill(r.risk), say: (o.say && o.say[id] !== undefined) ? o.say[id] : quotes(fill(r.say)), note: fill(r.note) };
+      var c = { id: id, rule: r.id, sev: typeof r.sev === 'function' ? r.sev(D) : r.sev, title: r.title, p: where.p, kind: kind, before: before, after: after, risk: fill(r.risk), brief: quotes(fill(r.say)), say: (o.say && o.say[id] !== undefined) ? o.say[id] : quotes(comment(r, kind)), note: fill(r.note) };
       c.tier = kind === 'comment' ? 'lawyer' : (r.tier || (c.sev === 'critical' ? 'check' : 'ok'));
       c.held = c.sev === 'medium' && level === 1 ? 'level' : c.sev === 'low' && level < 3 ? 'level' : '';
       c.off = !!c.held !== !!skip[id];      // skip flips the default, so the user can also switch a held change on
@@ -204,7 +209,7 @@
         var t = u.s.map(function (s) { return s.gone ? '' : [s.cur].concat(s.add).join(' ') + s.sep; }).join('').replace(/\s+$/, ''), touched = u.drop || u.s.some(function (s) { return s.gone || s.touched || s.add.length; });
         u.empty = u.drop || (u.s.some(function (s) { return s.gone; }) && u.s.every(function (s, k) { return s.gone || !s.src.trim() || (k === 0 && u.title && !s.add.length && s.src.length < 80); }));
         u.text = touched ? u.pre + t : null;
-        u.comment = u.say.map(function (x) { return x.say; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join('\n');
+        u.comments = u.say.map(function (x) { return x.say.trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); u.comment = u.comments.join('\n');
       });
       var dead = c.units.filter(function (u) { return u.body.trim(); }).every(function (u) { return u.empty; });
       c.gone = dead;
@@ -217,6 +222,7 @@
         if (u.after) edits.push({ after: u.p, paras: u.after });
       });
       if (dead && c.head !== null && !keepNum) edits.push({ p: c.head, remove: true });
+      c.units.forEach(function (u) { if (u.comments && u.comments.length > 1) edits.forEach(function (e) { if (e.p === u.p && e.comment) e.comments = u.comments; }); });   // one Word comment for each point
     });
 
     /* ---------- clauses the contract does not have ---------- */
@@ -228,9 +234,9 @@
       if (refs && !typed) a = last;       // the numbers of later clauses must not move when the contract refers to them
       var text = quotes(fill(r.text)), ch = record(r, {}, 'new', '', text); ch.clauseTitle = r.name; if (ch.off) return;
       var u0 = a.units.filter(function (u) { return !u.sub; })[0] || a.units[0], ref = a.units[a.units.length - 1].p, m = /(\d+)([.)]?)/.exec(a.head !== null ? split(paras[a.head]).pre : u0.pre), no = '';
-      if (typed && m) { var x = used[m[1]] = (used[m[1]] || 0) + 1; no = m[1] + String.fromCharCode(64 + x) + (m[2] || '.') + ' '; }
+      if (typed && m) { var x = used[m[1]] = (used[m[1]] || 0) + 1; no = m[1] + String.fromCharCode(64 + x) + (m[2] || '.') + (/\d[\d.)]*(\s+)$/.exec(a.head !== null ? split(paras[a.head]).pre : u0.pre) || [0, ' '])[1]; }
       var ps = a.head !== null ? [{ text: no + (a.title === a.title.toUpperCase() ? r.name.toUpperCase() : r.name), like: a.head }, { text: text, like: u0.p }]
-        : [{ text: no + (a.units[0].title || real2.some(function (c) { return c.units[0].title; }) ? '**' + r.name + '.** ' : '') + text, like: u0.p }];
+        : [{ text: a.units[0].title || real2.some(function (c) { return c.units[0].title; }) ? '**' + no + (u0.title && u0.title === u0.title.toUpperCase() ? r.name.toUpperCase() : r.name) + '.** ' + text : no + text, like: u0.p }];
       edits.push({ after: ref, paras: ps, comment: ch.say }); ch.p = ref;
     });
 
@@ -247,11 +253,11 @@
   }
 
   function cover(changes, o, ME, TH) {
-    var on = changes.filter(function (c) { return !c.off; }), top = on.slice(0, 4), doc = o.type === 'nda' ? 'NDA' : 'services agreement';
-    if (!on.length) return 'Subject: ' + doc + '\n\nHello,\n\nThank you for sending the ' + doc + '. We have read it and have no changes to propose. Please share the signing version.\n\nRegards,';
+    var on = changes.filter(function (c) { return !c.off; }), top = on.slice(0, 4), doc = o.type === 'nda' ? 'NDA' : 'services agreement', bye = '\n\nRegards,' + (o.author ? '\n' + o.author : '');
+    if (!on.length) return 'Subject: ' + doc + '\n\nHello,\n\nThank you for sending the ' + doc + '. We have read it and have no changes to propose. Please share the signing version.' + bye;
     return 'Subject: Our comments on the ' + doc + '\n\nHello,\n\nThank you for sending the ' + doc + '. We would like to go ahead and have marked up a few points in the attached Word file. Every change is tracked and carries a short comment with our reason.\n\nThe points that matter most to us:\n' +
-      top.map(function (c) { var t = (c.clauseTitle || '').replace(/^[A-Z\s]+$/, function (x) { return cap(x.toLowerCase()); }); return '- ' + (t && t.length < 60 ? t + ': ' : '') + c.say.replace(/\n/g, ' '); }).join('\n') +
-      '\n\nIf these work for you, please accept the changes and send us the signing version. If a point is difficult, tell us what you need and we will look for wording that suits both sides.\n\nRegards,';
+      top.map(function (c) { var t = (c.clauseTitle || '').replace(/^[A-Z\s]+$/, function (x) { return cap(x.toLowerCase()); }); return '- ' + (t && t.length < 60 ? t + ': ' : '') + c.brief; }).join('\n') +
+      '\n\nIf these work for you, please accept the changes and send us the signing version. If a point is difficult, tell us what you need and we will look for wording that suits both sides.' + bye;
   }
 
   var api = { detect: detect, analyze: analyze, _sentences: sentences, _structure: structure, _num: num };

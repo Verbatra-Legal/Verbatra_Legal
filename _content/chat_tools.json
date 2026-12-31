@@ -584,17 +584,21 @@
   },
   {
    "id": "auto-redline",
-   "name": "Auto Contract Redliner",
+   "name": "Contract Negotiator and Redliner",
    "url": "/auto-redline.html",
-   "about": "Upload an NDA or services agreement in Word (.docx), choose your side, and get it back with the risky clauses changed as real tracked changes, a comment on each change, a risk level, and an email to send with it. The file stays on your device. 1 credit per contract.",
+   "about": "Upload an NDA or services agreement in Word (.docx), choose your side, and get it back with the risky clauses changed as real tracked changes, a comment on each change that explains the user's position to the other party in the user's name, a risk level, and an email to send with it. The file stays on your device. 1 credit per contract.",
    "steps": [
     "Upload the .docx you were sent, or try the sample NDA",
-    "Choose your side and how firm you want to be",
+    "Choose your side, how firm you want to be, and the name shown on the comments",
     "Check each change and edit the comments",
     "Download the Word file with tracked changes and send it"
    ],
    "names": [
+    "contract negotiator",
+    "contract redliner and negotiator",
+    "negotiator redliner",
     "auto redliner",
+    "auto contract redliner",
     "auto redline",
     "contract redliner",
     "automatic redlining",
