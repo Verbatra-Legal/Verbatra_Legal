@@ -1,0 +1,23 @@
+{
+ "blog-section-138-notice-india.html": {
+  "law": "NI Act s.138 provisos (b), (c), s.142(1)(b); Sivakumar v. Natarajan (2009): received 3 Dec 2003, 2 Jan 2004 was day 31; Saketh dates as quoted in Econ Antri (2013)",
+  "output": "#cbOut",
+  "cases": [
+   {"name": "Sivakumar dates", "fill": {"#cbMemo": "2003-12-03", "#cbServed": ""}, "want": ["1 January 2004"], "not": ["2 January 2004"]},
+   {"name": "Saketh dates", "fill": {"#cbMemo": "1995-09-20", "#cbServed": "1995-09-29"}, "want": ["14 October 1995", "15 October 1995", "15 November 1995"]},
+   {"name": "month end", "fill": {"#cbMemo": "2027-01-05", "#cbServed": "2027-01-15"}, "want": ["3 February 2027", "30 January 2027", "31 January 2027", "28 February 2027"]},
+   {"name": "page example", "fill": {"#cbMemo": "2027-03-03", "#cbServed": "2027-04-08"}, "want": ["1 April 2027", "23 April 2027", "24 April 2027", "24 May 2027"]},
+   {"name": "notice before memo", "fill": {"#cbMemo": "2027-03-03", "#cbServed": "2027-03-01"}, "want": ["Check the dates"], "not": ["Last day"]}
+  ]
+ },
+ "blog-msme-delayed-payment-45-day-rule.html": {
+  "law": "MSMED Act s.15 and s.2(b): 15 days with no written terms, written terms capped at 45 days from acceptance",
+  "output": "#mcOut",
+  "cases": [
+   {"name": "no written terms", "fill": {"#mcDate": "2027-01-01", "#mcDays": ""}, "want": ["16 January 2027", "15 days"]},
+   {"name": "30 days agreed", "fill": {"#mcDate": "2027-01-01", "#mcDays": "30"}, "want": ["31 January 2027"]},
+   {"name": "60 days cut to 45", "fill": {"#mcDate": "2027-01-01", "#mcDays": "60"}, "want": ["15 February 2027", "45"]},
+   {"name": "leap year", "fill": {"#mcDate": "2028-02-10", "#mcDays": "45"}, "want": ["26 March 2028"]}
+  ]
+ }
+}

@@ -1,5 +1,7 @@
 # Verbatra QA/QC
 
+**The twice-daily QA run follows `_qa/QA_PLAYBOOK.md`.**
+
 **Read `_qa/STATE.md` first** — it is the current product state every automated run follows. Update it in the same commit as any product or structure change.
 
 
@@ -13,6 +15,8 @@ Run `bash _qa/run_all.sh` from the repo root. It runs:
 - `qc_billing.py`: billing with the BILLING_LIVE switch forced on (served copy only) against mocked Supabase RPCs, Edge Functions and Razorpay Checkout: 5 free exports then upgrade box, subscriber unlimited, account plans, checkout, coupon errors, cancel; and with the switch off, exports are never blocked
 - `qc_upi.py`: UPI at checkout as a phone, an iPhone and a computer, for certificates and plans; scans the QR code and tests /pay.html
 - `qc_chat.py`: the Ask Verbatra widget in a real browser against a mocked `chat` function: keyword suggestion card (tool + course chips) and its local fallback from /chat-catalog.json, topic chips, open, answer + source links (verbatra.com only), the conversation sent with follow-ups and kept across pages, New chat, busy/error/offline replies (not sent back as history), slow answers, XSS, phone layout, hidden in print, loaded once on every page
+- `qc_calculators.py`: every legal calculator, on phone and desktop, against the cases in `calculators.json` (dates worked out from the law)
+- `qc_coverage.py`: finds what QA does not test yet, using `coverage.json`; also old chatbot text, passed dates and what changed since `last_pass.json`. A report in run_all; the QA run uses `--strict` and `--supabase` (rows from `sql/inventory.sql`)
 - `qc_scroll.py`: the mouse wheel moves the page at once (Arnav, 31 Dec 2026)
 - `qc_width.py`: every page fills the desktop screen at 1366, 1536 and 1920 px (Arnav, 31 Dec 2026)
 - `qc_practice.js`, `qc_practice.py`: redlining practice marking, 1,000 built contracts, no repeats, and the page in a browser

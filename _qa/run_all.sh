@@ -80,6 +80,9 @@ echo; echo "== QC: Contract Negotiator and Redliner (rules, then the page in a b
 node "$QA_DIR/qc_redliner.js" | tail -12; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
 (cd /tmp && timeout 580 python3 "$QA_DIR/qc_redliner.py") 2>&1 | grep -E "FAIL|REDLINER PAGE|Error"; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
 
+echo; echo "== QC: legal calculators against dates worked out from the law"
+(cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_calculators.py") 2>&1 | grep -E "^CALC|Error"; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED: calculators"; FAIL=1; }
+
 echo; echo "== QC: Word engine (tracked changes and comments)"
 (cd /tmp && timeout 400 python3 "$QA_DIR/qc_docx.py") 2>&1 | grep -E "^DOCX|Error"; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 
@@ -100,6 +103,9 @@ grep -E "^==|^    |CONTRAST:|Error|Traceback" /tmp/vb_contrast.log
 
 echo; echo "== Visual review: contact sheets of every page (mobile + desktop)"
 (cd /tmp && timeout 1200 python3 -I "$QA_DIR/qc_layout.py" sheets) 2>&1 | grep -E "contact sheets|Error|Traceback"
+
+echo; echo "== Coverage: what QA does not test yet, old chatbot text, passed dates (a report; the QA run closes it with --strict)"
+python3 -I "$QA_DIR/qc_coverage.py" | grep -v "^CHANGED" || true
 
 echo; echo "== RESULT: $([ $FAIL = 0 ] && echo ALL PASSED || echo FAILURES FOUND)"
 exit $FAIL
