@@ -57,6 +57,9 @@ ok('UK contract cites English law, not Indian law', /Makdessi/.test(JSON.stringi
  ['x_purchase', 'supply', { buy: 'Harborview', sell: 'Tessellate' }, { buy: 'g-late price g-accept g-warranty g-risk liab-them' }, { buy: 'm-glate', sell: 'm-cap' }],
  ['x_loan', 'loan', { bor: 'Pebbleworks', len: 'Vantora' }, { bor: 'b-recall b-rate b-prepay b-penal' }, {}],
  ['x_distribution_fr', 'dist', { dist: 'Meridian', prin: 'Aurelle' }, { dist: 'di-post di-price di-territory terminate price' }, { prin: 'publicity' }],
+ /* 31 Dec 2026, evening run: "ARTICLE 1 - TITLE" headings with 1.1 clauses, and titles that the tool did not know (both were read as "any other contract" and nearly every risk was missed) */
+ ['x_video_production_ca', 'msa', { buy: 'Client', sell: 'Producer' }, { sell: 's-scope s-pay s-ipall ms-compete s-ld indem unlimited terminate' }, { sell: 'm-pay m-conf amend law', buy: 'ms-compete liab-them cap terminate s-pay m-conf amend' }],
+ ['x_equipment_sale_sg', 'supply', { buy: 'Purchaser', sell: 'Seller' }, { buy: 'price refund g-late g-risk g-accept g-warranty cap arb' }, { buy: 'indirect terminate liab-them g-min', sell: 'm-pay cap price arb liab-them g-warranty' }],
  ['x_consultant', 'msa', { buy: 'Northquay', sell: 'Consultant' }, { sell: 's-ipall ms-compete unlimited s-end conf1' }, { buy: 'conf1 unlimited' }]
 ].forEach(([f, type, who, must, never]) => { const P = load(f), d = C.detect(P); ok(f + ' type', d.type === type, d.type); Object.keys(who).forEach(k => ok(f + ' name of ' + k, d.roles[k] === who[k], d.roles[k]));
   const stop = P.findIndex((x, i) => i > 4 && /^(?:in witness|signed|accepted and agreed|please sign)/i.test(x.text)), first = P.findIndex(x => /^1\./.test(x.text));
@@ -66,6 +69,9 @@ ok('UK contract cites English law, not Indian law', /Makdessi/.test(JSON.stringi
     ok(n + ': nothing outside the body', x.edits.every(e => { const at = e.after === undefined ? e.p : e.after; return at >= first && (stop < 0 || at < stop); }), all.slice(0, 300));
     if (level === 2) { (must[k] || '').split(' ').filter(Boolean).forEach(w => ok(n + ' finds ' + w, on.includes(w), on.join()));
       if (never[k] === '*') ok(n + ': a fair contract stays as it is', !on.length, on.join()); else (never[k] || '').split(' ').filter(Boolean).forEach(w => ok(n + ' leaves alone ' + w, !on.includes(w), on.join())); } })); });
+{ const all = JSON.stringify(run('x_video_production_ca', 'sell').edits), eq = JSON.stringify(run('x_equipment_sale_sg', 'buy').edits); ok('video: no sentence is cut off after "and only"', !/and only\./.test(all)); ok('equipment: a cap of 5% is raised, not kept', !/shall not exceed 5%/.test(eq)); ok('equipment: goods, not services, in the refund comment', !/services/.test(eq));
+  const t = (title, a, b) => C.detect([title, 'This contract is made between Orla Finch (the "' + a + '") and Bram Holt (the "' + b + '").', '1. Work. The ' + b + ' shall do what the parties agree.', '2. Price. The ' + a + ' shall pay 500.'].map((text, i) => ({ i, text, style: '', num: false }))).type;
+  ok('sides decide the type when the title is unusual', t('AGREEMENT', 'Client', 'Photographer') === 'msa' && t('MEMORANDUM OF TERMS', 'Buyer', 'Seller') === 'supply' && t('AGREEMENT FOR SHARES', 'Buyer', 'Seller') === 'any', [t('AGREEMENT', 'Client', 'Photographer'), t('MEMORANDUM OF TERMS', 'Buyer', 'Seller'), t('AGREEMENT FOR SHARES', 'Buyer', 'Seller')].join()); }
 const ids = RL.rules.map(x => x.id); ok('rule ids unique', new Set(ids).size === ids.length, ids.filter((x, i) => ids.indexOf(x) !== i));
 RL.rules.forEach(x => ['risk', 'say'].forEach(k => { const v = typeof x[k] === 'function' ? x[k]({ india: true, role: 'dist' }) : x[k]; ok(x.id + ' ' + k, v && v.length > 15 && !/\u2014|for free/.test(v), v); }));
 console.log(bad ? 'REDLINER RULES: ' + bad + ' FAILED' : 'REDLINER RULES: ALL PASSED (' + ids.length + ' rules)'); process.exit(bad ? 1 : 0);

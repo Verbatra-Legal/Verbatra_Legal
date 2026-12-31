@@ -187,6 +187,12 @@ with sync_playwright() as pw:
             opts = p.evaluate("""() => [[...document.querySelectorAll('#jur option')].map(o => o.value),
                                         [...document.querySelectorAll('#curr option')].map(o => o.value)]""")
             if opts != [["india"], ["INR"]]: flag(g, "jurisdiction/currency must be India + INR only, got %r" % (opts,))
+            # the advice to the sender (dates, how to serve) must stay out of the printed notice (Arnav, 31 Dec 2026)
+            p.emulate_media(media="print")
+            printed = p.evaluate("""() => { const d = document.getElementById('doc'); const vis = el => el && el.offsetParent !== null && getComputedStyle(el).display !== 'none'; return {inDoc: (d ? d.innerText : ''), note: vis(document.getElementById('sendNote')), warn: vis(document.getElementById('dateWarn'))}; }""")
+            p.emulate_media(media="screen")
+            if printed["note"] or printed["warn"]: flag(g, "sender advice (send-note/date-warning) is visible when the notice prints")
+            if re.search(r"not part of the notice|proof of dispatch|within one month after", printed["inDoc"]): flag(g, "sender advice is inside the printed notice body")
         # ---- Word
         try:
             p.click("#wordBtn"); fill_lead(p)

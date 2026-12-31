@@ -49,13 +49,17 @@ FILL = r"""(a) => { const R = a.rnd, CO = a.co, WHO = a.who, TXT = a.txt; let r 
     else if (/employee|witness|signator|attorney|advocate|father|authori[sz]ed|grievance|contact person|donee|drawer|landlord|tenant|seller|buyer|purchaser/.test(k) && el.tagName !== 'TEXTAREA') v = WHO[(w++ + a.shift) % WHO.length];
     else if (/name|party|client|company|employer|consultant|principal|payee|sender|recipient|owner|holder|infringer|processor|controller|fiduciary|provider|supplier|customer|disclos/.test(k) && el.tagName !== 'TEXTAREA') v = CO[(c++ + a.shift) % CO.length];
     else v = TXT[Math.floor(rnd() * TXT.length)];
+    if (/days|months|years/.test(k) && num && +(el.min || 1) <= 1 && rnd() < .2) v = '1';
+    if (el.id === 'counselName' && rnd() < .4) v = '';
+    if (el.tagName === 'TEXTAREA') { if (/facts|grounds/.test(el.id) && rnd() < .5) v = '1. ' + v + '.\n2. The invoice of 5 November 2026 is still open.'; else if (/addr/i.test(el.id) && rnd() < .5) v = v.replace(/, (?=[^,]*$)/, '\n'); if (rnd() < .4 && !/\.$/.test(v)) v += '.'; }
     el.value = v; fire(el); if (el.value.length > 3 && !/date|number/.test(el.type)) typed.push([L || el.id, el.value, el.id]); });
-  const pick = {}; document.querySelectorAll('select').forEach(s => { if (vis(s)) pick[s.id] = (s.options[s.selectedIndex] || {}).text; }); document.querySelectorAll('input[type=checkbox]').forEach(b => { if (vis(b)) pick[b.id || label(b)] = b.checked; });
+  const pick = {}, adv = document.getElementById('counselName'); if (adv) pick._adv = !!adv.value; document.querySelectorAll('select').forEach(s => { if (vis(s)) pick[s.id] = (s.options[s.selectedIndex] || {}).text; }); document.querySelectorAll('input[type=checkbox]').forEach(b => { if (vis(b)) pick[b.id || label(b)] = b.checked; });
   return {typed, pick}; }"""
 def text(h):
+    h = re.sub(r"[\r\n]+", " ", h)          # a line break in the source is only a space on paper
     h = re.sub(r"(?is)<(style|script|head)\b.*?</\1>", " ", h); h = re.sub(r"(?i)</(p|div|h\d|li|tr|td|th|br)>|<br\s*/?>", "\n", h); t = html.unescape(re.sub(r"(?s)<[^>]+>", "", h)); t = re.sub(r"[ \t\u00a0]+", " ", t); return re.sub(r"\s*\n\s*", "\n", t).strip()
 BAD = [(r"\b(?:on|from|since|dated|until) \d{1,2}(?:st|nd|rd|th) day of", "the is missing before the date"), (r"\((?:s|es)\)(?= )", "(s) in the text"), (r"\bundefined\b|\bNaN\b|\[object|\bnull\b|\ufffd|\{\{|\}\}|\$\{", "code in the text"), (r"\[(?:insert|name|address|date|amount|\u2022|party)[^\]]*\]|_{3,}\s+shall\b", "a blank that was not filled"),
-       (r"(?<![.\d])\.\.(?!\.)|,,|;;|\s,(?=\s)|\(\s*\)|,\s*\.(?!\d)|:\s*\.", "broken punctuation"), (r"\b(the|of|and|to|a|in|by|for|shall|is|be|that) \1\b", "a word twice"), (r"\u2014", "an em dash"), (r"\b(?:zero|0|1|one) \(?1?\)? ?(?:days|months|years)\b(?! or)|\b1 (?:days|months|years)\b", "1 with a plural")]
+       (r"(?<![.\d])\.\.(?!\.)|,,|;;|\s,(?=\s)|\(\s*\)|,\s*\.(?!\d)|:\s*\.", "broken punctuation"), (r"\b(the|of|and|to|a|in|by|for|shall|is|be|that) \1\b", "a word twice"), (r"\u2014", "an em dash"), (r"\b(?:zero|0|1|one) \(?1?\)? ?(?:days|months|years)\b(?! or)|(?<![\d,.])1 (?:days|months|years)\b", "1 with a plural")]
 INDIA = r"Indian Contract Act|Indian Stamp|Companies Act, 2013|Negotiable Instruments Act|Arbitration and Conciliation Act, 1996|Digital Personal Data Protection Act|Registration Act, 1908|Transfer of Property Act|Payment of Gratuity|Income[- ]tax Act|Trade Marks Act, 1999|Code on Wages"
 fails, count = [], 0
 def bad(who, what, more=""): fails.append(who); print("FAIL %s: %s %s" % (who, what, str(more)[:260]))
@@ -72,6 +76,13 @@ def read(who, t, info):
     mine = " ".join(x[1] for x in info["typed"])
     sent = [x.strip() for x in re.split(r"(?<=[.;])\s+|\n", t) if len(x.strip()) > 70]; twice = sorted({x for x in sent if sent.count(x) > 1 and x.rstrip(".;") not in mine})
     if twice and not who.startswith("playbook"): bad(who, "the same sentence twice", twice[0])
+    for lab, val, fid in info["typed"]:
+        if fid in ("facts", "grounds") and "\n" in val and not re.search(r"(?m)^2\. The invoice of 5 November", t): bad(who, "numbered points typed on two lines run into one", lab)
+        if "ddr" in fid and "\n" in val:
+            a, z = val.rstrip(".").split("\n"); m = re.search(re.escape(a[-12:]) + " " + re.escape(z[:12]), t)
+            if m: bad(who, "an address on two lines is joined without a comma", t[max(0, m.start() - 30):m.end() + 20])
+    if not info["pick"].get("_adv", True) and re.search(r"\bmy Client\b|Under instructions from|the Client\b", t): bad(who, "speaks of a client although no advocate sends it")
+    if re.search(r"\d\. \(hereinafter|[a-z\d]\. \((?:the|hereinafter) ", t) and not re.search(r"\b(?:Co|Ltd|Inc)\. \((?:the|hereinafter) ", t): bad(who, "a full stop in the middle of a sentence", re.search(r".{50}[a-z\d]\. \((?:the|hereinafter) .{10}", t))
     if len(t) < 1500: bad(who, "document is too short", len(t))
     jur = str(info["pick"].get("jur", "India"))
     if not re.search("India", jur) and not who.startswith(("playbook", "section-138")):
@@ -98,6 +109,28 @@ with sync_playwright() as pw:
     for g, x in losts.items():
         always = [f for f, ks in x.items() if len(ks) == N]
         if always: print("NOTE %s: typed but never in the document (check that this is on purpose): %s" % (g, always))
+    # What a lawyer found when reading the letters (31 Dec 2026)
+    READ = "() => { const c = document.getElementById('doc').cloneNode(true); c.querySelectorAll('br').forEach(b => b.replaceWith(' ')); return c.textContent; }"
+    SET = "(o) => { for (const k in o) { const e = document.getElementById(k); if (e.type === 'checkbox') { if (e.checked !== o[k]) e.click(); } else { e.value = o[k]; ['input', 'change'].forEach(x => e.dispatchEvent(new Event(x, {bubbles: true}))); } } }"
+    def make(g, o):
+        global count
+        p = c.new_page(); p.goto(BASE + "/%s.html" % g); p.wait_for_timeout(500); p.evaluate(SET, o); p.wait_for_timeout(200); count += 1; t = re.sub(r"\s+", " ", p.evaluate(READ)); w = p.evaluate("() => (document.getElementById('dateWarn') || {}).textContent || ''"); p.close(); return t, w
+    if not os.environ.get("ONLY"):
+        good = {"chequeDate": "2026-11-02", "depositDate": "2026-11-04", "returnDate": "2026-11-06", "dateSent": "2026-12-05"}
+        t, w = make("section-138-notice", good); w and bad("section-138-notice", "warns about good dates (30th day)", w)
+        if "cause of action has duly arisen" in t or "clause (c) of the proviso" not in t: bad("section-138-notice", "the cause of action arises only when the 15 days end unpaid")
+        if re.search(r"proof of dispatch|within one month after", t): bad("section-138-notice", "advice for the sender is printed in the notice")
+        for k, v, want in (("dateSent", "2026-12-06", "5 December 2026"), ("returnDate", "2026-11-03", "before the cheque was deposited"), ("depositDate", "2026-10-30", "before the cheque date"), ("dateSent", "2026-11-05", "before the return memo")):
+            t, w = make("section-138-notice", dict(good, **{k: v})); (want in w) or bad("section-138-notice", "no warning for a wrong date: " + want, w); (w and w[:40] in t) and bad("section-138-notice", "the date warning is printed in the notice")
+        for n in ("breach", "ip", "confidentiality", "payment", "harassment", "defamation", "trespass", "other"):
+            t, w = make("legal-warning", {"nature": n, "fromName": "Kaveri Exports LLP"})
+            if re.search(r"conduct to constitute the matter|constitute[^.]*\b(?:our|us)\b|instructed|on behalf of", t): bad("legal-warning", "a letter signed by the sender speaks for someone else", n)
+        t, w = make("legal-warning", {"reserveRights": False}); ("rights and remedies" in t) and bad("legal-warning", "the reservation switch does nothing")
+        for j in ("india", "germany"):
+            t, w = make("trademark-cease-desist", {"jur": j}); re.search(r"registered Mark(?:, \(b\)[^.]*,)? and \(%s\)" % ("c" if j == "india" else "b"), t) or bad("trademark-cease-desist", "the list of wrongs has no and", j)
+        t, w = make("saledeed", {"encum": False}); re.search("free from all encumbrances", t) and bad("saledeed", "says free from encumbrances although the box is not ticked")
+        t, w = make("saledeed", {}); ("free from all encumbrances" in t and "This Agreement" not in t) or bad("saledeed", "encumbrance warranty missing, or a deed called an agreement")
+        t, w = make("legal-notice", {"costsClause": True}); ("quantified at a reasonable" in t) and bad("legal-notice", "costs quantified at a reasonable amount")
     # Contract Risk Review
     p = c.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e)[:160])); score = {}
     for f, ty in (("msa_vendor", "msa"), ("msa_fair", "msa"), ("nda_us_oneway", "nda"), ("nda_fair_mutual", "nda"), ("emp_risky", "employment"), ("emp_fair", "employment")):

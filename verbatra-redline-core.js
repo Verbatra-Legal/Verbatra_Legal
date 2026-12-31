@@ -64,7 +64,11 @@
     var len = Math.max(1, all.length / 4000), s = {};
     Object.keys(T).forEach(function (k) { if (k !== 'any') s[k] = 16 * T[k].title.test(top) + 5 * T[k].title.test(head) + Math.min(10, n(T[k].vocab) * T[k].w / len); });
     if (s.saas > 14 && s.msa > 14 && n(/\bsoftware\b|\bsaas\b|subscription|end users?/gi) / len < 4) s.saas -= 10;
-    var type = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; })[0], found = terms(paras, LEX), roles = {}, sure = s[type] >= 6;
+    var type = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; })[0], found = terms(paras, LEX), roles = {};
+    /* an unusual title: the names of the two sides say what kind of contract it is */
+    var named = function (re) { return found.some(function (t) { return re.test(t); }); };
+    if (s[type] < 6 && !/\bshares\b|immovable|real estate|\bland\b/i.test(head)) { if (named(/^seller$/i) && named(/^(?:buyer|purchaser)$/i)) { type = 'supply'; s.supply += 6; } else if (named(/^(?:client|customer)$/i) && found.some(function (t) { return LEX.sell.test(t) && !/^(?:seller|licensor|manufacturer|supplier)$/i.test(t); })) { type = 'msa'; s.msa += 6; } }
+    var sure = s[type] >= 6;
     if (!sure) type = 'any';
     /* the names that act in the contract: "X shall", "X may" */
     var acts = {}, m, ra = /(?:^|[\s(])(?:[Tt]he )?([A-Z][a-z]+(?: [A-Z][a-z]+)?) (?:shall|will|agrees|may|must|undertakes)\b/g; while ((m = ra.exec(all))) if (!NOTPARTY.test(m[1])) acts[m[1]] = (acts[m[1]] || 0) + 1;
@@ -89,7 +93,7 @@
   function countryOf(text, R) { return Object.keys(R.countries).filter(function (k) { return R.countries[k].re.test(text); })[0] || ''; }
 
   /* ---------- clauses ---------- */
-  var PRE = /^\s*(?:(?:clause|article|section)\s+)?(?:\d{1,2}(?:\.\d{1,2}){0,3}[.)]?|\(?(?:[a-z]|[ivx]{1,5})[.)]|[A-Z][.)])\s+/i;
+  var PRE = /^\s*(?:(?:clause|article|section)\s+(?:\d{1,2}|[IVX]{1,5})\s*[-\u2013\u2014:.]\s*(?=[A-Z])|(?:(?:clause|article|section)\s+)?(?:\d{1,2}(?:\.\d{1,2}){0,3}[.)]?|\(?(?:[a-z]|[ivx]{1,5})[.)]|[A-Z][.)])\s+)/i;
   function split(p) { var m = PRE.exec(p.text), pre = m && m[0].length < p.text.length && !/^\s*[A-Za-z]\s/.test(m[0]) ? m[0] : ''; return { pre: pre, body: p.text.slice(pre.length) }; }
   function structure(paras) {
     var cl = [], cur = null, started = false, units = paras.map(function (p) {
@@ -104,7 +108,7 @@
     if (bare.length > 2) bare.forEach(function (u) { u.heading = true; });
     units.forEach(function (u) {
       if (!u.body.trim()) return;
-      if (u.heading || (u.title && !u.sub) || (/^\s*\d{1,2}[.)]\s/.test(u.pre) && !u.sub) || (u.num && !u.sub && !(cur && cur.head !== null && !cur.doc))) { cur = { title: u.heading ? u.body.trim().replace(/[.:]$/, '') : u.title, head: u.heading ? u.p : null, units: [] }; if (u.heading && !cl.length && !u.pre && !u.num) cur.doc = true;      // the title of the document
+      if (u.heading || (u.title && !u.sub) || (/^\s*\d{1,2}[.)]\s/.test(u.pre) && !u.sub) || (cur && /^\s*\d{1,2}\.\d{1,2}/.test(u.pre) && cur === cl[0]) || (u.num && !u.sub && !(cur && cur.head !== null && !cur.doc))) { cur = { title: u.heading ? u.body.trim().replace(/[.:]$/, '') : u.title, head: u.heading ? u.p : null, units: [] }; if (u.heading && !cl.length && !u.pre && !u.num) cur.doc = true;      // the title of the document
         cl.push(cur); started = true; if (u.heading) return; }
       if (!cur) { cur = { title: '', head: null, units: [], intro: !started }; cl.push(cur); }
       cur.units.push(u);
