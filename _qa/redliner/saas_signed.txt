@@ -1,0 +1,34 @@
+NIMBUSLY SOFTWARE AS A SERVICE AGREEMENT
+This Software as a Service Agreement (“SaaS Agreement” or “Agreement”) is entered into between Tarang Cloud Labs Private Limited and its affiliates (“Nimbusly”), with its office in Pune, India and the company named in the Order Form (“Customer”).
+1. SAAS SERVICES
+1.1 Access: During the Subscription Term, Customer will receive a non-exclusive right to use the SaaS Services for its internal business.
+2. FEES
+2.1 Payment: Customer shall pay all undisputed invoices within 30 days of receipt. Except as expressly provided otherwise, fees are non-refundable and are payable in the currency in the Order Form.
+3. TERM AND SUSPENSION
+3.1 Term: The Subscription Term shall renew unless either party gives notice of non-renewal at least 30 days before it ends. Either party may terminate this SaaS Agreement if the other commits a material breach and does not fix it within thirty (30) days of written notice.
+3.2 Suspension for Ongoing Harm: Nimbusly reserves the right to suspend delivery of the SaaS Services if Customer’s use is causing immediate and ongoing harm to Nimbusly or others.
+3.3 Effect: Nimbusly shall not be liable to Customer for any claims arising from any suspension of the SaaS Services under this Section. If Nimbusly terminates this SaaS Agreement due to a breach by Customer, then Customer shall immediately pay all amounts to become due during the remaining term of this SaaS Agreement.
+4. WARRANTIES
+4.1 Warranty: Nimbusly represents and warrants that it will provide the SaaS Services in a professional manner. For any breach of warranty, Customer’s exclusive remedy is a service credit.
+4.2 NIMBUSLY DOES NOT GUARANTEE THAT THE SAAS SERVICES WILL BE ERROR-FREE. NOR SHALL NIMBUSLY BE LIABLE FOR UNAUTHORIZED ALTERATION, THEFT OR DESTRUCTION OF CUSTOMER’S DATA.
+5. LIABILITY
+5.1 Neither party shall be liable for indirect or consequential damages, including, without limitation, damages for lost business. Neither party’s aggregate liability shall exceed the fees paid or payable during the 12 months before the claim, except for breach of confidentiality, fraud or loss of data.
+6. INDEMNITY AND SECRECY
+6.1 If a third party claims that the SaaS Services infringe any patent or copyright, Nimbusly shall defend Customer and pay all losses. Nimbusly may, at its expense, procure for Customer the right to continue use of the SaaS Services or modify the SaaS Services in a manner that does not materially impair the functionality.
+6.2 Each party shall keep the other party’s confidential information secret and use it only for this SaaS Agreement.
+7. SECURITY
+7.1 Security: Nimbusly complies with ISO 27001 and tells Customer promptly of any breach of personal data. Furthermore, Customer’s information is stored with logical separation from information of other customers.
+8. GENERAL
+8.1 Publicity: Customer agrees that Nimbusly may use Customer’s name and logo on its website.
+8.2 Export: The SaaS Services may be subject to export laws. Customer shall not use content in violation of them.
+8.3 Governing Law: This SaaS Agreement is governed by the laws of India, with the courts of Pune having exclusive jurisdiction.
+Accepted and Agreed:
+Tarang Cloud Labs Private Limited
+Signature:
+Print Name: Meera Joshi Designation: Director
+Date (DD/MM/YY):
+EXHIBIT-A
+ORDER FORM
+This Order Form is made between Tarang Cloud Labs Private Limited (“Nimbusly”) and the Customer.
+Signature:
+Print Name:

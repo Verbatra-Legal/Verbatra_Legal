@@ -74,7 +74,7 @@ def comments_ok(data):
     return len(a) and a == ids(d, "commentRangeStart") == ids(d, "commentRangeEnd") == ids(d, "commentReference"), len(a)
 SHOT = os.environ.get("SHOTS")
 CASES = [("nda_us_oneway", "nda", "recv"), ("nda_us_oneway", "nda", "disc"), ("nda_fair_mutual", "nda", "recv"), ("msa_vendor", "msa", "buy"), ("msa_client", "msa", "sell"), ("msa_fair", "msa", "buy"), ("msa_fair", "msa", "sell"),
-         ("saas_vendor", "saas", "buy"), ("saas_vendor", "saas", "sell"), ("saas_fair", "saas", "buy"), ("emp_risky", "emp", "ee"), ("emp_risky", "emp", "er"), ("emp_fair", "emp", "ee"), ("lease_risky", "lease", "ten"), ("lease_risky", "lease", "own"), ("lease_fair", "lease", "ten"),
+         ("saas_vendor", "saas", "buy"), ("saas_vendor", "saas", "sell"), ("saas_fair", "saas", "buy"), ("saas_signed", "saas", "buy"), ("emp_risky", "emp", "ee"), ("emp_risky", "emp", "er"), ("emp_fair", "emp", "ee"), ("lease_risky", "lease", "ten"), ("lease_risky", "lease", "own"), ("lease_fair", "lease", "ten"),
          ("loan_risky", "loan", "bor"), ("loan_fair", "loan", "len"), ("supply_seller", "supply", "buy"), ("supply_buyer", "supply", "sell"), ("dist_risky", "dist", "dist"), ("dist_risky", "dist", "prin"), ("other_jv", "any", "b"), ("other_jv", "any", "a")]
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])

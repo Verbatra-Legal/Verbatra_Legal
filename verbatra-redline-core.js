@@ -47,9 +47,9 @@
   }
 
   /* ---------- the parties and the type ---------- */
-  var NOTPARTY = /^(?:th(?:is|e|ese|at)\b.*|agreement|contract|deed|lease|part(?:y|ies)|either party|each party|neither party|both parties|purpose|effective date|commencement date|services?|saas services|software|documentation|confidential information|information|data|customer data|content|fees?|rent|term|initial term|sow|statement of work|nda|msa|deliverables?|work product|project|products?|goods|orders?|purchase order|territory|premises|property|loan|interest|principal amount|security deposit|deposit|salary|schedule|annexure|exhibit|act|law|affiliates?|end users?|notice|intellectual property(?: rights)?|if|in|all|any|no|such|payment|title|risk|nothing|there|it|we|you|he|she)$/i;
+  var NOTPARTY = /^(?:th(?:is|e|ese|at)\b.*|agreement|contract|deed|lease|part(?:y|ies)|either party|each party|neither party|both parties|purpose|effective date|commencement date|services?|saas services|software|documentation|confidential information|information|data|customer data|content|fees?|rent|term|initial term|sow|statement of work|nda|msa|deliverables?|work product|project|products?|goods|orders?|purchase order|territory|premises|property|loan|interest|principal amount|security deposit|deposit|salary|schedule|annexure|exhibit|act|law|affiliates?|end users?|notice|intellectual property(?: rights)?|if|in|all|any|no|such|payment|title|risk|nothing|there|it|we|you|he|she|.*\b(?:agreement|contract|deed|form|terms|policy|date|period|services|data|content|information|rights|fees|law|works?|documents?|exhibit|schedule))$/i;
   function terms(paras, lex) {
-    var seen = {}, list = [], add = function (k) { k = k.trim().replace(/^the /i, ''); if (!NOTPARTY.test(k) && !seen[k.toLowerCase()]) { seen[k.toLowerCase()] = 1; list.push(k); } }, re = /(?:\(|hereinafter|referred to as|called)[^()"\u201C\u201D]{0,60}["\u201C]([A-Z][A-Za-z&.\- ]{1,40})["\u201D]/g;
+    var seen = {}, list = [], add = function (k) { k = k.trim().replace(/^the /i, ''); if (!NOTPARTY.test(k) && !seen[k.toLowerCase()]) { seen[k.toLowerCase()] = 1; list.push(k); } }, re = /(?:\(|hereinafter|referred to as|called)[^()"\u201C\u201D]{0,60}["\u201C]([A-Z][A-Za-z0-9&.\- ]{1,40})["\u201D]/g;
     paras.slice(0, 40).forEach(function (p) {
       var m; re.lastIndex = 0; while ((m = re.exec(p.text))) add(m[1]);
       re.lastIndex = 0; var r2 = /["\u201C](?:the )?([A-Z][A-Za-z&.\- ]{1,40})["\u201D]/g;    // (the "Customer" or "Kelvora")
@@ -119,7 +119,7 @@
     }
     var me = side(o.me), them = side(o.them), reMe = new RegExp('\\b' + me.re + '\\b(?!["\\u201D])', 'g'), reThem = new RegExp('\\b' + them.re + '\\b(?!["\\u201D])', 'g');
     function norm(t) { return plain(t).replace(reThem, '@them').replace(reMe, '@me')
-      .replace(/\b(Rs|No|Ltd|Pvt|Inc|Co)\./g, '$1').replace(/\b(clause|section|article)s? \d+(?:\.\d+)+/gi, '$1 N')      // rules read up to the next full stop, so other full stops go
+      .replace(/,?\s*(?:but )?(?:without|not) limit(?:ation|ed) ?(?:to\b)?/gi, function (x) { return /limitation|limited to/i.test(x) && /without limitation|but not limited to/i.test(x) ? '' : x; }).replace(/\b(Rs|No|Ltd|Pvt|Inc|Co)\./g, '$1').replace(/\b(clause|section|article)s? \d+(?:\.\d+)+/gi, '$1 N')      // rules read up to the next full stop, so other full stops go
       .replace(/\b(?:shall|will|is|are) not (?:be )?(?:entitled|authori[sz]ed|permitted|allowed) to\b|\bha(?:s|ve) no right to\b|\bshall have no right to\b/gi, 'may not')
       .replace(/\b(?:(?:shall|will) be|is|are) (?:entitled|authori[sz]ed|permitted|free|at liberty) to\b|\b(?:(?:shall|will) have|has|have|reserves?) the (?:sole |absolute |exclusive )?right to\b|\bmay (?:freely|also|at its (?:sole |absolute )?(?:discretion|option),?)(?= )/gi, 'may'); }
     var N = norm(full), n = o.nums || {};
@@ -132,7 +132,7 @@
     var V = { years: n.years || [0, 5, 3, 2][level], capMonths: n.capMonths || 12, payDays: n.payDays || (o.role === 'sell' ? 30 : 30), pricePct: n.pricePct || (o.type === 'lease' ? 10 : 5) };
     if (o.role === 'disc') V.years = n.years || [0, 2, 3, 5][level];
     D.v = V; D.capAmount = n.capAmount || 0;
-    var ME = me.name, TH = them.name, self = 'Agreement', most = 0, own2 = {}; (full.match(/\b[Tt]his (?:Agreement|Deed|Lease|Contract|Letter|Licen[cs]e)\b/g) || []).forEach(function (x) { x = x.slice(5); own2[x] = (own2[x] || 0) + 1; if (own2[x] > most) { most = own2[x]; self = x; } });
+    var ME = me.name, TH = them.name, self = 'Agreement', most = 0, own2 = {}; (full.match(/\b[Tt]his (?:[A-Z][A-Za-z]+ ){0,2}(?:Agreement|Deed|Lease|Contract|Letter|Licen[cs]e)\b/g) || []).forEach(function (x) { x = x.slice(5); own2[x] = (own2[x] || 0) + 1; if (own2[x] > most) { most = own2[x]; self = x; } });
     function fill(t, sent) {
       if (typeof t === 'function') t = t(D, sent); if (!t) return '';
       WD.forEach(function (w) { t = t.replace(w[0], w[1]); });
@@ -166,6 +166,7 @@
       changes.push(c); return c;
     }
 
+    var END = /^(?:accepted and agreed|agreed and accepted|in witness|as witness|signed (?:by|for|and|in)|signature (?:page|block)|signatures?:?$|for and on behalf|executed (?:by|as|on)|the parties have (?:signed|executed))/i, ATTACH = /^(?:exhibit|annex(?:ure)?|appendix|attachment|schedule|order form)\b[\s\-\u2013:.]*(?:[A-Z0-9]{1,4}\b.*)?$/i;
     var ITEM = /(^|[\s,;:])(\((?:[ivx]{1,5}|[a-z]|\d{1,2})\))\s/g;
     function items(t) {        // a list inside one sentence: "shall not: (i) copy ..., (ii) resell ..."
       var at = [], m; ITEM.lastIndex = 0; while ((m = ITEM.exec(t))) { at.push(m.index + m[1].length); ITEM.lastIndex = m.index + m[0].length - 1; }
@@ -187,6 +188,7 @@
       var intro = '';
       c.units.forEach(function (u, ku) {
         u.s = sentences(u.body);
+        if (u.title && u.s[0] && u.s[0].src.charAt(u.title.length + (/^["\u201C]/.test(u.s[0].src) ? 1 : 0)) === ':') { var f0 = u.s[0].src, cut = /^[^:]*:\s*/.exec(f0)[0]; u.s[0].src = u.s[0].cur = f0.slice(cut.length); u.s.unshift({ src: cut.trim(), cur: cut.trim(), sep: cut.slice(cut.trim().length), add: [], locked: true }); }
         var own = norm(u.body), ctx = u.sub && intro ? intro + ' ' : '';
         if (/:\s*$/.test(own)) intro = own.replace(/:\s*$/, '').replace(/ not to$/, ' not'); else if (!u.sub) intro = '';
         u.s.forEach(function (s, k) {
@@ -268,18 +270,28 @@
       c.units.forEach(function (u) { if (u.comments && u.comments.length > 1) edits.forEach(function (e) { if (e.p === u.p && e.comment) e.comments = u.comments; }); });   // one Word comment for each point
     });
 
+    /* Signatures, exhibits and order forms come after the body. A new clause never goes there. */
+    var body = 0, stop = false;
+    st.clauses.forEach(function (c) {
+      var h = c.head !== null ? c.title : '';
+      if (body > 2 && (END.test(h) || (ATTACH.test(h) && !/^schedules?$/i.test(h)))) stop = true;
+      c.units.forEach(function (u) { var b = u.body.trim(); if (body > 2 && (END.test(b) && b.length < 400 || ATTACH.test(b) && b.length < 60 || /^(?:signature|signed|print name|name|by|designation|title|date(?: \([^)]*\))?)\s*:/i.test(b) && b.length < 90)) stop = true; u.out = stop; });
+      if (!stop && !c.intro) body++;
+    });
+
     /* ---------- clauses the contract does not have ---------- */
-    var real2 = st.clauses.filter(function (c) { return !c.intro && !/in witness|signature|signed (?:by|for)|schedule|annex/i.test(c.title + ' ' + c.units[0].body.slice(0, 60)); }), used = {};
+    var real2 = st.clauses.filter(function (c) { return !c.intro && !c.units[0].out && !c.units[0].inTable && !/in witness|signature|signed (?:by|for)|schedule|annex/i.test(c.title + ' ' + c.units[0].body.slice(0, 60)); }), used = {};
     rules.forEach(function (r) {
       if (!r.miss || !r.miss(D) || !real2.length) return;
       var a = null; (r.after || []).some(function (re) { real2.some(function (c) { if (re.test(c.title || c.units[0].body.slice(0, 80))) { a = c; return true; } return false; }); return !!a; });
       var last = real2[real2.length - 1]; if (!a) a = last;
       if (refs && !typed) a = last;       // the numbers of later clauses must not move when the contract refers to them
       var text = quotes(fill(r.text)), ch = record(r, {}, 'new', '', text); ch.clauseTitle = r.name; if (ch.off) return;
-      var u0 = a.units.filter(function (u) { return !u.sub; })[0] || a.units[0], ref = a.units[a.units.length - 1].p, m = /(\d+)([.)]?)/.exec(a.head !== null ? split(paras[a.head]).pre : u0.pre), no = '';
+      var u0 = a.units.filter(function (u) { return !u.sub; })[0] || a.units[0], ref = a.units.filter(function (u) { return !u.out && !u.inTable; }).pop().p, m = /(\d+)([.)]?)/.exec(a.head !== null ? split(paras[a.head]).pre : u0.pre), no = '';
       if (typed && m) { var x = used[m[1]] = (used[m[1]] || 0) + 1; no = m[1] + String.fromCharCode(64 + x) + (m[2] || '.') + (/\d[\d.)]*(\s+)$/.exec(a.head !== null ? split(paras[a.head]).pre : u0.pre) || [0, ' '])[1]; }
       var ps = a.head !== null ? [{ text: no + (a.title === a.title.toUpperCase() ? r.name.toUpperCase() : r.name), like: a.head }, { text: text, like: u0.p }]
         : [{ text: a.units[0].title || real2.some(function (c) { return c.units[0].title; }) ? '**' + no + (u0.title && u0.title === u0.title.toUpperCase() ? r.name.toUpperCase() : r.name) + '.** ' + text : no + text, like: u0.p }];
+      if (ref > 1 && !paras[u0.p - 1].text.trim() && u0.p > 0 && !paras[u0.p - 1].inTable) ps = ps.reduce(function (a, x) { return a.concat([{ text: '', like: u0.p - 1 }, x]); }, []);      // the contract leaves an empty line between clauses
       edits.push({ after: ref, paras: ps, comment: ch.say }); ch.p = ref;
     });
 
