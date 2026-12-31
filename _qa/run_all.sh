@@ -21,6 +21,10 @@ fi
 if [ ! -f "$VENDOR/ch/package/dist/chart.umd.js" ]; then
   (cd "$VENDOR" && npm pack chart.js@4.4.0 -q >/dev/null 2>&1 && mkdir -p ch && tar xzf chart.js-4.4.0.tgz -C ch) || echo "WARN: could not fetch chart.js"
 fi
+if [ ! -f "$VENDOR/jz/package/dist/jszip.min.js" ]; then
+  # qc_redliner.py needs JSZip and runs before qc_docx.py (which used to be the only step that fetched it)
+  (cd "$VENDOR" && npm pack jszip@3.10.1 -q >/dev/null 2>&1 && mkdir -p jz && tar xzf jszip-3.10.1.tgz -C jz) || echo "WARN: could not fetch jszip"
+fi
 python3 -c "import PIL" 2>/dev/null || pip install -q --break-system-packages pillow >/dev/null 2>&1
 python3 -c "import playwright" 2>/dev/null || pip install -q --break-system-packages playwright >/dev/null 2>&1
 if [ ! -x /usr/bin/google-chrome ]; then echo "WARN: /usr/bin/google-chrome missing; browser rounds will fail"; fi
