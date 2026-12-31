@@ -391,7 +391,7 @@
   {
     "date": "2026-12-31",
     "slug": "practical-learning",
-    "status": "scheduled-13:11",
+    "status": "posted",
     "angle": "practical learning: spotting the missing clause, leaving good clauses alone, explaining redlines; checklist card with a dashed missing row",
     "headline": "Don't just read contracts. Practise on them.",
     "first_line": "The hardest clause to spot is the one that isn't there.",
@@ -407,6 +407,7 @@
     ],
     "image": "social/2026-12-31-practical-learning.jpg",
     "caption_file": "_content/social_plan/2026-12-31-practical-learning.txt",
-    "note": "Second post of the day, asked for by Arnav on 31 Dec 2026. Published ONLY by the one-time task at 13:11 IST. The daily 8:23 task must skip it."
+    "note": "Second post of the day, asked for by Arnav on 31 Dec 2026. Published ONLY by the one-time task at 13:11 IST. The daily 8:23 task must skip it.",
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7544308222158053376/"
   }
 ]
