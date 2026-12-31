@@ -22,9 +22,9 @@
 :root{--ink:#1a1a17;--ink-soft:#4a4a42;--paper:#070b16;--card:#0a1020;--green:#8fbcff;--green-2:#2c5443;--oxblood:#7a2e26;--line:#d8cfbc;--gold:#a8843f}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:0 0 24px;
   background-image:radial-gradient(circle at 12% 8%,rgba(31,61,48,.06),transparent 40%),radial-gradient(circle at 88% 92%,rgba(122,46,38,.05),transparent 42%);}
-.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -24px rgba(26,26,23,.35);padding:36px 34px 30px}
+.card{width:calc(100% - 48px);max-width:420px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -24px rgba(26,26,23,.35);padding:36px 34px 30px}
 .mark{font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:var(--green);text-align:center;margin-bottom:4px}
 .mark span{color:var(--oxblood)}
 .sub{text-align:center;font-size:13px;color:var(--ink-soft);margin-bottom:24px;line-height:1.55}

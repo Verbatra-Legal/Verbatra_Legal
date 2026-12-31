@@ -52,6 +52,19 @@ OVER = """() => {
     if (!pe || pe.closest('script,style,noscript')) continue;
     if (/^(undefined|null)[+%]?$/.test(t) || /\bNaN\b/.test(t)) { out.push('visible text "' + t.slice(0,20) + '"'); break; }
   }
+  // the site menu bar must span the screen, and a closed menu drawer must sit off screen
+  // (31 Dec 2026: login.html's body was a centred flex ROW, so the nav was 194px wide beside the card and the
+  // closed drawer showed on the page on every phone; text inside the fixed drawer is skipped by the check above)
+  const nav = document.querySelector('body > nav, nav.vb-toolnav');
+  if (nav && getComputedStyle(nav).display !== 'none') {
+    const nr = nav.getBoundingClientRect();
+    if (nr.width < W - 4) out.push('menu bar only ' + Math.round(nr.width) + 'px wide');
+    const dr = nav.querySelector('.nav-links'), tg = nav.querySelector('.nav-toggle');
+    if (dr && tg && getComputedStyle(tg).display !== 'none' && !dr.classList.contains('open')) {
+      const r = dr.getBoundingClientRect(), ds = getComputedStyle(dr);
+      if (ds.display !== 'none' && ds.visibility !== 'hidden' && r.width && r.left < W - 2 && r.right > 0) out.push('closed menu drawer visible at x=' + Math.round(r.left));
+    }
+  }
   return {sw, W, out: [...new Set(out)].slice(0,6)};
 }"""
 mode = sys.argv[1] if len(sys.argv) > 1 else "scan"
@@ -59,9 +72,13 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox","--disable-dev-shm-usage"])
     if mode == "scan":
         bad = {}
-        for vw, vh, tag in ((390, 844, "mobile"), (1366, 900, "desktop")):
-            c = b.new_context(viewport={"width":vw,"height":vh}, device_scale_factor=1, is_mobile=(tag=="mobile"), has_touch=(tag=="mobile"))
-            c.route("**/*", router); c.add_init_script(SIGNED)
+        # "mobile-signedout": signed-out visitors see other pages (login.html itself, tool intros, redirects to login);
+        # the signed-in passes alone never opened login.html (31 Dec 2026)
+        for vw, vh, tag in ((390, 844, "mobile"), (1366, 900, "desktop"), (390, 844, "mobile-signedout")):
+            mob = tag.startswith("mobile")
+            c = b.new_context(viewport={"width":vw,"height":vh}, device_scale_factor=1, is_mobile=mob, has_touch=mob)
+            c.route("**/*", router)
+            if tag != "mobile-signedout": c.add_init_script(SIGNED)
             for f in sorted(glob.glob(REPO + "/*.html")):
                 n = os.path.basename(f); p = c.new_page()
                 try:
@@ -74,7 +91,7 @@ with sync_playwright() as pw:
         for tag in bad:
             print("==", tag, len(bad[tag]), "pages with overflow")
             for n, r in list(bad[tag].items())[:40]: print("  ", n, r)
-        if not bad: print("NO HORIZONTAL OVERFLOW ON ANY PAGE (mobile 390 + desktop 1366)")
+        if not bad: print("NO HORIZONTAL OVERFLOW ON ANY PAGE (mobile 390 + desktop 1366 + mobile signed out; menu bar full width, closed drawer off screen)")
     elif mode == "sheets":
         # Contact sheets of EVERY page (first screen) at mobile and desktop, for visual review.
         from PIL import Image
