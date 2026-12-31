@@ -12,7 +12,8 @@ select p.proname, pg_get_function_identity_arguments(p.oid) args, p.prosecdef se
 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 where n.nspname = 'public' and p.proname in
  ('get_usage_status','consume_credit','verify_certificate','credential_stats','recent_credentials',
-  'top_learners','vb_mask_name','firstbuy_eligible','handle_new_user','rls_auto_enable','vb_free_limit','match_kb_chunks')
+  'top_learners','vb_mask_name','firstbuy_eligible','handle_new_user','rls_auto_enable','vb_free_limit','match_kb_chunks',
+  'referral_join','referral_settle','referral_take','referral_open','vb_norm_email')
 order by 1;
 -- expected: match_kb_chunks anon_x=false auth_x=false (service_role only);
 -- get_usage_status/consume_credit auth only; firstbuy_eligible/handle_new_user/rls_auto_enable neither.
@@ -27,7 +28,7 @@ select c.relname, c.relrowsecurity rls,
    from pg_policy p where p.polrelid=c.oid) policies
 from pg_class c join pg_namespace n on n.oid=c.relnamespace
 where n.nspname='public' and c.relkind='r' order by 1;
--- expected: kb_chunks, kb_admin, legal_openings_cache -> rls=true, anon_priv/auth_priv null, no policies (service role only).
+-- expected: kb_chunks, kb_admin, legal_openings_cache, referral_codes, referrals, referral_rewards, learner_answers -> rls=true, anon_priv/auth_priv null, no policies (service role only).
 
 -- 3. RAG KB completeness: compare with the number of entries in kb-source.json (a JSON array)
 select count(*) kb_chunks, count(distinct source_url) kb_pages from public.kb_chunks;

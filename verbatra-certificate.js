@@ -346,6 +346,8 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
     not_configured: 'Verified certificates are not available right now. Please try again later.',
     invalid_session: 'Your session has expired. Please sign in again.',
     missing_auth: 'Please sign in first.',
+    no_reward: 'Your invite certificate has expired or was already used. Reload the page to see the price.',
+    not_passed: 'We could not see your passed assessment yet. Wait a few seconds and try again.',
     network: 'Network problem. Check your connection and try again.'
   };
   function msg(text, ok){ var m = $('vbcMsg'); if(m){ m.className = 'vbc-msg' + (ok ? ' ok' : ''); m.innerHTML = text; } }
@@ -367,6 +369,10 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
       msg('We could not confirm the payment yet. If money was debited, open <a href="/account.html#certificates">My Account</a> and press <b>Get certificate</b> next to the order, or email verbatra.legal@gmail.com with the order ID ' + esc(orderId) + '.');
     });
   }
+  // a certificate earned through an invite (verbatra-refer.js). Once shown as "on us", the button never opens a payment.
+  var onUs = false;
+  function refer(n){ return window.VBRefer ? window.VBRefer.me() : n > 0 ? new Promise(function(r){ setTimeout(r, 200); }).then(function(){ return refer(n - 1); }) : Promise.resolve(null); }
+  function reward(){ return refer(15).then(function(d){ return !!(d && d.available && d.available.length); }).catch(function(){ return false; }); }
   function startVerified(){
     var name = ($('certName').value || '').trim();
     var coupon = (($('vbcCoupon') || {}).value || '').trim().toUpperCase();
@@ -386,7 +392,13 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
             if(!r.ok) throw new Error((r.data && r.data.error) || 'server'); deliver(r.data.certificate);
           });
         }
-        return fn({ action: 'order', course_id: cfg.courseId, course_title: title(), name: name, coupon: coupon }).then(function(r){
+        return reward().then(function(has){
+          if(!onUs && !has) return pay();
+          return window.VBRefer.redeem(cfg.courseId, name).then(function(r){
+            if(!r.ok) throw new Error((r.data && r.data.error) || 'server'); deliver(r.data.certificate);
+          });
+        });
+        function pay(){ return fn({ action: 'order', course_id: cfg.courseId, course_title: title(), name: name, coupon: coupon }).then(function(r){
           if(r.status === 409 && r.data.certificate){ deliver(r.data.certificate); return; }
           if(!r.ok) throw new Error((r.data && r.data.error) || 'server');
           var d = r.data;
@@ -415,7 +427,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
               paid: function(){ deliver(paid); }
             }).catch(here);
           });
-        });
+        }); }
       });
     }).catch(function(e){
       btn.disabled = false;
@@ -434,6 +446,11 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
         if(st.data.certificate){ if(p) p.innerHTML = 'Already issued'; if(n) n.textContent = 'You already have a verified certificate for this course. Press the button to download it again.'; if(cp) cp.style.display = 'none'; $('certGen').textContent = 'Download my certificate'; return; }
         if(st.data.subscriber){ if(p) p.innerHTML = 'Free <small>with your plan</small>'; if(n) n.textContent = 'Included with your Verbatra plan.'; if(cp) cp.style.display = 'none'; $('certGen').textContent = 'Get my verified certificate'; return; }
         if(!st.data.firstbuy_eligible && n) n.textContent = 'One-time payment. Free with any Verbatra plan.';
+        return reward().then(function(has){
+          if(!has) return; onUs = true;
+          if(p) p.innerHTML = 'On us <small>from your invite</small>'; if(n) n.textContent = 'You have one certificate to use on any course you have passed. Pressing the button uses it for this course.';
+          if(cp) cp.style.display = 'none'; if($('vbcPayNote')) $('vbcPayNote').style.display = 'none'; $('certGen').textContent = 'Use it for this course';
+        });
       });
     }).catch(function(){});
   }
@@ -463,7 +480,7 @@ function generateCertificatePDF(name, courseTitle, certId, onDone){
           '<label for="certName">Name on certificate</label><input type="text" id="certName" maxlength="80" autocomplete="name" placeholder="Your full name">' +
           '<div id="vbcCouponWrap"><label for="vbcCoupon">Coupon (optional)</label><input type="text" id="vbcCoupon" maxlength="20" placeholder="FIRSTBUY" autocomplete="off" style="text-transform:uppercase"></div>' +
           '<button type="button" class="vbc-btn pri vbc-go" id="certGen">Get verified certificate</button>' +
-          '<p style="font-size:12px;margin-top:8px">You sign in with your email first. Pay by UPI, card or netbanking through Razorpay. See <a href="/refund-policy.html">refunds</a>.</p>' +
+          '<p id="vbcPayNote" style="font-size:12px;margin-top:8px">You sign in with your email first. Pay by UPI, card or netbanking through Razorpay. See <a href="/refund-policy.html">refunds</a>.</p>' +
           '<div class="vbc-msg" id="vbcMsg" role="status"></div><div id="certIdOut"></div>' +
         '</div>' +
       '</div>';

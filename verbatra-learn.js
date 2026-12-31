@@ -39,6 +39,16 @@
     return '/login.html?redirect=' + encodeURIComponent(location.pathname + location.search + location.hash);
   }
 
+  /* invite links (?ref=CODE) and group links (?from=amity): remembered until sign-in, see verbatra-refer.js */
+  try {
+    var qs = new URLSearchParams(location.search), rc = (qs.get('ref') || '').toUpperCase(), rt = (qs.get('from') || '').toLowerCase();
+    var old = JSON.parse(localStorage.getItem('vb_ref') || '{}') || {};
+    rc = /^[A-Z0-9]{5,10}$/.test(rc) ? rc : ''; rt = /^[a-z0-9-]{2,30}$/.test(rt) ? rt : '';
+    if (rc || rt) localStorage.setItem('vb_ref', JSON.stringify({ c: old.c || rc, t: old.t || rt }));
+  } catch (e) {}
+  function refer() { var s = document.createElement('script'); s.src = '/verbatra-refer.js'; document.head.appendChild(s); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refer); else refer();
+
   var me = session();
   window.VBLearn = { signedIn: !!me, loginUrl: toLogin };
 
