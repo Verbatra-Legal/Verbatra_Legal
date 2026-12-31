@@ -26,7 +26,7 @@ python3 -c "import playwright" 2>/dev/null || pip install -q --break-system-pack
 if [ ! -x /usr/bin/google-chrome ]; then echo "WARN: /usr/bin/google-chrome missing; browser rounds will fail"; fi
 
 echo; echo "== QA: static checks"
-python3 -I "$QA_DIR/qa3.py" || FAIL=1
+python3 -I "$QA_DIR/qa3.py" || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 
 echo; echo "== QA: JavaScript syntax"
 rm -rf /tmp/vb_inl && mkdir -p /tmp/vb_inl
@@ -44,46 +44,46 @@ EOF
 for f in /tmp/vb_inl/*.js; do node --check "$f" 2>/dev/null || { echo "INLINE SYNTAX FAIL $f"; FAIL=1; }; done
 
 echo; echo "== QC: browser functional tests"
-(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc3.py") > /tmp/vb_qc.log 2>&1 || FAIL=1
+(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc3.py") > /tmp/vb_qc.log 2>&1 || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 grep -E "PASS|FAIL|QC:|Error|Traceback" /tmp/vb_qc.log
 
 echo; echo "== QC: exports (Word, PDF, lead form, risk review)"
-(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_exports.py") > /tmp/vb_exp.log 2>&1 || FAIL=1
+(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_exports.py") > /tmp/vb_exp.log 2>&1 || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 grep -E "PASS|FAIL|EXPORTS:|Error|Traceback" /tmp/vb_exp.log
 
 echo; echo "== QC: billing (switch forced on against mocks, and off)"
-(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_billing.py") > /tmp/vb_bill.log 2>&1 || FAIL=1
+(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_billing.py") > /tmp/vb_bill.log 2>&1 || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 grep -E "PASS|FAIL|BILLING:|Error|Traceback" /tmp/vb_bill.log
 
 echo; echo "== QC: UPI at checkout (phone, iPhone, computer QR, /pay.html)"
-(cd /tmp && timeout 600 python3 -I "$QA_DIR/qc_upi.py") > /tmp/vb_upi.log 2>&1 || FAIL=1
+(cd /tmp && timeout 600 python3 -I "$QA_DIR/qc_upi.py") > /tmp/vb_upi.log 2>&1 || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 grep -E "PASS|FAIL|UPI:|Error|Traceback" /tmp/vb_upi.log
 
 echo; echo "== QC: Ask Verbatra chat widget (conversation, sources, errors, phone, print)"
-(cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_chat.py") > /tmp/vb_chat.log 2>&1 || FAIL=1
+(cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_chat.py") > /tmp/vb_chat.log 2>&1 || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 grep -E "FAIL|CHAT:|Error|Traceback" /tmp/vb_chat.log
 
 echo; echo "== QC: redlining practice (marking rules, then the page in a browser)"
-node "$QA_DIR/qc_practice.js" | grep -E "FAIL|PRACTICE" ; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
-(cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_practice.py") > /tmp/vb_practice.log 2>&1 || FAIL=1
+node "$QA_DIR/qc_practice.js" | grep -E "FAIL|PRACTICE" ; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
+(cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_practice.py") > /tmp/vb_practice.log 2>&1 || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 grep -E "FAIL|PRACTICE PAGE:|Error|Traceback" /tmp/vb_practice.log
 
 echo; echo "== QC: Word engine (tracked changes and comments)"
-(cd /tmp && timeout 400 python3 "$QA_DIR/qc_docx.py") 2>&1 | grep -E "^DOCX|Error"; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
+(cd /tmp && timeout 400 python3 "$QA_DIR/qc_docx.py") 2>&1 | grep -E "^DOCX|Error"; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 
 echo; echo "== QC: mouse-wheel scrolling"
-(cd /tmp && timeout 200 python3 -I "$QA_DIR/qc_scroll.py") 2>&1 | grep SCROLL; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
+(cd /tmp && timeout 200 python3 -I "$QA_DIR/qc_scroll.py") 2>&1 | grep SCROLL; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 
 echo; echo "== QC: every page fills the desktop screen"
-(cd /tmp && timeout 580 python3 -I "$QA_DIR/qc_width.py") 2>&1 | grep WIDTH; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
+(cd /tmp && timeout 580 python3 -I "$QA_DIR/qc_width.py") 2>&1 | grep WIDTH; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 
 echo; echo "== QC: mobile + desktop layout"
 (cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_layout.py" scan) > /tmp/vb_layout.log 2>&1
 grep -E "NO HORIZONTAL|==|^   |Error|Traceback" /tmp/vb_layout.log
-grep -q "NO HORIZONTAL OVERFLOW" /tmp/vb_layout.log || FAIL=1
+grep -q "NO HORIZONTAL OVERFLOW" /tmp/vb_layout.log || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 
 echo; echo "== QC: readable text (contrast) on every page, pop-ups, quiz results, risk report"
-(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_contrast.py") > /tmp/vb_contrast.log 2>&1 || FAIL=1
+(cd /tmp && timeout 900 python3 -I "$QA_DIR/qc_contrast.py") > /tmp/vb_contrast.log 2>&1 || { echo "STEP FAILED (exit $?), run_all.sh line $LINENO"; FAIL=1; }
 grep -E "^==|^    |CONTRAST:|Error|Traceback" /tmp/vb_contrast.log
 
 echo; echo "== Visual review: contact sheets of every page (mobile + desktop)"

@@ -106,7 +106,7 @@ TOOLS = {
   "Contract risk review tool for Indian businesses",
   "Find the clauses that could cost you before you sign. Walk through a guided checklist, or give the Smart Scanner your contract, and get a report with severity flags and suggested redlines.",
   ["Guided checklist or Smart Scanner", "NDA, MSA, consultancy and employment contracts", "Severity flags for each issue", "Suggested redline wording", "Report in Word or PDF"],
-  [("/playbook.html", "Next: set your negotiation positions"), ("/course-contract-law-essentials.html", "Free course: Indian Contract Law Essentials")],
+  [("/playbook.html", "Next: set your negotiation positions"), ("/redline-practice.html", "Practise redlining on a sample contract")],
   ["contract risk review tool", "contract review tool india", "nda review checklist"]),
  "playbook": ("Contract Negotiation Playbook Generator",
   "Build a contract negotiation playbook: preferred position, two fallbacks and a walk-away point for each clause, by contract type, side, industry and regime.",
@@ -177,8 +177,12 @@ COURSES = {
  "section-138": "Section 138 Cheque Bounce: Free Law Course | Verbatra",
 }
 # "Do it now" link from a guide to the tool that does the job (only guides that had no link in the text)
+PRACTICE = ("/redline-practice.html", "Practise redlining")
+# Courses whose skills can be tried out on a contract straight away
+PRACTISE = {"nda-drafting", "msa-india", "employment-law", "contract-law-essentials", "contract-lifecycle-management"}
 GUIDE_TOOL = {
- "blog-nda-india-guide.html": [("/nda.html", "Create an NDA"), ("/course-nda-drafting.html", "Take the free NDA drafting course")],
+ "blog-contract-playbook-template.html": [("/playbook.html", "Build your playbook"), PRACTICE],
+ "blog-nda-india-guide.html": [("/nda.html", "Create an NDA"), PRACTICE, ("/course-nda-drafting.html", "Take the free NDA drafting course")],
  "blog-dpdp-dpa-checklist.html": [("/dpa.html", "Draft a Data Processing Agreement"), ("/course-dpdp-compliance.html", "Take the free DPDP Act course")],
  "blog-saas-msa-india-clauses.html": [("/msa.html", "Draft a Master Service Agreement"), ("/blog-msme-delayed-payment-45-day-rule.html#calculator", "Check an MSME payment deadline"), ("/course-msa-india.html", "Take the free MSA course")],
  "blog-legal-checklist-for-startups.html": [("/employment.html", "Create an offer letter"), ("/blog-msme-delayed-payment-45-day-rule.html#calculator", "Check an MSME payment deadline"), ("/course-founders-agreement.html", "Take the free founders' agreement course")],
@@ -267,6 +271,11 @@ def page(fn, s):
             s = meta(s, nt.replace(" — ", ": ") + " | Verbatra")
             cn = re.search(r'"isPartOf"\s*:\s*\{"@type"\s*:\s*"Course"\s*,\s*"name"\s*:\s*"([^"]+)"', s)
             tr = [("Verbatra", ""), ("Courses", "courses.html"), (cn.group(1) if cn else "Course", land), (name, fn)]
+        if not m.group(2):  # the badge is free: say so at the top of every course (Arnav, 31 Dec 2026)
+            line = ('<p class="vb-badge-line"><b>Earn a free badge.</b> Pass the final assessment and share it on LinkedIn. '
+                    'A verified certificate with your name and a unique ID is optional: \u20b9499, or included in any plan.%s</p>'
+                    % (' <a href="/redline-practice.html">Practise on a sample contract</a>' if cid in PRACTISE else ""))
+            s = block(s, "BADGE", line, lambda x: x.index("</div>", x.index('class="course-meta"')) + len("</div>\n"))
         s = block(s, "CRUMBS", ld(crumbs(tr)), lambda x: x.index("</head>"))
     if fn in CRUMB:
         body = ld(crumbs([("Verbatra", ""), (CRUMB[fn], fn)]))

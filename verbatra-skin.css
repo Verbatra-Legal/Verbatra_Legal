@@ -282,3 +282,4 @@ html.vb-locked .vb-intro{display:block;max-width:1060px;margin:0 auto;padding:52
   .course-body .module-list{grid-template-columns:repeat(3,1fr)}
   .rp-cards{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 }
+.vb-badge-line{max-width:68ch;margin:18px 0 0;font-size:15.5px;line-height:1.6;color:#c9d3ec}.vb-badge-line b{color:#d8b36a}.vb-badge-line a{color:#8fbcff}
