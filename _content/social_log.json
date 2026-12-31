@@ -368,7 +368,7 @@
   {
     "date": "2026-12-31",
     "slug": "redlining-practice",
-    "status": "planned",
+    "status": "posted",
     "angle": "site update: Contract Redlining Practice; hidden IP assignment in an NDA shown as a redlined clause with a comment",
     "headline": "One line in this NDA gives your work away.",
     "first_line": "You read the whole NDA. Did you catch clause 7?",
@@ -384,8 +384,9 @@
     ],
     "image": "social/2026-12-31-redlining-practice.jpg",
     "caption_file": "_content/social_plan/2026-12-31-redlining-practice.txt",
-    "note": "Prepared 31 Dec 2026 with Arnav for the morning post (8:23 task). It outranks the New Year's Eve festival post. A second post, practical-learning, goes out at 13:11 IST the same day through its own one-time task: do not post it in the morning run.",
-    "site_update": "new feature Contract Redlining Practice, commits b6853fb and 6d8337c, 31 Dec 2026"
+    "note": "Prepared 31 Dec 2026 with Arnav for the morning post (8:23 task). It outranks the New Year's Eve festival post. A second post, practical-learning, goes out at 13:11 IST the same day through its own one-time task: do not post it in the morning run. Posted 31 Dec ~08:30 IST via Zapier, single call, returned PUBLISHED, public, with the image. Planned post outranked the New Year's Eve festival post (Ask Verbatra), which is skipped this year. Image passed qc_theme_images. Page facts from the repo page on main and _qa/STATE.md (verbatra.com blocked from this sandbox); caption makes no statutory claim. No other unposted user-visible update: auto-redliner is not live, MSME guide SEO is minor.",
+    "site_update": "new feature Contract Redlining Practice, commits b6853fb and 6d8337c, 31 Dec 2026",
+    "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7544235955466158081/"
   },
   {
     "date": "2026-12-31",
