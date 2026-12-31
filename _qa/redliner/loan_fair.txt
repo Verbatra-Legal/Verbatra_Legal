@@ -1,0 +1,8 @@
+LOAN AGREEMENT
+This Agreement is made between Hollis Trading Limited (the “Lender”) and Verity Bakes Limited (the “Borrower”).
+1. Loan. The Lender shall lend GBP 40,000 to the Borrower for the purpose of buying ovens. The interest rate is fixed at 7% per year.
+2. Repayment. The Borrower shall repay the loan in twenty-four (24) equal monthly instalments on the first day of each month.
+3. Early repayment. The Borrower may repay early at any time without any fee.
+4. Late payment. An overdue instalment carries interest at 2% per year above the agreed rate.
+5. Default. If the Borrower does not pay an instalment within thirty (30) days of a written notice to remedy, the Lender may ask for repayment of the whole loan.
+6. Law. This Agreement is governed by the laws of England and Wales, and its courts have jurisdiction.

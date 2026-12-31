@@ -73,7 +73,9 @@ def comments_ok(data):
     ids = lambda x, n: sorted(e.get(W + "id") for e in x.iter(W + n)); a = ids(c, "comment")
     return len(a) and a == ids(d, "commentRangeStart") == ids(d, "commentRangeEnd") == ids(d, "commentReference"), len(a)
 SHOT = os.environ.get("SHOTS")
-CASES = [("nda_us_oneway", "nda", "recv"), ("nda_us_oneway", "nda", "disc"), ("nda_fair_mutual", "nda", "recv"), ("msa_vendor", "msa", "buy"), ("msa_client", "msa", "sell"), ("msa_fair", "msa", "buy"), ("msa_fair", "msa", "sell")]
+CASES = [("nda_us_oneway", "nda", "recv"), ("nda_us_oneway", "nda", "disc"), ("nda_fair_mutual", "nda", "recv"), ("msa_vendor", "msa", "buy"), ("msa_client", "msa", "sell"), ("msa_fair", "msa", "buy"), ("msa_fair", "msa", "sell"),
+         ("saas_vendor", "saas", "buy"), ("saas_vendor", "saas", "sell"), ("saas_fair", "saas", "buy"), ("emp_risky", "emp", "ee"), ("emp_risky", "emp", "er"), ("emp_fair", "emp", "ee"), ("lease_risky", "lease", "ten"), ("lease_risky", "lease", "own"), ("lease_fair", "lease", "ten"),
+         ("loan_risky", "loan", "bor"), ("loan_fair", "loan", "len"), ("supply_seller", "supply", "buy"), ("supply_buyer", "supply", "sell"), ("dist_risky", "dist", "dist"), ("dist_risky", "dist", "prin"), ("other_jv", "any", "b"), ("other_jv", "any", "a")]
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     def ctx(signed, w=1280, h=860):
@@ -110,12 +112,12 @@ with sync_playwright() as pw:
 
     for auto in (False, True):
         for name, typ, role in CASES:
-            for lvl in ("1", "2", "3"):
+            for lvl in (("1", "2", "3") if name[:3] in ("nda", "msa") else ("2",)):
                 raw = make(name, auto); p.goto("about:blank"); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); upload(p, raw, name + ".docx")
                 lab = "%s %s level %s%s" % (name, role, lvl, " auto-numbered" if auto else "")
                 if p.get_attribute("#ar-type [data-v=%s]" % typ, "aria-pressed") != "true": t(lab + ": type recognised", False); continue
                 p.click("#ar-side [data-v=%s]" % role); p.check("input[name=ar-level][value='%s']" % lvl, force=True); GO(p)
-                k = p.evaluate("() => { const r = VBRedlinerTest.state.res; return { on: r.changes.filter(c => !c.off).length, all: r.changes.length, edits: r.edits } }")
+                k = p.evaluate("() => { const r = VBRedlinerTest.state.res; return { on: r.changes.filter(c => !c.off).length, all: r.changes.length, edits: r.edits, bare: r.edits.filter(e => e.comment && e.text === undefined && !e.remove && !e.paras).length } }"); t(lab + ": no comment without a tracked change", k["bare"] == 0, k["bare"])
                 if "fair" in name: t(lab + ": a fair contract is left alone", k["all"] == 0 and p.is_hidden("#ar-dl-box") if (role != "disc") else k["all"] <= 1, k["all"]); continue
                 if not k["on"]: continue
                 data, _ = download(p); acc, rej, o = [norm(x) for x in paras(data, "accept")], paras(data, "reject"), paras(raw, "accept")
@@ -140,8 +142,13 @@ with sync_playwright() as pw:
     CREDITS["allow"] = False; p.goto("about:blank"); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); p.click("#ar-sample"); p.wait_for_selector("#ar-setup:not([hidden])"); p.click("#ar-side [data-v=recv]"); GO(p); p.click("#ar-dl"); p.wait_for_selector("#vbbUpgrade"); t("R8. no credits left: upgrade box, no file", p.is_hidden("#ar-done")); p.click("#vbbClose"); CREDITS["allow"] = True
     for nm, buf, word in (("a.docx", b"hello", "not a Word"), ("b.doc", bytes.fromhex("d0cf11e0a1b11ae1") + b"0" * 600, "old .doc")):
         upload(p, buf, nm, False); p.wait_for_selector("#ar-err:not([hidden])"); t("R9. %s refused with a clear message" % nm, word in p.inner_text("#ar-err"), p.inner_text("#ar-err"))
-    d = docx.Document(); d.add_paragraph("RENT AGREEMENT"); [d.add_paragraph("The Tenant shall pay the rent for the flat to the Landlord on the first day of every month without any delay.") for _ in range(6)]; bb = io.BytesIO(); d.save(bb); upload(p, bb.getvalue(), "rent.docx")
-    t("R10. another kind of contract is not guessed", "not sure" in p.inner_text("#ar-kind") and not p.is_visible("#ar-go"), p.inner_text("#ar-kind"))
+    d = docx.Document(); d.add_paragraph("CLUB RULES"); [d.add_paragraph("Each Member shall keep the hall clean and shall close the windows and doors before going home every evening.") for _ in range(6)]; bb = io.BytesIO(); d.save(bb); upload(p, bb.getvalue(), "rent.docx")
+    t("R10. an unknown contract uses the general rules and says so", p.get_attribute("#ar-type [data-v=any]", "aria-pressed") == "true" and "rules that fit every contract" in p.inner_text("#ar-kind"), p.inner_text("#ar-kind"))
+    # the drop-downs change the result
+    upload(p, make("msa_fair", False), "deal.docx"); p.click("#ar-side [data-v=buy]"); t("R14. country taken from the contract", p.input_value("#ar-country") == "india" and p.is_hidden("#ar-law-box"))
+    p.select_option("#ar-industry", "finance"); t("R15. industry says what it adds", "regulator" in p.inner_text("#ar-trade")); GO(p); t("R16. industry adds its clauses", p.locator(".ar-c").count() == 3 and "Reserve Bank" in p.evaluate("JSON.stringify(VBRedlinerTest.state.res.edits)"))
+    upload(p, make("msa_fair", False), "deal.docx"); p.click("#ar-side [data-v=buy]"); p.select_option("#ar-industry", ""); p.select_option("#ar-country", "uk"); p.select_option("#ar-law", "mine"); GO(p); t("R17. asking for the law of my own country", "laws of England and Wales" in p.evaluate("JSON.stringify(VBRedlinerTest.state.res.edits)") and p.locator(".ar-c").count() == 1)
+    upload(p, make("emp_risky", False), "job.docx"); t("R18. industry is not asked where it does nothing", p.is_hidden("#ar-ind-box")); p.click("#ar-side [data-v=ee]"); GO(p); t("R19. fallback advice is shown and stays out of the file", p.locator(".ar-fall").count() > 3 and "If they refuse" not in p.evaluate("JSON.stringify(VBRedlinerTest.state.res.edits)"))
     t("R11. contract text never leaves the browser", not [s for s in SENT if "Confidential Information" in s[1] or "Service Provider" in s[1]], SENT[:2]); errs = [e for e in p.errs if "localStorage" not in e]; t("R12. no script errors", not errs, errs); c.close()
     c, p = ctx(True, 390, 844); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); p.click("#ar-sample"); p.wait_for_selector("#ar-setup:not([hidden])"); p.click("#ar-side [data-v=recv]")
     if SHOT: p.screenshot(path=SHOT + "/ph1.png", full_page=True)

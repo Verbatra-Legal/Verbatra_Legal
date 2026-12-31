@@ -1,0 +1,14 @@
+SOFTWARE SUBSCRIPTION AGREEMENT
+This Agreement is made between Pellworm Software Limited (the “Provider”) and Dunmore Clinics Limited (the “Customer”).
+1. Service. The Provider grants the Customer the right to use the service for its business during the term. The Provider may update the service, but no update shall materially reduce its features or security.
+2. Restrictions. The Customer shall not (a) copy or resell the service, (b) reverse engineer it or try to obtain its source code, or (c) use it to build a competing product.
+3. Service levels. The service will be available for at least 99.9% of each month. If it is not, the Customer receives a service credit.
+4. Fees. The Customer shall pay each undisputed invoice within thirty (30) days. The Provider may increase the fees once a year by up to 4% on ninety (90) days’ written notice. Overdue undisputed amounts carry simple interest at 8% per year.
+5. Suspension. The Provider may suspend the service if an undisputed invoice is thirty (30) days overdue and remains unpaid fifteen (15) days after a written notice.
+6. Data. The Provider shall use the Customer’s data only to provide the service, shall protect it with security measures that meet ISO 27001, and shall report a data breach within forty-eight (48) hours. For thirty (30) days after the end of this Agreement the Customer may export its data, and the Provider shall then delete it.
+7. Ownership. The Provider retains all rights in the software. The Customer retains all rights in its data.
+8. Warranty and claims. The Provider warrants that the service will work as described in the documentation. The Provider shall defend the Customer against any claim that the service infringes intellectual property rights.
+9. Confidentiality. Each party shall keep the other’s confidential information secret and use it only for this Agreement.
+10. Liability. Each party’s total liability shall not exceed the fees payable in the twelve (12) months before the claim. This limit does not apply to breach of confidentiality, loss of data, fraud or wilful misconduct. Neither party is liable for indirect loss.
+11. Term. This Agreement continues for one (1) year and may be renewed by written agreement. Either party may terminate it on sixty (60) days’ written notice, or for a material breach that is not remedied within thirty (30) days.
+12. General. Neither party may assign this Agreement without the other’s written consent. It may be amended only in writing signed by both parties. It is governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.

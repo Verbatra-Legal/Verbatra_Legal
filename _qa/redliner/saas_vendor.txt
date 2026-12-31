@@ -1,0 +1,27 @@
+SOFTWARE AS A SERVICE AGREEMENT
+This SaaS Services Agreement (“Agreement”) is entered into on 12 January 2027 between Orbiton Cloud Private Limited (“Company”) and the customer identified in the Order Form (“Customer”).
+1. SAAS SERVICES
+1.1 During the Term, Customer will receive a non-exclusive, non-assignable right to access and use the SaaS Services solely for its internal business operations.
+1.2 Company may modify, update or discontinue any feature of the SaaS Services at any time.
+2. RESTRICTIONS
+Customer shall not, and shall not permit anyone to: (i) copy or republish the SaaS Services or Software, (ii) make the SaaS Services available to any person other than authorized End Users, (iii) use or access the SaaS Services to provide service bureau, time-sharing or other computer hosting services to third parties, (iv) modify or create derivative works based upon the SaaS Services or Documentation or copy, modify, transmit, distribute, frame or mirror any of the Software in any form or media or by any means, (v) remove, modify or obscure any copyright, trademark or other proprietary notices contained in the Software used to provide the SaaS Services or in the Documentation, (vi) reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code of the Software used to provide the SaaS Services, except and only to the extent such activity is expressly permitted by applicable law, (vii) license, sell, resell, transfer, rent, lease, distribute, exploit or otherwise make the SaaS Services or Software available to anyone other than the End Users or (viii) access the SaaS Services or use the Documentation in order to build a similar product or competitive product.
+3. CUSTOMER CONTENT
+3.1 Customer grants to Company a worldwide, perpetual, irrevocable, royalty-free licence to use, host, reproduce, analyse and create derivative works from the Customer Content for any business purpose of Company, including the improvement of its products, the training of its models and the marketing of its services, and to sublicense the same to its affiliates and partners without any further notice to Customer or any payment, and such licence shall survive the expiry or termination of this Agreement for any reason whatsoever and shall bind the successors and assigns of Customer.
+4. FEES
+4.1 Customer shall pay the fees set out in the Order Form annually in advance within ten (10) days of the invoice date. All fees are non-cancellable and non-refundable.
+4.2 Company may increase the fees at any time by notice on its website.
+4.3 Company may suspend access to the SaaS Services immediately if any payment is overdue.
+5. TERM
+5.1 This Agreement shall automatically renew for successive periods of three (3) years unless Customer gives at least one hundred and twenty (120) days written notice.
+5.2 Company may terminate this Agreement at any time by giving seven (7) days notice. Upon termination, all unpaid fees for the remainder of the term shall become immediately due and payable.
+6. WARRANTY DISCLAIMER
+EXCEPT AS PROHIBITED BY LAW, THE SAAS SERVICES ARE PROVIDED “AS IS” AND COMPANY DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED.
+7. LIMITATION OF LIABILITY
+7.1 IN NO EVENT SHALL COMPANY BE LIABLE FOR ANY INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES.
+7.2 COMPANY’S AGGREGATE LIABILITY SHALL NOT EXCEED THE FEES PAID BY CUSTOMER IN THE ONE (1) MONTH PRECEDING THE CLAIM.
+8. INDEMNIFICATION
+Customer shall defend, indemnify and hold harmless Company from and against: (a) any and all claims arising from Customer’s use of the SaaS Services; (b) any breach of this Agreement by Customer; (c) any claim relating to the Customer Content; and (d) all costs, expenses and attorneys’ fees incurred by Company in connection with any of the foregoing.
+9. GENERAL
+9.1 Company may audit Customer’s use of the SaaS Services at any time.
+9.2 Company may use Customer’s name and logo in its marketing materials.
+9.3 This Agreement shall be governed by the laws of India.
