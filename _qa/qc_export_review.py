@@ -61,6 +61,7 @@ FILL_JS = r"""(a) => {
     if (/pin ?code|postal/.test(k)) return '560001';
     if (/address|premises|property|situated|location of/.test(k) && !num) return '4th Floor, Prestige Tower, 99 MG Road, Bengaluru, Karnataka 560001';
     if (/cheque.*\b(no|number)\b|\bchq/.test(k)) return '004512';
+    if (/account (no|number)|acctno/.test(k) && !num) return 'XXXX4321';
     if (/bank/.test(k) && !num) return 'HDFC Bank, Koramangala Branch, Bengaluru';
     if (/\b(trade ?mark|mark|brand)\b/.test(k) && !/regist/.test(k)) return 'ZESTIFY';
     if (/\b(regist\w*|enrol\w*|cin|gstin|pan|class)\b/.test(k) && !num) return 'KAR/1234/2019';

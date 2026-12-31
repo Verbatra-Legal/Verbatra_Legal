@@ -1,3 +1,4 @@
+-- DONE 31 Dec 2026 (QA 23:43): these 120 rows were removed after the md5 proof, together with the 89 old rows of the pages refreshed that night. Do NOT run again.
 -- Verbatra - Ask Verbatra KB cleanup (prepared by the QA run of 22 Dec 2026, 23:43 IST). Run ONCE in the Supabase SQL editor.
 -- kb_chunks holds 955 rows; kb-source.json has 835 entries. These 120 ids are old copies of the 25 re-loaded pages
 -- (54 rows whose text is no longer in kb-source.json, 66 exact duplicates of a newer row). Computed by md5(content)
