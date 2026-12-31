@@ -377,7 +377,9 @@ const C=[["hinglish","11 mahine ka term rakhne se registration nahi chahiye. Iss
 ["en","An 11-month agreement saves stamp duty.",1],["hinglish","11 mahine ke agreement par stamp duty nahi lagti.",1],
 ["hi","11 महीने के एग्रीमेंट पर स्टाम्प ड्यूटी नहीं लगती।",1],
 ["en","It avoids registration, but it does not save stamp duty.",0],["hinglish","stamp duty nahi bachti, phir bhi deni padti hai.",0],
-["en","Stamp duty is still payable on every agreement.",0],["en","In some states a woman buyer saves stamp duty on a sale deed.",0],["hi","स्टाम्प ड्यूटी फिर भी देनी पड़ती है।",0]];
+["en","Stamp duty is still payable on every agreement.",0],["en","In some states a woman buyer saves stamp duty on a sale deed.",0],["hi","स्टाम्प ड्यूटी फिर भी देनी पड़ती है।",0],
+["hinglish","Aap ghar ke liye rent agreement 11 mahine ka bana sakte hain, taaki Registration Act ke tahat compulsory registration se bach sakein.\n\nTool par jaayein.",1],
+["hinglish","11 mahine ka agreement banaiye. Registration zaroori nahi, lekin stamp duty phir bhi deni padti hai.",0],["en","Keep a notice period of 11 days.",0],["en","Fill EPF Form 11 at registration.",0],["en","An 11-month lease does not need registration.",1]];
 const bad=C.filter(([l,t,e])=>((fixLawClaims(t,l)!==t)?1:0)!==e).map(x=>x[1]);
 console.log(JSON.stringify(bad));"""
             r_=subprocess.run(["node","-e",js_], capture_output=True, text=True, timeout=30)

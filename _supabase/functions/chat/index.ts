@@ -280,7 +280,7 @@ function fixLawClaims(answer: string, lang: "en" | "hinglish" | "hi"): string {
   if (!/(\b11\b|eleven|gyarah|ग्यारह)/i.test(answer)) return answer;
   let fixed = false;
   // each sentence (no newline inside), separators and paragraph breaks kept as they are
-  return answer.replace(/[^.!?\u0964\n]+[.!?\u0964]*/g, (s) => {
+  const out = answer.replace(/[^.!?\u0964\n]+[.!?\u0964]*/g, (s) => {
     if (!STAMP_RE.test(s)) return s;
     const wrongSave = SAVE_RE.test(s) && !NEG_SAVE_RE.test(s);
     if (!wrongSave && !NOT_PAYABLE_RE.test(s)) return s;
@@ -288,6 +288,16 @@ function fixLawClaims(answer: string, lang: "en" | "hinglish" | "hi"): string {
     if (fixed) return lead.trim() ? lead : (lead ? " " : "");
     fixed = true;
     return lead + FIX;
+  });
+  // QA 31 Dec 2026 11:43: the probe answer said "11 mahine ... taaki compulsory registration se bach sakein" and never
+  // mentioned stamp duty, so a visitor could read 11 months as the whole saving. When an 11-month sentence talks about
+  // registration and the answer says nothing about stamp duty, the correct fact is added right after that sentence.
+  if (fixed || STAMP_RE.test(out)) return out;
+  let added = false;
+  return out.replace(/[^.!?\u0964\n]+[.!?\u0964]*/g, (s) => {
+    if (added || !/(\b11\b|eleven|gyarah|ग्यारह)\s*-?\s*(mahin|month|महीन)/i.test(s) || !/regist|रजिस्ट्/i.test(s)) return s;
+    added = true;
+    return s.replace(/\s*$/, "") + " " + FIX;
   });
 }
 
