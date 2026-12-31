@@ -1032,6 +1032,17 @@
  ],
  "blogs": [
   {
+   "slug": "contract-register-template",
+   "title": "Where are your contracts? Build a contract register before renewal season",
+   "url": "/blog-contract-register-template.html",
+   "keywords": [
+    "build",
+    "register",
+    "renewal",
+    "season"
+   ]
+  },
+  {
    "slug": "contract-playbook-template",
    "title": "Contract playbook template: five clauses, filled in and ready to copy",
    "url": "/blog-contract-playbook-template.html",
