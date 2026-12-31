@@ -47,6 +47,25 @@ ok('UK contract cites English law, not Indian law', /Makdessi/.test(JSON.stringi
   ok('signed: the title on the line stays', r.edits.filter(e => e.text && /^\d+\.\d+ [A-Z][A-Za-z ]+: /.test(P[e.p].text)).every(e => e.text.startsWith(P[e.p].text.slice(0, P[e.p].text.indexOf(':') + 1))), all.slice(0, 200));
   ok('signed: new clauses use the vendor name', /Nimbusly shall back up/.test(all) && !/SaaS Agreement shall/.test(all));
   ok('signed: the vendor gets no change that helps the customer', !run('saas_signed', 'sell').changes.some(c => ['liab-them', 's-warr', 'unlimited', 'publicity'].includes(c.rule)), run('saas_signed', 'sell').changes.map(c => c.rule).join()); }
+/* Ten full contracts in different styles (31 Dec 2026). who = the two sides; must = found; never = wording that must stay as it is. */
+[['x_msa_brands', 'msa', { buy: 'Kestrel', sell: 'Brightloom' }, { buy: '', sell: 'm-dep' }, { buy: '*', sell: 'liab-them s-ld conf1 ms-compete' }],
+ ['x_vendor_onesided', 'msa', { buy: 'Company', sell: 'Vendor' }, { sell: 's-pay s-withhold indem terminate lockin ms-compete s-ld liab-them arb amend' }, { buy: 's-pay liab-them m-ip' }],
+ ['x_appointment_letter', 'emp', { ee: 'you', er: 'Company' }, { ee: 'e-change e-probation e-compete e-bond' }, { ee: 'e-notice e-ip e-leave' }],
+ ['x_leave_licence', 'lease', { ten: 'Licensee', own: 'Licensor' }, { ten: 't-evict t-deposit t-repair t-entry t-lock' }, {}],
+ ['x_nda_us_mutual', 'nda', { recv: 'Receiving Party', disc: 'Disclosing Party' }, {}, { recv: '*', disc: '*' }],
+ ['x_terms_of_service', 'saas', { buy: 'Customer', sell: 'Fernwick' }, { buy: 'data cap sa-change price warranty indem terminate amend indirect sa-exit' }, { buy: 'sa-sec', sell: 'm-cap' }],
+ ['x_purchase', 'supply', { buy: 'Harborview', sell: 'Tessellate' }, { buy: 'g-late price g-accept g-warranty g-risk liab-them' }, { buy: 'm-glate', sell: 'm-cap' }],
+ ['x_loan', 'loan', { bor: 'Pebbleworks', len: 'Vantora' }, { bor: 'b-recall b-rate b-prepay b-penal' }, {}],
+ ['x_distribution_fr', 'dist', { dist: 'Meridian', prin: 'Aurelle' }, { dist: 'di-post di-price di-territory terminate price' }, { prin: 'publicity' }],
+ ['x_consultant', 'msa', { buy: 'Northquay', sell: 'Consultant' }, { sell: 's-ipall ms-compete unlimited s-end conf1' }, { buy: 'conf1 unlimited' }]
+].forEach(([f, type, who, must, never]) => { const P = load(f), d = C.detect(P); ok(f + ' type', d.type === type, d.type); Object.keys(who).forEach(k => ok(f + ' name of ' + k, d.roles[k] === who[k], d.roles[k]));
+  const stop = P.findIndex((x, i) => i > 4 && /^(?:in witness|signed|accepted and agreed|please sign)/i.test(x.text)), first = P.findIndex(x => /^1\./.test(x.text));
+  Object.keys(who).forEach(k => [1, 2, 3].forEach(level => { const x = run(f, k, { level, country: 'india' }), on = x.changes.filter(c => !c.off).map(c => c.rule), all = JSON.stringify(x.edits), n = f + ' ' + k + ' level ' + level;
+    ok(n + ': wording is clean', !/undefined|\byou (?:resigns|creates|is|has|does)\b|consent of you\b|[{}]\s*(?:me|them)|\bfees\b.*goods delivered/i.test(all), all.slice(0, 200));
+    ok(n + ': every comment sits on a change', x.edits.every(e => !e.comment || e.text !== undefined || e.remove || e.paras));
+    ok(n + ': nothing outside the body', x.edits.every(e => { const at = e.after === undefined ? e.p : e.after; return at >= first && (stop < 0 || at < stop); }), all.slice(0, 300));
+    if (level === 2) { (must[k] || '').split(' ').filter(Boolean).forEach(w => ok(n + ' finds ' + w, on.includes(w), on.join()));
+      if (never[k] === '*') ok(n + ': a fair contract stays as it is', !on.length, on.join()); else (never[k] || '').split(' ').filter(Boolean).forEach(w => ok(n + ' leaves alone ' + w, !on.includes(w), on.join())); } })); });
 const ids = RL.rules.map(x => x.id); ok('rule ids unique', new Set(ids).size === ids.length, ids.filter((x, i) => ids.indexOf(x) !== i));
 RL.rules.forEach(x => ['risk', 'say'].forEach(k => { const v = typeof x[k] === 'function' ? x[k]({ india: true, role: 'dist' }) : x[k]; ok(x.id + ' ' + k, v && v.length > 15 && !/\u2014|for free/.test(v), v); }));
 console.log(bad ? 'REDLINER RULES: ' + bad + ' FAILED' : 'REDLINER RULES: ALL PASSED (' + ids.length + ' rules)'); process.exit(bad ? 1 : 0);

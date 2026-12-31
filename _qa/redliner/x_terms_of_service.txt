@@ -1,0 +1,24 @@
+TERMS OF SERVICE
+These Terms of Service (these “Terms”) are a contract between Fernwick, Inc. (“Fernwick”, “we” or “us”) and the organization that accepts them (“Customer” or “you”).
+1. The Service
+1.1 Access. Fernwick grants Customer a non-exclusive right to use the Service during the Subscription Term.
+1.2 Changes. Fernwick may modify the Service at any time, with or without notice.
+2. Customer Data
+2.1 Ownership. As between the parties, Customer owns all Customer Data.
+2.2 Use. Fernwick may use Customer Data to improve its products and to train machine learning models.
+2.3 Security. Fernwick maintains administrative, technical and physical safeguards that meet SOC 2 Type II.
+3. Fees
+3.1 Payment. Fees are due within thirty (30) days of the invoice date. All fees are non-refundable.
+3.2 Renewal. Subscriptions renew automatically for successive one-year terms unless either party gives notice at least sixty (60) days before the end of the term. Fernwick may increase fees on renewal by any amount.
+4. Warranty
+4.1 Disclaimer. THE SERVICE IS PROVIDED “AS IS” AND FERNWICK DISCLAIMS ALL WARRANTIES.
+5. Liability
+5.1 Cap. IN NO EVENT WILL FERNWICK’S TOTAL LIABILITY EXCEED ONE HUNDRED DOLLARS (US $100).
+5.2 Indirect loss. IN NO EVENT WILL FERNWICK BE LIABLE FOR ANY INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES.
+6. Indemnity
+6.1 By Customer. Customer shall indemnify and hold harmless Fernwick from any claim arising out of Customer’s use of the Service.
+7. Term
+7.1 Termination. Fernwick may terminate or suspend the Service at any time for any reason.
+8. General
+8.1 Governing law. These Terms are governed by the laws of the State of California. The state courts in San Francisco County have exclusive jurisdiction.
+8.2 Changes to these Terms. Fernwick may change these Terms at any time by posting them on its website.

@@ -75,6 +75,10 @@
         guess.some(function (g) { if (n(new RegExp('\\b' + g + '\\b', 'g')) > 2) { roles[r] = g; return true; } return false; }); }
     });
     var pool = found.concat(active).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    function lead(t) { var x = '(?:' + esc(t) + '|' + esc(t.toUpperCase()) + ')', M = ' (?:shall|will|must|agrees to|undertakes to) (?:also |promptly |only )?', c = function (q) { return n(new RegExp('\\b' + x + q, 'g')); };
+      return 3 * c(M + '(?:pay|repay|reimburse|buy|purchase)\\b') - 2 * c(M + '(?:provide|perform|deliver|supply|render|maintain the|host|build|develop|invoice|lend)\\b') - 2 * c('(?: represents and)? (?:warrants|grants|retains|provides|licen[cs]es|supplies|lends|lets|invoices)\\b') - 3 * c(' (?:may|can) (?:increase|suspend|invoice|modify)\\b') + n(new RegExp('\\b(?:to|for) (?:the )?' + x + '\\b', 'g')) / 50; }
+    var PAIRS = [['buy', 'sell'], ['ten', 'own'], ['bor', 'len'], ['dist', 'prin'], ['er', 'ee']], brands = found.filter(function (t) { return !Object.keys(LEX).some(function (r) { return LEX[r].test(t); }) && n(new RegExp('\\b' + esc(t) + '\\b', 'gi')) > 3; }).slice(0, 2);
+    if (brands.length === 2 && type !== 'any' && type !== 'nda') { brands.sort(function (a, b) { return lead(b) - lead(a); }); PAIRS.forEach(function (y) { if (T[type].sides.some(function (x) { return x[0] === y[0]; }) && !roles[y[0]] && !roles[y[1]] && lead(brands[0]) !== lead(brands[1])) { roles[y[0]] = brands[0]; roles[y[1]] = brands[1]; } }); }
     Object.keys(T).forEach(function (k) { if (k === 'any') return; var a = T[k].sides[0][0], b = T[k].sides[1][0]; if (k !== type) return; [[a, b], [b, a]].forEach(function (y) {
       if (roles[y[0]] === roles[y[1]]) delete roles[y[0]]; if (roles[y[1]] && !roles[y[0]]) roles[y[0]] = pool.filter(function (t) { return t !== roles[y[1]]; })[0]; }); });
     var two = found.length > 1 ? found : pool; roles.a = two[0]; roles.b = two.filter(function (t) { return t !== two[0]; })[0];
@@ -104,6 +108,7 @@
       if (!cur) { cur = { title: '', head: null, units: [], intro: !started }; cl.push(cur); }
       cur.units.push(u);
     });
+    var one = units.filter(function (u) { return u.body.trim(); })[0]; if (cl.length > 2 && one && cl[0].head === one.p && !one.pre && !one.num) cl[0].intro = true;      // the title of the document and the parties
     if (cl.length > 1 && /(?:agreement|deed|undertaking|contract)$/i.test(cl[0].title) && !/this|entire/i.test(cl[0].title)) cl[0].intro = true;
     return { units: units, clauses: cl.filter(function (c) { return c.units.length; }) };
   }
@@ -132,14 +137,16 @@
     var V = { years: n.years || [0, 5, 3, 2][level], capMonths: n.capMonths || 12, payDays: n.payDays || (o.role === 'sell' ? 30 : 30), pricePct: n.pricePct || (o.type === 'lease' ? 10 : 5) };
     if (o.role === 'disc') V.years = n.years || [0, 2, 3, 5][level];
     D.v = V; D.capAmount = n.capAmount || 0;
-    var ME = me.name, TH = them.name, self = 'Agreement', most = 0, own2 = {}; (full.match(/\b[Tt]his (?:[A-Z][A-Za-z]+ ){0,2}(?:Agreement|Deed|Lease|Contract|Letter|Licen[cs]e)\b/g) || []).forEach(function (x) { x = x.slice(5); own2[x] = (own2[x] || 0) + 1; if (own2[x] > most) { most = own2[x]; self = x; } });
+    var ME = me.name, TH = them.name, self = 'Agreement', most = 0, own2 = {}; (full.match(/\b[Tt]his (?:[A-Z][A-Za-z]+ ){0,2}(?:Agreement|Deed|Lease|Contract|Letter|Licen[cs]e|MSA|NDA|DPA)\b(?! (?:is |was |has been )?(?:made|entered|executed|dated|\())/g) || []).forEach(function (x) { x = x.slice(5); own2[x] = (own2[x] || 0) + 1; if (own2[x] > most) { most = own2[x]; self = x; } });
+    var theseTerms = self === 'Agreement' && !(most > 1) && (full.match(/\b[Tt]hese Terms\b/g) || []).length > 2;
     function fill(t, sent) {
       if (typeof t === 'function') t = t(D, sent); if (!t) return '';
       WD.forEach(function (w) { t = t.replace(w[0], w[1]); });
       if (self !== 'Agreement') t = t.replace(/\bthis Agreement\b/g, 'this ' + self).replace(/\bThis Agreement\b/g, 'This ' + self);
+      if (theseTerms) t = t.replace(/\bthis Agreement ends\b/g, 'these Terms end').replace(/\bthis Agreement\b/g, 'these Terms').replace(/\bThis Agreement (is|does)\b/g, function (_, v) { return 'These Terms ' + (v === 'is' ? 'are' : 'do'); }).replace(/\bThis Agreement\b/g, 'These Terms');
       var ld = R.countries[D.country] || {};
       t = t.replace(/\{law\}/g, ld.law || '').replace(/\{courts\}/g, D.city && D.country === D.own ? 'the courts at ' + D.city : ld.courts || '');
-      return t.replace(/\{Me\}/g, cap(ME)).replace(/\{Them\}/g, cap(TH)).replace(/\{me\}/g, ME).replace(/\{them\}/g, TH).replace(/s's\b/g, "s'").replace(/\byou's\b/g, 'your').replace(/\bYou's\b/g, 'Your')
+      return t.replace(/\{Me\}/g, cap(ME)).replace(/\{Them\}/g, cap(TH)).replace(/\{me\}/g, ME).replace(/\{them\}/g, TH).replace(/s's\b/g, "s'").replace(/\byou's\b/g, 'your').replace(/\bYou's\b/g, 'Your').replace(/\bthe (written |prior written )?consent of you\b/g, function (_, w) { return 'your ' + (w || '') + 'consent'; }).replace(/\b([Yy]ou) (resign|creat|leav|miss|agree|accept|need|owe|start|carr|cause|find|receive|keep|work)(e?s)\b/g, function (_, y, v, e) { return y + ' ' + v + (/^(?:creat|leav)$/.test(v) ? 'e' : ''); }).replace(/\b([Yy]ou) is\b/g, '$1 are').replace(/\b([Yy]ou) has\b/g, '$1 have').replace(/\b([Yy]ou) does\b/g, '$1 do')
         .replace(/\{years\}/g, num(V.years) + ' year' + (V.years > 1 ? 's' : '')).replace(/\{yrs\}/g, V.years + ' year' + (V.years > 1 ? 's' : ''))
         .replace(/\{capMonths\}/g, num(V.capMonths)).replace(/\{capM\}/g, V.capMonths).replace(/\{payDays\}/g, num(V.payDays)).replace(/\{payD\}/g, V.payDays).replace(/\{pct\}/g, V.pricePct + '%')
         .replace(/\{amt\}/g, n.capAmount ? money(n.capAmount, (R.countries[D.own] || land || {}).cur) : '').replace(/\{city\}/g, D.city);
@@ -148,7 +155,9 @@
     var curly = /[\u2019\u201C]/.test(paras.map(function (p) { return p.text; }).join(''));
     function quotes(t) { return curly ? t.replace(/(^|[\s(\[])"/g, '$1\u201C').replace(/"/g, '\u201D').replace(/(\w)'/g, '$1\u2019') : t; }
 
-    var changes = [], rules = R.rules.filter(function (r) { return r.on.indexOf(key) >= 0; }), count = {};
+    var changes = [], payer = 0;
+    if (o.type === 'any') { payer = (N.match(/@me (?:shall|will|must|agrees to) (?:pay|reimburse)\b/g) || []).length - (N.match(/@them (?:shall|will|must|agrees to) (?:pay|reimburse)\b/g) || []).length; if (R.lex.sell.test(me.bare) && !R.lex.sell.test(them.bare)) payer = -1; if (R.lex.sell.test(them.bare) && !R.lex.sell.test(me.bare)) payer = 1; }
+    var rules = R.rules.filter(function (r) { if (r.on.indexOf(key) < 0) return false; if (!payer) return true; var b = r.on.indexOf('msa:buy') >= 0, l = r.on.indexOf('msa:sell') >= 0; return b === l || (payer > 0 ? b : l); }), count = {};
     function comment(r, kind) {       // position first, then what we did: ready for the other side
       var did = kind === 'over' ? 'We have kept your clause and added one sentence that says this.'
         : kind === 'delete' || kind === 'deleteClause' ? r.pos[2] || (r.del ? r.pos[1] : 'We have deleted this sentence because our change in this clause already covers it.') : r.pos[1];
@@ -166,7 +175,7 @@
       changes.push(c); return c;
     }
 
-    var END = /^(?:accepted and agreed|agreed and accepted|in witness|as witness|signed (?:by|for|and|in)|signature (?:page|block)|signatures?:?$|for and on behalf|executed (?:by|as|on)|the parties have (?:signed|executed))/i, ATTACH = /^(?:exhibit|annex(?:ure)?|appendix|attachment|schedule|order form)\b[\s\-\u2013:.]*(?:[A-Z0-9]{1,4}\b.*)?$/i;
+    var END = /^(?:accepted and agreed|agreed and accepted|in witness|as witness|signed (?:by|for|and|in)|signature (?:page|block)|signatures?:?$|for and on behalf|for [^.,]{3,70}(?:limited|ltd\.?|llp|inc\.?|llc|corp\.?|plc|gmbh)$|authori[sz]ed signator|please sign|kindly sign|yours (?:sincerely|faithfully|truly)|sincerely|witness(?:es)?(?: \d)?\s*:?$|executed (?:by|as|on)|the parties have (?:signed|executed))/i, ATTACH = /^(?:exhibit|annex(?:ure)?|appendix|attachment|schedule|order form)\b[\s\-\u2013:.]*(?:[A-Z0-9]{1,4}\b.*)?$/i;
     var ITEM = /(^|[\s,;:])(\((?:[ivx]{1,5}|[a-z]|\d{1,2})\))\s/g;
     function items(t) {        // a list inside one sentence: "shall not: (i) copy ..., (ii) resell ..."
       var at = [], m; ITEM.lastIndex = 0; while ((m = ITEM.exec(t))) { at.push(m.index + m[1].length); ITEM.lastIndex = m.index + m[0].length - 1; }
@@ -192,6 +201,7 @@
         var own = norm(u.body), ctx = u.sub && intro ? intro + ' ' : '';
         if (/:\s*$/.test(own)) intro = own.replace(/:\s*$/, '').replace(/ not to$/, ' not'); else if (!u.sub) intro = '';
         u.s.forEach(function (s, k) {
+          if (o.type !== 'nda' && /^["\u201C][^"\u201C\u201D]{2,60}["\u201D] (?:shall )?(?:means?|includes?|refers? to)\b/.test(s.src)) return;
           if (c.intro || /^["\u201C]?[A-Z][^.]{0,70}\.$/.test(s.src) && k === 0 && u.title) return;
           rules.forEach(function (r) {
             if (!r.hit || s.locked || (r.once && fired[r.id])) return;
@@ -282,7 +292,7 @@
     /* ---------- clauses the contract does not have ---------- */
     var real2 = st.clauses.filter(function (c) { return !c.intro && !c.units[0].out && !c.units[0].inTable && !/in witness|signature|signed (?:by|for)|schedule|annex/i.test(c.title + ' ' + c.units[0].body.slice(0, 60)); }), used = {};
     rules.forEach(function (r) {
-      if (!r.miss || !r.miss(D) || !real2.length) return;
+      if (!r.miss || !r.miss(D) || !real2.length || (r.not && fired[r.not])) return;
       var a = null; (r.after || []).some(function (re) { real2.some(function (c) { if (re.test(c.title || c.units[0].body.slice(0, 80))) { a = c; return true; } return false; }); return !!a; });
       var last = real2[real2.length - 1]; if (!a) a = last;
       if (refs && !typed) a = last;       // the numbers of later clauses must not move when the contract refers to them

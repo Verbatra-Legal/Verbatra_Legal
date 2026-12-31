@@ -1,0 +1,51 @@
+MASTER SERVICES AGREEMENT
+This Master Services Agreement (this “MSA”) is made on 3 March 2026 (the “Effective Date”) by and between Brightloom Technologies Pvt. Ltd., a company incorporated under the Companies Act, 2013, having its registered office at Hyderabad (“Brightloom”, which expression shall include its successors and permitted assigns) and Kestrel Retail India Limited, having its registered office at Mumbai (“Kestrel”). Brightloom and Kestrel are individually referred to as a “Party” and collectively as the “Parties”.
+1. DEFINITIONS AND INTERPRETATION
+1.1 “Deliverables” means the items to be delivered by Brightloom to Kestrel under a SOW.
+1.2 “Losses” means all losses, damages, fines, penalties, costs and expenses, including reasonable legal fees.
+2. SCOPE OF SERVICES
+2.1 Brightloom shall provide the services described in each statement of work signed by the Parties (each, a “SOW”).
+2.2 Nothing in this MSA obliges Kestrel to buy any minimum volume of services, and Kestrel may obtain similar services from any other person.
+2.3 Brightloom may engage subcontractors with the prior written consent of Kestrel and shall remain responsible for their work.
+3. FEES AND PAYMENT
+3.1 Kestrel shall pay each undisputed invoice within forty-five (45) days of receipt. Kestrel may withhold any amount that it disputes in good faith, and shall give its reasons in writing.
+3.2 The fees are fixed for the first twelve (12) months. After that, Brightloom may increase the fees once a year by not more than 4%, on ninety (90) days’ prior written notice.
+3.3 Late amounts carry interest at 1% per month. Kestrel shall not be liable to pay interest on a disputed amount.
+4. INTELLECTUAL PROPERTY
+4.1 Kestrel shall own all right, title and interest in the Deliverables upon payment. Brightloom retains its pre-existing materials and grants Kestrel a perpetual, non-exclusive licence to use them as part of the Deliverables.
+4.2 Kestrel shall not remove any proprietary notice from the pre-existing materials.
+5. CONFIDENTIALITY
+5.1 Each Party shall keep the other Party’s Confidential Information confidential for three (3) years after termination. Neither Party shall use the Confidential Information of the other Party for the benefit of any third party.
+5.2 Brightloom shall not disclose the information of Kestrel to its other customers.
+6. DATA PROTECTION
+6.1 Brightloom shall process personal data only on the documented instructions of Kestrel, shall comply with the Digital Personal Data Protection Act, 2023, and shall notify Kestrel of a personal data breach within twenty-four (24) hours.
+6.2 On termination Brightloom shall return or delete all Kestrel data.
+7. WARRANTIES
+7.1 Brightloom warrants that the services will be performed with due care and skill by qualified personnel. Except as expressly set out in this MSA, neither Party gives any warranty, and all implied warranties are excluded to the extent permitted by law.
+8. LIMITATION OF LIABILITY
+8.1 Nothing in this MSA limits liability for fraud, wilful misconduct, death or personal injury, or breach of clause 5 or 6.
+8.2 Subject to clause 8.1, the total liability of either Party shall not exceed the fees paid or payable in the twelve (12) months before the claim.
+8.3 Neither Party shall be liable for loss of profit or any indirect or consequential loss.
+9. INDEMNITY
+9.1 Each Party shall indemnify the other against Losses arising from third-party claims caused by its breach of law or infringement of intellectual property.
+10. TERM AND TERMINATION
+10.1 This MSA starts on the Effective Date and continues for two (2) years. It may be renewed by written agreement.
+10.2 Either Party may terminate this MSA for convenience on sixty (60) days’ written notice, or immediately if the other commits a material breach that is not cured within thirty (30) days of notice.
+10.3 On termination, Kestrel shall pay for services performed up to the termination date. Brightloom shall provide transition assistance for up to sixty (60) days at the then current rates.
+11. GENERAL
+11.1 Non-solicitation. During the term and for twelve (12) months after it, neither Party shall solicit the employees of the other Party who worked on a SOW. General advertising is not solicitation.
+11.2 Force majeure. Neither Party is liable for delay caused by events beyond its reasonable control.
+11.3 Governing law. This MSA is governed by the laws of India. The courts at Mumbai have exclusive jurisdiction.
+11.4 Assignment. Neither Party may assign this MSA without the prior written consent of the other, except to an affiliate or a successor to its business.
+11.5 Insurance. Brightloom shall maintain professional indemnity insurance of INR 5,00,00,000.
+IN WITNESS WHEREOF the Parties have executed this MSA through their authorised representatives.
+For Brightloom Technologies Pvt. Ltd.
+Name:
+Title:
+For Kestrel Retail India Limited
+Name:
+Title:
+SCHEDULE 1
+STATEMENT OF WORK
+1. Brightloom shall build the loyalty application.
+2. The fees are INR 40,00,000, payable in four milestones.

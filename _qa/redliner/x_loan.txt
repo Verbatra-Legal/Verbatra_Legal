@@ -1,0 +1,12 @@
+LOAN AGREEMENT
+This Loan Agreement is entered into on 1 June 2026 between Vantora Finserv Limited, a non-banking financial company (“Vantora”), and Pebbleworks Private Limited (“Pebbleworks”).
+1. Loan. Vantora shall lend Pebbleworks INR 50,00,000. Pebbleworks shall repay it in 24 monthly instalments.
+2. Interest. The interest rate is 16% per annum. Vantora may change the interest rate at any time.
+3. Prepayment. Pebbleworks shall pay a prepayment charge of 6% of the outstanding amount.
+4. Default. If Pebbleworks misses one instalment, the whole loan becomes due immediately.
+5. Default interest. Overdue amounts carry default interest at 4% per month.
+6. Security. Pebbleworks shall create a first charge over its receivables.
+7. Set-off. Vantora may set off any amount against any account of Pebbleworks.
+8. Assignment. Vantora may assign this Agreement to any person without notice.
+9. Governing law. This Agreement is governed by the laws of India.
+IN WITNESS WHEREOF the parties have signed this Agreement.

@@ -1,0 +1,20 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+This Mutual Non-Disclosure Agreement (the “Agreement”) is entered into between Palisade Robotics, Inc., a Delaware corporation (“Palisade”), and Coralbay Software Private Limited (“Coralbay”). Each party may disclose Confidential Information and is a “Disclosing Party” when it does so and a “Receiving Party” when it receives it.
+1. Purpose. The parties wish to explore a possible integration of their products.
+2. Confidential Information. “Confidential Information” means non-public information that is marked confidential or that a reasonable person would understand to be confidential.
+3. Exclusions. Confidential Information does not include information that is or becomes public without breach, was already known, is independently developed, or is received from a third party without a duty of confidence.
+4. Obligations. The Receiving Party shall use the Confidential Information only for the Purpose and shall protect it with reasonable care. The Receiving Party may share it with employees and advisers who need to know it and are bound by similar duties.
+5. Compelled disclosure. The Receiving Party may disclose Confidential Information if required by law, after giving prompt notice where lawful.
+6. No licence. No licence is granted under any patent, copyright or trademark. All Confidential Information is provided “as is”.
+7. Independent development. Nothing in this Agreement prevents either party from developing products that compete with the products of the other party.
+8. Term. This Agreement lasts two (2) years, and the duties of confidence last three (3) years after disclosure.
+9. Return. On request, the Receiving Party shall return or destroy the Confidential Information, except for routine back-up copies.
+10. Remedies. A breach may cause harm for which damages are not enough, and either party may ask a court for an injunction.
+11. Governing law. The laws of the State of Delaware govern this Agreement.
+IN WITNESS WHEREOF, the parties have caused this Agreement to be executed.
+PALISADE ROBOTICS, INC.
+By:
+Name:
+CORALBAY SOFTWARE PRIVATE LIMITED
+By:
+Name:
