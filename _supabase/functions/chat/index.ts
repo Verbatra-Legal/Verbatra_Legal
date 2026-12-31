@@ -55,6 +55,7 @@ Tools (sign-in needed; fill a form, preview free, download Word or PDF; drafts a
 - Legal Notice ${SITE}/legal-notice.html
 - Section 138 Cheque Bounce Notice (India only) ${SITE}/section-138-notice.html
 - Trademark Cease and Desist ${SITE}/trademark-cease-desist.html
+- Auto Contract Redliner (upload an NDA or services agreement in Word, pick your side, get it back with tracked changes and comments; 1 credit per contract) ${SITE}/auto-redline.html
 - Contract Risk Review Report (upload or paste a contract, get a risk report) ${SITE}/redline.html
 - Playbook Creator (negotiation playbook: Preferred / Fallback 1 / Fallback 2 / Walk-away per clause, 12 contract types, 18 regulatory regimes) ${SITE}/playbook.html
 Pricing ${SITE}/pricing.html: free plan = 5 free credits a month (1 credit = one Word or PDF download; previews unlimited). Unlimited plans: Monthly Rs 999, Quarterly Rs 2,499, 6-Month Rs 4,499, Annual Rs 7,999. Code FIRSTBUY = 30% off the first purchase, once per account. Cancel anytime.

@@ -1,0 +1,14 @@
+MASTER SERVICES AGREEMENT
+This Agreement is made between Aldermere Foods Private Limited (the “Customer”) and Stackfen Digital Private Limited (the “Supplier”).
+1. Services. The Supplier shall provide the services described in each statement of work signed by both parties, with reasonable skill and care. The Supplier may subcontract part of the services with the Customer’s prior written consent and remains responsible for its subcontractors.
+2. Acceptance. The Customer has fifteen (15) days after delivery to test each deliverable against its specification and to report any defect. A deliverable that is not rejected in that time is accepted.
+3. Changes. Any change to a statement of work must be agreed in writing by both parties, including its effect on fees and dates. If the Customer is late in providing information, the delivery dates are extended by the same period.
+4. Fees. The Customer shall pay each undisputed invoice within thirty (30) days of receipt. The Supplier may increase its fees once a year by up to 5% on sixty (60) days’ written notice. Overdue undisputed amounts carry simple interest at 12% per year.
+5. Intellectual property. On payment in full, the deliverables belong to the Customer. The Supplier retains its pre-existing materials and grants the Customer a perpetual licence to use them as part of the deliverables.
+6. Data. The Supplier shall process the Customer’s data only to provide the services, shall keep it secure, and shall return or delete it at the end of this Agreement.
+7. Confidentiality. Each party shall keep the other’s confidential information secret and use it only for this Agreement.
+8. Warranty. The Supplier shall re-perform any services that do not meet the specification, if the defect is reported within ninety (90) days.
+9. Liability. Each party’s total liability in any contract year shall not exceed the fees payable in that year. This limit does not apply to breach of confidentiality, loss of data, fraud or wilful misconduct. Neither party is liable for indirect or consequential loss.
+10. Indemnity. Each party shall indemnify the other against third-party claims caused by its negligence or wilful misconduct.
+11. Term and termination. This Agreement continues for one (1) year and may be renewed by written agreement. Either party may terminate it on sixty (60) days’ written notice, or if the other commits a material breach that is not remedied within thirty (30) days. The Customer shall pay for work done up to the end date. On exit, the Supplier shall give reasonable transition support for up to sixty (60) days at its usual rates.
+12. General. Neither party may assign this Agreement without the other’s written consent. This Agreement may be amended only in writing signed by both parties. It is governed by the laws of India, and the courts at Pune have exclusive jurisdiction.

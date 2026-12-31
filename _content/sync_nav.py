@@ -12,6 +12,7 @@ BLOG_LIMIT = 10   # newest N posts in the Blog menu; the full list is on /blog.h
 TOOLS = """
           <span class="vbdd-h">Contract Intelligence</span>
           <a href="/redline.html">Contract Risk Review Report</a>
+          <a href="/auto-redline.html">Auto Contract Redliner</a>
           <a href="/playbook.html">Playbook Creator</a>
           <span class="vbdd-h">Contracts</span>
           <a href="/nda.html">NDA — Non-Disclosure</a>

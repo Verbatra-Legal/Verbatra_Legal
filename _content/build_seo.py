@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""SEO layer: search titles/descriptions, public intro on the 14 gated tools, breadcrumbs, sitemap.
+"""SEO layer: search titles/descriptions, public intro on the 15 gated tools, breadcrumbs, sitemap.
 
 One source of truth for which search phrase each page targets (KEYWORDS / TOOLS / PAGES / COURSES below).
 Idempotent. Usage (repo root):  python3 _content/build_seo.py [--check]
@@ -101,6 +101,13 @@ TOOLS = {
   ["Registered marks and passing off", "Trademark details", "Description of the infringing use", "Demands: stop, destroy, undertake, account for profits", "Deadline to comply"],
   [("/blog-trademark-cease-and-desist-reply.html", "Guide: how to reply to a cease-and-desist letter"), ("/course-legal-notices.html", "Free course: Legal Notices")],
   ["trademark cease and desist letter format india", "trademark infringement notice format"]),
+ "auto-redline": ("Auto Contract Redliner: NDA and MSA Redlines in Word",
+  "Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.",
+  "Redline a contract automatically, in Word",
+  "Someone has sent you an NDA or a services agreement and you have no lawyer on your team. Upload the Word file and tell us which side you are on. You get the same file back with the risky clauses changed as tracked changes and a short reason next to each one.",
+  ["NDAs, for the side that shares or receives information", "Services agreements, for the customer or the provider", "A risk level and a plain-English reason for every change", "Clauses that are missing, such as exclusions or a liability cap", "An email to send with the marked-up file"],
+  [("/blog-saas-msa-india-clauses.html", "Guide: SaaS MSA clauses in India"), ("/redline-practice.html", "Learn to redline contracts yourself")],
+  ["auto redline contract", "contract redlining tool", "redline nda", "contract review with track changes"]),
  "redline": ("Contract Risk Review Tool: NDA, MSA and More",
   "Check an NDA, MSA, consultancy or employment contract for risky clauses. Use a guided checklist or paste the text to see severity flags and redlines.",
   "Contract risk review tool for Indian businesses",
@@ -232,9 +239,9 @@ def crumbs(items):
 def intro(t):
     ti, d, h1, p, covers, links, kw = TOOLS[t]
     login = "/login.html?redirect=%2F" + t + ".html"
-    act = {"redline": "Log in to review a contract", "playbook": "Log in to build your playbook"}.get(t, "Log in to start drafting")
-    third = "Download the result in Word or PDF. Have a qualified lawyer check it before you rely on it."
-    second = "Give it the contract and answer a few questions." if t == "redline" else "Fill in the form and check the live preview." if t != "playbook" else "Choose the contract types, your side and your stance."
+    act = {"auto-redline": "Log in to redline a contract", "redline": "Log in to review a contract", "playbook": "Log in to build your playbook"}.get(t, "Log in to start drafting")
+    third = "Check every change, then download the Word file. Ask a lawyer to read it if the contract is valuable or unusual." if t == "auto-redline" else "Download the result in Word or PDF. Have a qualified lawyer check it before you rely on it."
+    second = "Upload the Word file and choose your side." if t == "auto-redline" else "Give it the contract and answer a few questions." if t == "redline" else "Fill in the form and check the live preview." if t != "playbook" else "Choose the contract types, your side and your stance."
     return """<section class="vb-intro" aria-labelledby="vb-intro-h">
   <h1 id="vb-intro-h">%s</h1>
   <p class="vbi-lead">%s</p>

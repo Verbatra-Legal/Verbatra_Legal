@@ -25,7 +25,7 @@ if re.search(r"rzp_live_|rzp_test_", "".join(io.open(p,encoding="utf-8").read() 
 check("1. payment code only in billing files", bad)
 
 # 2 gating
-TOOLS="consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
+TOOLS="auto-redline consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
 bad=[]
 for p in html:
     s_=io.open(p,encoding="utf-8").read(); n=rel(p)[:-5]
@@ -34,7 +34,7 @@ for p in html:
     if n not in TOOLS and g: bad.append(n+" gated but public page")
     if n in TOOLS and s_.find("verbatra-gate.js") > s_.find("<script",s_.find("<head")+5) and s_.find("verbatra-gate.js")>s_.find("<script"): pass
     if n in TOOLS and ("verbatra-billing.js" not in s_ or "VBCharge" not in s_): bad.append(n+" export not wired to VBCharge")
-check("2. login gate + export billing hook on 14 tools", bad)
+check("2. login gate + export billing hook on 15 tools", bad)
 
 # 3 links (skip JS-built strings)
 def exists(u):
@@ -416,7 +416,7 @@ for f_ in sorted(glob.glob(os.path.join(REPO,"*.html"))):
 check("35. every page shares its own preview picture", bad[:8])
 
 # 36 Ask Verbatra keyword suggestions (Arnav, 23 Dec 2026: "keyword se tool suggest kare, uske baare mein bataye, aur
-# usse related courses bhi de"): chat-catalog.json is current, lists all 14 tools and every course, the matcher copy in
+# usse related courses bhi de"): chat-catalog.json is current, lists all 15 tools and every course, the matcher copy in
 # the chat function and in the widget is identical, and typical keywords (English + Hinglish) pick the right tool.
 bad=[]
 r_=subprocess.run([sys.executable, os.path.join(REPO,"_content","build_chat_catalog.py"), "--check"], capture_output=True, text=True)

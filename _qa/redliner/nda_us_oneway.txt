@@ -1,0 +1,31 @@
+NON-DISCLOSURE AGREEMENT
+This Non-Disclosure Agreement (this “Agreement”) is entered into as of 5 January 2027 (the “Effective Date”) by and between Harrowgate Capital Private Limited, a company incorporated under the Companies Act, 2013 (the “Disclosing Party”) and Nimbus Loop Private Limited (the “Receiving Party”).
+WHEREAS, the Disclosing Party wishes to share certain information with the Receiving Party in connection with a potential business relationship (the “Purpose”).
+1. DEFINITION OF CONFIDENTIAL INFORMATION
+1.1 “Confidential Information” means any and all information or data, whether oral, written, electronic or in any other form, disclosed by or on behalf of the Disclosing Party, whether before or after the Effective Date, including without limitation business plans, financial information, customer lists, pricing, software, source code, trade secrets and know-how, whether or not marked or designated as “confidential”.
+1.2 Confidential Information shall not include information which:
+(a) is or becomes generally available to the public other than as a result of a disclosure by the Receiving Party;
+(b) was in the possession of the Receiving Party prior to disclosure; or
+(c) is received from a third party without breach of any obligation of confidentiality.
+2. OBLIGATIONS OF THE RECEIVING PARTY
+2.1 The Receiving Party shall hold the Confidential Information in the strictest confidence and shall not disclose, publish or otherwise reveal any of the Confidential Information to any third party without the prior written consent of the Disclosing Party.
+2.2 The Receiving Party shall:
+(a) use the Confidential Information solely for the Purpose;
+(b) not copy or reproduce the Confidential Information except as strictly necessary; and
+(c) not, for a period of three years, engage in any business which competes with the business of the Disclosing Party.
+3. RETURN OF MATERIALS
+Upon the written request of the Disclosing Party, the Receiving Party shall immediately return or destroy all documents and materials containing Confidential Information and shall certify such destruction in writing.
+4. TERM AND SURVIVAL
+This Agreement shall remain in force for one (1) year from the Effective Date. The obligations of confidentiality shall survive the expiration or termination of this Agreement indefinitely.
+5. REMEDIES
+5.1 The Receiving Party acknowledges that a breach of this Agreement would cause irreparable harm and that the Disclosing Party shall be entitled to seek injunctive relief without the necessity of proving actual damages or posting any bond.
+5.2 The Receiving Party shall indemnify, defend and hold harmless the Disclosing Party, its affiliates, directors and employees from and against any and all losses, claims, damages, liabilities, costs and expenses (including reasonable attorneys’ fees) arising out of or in connection with any breach or alleged breach of this Agreement.
+6. NO LICENSE
+All Confidential Information shall remain the sole property of the Disclosing Party. Nothing in this Agreement shall be construed as granting any license or right to the Receiving Party.
+7. GOVERNING LAW AND DISPUTE RESOLUTION
+7.1 This Agreement shall be governed by and construed in accordance with the laws of India.
+7.2 Any dispute arising out of this Agreement shall be referred to a sole arbitrator to be appointed by the Disclosing Party. The seat of arbitration shall be New Delhi.
+8. MISCELLANEOUS
+8.1 This Agreement constitutes the entire agreement between the parties and may be amended only by a written instrument signed by both parties.
+8.2 The Receiving Party shall not assign this Agreement without the prior written consent of the Disclosing Party. The Disclosing Party may freely assign this Agreement to any of its affiliates or successors.
+IN WITNESS WHEREOF, the parties have executed this Agreement.

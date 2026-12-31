@@ -23,9 +23,15 @@ Last updated: 2026-12-31 (Contract Redlining Practice live: 4 exercises, badge; 
   4. Redlining practice gives a new contract every time, never repeats, and marks correctly (qc_practice.js, qc_practice.py).
   run_all.sh can take over 10 minutes: run it in the background and read the log. A run cut off by a time limit is NOT a pass.
 - Desktop frame (31 Dec 2026, Arnav: no empty halves on the left or right of ANY page): from 1100px the menu and all content share one edge, `--vbx` (40px, more only above 1760px), set at the end of verbatra-skin.css and verbatra-theme.css (homepage). New pages must not set their own narrower max-width on desktop. Policy, pricing and contact pages also get the "On this page" rail. QC: _qa/qc_width.py.
-- AUTO-REDLINER (in development, NOT live, no page and no links yet; never announce it as live). Step 1 of 3 done 31 Dec 2026: `/verbatra-docx-engine.js`
-  edits a .docx in the browser with real Word tracked changes and comments (JSZip; nothing is uploaded). QC: _qa/qc_docx.py. Next: redline rules
-  (NDA, MSA), then the page (sign-in, 1 credit per Word download). First version without Gemini: the privacy policy says contracts stay on the user's device.
+- AUTO CONTRACT REDLINER (31 Dec 2026, Arnav; the 15th gated tool): /auto-redline.html. Upload a .docx NDA or services agreement, choose a side and how
+  firm to be, check every change, download the same Word file with real tracked changes and comments. NO AI and nothing is uploaded (privacy.html says so):
+  adding Gemini needs the user's consent, a privacy policy change and Arnav's yes. 1 credit per contract through VBCharge, charged only after the file is
+  built; repeat downloads in the same visit are not charged. Not covered: PDF, .doc, other contract types, languages other than English.
+  Files: verbatra-docx-engine.js (Word), verbatra-redline-core.js (reads clauses, decides edits), verbatra-redline-rules.js (rules and wording),
+  verbatra-redliner.js (page), samples/sample-nda.docx. `risk`, `title` and `note` are for the user only and must never go into the file; `say` is what the
+  other side reads. Law cited: Contract Act ss.27, 74; Copyright Act s.19; MSMED Act s.15; Perkins Eastman v. HSCC (2019).
+  QC: _qa/qc_redliner.js (rules, marked by the practice grader), _qa/qc_redliner.py (page and Word files), _qa/qc_docx.py (engine), contracts in _qa/redliner/.
+  The chat function source (index.ts) lists the tool; it is not redeployed yet (31 Dec 2026), the bot finds the tool through chat-catalog.json.
 - Scrolling is the browser's own (31 Dec 2026, Arnav: wheel was jammed). Lenis was removed from every page; never add a scroll library back. QC: _qa/qc_scroll.py.
 - Contract Redlining Practice (31 Dec 2026, Arnav): /redline-practice.html, a learning page, NOT one of the 14 gated tools; no credits.
   EVERY ATTEMPT IS A NEW CONTRACT (31 Dec 2026, Arnav: "never repeat"): verbatra-practice-bank.js builds each draft from a seed (risky or fair clauses,

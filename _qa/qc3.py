@@ -17,7 +17,7 @@ SBJS = open("/tmp/vendor/sb/package/dist/umd/supabase.js", "rb").read()
 AUTH_OFF = open(os.path.join(REPO, "verbatra-auth.js"), encoding="utf-8").read().replace("var BILLING_LIVE = true;", "var BILLING_LIVE = false;")
 JSPDF = open("/tmp/vendor/package/dist/jspdf.umd.min.js", "rb").read()
 REF = "cgjlfxyhyesxrqvcvlyh"
-TOOLS = "consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
+TOOLS = "auto-redline consultancy dpa employment legal-notice legal-warning msa nda playbook poa redline rent saledeed section-138-notice trademark-cease-desist".split()
 
 def b64(d): return base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")
 EXP = int(time.time()) + 3600
@@ -108,9 +108,9 @@ with sync_playwright() as pw:
         p.goto(BASE + "/%s.html" % tl); p.wait_for_load_state("domcontentloaded"); p.wait_for_timeout(250)
         st = p.evaluate("""() => { const v = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0; };
             const b = document.querySelector('.vb-intro .vbi-btn');
-            return { tool: v('.wrap') || v('.redline-shell'), intro: v('.vb-intro h1'), faq: v('.faq-list'), href: b ? b.getAttribute('href') : '' }; }""")
+            return { tool: v('.wrap') || v('.redline-shell') || v('.ar'), intro: v('.vb-intro h1'), faq: v('.faq-list'), href: b ? b.getAttribute('href') : '' }; }""")
         if st["tool"] or not st["intro"] or not st["faq"] or st["href"] != "/login.html?redirect=%2F" + tl + ".html": bad.append((tl, p.url, st))
-    t("A. all 14 tools locked when signed out: intro + FAQ shown, button goes to login", not bad, bad)
+    t("A. all 15 tools locked when signed out: intro + FAQ shown, button goes to login", not bad, bad)
     c.close()
 
     # B. full round trip with the REAL supabase SDK: tool -> login -> OTP -> back to tool

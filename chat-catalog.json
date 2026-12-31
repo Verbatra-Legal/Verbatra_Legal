@@ -582,6 +582,46 @@
    ]
   },
   {
+   "id": "auto-redline",
+   "name": "Auto Contract Redliner",
+   "url": "/auto-redline.html",
+   "about": "Upload an NDA or services agreement in Word (.docx), choose your side, and get it back with the risky clauses changed as real tracked changes, a comment on each change, a risk level, and an email to send with it. The file stays on your device. 1 credit per contract.",
+   "steps": [
+    "Upload the .docx you were sent, or try the sample NDA",
+    "Choose your side and how firm you want to be",
+    "Check each change and edit the comments",
+    "Download the Word file with tracked changes and send it"
+   ],
+   "names": [
+    "auto redliner",
+    "auto redline",
+    "contract redliner",
+    "automatic redlining",
+    "redline my contract"
+   ],
+   "keywords": [
+    "redline a contract",
+    "track changes",
+    "tracked changes",
+    "mark up contract",
+    "contract markup",
+    "negotiate contract",
+    "contract negotiation",
+    "contract negotiator",
+    "counter draft",
+    "contract me changes",
+    "contract redline karo",
+    "contract negotiate karna"
+   ],
+   "courses": [
+    "nda-drafting",
+    "msa-india"
+   ],
+   "blogs": [
+    "saas-msa-india-clauses"
+   ]
+  },
+  {
    "id": "redline",
    "name": "Contract Risk Review Report",
    "url": "/redline.html",

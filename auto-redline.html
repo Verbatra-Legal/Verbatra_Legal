@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/verbatra-gate.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auto Contract Redliner: NDA and MSA Redlines in Word | Verbatra</title>
+<meta name="description" content="Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://www.verbatra.com/auto-redline.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+ :root{--ink:#1a1a17;--ink-soft:#4a4a42;--paper:#070b16;--paper-2:#ece5d6;--card:#0a1020;--green:#8fbcff;--green-2:#2c5443;--oxblood:#7a2e26;--line:#d8cfbc;--gold:#a8843f}
+ *{box-sizing:border-box;margin:0;padding:0}
+ html{scroll-behavior:smooth}
+ body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(circle at 8% 6%,rgba(31,61,48,.05),transparent 40%)}
+ ::selection{background:var(--green);color:var(--paper)}
+ nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7vw;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(12,18,32,.85);backdrop-filter:blur(10px)}
+ .logo{font-family:'Fraunces',serif;font-weight:600;font-size:23px;color:var(--green);text-decoration:none}
+ .logo .dot{color:var(--oxblood)}
+ .back{font-size:13.5px;font-weight:600;color:var(--ink-soft);text-decoration:none}
+ .back:hover{color:var(--green)}
+ .head{max-width:800px;margin:0 auto;padding:70px 7vw 18px}
+ .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);display:flex;align-items:center;gap:0;margin-bottom:22px}
+ h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(32px,5vw,52px);letter-spacing:-.02em;margin-bottom:10px}
+ .updated{font-size:13px;color:var(--ink-soft)}
+ .body{max-width:800px;margin:0 auto;padding:20px 7vw 40px}
+ .body h2{font-family:'Fraunces',serif;font-weight:500;font-size:21px;color:var(--green);margin:34px 0 10px}
+ .body p.body li{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.7;color:var(--ink);margin-bottom:12px}
+ .body ul{margin:0 0 14px 22px}
+ .body li{margin-bottom:7px}
+ .body b{color:var(--green-2)}
+ .body a{color:var(--green);font-weight:600}
+ .callout{background:rgba(31,61,48,.05);border:1px solid rgba(31,61,48,.14);border-radius:12px;padding:20px 24px;margin:22px 0}
+ .callout p{margin:0;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--ink-soft)}
+ .contact-line{font-family:'Hanken Grotesk',sans-serif;font-size:14.5px;line-height:1.9}
+ .contact-line b{color:var(--green)}
+ footer{border-top:1px solid var(--line);padding:34px 7vw;background:var(--paper-2);text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:40px}
+ footer a{color:var(--ink-soft);text-decoration:none;margin:0 8px}
+ footer a:hover{color:var(--green)}
+
+
+
+/* === Verbatra nav dropdowns (themed, single nav) === */
+.vbdd{position:relative;display:inline-block}
+.vbdd-trigger{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft,#5a5a52);background:none;border:none;cursor:pointer;letter-spacing:.02em;padding:6px 2px;display:inline-flex;align-items:center;gap:5px;transition:color .15s}
+.vbdd-trigger::after{content:"\25BE";font-size:8px;opacity:.5;transition:transform .2s,opacity .2s}
+.vbdd-trigger:hover,.vbdd-trigger[aria-expanded="true"]{color:var(--green,#8fbcff)}
+.vbdd-trigger[aria-expanded="true"]::after{transform:rotate(180deg);opacity:1}
+.vbdd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:248px;background:var(--cream,#070b16);border:1px solid var(--line,#d8cfbc);border-radius:13px;box-shadow:0 18px 44px -12px rgba(26,26,23,.26);padding:13px 15px 15px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s;z-index:300}
+.vbdd-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.vbdd-panel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--cream,#070b16);border-left:1px solid var(--line,#d8cfbc);border-top:1px solid var(--line,#d8cfbc)}
+.vbdd-h{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:10px;color:var(--oxblood,#7a2e26);letter-spacing:.16em;text-transform:uppercase;margin:11px 0 5px;padding-bottom:5px;border-bottom:1px solid var(--line,#d8cfbc)}
+.vbdd-h:first-child{margin-top:0}
+.vbdd-panel a{display:block;padding:6px 0;color:var(--ink,#1a1a17);text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:500;line-height:1.35;transition:color .12s,padding-left .12s;letter-spacing:0;text-transform:none}
+.vbdd-panel a:hover{color:var(--green,#8fbcff);padding-left:4px}
+.vbdd-panel a::after{display:none}
+
+
+.nav-links{display:flex;gap:24px;align-items:center}
+nav{display:flex;justify-content:space-between;align-items:center}
+
+/* === Mobile hamburger nav (added 2026-06-04) === */
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:4px 8px;color:var(--ink,#1a1a17);position:relative;z-index:401}
+.nav-toggle svg{display:block;width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:399}
+@media (max-width:860px){
+ .nav-toggle{display:flex;align-items:center;justify-content:center}
+ .nav-links{position:fixed !important;top:0 !important;right:0 !important;left:auto !important;width:min(340px,88vw) !important;height:100vh !important;height:100dvh !important;background:var(--cream,#070b16) !important;box-shadow:-20px 0 50px -10px rgba(26,26,23,.28) !important;display:flex !important;flex-wrap:nowrap !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:78px 26px 40px !important;gap:0 !important;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto !important;overscroll-behavior:contain;z-index:400 !important;-webkit-overflow-scrolling:touch}
+ .nav-links:not(.open){box-shadow:none!important}.nav-links.open{transform:translateX(0) !important}
+ .vbdd{display:block !important;border-bottom:1px solid var(--line,#d8cfbc);padding:14px 0;width:100%}
+ .vbdd:last-child{border-bottom:none}
+ .vbdd-trigger{font-size:14px !important;color:var(--oxblood,#7a2e26) !important;font-weight:600 !important;letter-spacing:.08em !important;text-transform:uppercase !important;cursor:default !important;padding:4px 0 8px !important;pointer-events:none !important;width:auto !important;background:none !important;display:block !important}
+ .vbdd-trigger::after{display:none !important}
+ .vbdd-panel{position:static !important;display:block !important;transform:none !important;opacity:1 !important;visibility:visible !important;pointer-events:auto !important;background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;min-width:0 !important;width:auto !important;max-height:none !important;overflow:visible !important;margin:0 !important;left:auto !important;right:auto !important;top:auto !important}
+ .vbdd-panel::before{display:none !important}
+ .vbdd-h{font-size:9.5px !important;color:var(--ink-soft,#5a5a52) !important;margin:10px 0 2px !important;border-bottom:none !important;padding:0 !important;letter-spacing:.14em !important;font-weight:600 !important;opacity:.8 !important}
+ .vbdd-h:first-child{margin-top:4px !important}
+ .vbdd-panel a{padding:9px 0 !important;font-size:15px !important;color:var(--ink,#1a1a17) !important;background:transparent !important;display:block !important}
+ .vbdd-panel a:hover{padding-left:4px !important;color:var(--green,#8fbcff) !important}
+ .nav-overlay{display:block}
+ .nav-overlay.open{opacity:1;visibility:visible}
+ body.nav-locked{overflow:hidden}
+}
+</style>
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=3">
+<link rel="manifest" href="/manifest.json?v=3">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.verbatra.com/auto-redline.html">
+<meta property="og:image" content="https://www.verbatra.com/og/tool-auto-redline.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Auto Contract Redliner | Verbatra">
+<meta property="og:title" content="Auto Contract Redliner: NDA and MSA Redlines in Word | Verbatra">
+<meta property="og:description" content="Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.">
+<meta property="og:site_name" content="Verbatra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auto Contract Redliner: NDA and MSA Redlines in Word | Verbatra">
+<meta name="twitter:description" content="Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.">
+<meta name="twitter:image" content="https://www.verbatra.com/og/tool-auto-redline.jpg">
+<meta name="twitter:image:alt" content="Auto Contract Redliner | Verbatra">
+
+<style id="vb-xclip">html,body{overflow-x:clip}</style>
+<!-- vb-theme-b -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/verbatra-skin.css">
+<style id="vb-redliner-css">
+ [hidden]{display:none!important}
+.content-section{max-width:780px;margin:36px auto 24px;padding:0 22px}
+.cs-h2{font-family:'Fraunces',serif;font-size:28px;font-weight:500;letter-spacing:-.015em;color:#8fbcff;margin-bottom:10px;line-height:1.2}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-list details{background:#0e1526;border:1px solid #e6dec9;border-radius:10px;padding:0;transition:.15s;overflow:hidden}
+.faq-list details[open]{background:#070b16;border-color:#d0c8b0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.faq-list summary{padding:16px 22px;cursor:pointer;font-family:'Fraunces',serif;font-size:16px;font-weight:500;color:#8fbcff;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.35;letter-spacing:-.005em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";font-size:24px;color:#a8843f;font-weight:300;transition:transform .2s;flex:none;line-height:1}
+.faq-list details[open] summary::after{content:"\2013"}
+.faq-list summary:hover{color:#15291f}
+.faq-answer{padding:0 22px 18px;font-size:15px;line-height:1.7;color:#c9d3ec}
+ .faq-list summary:hover{color:#eaf0ff}
+ nav .vb-acct{text-decoration:none!important;font-size:14px}
+ html.vb-locked .ar,html.vb-locked .ar-head{display:none!important}
+ #ar-setup,#ar-out,#ar-drop{scroll-margin-top:96px}.ar-head{border:0!important;background:none!important}.ar-head .updated{font-size:17px;line-height:1.5;max-width:70ch;color:#a3adc9}
+ .ar textarea{field-sizing:content;min-height:84px}
+ .ar{max-width:1120px;margin:0 auto;padding:0 6vw 40px;font:16px/1.55 Inter,system-ui,sans-serif;color:#eaf0ff}
+ .ar *{min-width:0}.ar button,.ar input,.ar select,.ar textarea{font:inherit}.ar button{cursor:pointer}.ar ul{list-style:none;margin:0;padding:0}.ar h2,.ar h3,.ar p{margin:0}
+ .ar :focus-visible{outline:3px solid #6ea8ff;outline-offset:2px}.ar [tabindex="-1"]:focus{outline:none}
+ .ar h2{font:500 clamp(22px,3vw,28px)/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:#eaf0ff}
+ .ar-in a{color:#8fbcff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+ .ar-drop{border:2px dashed rgba(143,188,255,.5);border-radius:16px;background:#0e1526;padding:clamp(24px,5vw,44px) 20px;text-align:center}.ar-drop.over{background:#14203a;border-color:#8fbcff}.ar-drop.busy{opacity:.7}
+ .ar-drop p{color:#a3adc9;margin-top:10px}.ar-drop input{position:absolute;opacity:0;width:1px;height:1px}
+ .ar-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#eaf0ff;font-weight:600!important;text-align:center}
+ .ar-b.p{background:#6ea8ff;border-color:#6ea8ff;color:#06122b}.ar-b:disabled{opacity:.45;cursor:not-allowed}.ar-drop input:focus-visible+.ar-b{outline:3px solid #6ea8ff;outline-offset:2px}
+ .ar-link{background:none;border:0;padding:8px 0;color:#8fbcff;font-weight:600!important;text-decoration:underline;text-underline-offset:3px}
+ .ar-err{margin-top:14px!important;padding:12px 16px;border-radius:10px;background:#3a1513;color:#ffd9d4}
+ .ar-q{margin-top:32px}.ar-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+ .ar-pick button,.ar-pick label{display:block;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0e1526;color:#eaf0ff;cursor:pointer}
+ .ar-pick b{display:block}.ar-pick span{display:block;font-size:14px;color:#a3adc9}.ar-pick [aria-pressed=true],.ar-pick label:has(input:checked){border-color:#6ea8ff;box-shadow:inset 0 0 0 1px #6ea8ff;background:#132038}
+ .ar-pick input{position:absolute;opacity:0;width:1px;height:1px}.ar-pick label:focus-within{outline:3px solid #6ea8ff;outline-offset:2px}
+ .ar-hint{color:#a3adc9;font-size:15px;margin:0 0 12px!important}.ar details{margin-top:18px;border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:0 16px;background:#0b1222}.ar summary{cursor:pointer;padding:13px 0;font-weight:600}
+ .ar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px;padding-bottom:18px}.ar-grid label{font-size:14px;font-weight:600;color:#cfd7ec;display:block;margin:0}
+ .ar-grid input,.ar-grid select{width:100%;min-height:46px;margin-top:5px;padding:9px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.25)!important;background:#0e1526!important;color:#eaf0ff!important}.ar-grid small{display:block;font-weight:400;color:#a3adc9;margin-top:4px;font-size:13px}
+ .ar-go{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+ .ar-top{margin-top:46px;border-top:1px solid rgba(255,255,255,.13);padding-top:34px}.ar-top h2{font-size:clamp(28px,4.6vw,42px)}.ar-top>p{color:#cfd7ec}
+ .ar .ar-count{display:flex;gap:10px 26px;flex-wrap:wrap;margin:16px 0}.ar-count b{font:600 30px/1 "Space Grotesk",Inter,sans-serif;margin-right:4px}.ar-count .s-critical b{color:#ff8f82}.ar-count .s-high b{color:#f2b866}.ar-count .s-medium b{color:#8fbcff}.ar-count .s-low b{color:#a3adc9}
+ .ar-warn{color:#ffd08a!important;margin:6px 0 0!important}
+ .ar-dl{margin:20px 0 34px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}.ar-dl p{color:#a3adc9;font-size:15px}.ar-done{color:#7fe0b0!important;flex-basis:100%}
+ .ar-list{display:grid;gap:16px}
+ .ar-c{background:#fff;color:#1b2130;border-radius:12px;padding:20px clamp(16px,3vw,28px)}.ar-c.off{background:#d9dde6}.ar-c.off .ar-diff{opacity:.55}
+ .ar-ch{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}.ar-c h3{font:600 19px/1.3 Fraunces,Georgia,serif;color:#1b2130}
+ .ar-s{font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:#e6ebf5;color:#33415c}.ar-s.s-critical{background:#fbe0dd;color:#8f1d14}.ar-s.s-high{background:#fcebcf;color:#744300}.ar-s.s-medium{background:#dfeafd;color:#0b479f}
+ .ar-c .ar-where{font-size:14px;color:#5a6377;margin-top:4px}.ar-c .ar-risk{margin-top:8px;color:#1b2130}.ar-c .ar-tip{font-size:14px;color:#5a6377;margin-top:6px}
+ .ar-c .ar-diff{font:17px/1.65 "Source Serif 4",Georgia,serif;margin:14px 0;padding:14px 16px;background:#f5f7fb;border-radius:8px;overflow-wrap:anywhere;color:#1b2130}.ar-diff ins{color:#0b5bd3;text-decoration:underline;text-underline-offset:3px;background:none}.ar-diff del{color:#b3261e;background:none}
+ .ar-lab{display:block;font-size:14px;font-weight:600;color:#4b5468;margin-bottom:5px}.ar-c textarea{width:100%;border:1px solid #aeb6c6!important;border-radius:9px;padding:10px 12px;background:#fff!important;color:#1b2130!important;resize:vertical;line-height:1.5;font-size:15px}
+ .ar-cf{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px}.ar-ck{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600;cursor:pointer}.ar-ck input{width:20px;height:20px;accent-color:#0b5bd3}
+ .ar-t{font-size:14px;font-weight:600}.t-ok{color:#17714a}.t-check{color:#8a5a00}.t-law{color:#b3261e}.ar-c :focus-visible{outline-color:#1d5fd1}
+ .ar-sec{margin-top:40px}.ar-clauses li{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding:11px 0;border-top:1px solid rgba(255,255,255,.13)}.ar-clauses b{font-weight:500}.ar-clauses span{font-size:15px;color:#a3adc9}.k-found span{color:#f2b866}.k-clear span{color:#7fe0b0}.k-watch span{color:#ffd08a}
+ .ar-mail{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.2)!important;background:#0e1526!important;color:#eaf0ff!important;padding:14px 16px;line-height:1.6;resize:vertical;margin-bottom:12px}
+ .ar-fine{font-size:14px;color:#a3adc9;margin-top:26px!important}
+ @media(min-width:1100px){.ar,.ar-head{max-width:none!important;padding-left:var(--vbx,40px);padding-right:var(--vbx,40px)}}
+ @media(min-width:1500px){.ar-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+ @media(max-width:700px){.ar,.ar-head{padding-inline:14px!important}.ar-head{padding-top:36px!important}.ar-dl .ar-b,.ar-go .ar-b{width:100%}}
+</style>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css"></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Auto Contract Redliner", "url": "https://www.verbatra.com/auto-redline.html", "description": "Upload an NDA or services agreement in Word. Get risky clauses redlined for your side with real tracked changes, a comment on each change, and a risk report.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any modern browser", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Verbatra", "url": "https://www.verbatra.com/"}}</script>
+<!-- VB-CRUMBS -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verbatra", "item": "https://www.verbatra.com/"}, {"@type": "ListItem", "position": 2, "name": "Auto Contract Redliner", "item": "https://www.verbatra.com/auto-redline.html"}]}</script>
+<!-- /VB-CRUMBS -->
+<script type="application/ld+json" data-vb="faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it really change my Word file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You get your own file back with the same formatting. Each edit is a real Word tracked change with a comment, so the other side can accept or reject it under the Review tab."}}, {"@type": "Question", "name": "Is my contract uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and edited in your browser on your own device. Verbatra does not receive or keep it."}}, {"@type": "Question", "name": "Which contracts does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Non-disclosure agreements and services agreements, including MSAs, vendor, consultancy and freelance contracts. It works with .docx files in English. If you have a PDF, open it in Word and save it as .docx first."}}, {"@type": "Question", "name": "How does it decide what to change?", "acceptedAnswer": {"@type": "Answer", "text": "It follows fixed rules written for Indian business contracts. The rules check each clause against common market positions for your side. No AI writes the changes, so the same contract and settings always give the same result."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "You can see every change before you pay anything. Downloading the Word file uses 1 credit for each contract, and later downloads of the same contract in the same visit use no more credits."}}, {"@type": "Question", "name": "Can I send the file without a lawyer?", "acceptedAnswer": {"@type": "Answer", "text": "For a routine, low-value contract, many businesses negotiate the standard points themselves. The tool can miss a risk and does not know your deal, so read every change first. Ask a lawyer when a point is marked 'Ask a lawyer', or when the contract is valuable or unusual."}}]}</script>
+</head>
+<body>
+<nav>
+ <a href="/" class="logo">Verbatra<span class="dot">.</span></a>
+ <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="vb-nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <div class="nav-links" id="vb-nav-links">
+ <div class="vbdd" data-vbdd="vbdd-tools">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Tools</button>
+ <div class="vbdd-panel" id="vbdd-tools">
+          <span class="vbdd-h">Contract Intelligence</span>
+          <a href="/redline.html">Contract Risk Review Report</a>
+          <a href="/auto-redline.html">Auto Contract Redliner</a>
+          <a href="/playbook.html">Playbook Creator</a>
+          <span class="vbdd-h">Contracts</span>
+          <a href="/nda.html">NDA — Non-Disclosure</a>
+          <a href="/msa.html">Master Service Agreement</a>
+          <a href="/dpa.html">Data Processing Agreement</a>
+          <a href="/consultancy.html">Consultancy Agreement</a>
+          <a href="/employment.html">Employment Contract</a>
+          <a href="/rent.html">Rent / Lease Agreement</a>
+          <a href="/saledeed.html">Sale Deed</a>
+          <a href="/poa.html">Power of Attorney</a>
+          <span class="vbdd-h">Notices & Pre-Litigation</span>
+          <a href="/legal-warning.html">Legal Warning</a>
+          <a href="/legal-notice.html">Legal Notice</a>
+          <a href="/section-138-notice.html">Section 138 Cheque Notice</a>
+          <a href="/trademark-cease-desist.html">Trademark Cease & Desist</a>
+ </div>
+ </div>
+ <div class="vbdd" data-vbdd="vbdd-courses">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Courses</button>
+ <div class="vbdd-panel" id="vbdd-courses">
+          <span class="vbdd-h">Browse</span>
+          <a href="/courses.html">All Courses</a>
+          <a href="/redline-practice.html">Redlining Practice</a>
+          <a href="/course-verify.html">Verify a Certificate</a>
+          <span class="vbdd-h">Available Now</span>
+          <a href="/course-contract-law-essentials.html">Indian Contract Law Essentials</a>
+          <a href="/course-nda-drafting.html">NDA Drafting Masterclass</a>
+          <a href="/course-msa-india.html">MSAs for Indian Businesses</a>
+          <a href="/course-dpdp-compliance.html">DPDP Act 2023 Compliance</a>
+          <a href="/course-employment-law.html">Indian Employment Law</a>
+          <a href="/course-poa-drafting.html">Power of Attorney</a>
+          <a href="/course-sale-deed.html">Sale Deeds &amp; Conveyance</a>
+          <a href="/course-legal-notices.html">Legal Notices &amp; Pre-Litigation</a>
+          <a href="/course-section-138.html">Negotiable Instruments &amp; S.138</a>
+          <a href="/course-founders-agreement.html">Founders&rsquo; Agreements</a>
+          <a href="/course-ai-legal-work.html">AI for Legal Work</a>
+          <a href="/course-e-signatures-india.html">E-Signatures and E-Stamping</a>
+          <a href="/course-contract-lifecycle-management.html">Contract Lifecycle Management</a>
+          <span class="vbdd-h">Coming Soon</span>
+          <a href="/courses.html#coming-soon">Legal Tech track, DORA &amp; more</a>
+ </div>
+ </div>
+ <a class="vbnav-link" href="/openings.html">Legal Openings</a>
+ <div class="vbdd" data-vbdd="vbdd-blog">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">Blog</button>
+ <div class="vbdd-panel" id="vbdd-blog">
+          <span class="vbdd-h">Latest Guides</span>
+          <a href="/blog-contract-playbook-template.html">Contract playbook template</a>
+          <a href="/blog-documents-you-cannot-e-sign-india.html">Documents you can&#x27;t e-sign</a>
+          <a href="/blog-check-ai-case-citations.html">Check AI case citations</a>
+          <a href="/blog-cert-in-6-hour-cyber-incident-reporting.html">CERT-In 6-hour incident reporting</a>
+          <a href="/blog-appointment-letter-labour-codes.html">Appointment letters: Labour Codes</a>
+          <a href="/blog-trademark-cease-and-desist-reply.html">Replying to a trademark C&amp;D</a>
+          <a href="/blog-msme-delayed-payment-45-day-rule.html">MSME 45-day payment rule</a>
+          <a href="/blog-section-138-notice-india.html">Section 138 Notice Guide</a>
+          <a href="/blog-saas-msa-india-clauses.html">SaaS MSA in India</a>
+          <a href="/blog-why-startups-skip-legal.html">Why Startups Skip Legal</a>
+          <span class="vbdd-h">More</span>
+          <a href="/blog.html">All Blog Posts (14)</a>
+ </div>
+ </div>
+ <div class="vbdd" data-vbdd="vbdd-about">
+ <button type="button" class="vbdd-trigger" aria-expanded="false" aria-haspopup="true">About</button>
+ <div class="vbdd-panel" id="vbdd-about">
+          <span class="vbdd-h">Verbatra</span>
+          <a href="/">Home</a>
+          <a href="/founder.html">Founder — Arnav Bhardwaj</a>
+          <a href="/contact.html">Contact</a>
+          <span class="vbdd-h">Policies</span>
+          <a href="/pricing.html">Pricing</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/refund-policy.html">Cancellation &amp; Refunds</a>
+ </div>
+ </div>
+ </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+
+<header class="head ar-head">
+ <h1>Auto Contract Redliner</h1>
+ <p class="updated">Upload the contract you were sent. We mark the risky clauses for your side, explain each change, and give you a Word file with tracked changes that you can send back.</p>
+</header>
+<!-- VB-INTRO -->
+<section class="vb-intro" aria-labelledby="vb-intro-h">
+  <h1 id="vb-intro-h">Redline a contract automatically, in Word</h1>
+  <p class="vbi-lead">Someone has sent you an NDA or a services agreement and you have no lawyer on your team. Upload the Word file and tell us which side you are on. You get the same file back with the risky clauses changed as tracked changes and a short reason next to each one.</p>
+  <p class="vbi-act"><a class="vbi-btn" href="/login.html?redirect=%2Fauto-redline.html" rel="nofollow">Log in to redline a contract</a><span>Sign in with a code sent to your email. 5 free credits a month.</span></p>
+  <div class="vbi-cols">
+    <div><h2>What it covers</h2><ul><li>NDAs, for the side that shares or receives information</li><li>Services agreements, for the customer or the provider</li><li>A risk level and a plain-English reason for every change</li><li>Clauses that are missing, such as exclusions or a liability cap</li><li>An email to send with the marked-up file</li></ul></div>
+    <div><h2>How it works</h2><ol><li>Log in with your email.</li><li>Upload the Word file and choose your side.</li><li>Check every change, then download the Word file. Ask a lawyer to read it if the contract is valuable or unusual.</li></ol>
+      <h2>Learn more</h2><ul><li><a href="/blog-saas-msa-india-clauses.html">Guide: SaaS MSA clauses in India</a></li><li><a href="/redline-practice.html">Learn to redline contracts yourself</a></li></ul></div>
+  </div>
+</section>
+<!-- /VB-INTRO -->
+
+<main class="ar" id="ar">
+ <section aria-label="Your contract">
+  <div class="ar-drop" id="ar-drop">
+   <input type="file" id="ar-file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><label class="ar-b p" for="ar-file">Choose a Word file</label>
+   <p>NDA or services agreement, .docx, up to 15 MB. You can also drop the file here.</p>
+   <button type="button" class="ar-link" id="ar-sample">Try it with a sample NDA</button>
+   <p id="ar-file-name" role="status"></p>
+  </div>
+  <p class="ar-hint" style="margin-top:12px!important">Your contract stays on this device. It is not uploaded to Verbatra.</p>
+  <p class="ar-err" id="ar-err" role="alert" hidden></p>
+ </section>
+ <section id="ar-setup" hidden>
+  <div class="ar-q"><h2>What kind of contract is it?</h2><p class="ar-hint" id="ar-kind"></p><div class="ar-pick" id="ar-type"><button type="button" data-v="nda"><b>NDA</b><span>Confidentiality or non-disclosure agreement</span></button><button type="button" data-v="msa"><b>Services agreement</b><span>MSA, vendor, consultancy or freelance contract</span></button></div></div>
+  <div class="ar-q" id="ar-q2" hidden><h2>Which side are you?</h2><p class="ar-hint" id="ar-mutual">In this NDA both sides share information. Choose what you will mostly do.</p><div class="ar-pick" id="ar-side"></div>
+   <details id="ar-names" hidden><summary>Names used in the contract</summary><div class="ar-grid"><label>Your side is called<input id="ar-me" autocomplete="off" maxlength="80"><small>As written in the contract, such as Customer</small></label><label>The other side is called<input id="ar-them" autocomplete="off" maxlength="80"><small>Separate two names with a comma</small></label></div></details></div>
+  <div id="ar-more" hidden>
+   <div class="ar-q"><h2>How firm do you want to be?</h2><div class="ar-pick"><label><input type="radio" name="ar-level" value="1"><b>Close quickly</b><span>Change only the serious risks</span></label><label><input type="radio" name="ar-level" value="2" checked><b>Balanced</b><span>Fix the risks with standard market wording</span></label><label><input type="radio" name="ar-level" value="3"><b>Protective</b><span>Also change smaller points, with stricter limits</span></label></div></div>
+   <details><summary>Your own limits (optional)</summary>
+    <div class="ar-grid" id="ar-n-nda"><label>Years of confidentiality<input id="ar-years" inputmode="numeric" maxlength="2"><small>Leave empty for our suggestion</small></label><label>Most you would pay for a breach, in rupees<input id="ar-cap" inputmode="numeric" maxlength="14"><small>If empty, no amount is stated</small></label></div>
+    <div class="ar-grid" id="ar-n-msa"><label>Liability cap, in months of fees<input id="ar-months" inputmode="numeric" maxlength="2" placeholder="12"></label><label>Payment period, in days<input id="ar-days" inputmode="numeric" maxlength="3" placeholder="30"></label><label>Highest yearly price increase, in %<input id="ar-pct" inputmode="decimal" maxlength="4" placeholder="5"></label></div>
+    <div class="ar-grid"><label>Foreign law or courts<select id="ar-law"><option value="keep">Leave as it is</option><option value="india">Ask for Indian law and courts</option></select></label><label id="ar-city-box">City for the courts<input id="ar-city" maxlength="40" placeholder="Mumbai"></label><label>Name shown on your changes<input id="ar-author" maxlength="60" placeholder="Your company"><small>The other side sees this next to every change</small></label></div>
+   </details>
+   <div class="ar-go"><button type="button" class="ar-b p" id="ar-go" disabled>Redline my contract</button><p class="ar-hint" style="margin:0!important">You see every change before you use a credit.</p></div>
+  </div>
+ </section>
+ <section class="ar-top" id="ar-out" hidden>
+  <h2 id="ar-head" tabindex="-1"></h2><p id="ar-sum" role="status"></p><ul class="ar-count" id="ar-count"></ul><p class="ar-warn" id="ar-law-note" hidden></p>
+  <div class="ar-dl" id="ar-dl-box"><button type="button" class="ar-b p" id="ar-dl"></button><p id="ar-price"></p><p class="ar-done" id="ar-done" role="status" hidden>Your Word file has been saved. Open it, read each change under the Review tab, and then send it.</p></div>
+  <ul class="ar-list" id="ar-list"></ul>
+  <div class="ar-sec" id="ar-note-box"><h2>Email to send with it</h2><label class="ar-hint" for="ar-note" style="display:block">Edit it as you like.</label><textarea class="ar-mail" id="ar-note" rows="14"></textarea><button type="button" class="ar-b" id="ar-copy">Copy the email</button></div>
+  <div class="ar-sec"><h2>Clauses we read</h2><p class="ar-hint" id="ar-cl-sum"></p><ul class="ar-clauses" id="ar-clauses"></ul></div>
+  <p class="ar-fine">This tool follows fixed rules written for Indian business contracts. It can miss a risk or change a clause that you are happy with, and it does not know the facts of your deal. It is not legal advice. For a high-value or unusual contract, ask a lawyer to read the file before you send it.</p>
+  <button type="button" class="ar-link" id="ar-again">Redline another contract</button>
+ </section>
+</main>
+<section class="content-section" aria-labelledby="faq-heading">
+ <h2 class="cs-h2" id="faq-heading">Questions about the redliner</h2>
+ <div class="faq-list">
+ <details>
+ <summary>Does it really change my Word file?</summary>
+ <div class="faq-answer">Yes. You get your own file back with the same formatting. Each edit is a real Word tracked change with a comment, so the other side can accept or reject it under the Review tab.</div>
+ </details>
+ <details>
+ <summary>Is my contract uploaded or stored?</summary>
+ <div class="faq-answer">No. The file is read and edited in your browser on your own device. Verbatra does not receive or keep it.</div>
+ </details>
+ <details>
+ <summary>Which contracts does it cover?</summary>
+ <div class="faq-answer">Non-disclosure agreements and services agreements, including MSAs, vendor, consultancy and freelance contracts. It works with .docx files in English. If you have a PDF, open it in Word and save it as .docx first.</div>
+ </details>
+ <details>
+ <summary>How does it decide what to change?</summary>
+ <div class="faq-answer">It follows fixed rules written for Indian business contracts. The rules check each clause against common market positions for your side. No AI writes the changes, so the same contract and settings always give the same result.</div>
+ </details>
+ <details>
+ <summary>What does it cost?</summary>
+ <div class="faq-answer">You can see every change before you pay anything. Downloading the Word file uses 1 credit for each contract, and later downloads of the same contract in the same visit use no more credits.</div>
+ </details>
+ <details>
+ <summary>Can I send the file without a lawyer?</summary>
+ <div class="faq-answer">For a routine, low-value contract, many businesses negotiate the standard points themselves. The tool can miss a risk and does not know your deal, so read every change first. Ask a lawyer when a point is marked 'Ask a lawyer', or when the contract is valuable or unusual.</div>
+ </details>
+ </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/verbatra-auth.js"></script>
+<script src="/verbatra-billing.js"></script>
+<script src="/verbatra-docx-engine.js"></script>
+<script src="/verbatra-redline-rules.js"></script>
+<script src="/verbatra-redline-core.js"></script>
+<!-- exports are charged through window.VBCharge in verbatra-redliner.js -->
+<script src="/verbatra-redliner.js"></script>
+
+<footer>
+ <span>&copy; <span id="yr"></span> Verbatra. Not a substitute for legal advice.</span><br><br>
+ <a href="/">Home</a> <a href="founder.html">Founder</a> <a href="privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund-policy.html">Refunds</a> <a href="/pricing.html">Pricing</a>
+</footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+
+<script>
+/* Verbatra nav dropdown controller */
+(function(){
+ var dds = document.querySelectorAll('.vbdd');
+ if(!dds.length) return;
+ function closeAll(except){
+ dds.forEach(function(d){
+ var panel = d.querySelector('.vbdd-panel');
+ var trig = d.querySelector('.vbdd-trigger');
+ if(d !== except){ panel.classList.remove('open'); trig.setAttribute('aria-expanded','false'); }
+ });
+ }
+ dds.forEach(function(d){
+ var trig = d.querySelector('.vbdd-trigger');
+ var panel = d.querySelector('.vbdd-panel');
+ trig.addEventListener('click', function(e){
+ e.preventDefault(); e.stopPropagation();
+ var isOpen = panel.classList.contains('open');
+ closeAll(d);
+ if(isOpen){ panel.classList.remove('open'); trig.setAttribute('aria-expanded','false'); }
+ else { panel.classList.add('open'); trig.setAttribute('aria-expanded','true'); }
+ });
+ });
+ document.addEventListener('click', function(e){
+ var inside = false;
+ dds.forEach(function(d){ if(d.contains(e.target)) inside = true; });
+ if(!inside) closeAll(null);
+ });
+ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(null); });
+})();
+</script>
+<script>
+/* Verbatra hamburger nav controller */
+(function(){
+ var toggle = document.querySelector('.nav-toggle');
+ var navLinks = document.querySelector('.nav-links');
+ var overlay = document.querySelector('.nav-overlay');
+ if(!toggle || !navLinks || !overlay) return;
+ function setOpen(open){
+ navLinks.classList.toggle('open', open);
+ overlay.classList.toggle('open', open);
+ toggle.setAttribute('aria-expanded', String(open));
+ document.body.classList.toggle('nav-locked', open);
+ toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+ var svg = toggle.querySelector('svg');
+ if(svg){ svg.innerHTML = open ? '<path d="M6 6l12 12M6 18L18 6"/>' : '<path d="M3 6h18M3 12h18M3 18h18"/>'; }
+ }
+ toggle.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setOpen(!navLinks.classList.contains('open')); });
+ overlay.addEventListener('click', function(){ setOpen(false); });
+ navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
+ document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false); });
+ // Close drawer when resizing to desktop
+ if(typeof window.matchMedia === 'function'){
+ var mq = window.matchMedia('(min-width:861px)');
+ function onResize(){ if(mq.matches) setOpen(false); }
+ if(mq.addEventListener) mq.addEventListener('change', onResize);
+ else if(mq.addListener) mq.addListener(onResize);
+ }
+})();
+</script>
+<!-- vb-theme-b -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="/verbatra-motion.js" defer></script>
+<script src="/verbatra-chat.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* Verbatra Auto Redliner: the page (/auto-redline.html). Reads the Word file, asks the user's side, shows every change and
+   saves a .docx with real tracked changes and comments. The contract never leaves the browser.
+   One credit per contract, charged by VBCharge on the first download. QC: _qa/qc_redliner.py */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, root = $('ar'); if (!root) return;
+  var S = { buf: null, name: '', paras: null, det: null, type: '', role: '', skip: {}, say: {}, res: null, paid: false, run: 0 };
+  var SIDES = { nda: [['recv', 'We receive information'], ['disc', 'We share information']], msa: [['buy', 'We are the customer'], ['sell', 'We provide the services']] };
+  var OPP = { recv: 'disc', disc: 'recv', buy: 'sell', sell: 'buy' };
+  var SEV = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
+  var TIER = { ok: ['ok', 'Standard change'], check: ['check', 'Check this one'], lawyer: ['law', 'Ask a lawyer'] };
+  var ERR = { too_big: 'This file is larger than 15 MB. Remove large pictures and try again.', old_or_locked: 'This is an old .doc file or it has a password. Open it in Word, save it as .docx without a password, and try again.',
+    not_docx: 'This is not a Word .docx file. If you have a PDF, open it in Word and save it as .docx first.', strict: 'Word saved this file in "Strict Open XML" format. Save it again as a normal .docx and try once more.', bad_xml: 'This Word file is damaged. Open it in Word, save a new copy, and try again.' };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function show(id, on) { $(id).hidden = !on; }
+  function pref(v) { try { if (v) localStorage.setItem('vb-redliner', JSON.stringify(v)); else return JSON.parse(localStorage.getItem('vb-redliner') || '{}') || {}; } catch (e) { return {}; } }
+  function msg(t) { $('ar-err').textContent = t || ''; show('ar-err', !!t); }
+  function need(ok) { if (ok) return Promise.resolve(); return new Promise(function (y, n) { var u = ['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js', 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'], i = 0; (function go() { if (i >= u.length) return n(new Error('offline')); var s = document.createElement('script'); s.src = u[i++]; s.onload = y; s.onerror = go; document.head.appendChild(s); })(); }); }
+
+  /* ---------- step 1: the file ---------- */
+  function load(buf, name) {
+    var run = ++S.run; msg(''); $('ar-drop').classList.add('busy'); $('ar-file-name').textContent = 'Reading ' + name + ' ...';
+    return need(window.JSZip).then(function () { return VBDocx.open(buf.slice(0)); }).then(function (d) {
+      if (run !== S.run) return;
+      S.buf = buf; S.name = name; S.paras = d.paragraphs; S.skip = {}; S.say = {}; S.paid = false; S.det = VBRedline.detect(d.paragraphs);
+      var words = d.paragraphs.map(function (p) { return p.text; }).join(' ').split(/\s+/).length;
+      if (words < 60) throw { code: 'empty' };
+      $('ar-file-name').textContent = name + ' (' + words.toLocaleString('en-IN') + ' words)';
+      setup();
+    }).catch(function (e) {
+      if (run !== S.run) return; S.buf = null; $('ar-file-name').textContent = ''; show('ar-setup', false); show('ar-out', false);
+      msg(e && e.code === 'empty' ? 'We could not find contract text in this file. If it is a scan, convert it to text in Word first.' : (e && ERR[e.code]) || (e && e.message === 'offline' ? 'A part of this tool did not load. Check your internet connection and try again.' : 'We could not read this file. Open it in Word, save a new .docx copy, and try again.'));
+    }).then(function () { $('ar-drop').classList.remove('busy'); });
+  }
+  function take(f) { if (!f) return; if (f.size > 15 * 1024 * 1024) return msg(ERR.too_big); var r = new FileReader(); r.onload = function () { load(r.result, f.name); }; r.onerror = function () { msg('We could not read this file.'); }; r.readAsArrayBuffer(f); }
+  $('ar-file').addEventListener('change', function () { take(this.files[0]); this.value = ''; });
+  ['dragover', 'dragenter'].forEach(function (n) { $('ar-drop').addEventListener(n, function (e) { e.preventDefault(); this.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (n) { $('ar-drop').addEventListener(n, function (e) { e.preventDefault(); this.classList.remove('over'); }); });
+  $('ar-drop').addEventListener('drop', function (e) { take(e.dataTransfer.files[0]); });
+  $('ar-sample').addEventListener('click', function () { fetch('/samples/sample-nda.docx').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return load(b, 'Sample NDA.docx'); }).catch(function () { msg('The sample did not load. Please try again.'); }); });
+
+  /* ---------- step 2: three questions ---------- */
+  function setup() {
+    var d = S.det; show('ar-setup', true); show('ar-out', false);
+    S.type = d.type === 'nda' || d.type === 'msa' ? d.type : ''; S.role = '';
+    $('ar-kind').textContent = S.type ? 'This looks like ' + (S.type === 'nda' ? 'an NDA' : 'a services agreement') + '. Change it if that is wrong.' : 'We are not sure what kind of contract this is. This tool covers NDAs and services agreements only. If it is one of these, choose it here.';
+    paintType(); $('ar-setup').scrollIntoView({ block: 'start' });
+  }
+  function paintType() {
+    [].forEach.call(document.querySelectorAll('#ar-type button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === S.type); });
+    var box = $('ar-side'); box.innerHTML = ''; show('ar-q2', !!S.type); show('ar-more', !!S.type); if (!S.type) return ready();
+    SIDES[S.type].forEach(function (x) { var b = el('button'); b.type = 'button'; b.dataset.v = x[0]; b.appendChild(el('b', '', x[1])); var t = S.det.roles[x[0]]; b.appendChild(el('span', '', t ? 'Called "' + t + '" in the contract' : 'We could not find the name used')); b.addEventListener('click', function () { S.role = x[0]; S.skip = {}; S.say = {}; paintSide(); }); box.appendChild(b); });
+    show('ar-mutual', S.type === 'nda' && S.det.mutual); show('ar-n-nda', S.type === 'nda'); show('ar-n-msa', S.type === 'msa'); paintSide();
+  }
+  function paintSide() {
+    [].forEach.call(document.querySelectorAll('#ar-side button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === S.role); });
+    show('ar-names', !!S.role);
+    if (S.role) { $('ar-me').value = S.det.roles[S.role] || ''; $('ar-them').value = S.det.roles[OPP[S.role]] || ''; $('ar-names').open = !$('ar-me').value || !$('ar-them').value; $('ar-years').placeholder = ''; }
+    ready();
+  }
+  function ready() { var ok = S.type && S.role && $('ar-me').value.trim() && $('ar-them').value.trim(); $('ar-go').disabled = !ok; }
+  ['ar-me', 'ar-them'].forEach(function (i) { $(i).addEventListener('input', ready); });
+  [].forEach.call(document.querySelectorAll('#ar-type button'), function (b) { b.addEventListener('click', function () { S.type = b.dataset.v; S.role = ''; paintType(); }); });
+  var P = pref(); if (P.level) { var lv = document.querySelector('input[name=ar-level][value="' + P.level + '"]'); if (lv) lv.checked = true; } if (P.author) $('ar-author').value = P.author; if (P.law) $('ar-law').value = P.law; if (P.city) $('ar-city').value = P.city; lawBox();
+  function lawBox() { show('ar-city-box', $('ar-law').value === 'india'); }
+  $('ar-law').addEventListener('change', lawBox);
+  function n(id) { var v = parseFloat(String($(id).value).replace(/[, ]/g, '')); return v > 0 ? v : 0; }
+  function list(id) { return $(id).value.split(/[,/]/).map(function (x) { return x.trim().replace(/^the /i, '').replace(/["\u201C\u201D]/g, ''); }).filter(Boolean); }
+
+  /* ---------- step 3: the result ---------- */
+  function analyze() {
+    var o = { type: S.type, role: S.role, me: list('ar-me'), them: list('ar-them'), level: +(document.querySelector('input[name=ar-level]:checked') || { value: 2 }).value, law: $('ar-law').value, city: $('ar-city').value.replace(/[<>]/g, ''), skip: S.skip, say: S.say, nums: {} };
+    if (S.type === 'nda') { if (n('ar-years')) o.nums.years = Math.min(20, Math.round(n('ar-years'))); if (n('ar-cap')) o.nums.capAmount = n('ar-cap'); }
+    else { if (n('ar-months')) o.nums.capMonths = Math.min(60, Math.round(n('ar-months'))); if (n('ar-days')) o.nums.payDays = Math.min(120, Math.round(n('ar-days'))); if (n('ar-pct')) o.nums.pricePct = Math.min(50, n('ar-pct')); }
+    pref({ level: o.level, author: $('ar-author').value.trim(), law: o.law, city: o.city });
+    S.res = VBRedline.analyze(S.paras, o); return S.res;
+  }
+  $('ar-go').addEventListener('click', function () {
+    S.skip = {}; S.say = {}; var me = list('ar-me').join('|').toLowerCase(); if (list('ar-them').some(function (t) { return ('|' + me + '|').indexOf('|' + t.toLowerCase() + '|') >= 0; })) return msg('Both sides have the same name. Check the names used in the contract.');
+    msg(''); analyze(); paint(true); show('ar-out', true); $('ar-head').focus({ preventScroll: true }); $('ar-out').scrollIntoView({ block: 'start' });
+  });
+  function diff(a, b) {
+    var p = el('p', 'ar-diff'); if (!a) { p.appendChild(el('ins', '', b.replace(/\*\*/g, ''))); return p; } if (!b) { p.appendChild(el('del', '', a)); return p; }
+    var at = 0; VBDocx.changes(a, b).forEach(function (c) { if (c.start > at) p.appendChild(document.createTextNode(a.slice(at, c.start))); if (c.end > c.start) p.appendChild(el('del', '', a.slice(c.start, c.end))); if (c.ins) p.appendChild(el('ins', '', c.ins)); at = c.end; }); if (at < a.length) p.appendChild(document.createTextNode(a.slice(at))); return p;
+  }
+  function paint(first) {
+    var r = S.res, on = r.changes.filter(function (c) { return !c.off; }), cnt = { critical: 0, high: 0, medium: 0, low: 0 }; r.changes.forEach(function (c) { cnt[c.sev]++; });
+    var law = on.filter(function (c) { return c.tier === 'lawyer'; }).length;
+    $('ar-head').textContent = !r.changes.length ? 'We found nothing to change' : cnt.critical ? 'Do not sign this yet' : cnt.high ? 'Fix these points before you sign' : 'Mostly fair, with a few points to improve';
+    $('ar-sum').textContent = r.changes.length ? 'We found ' + r.changes.length + (r.changes.length === 1 ? ' risk' : ' risks') + ' for your side. ' + on.length + ' will be marked in the Word file.' : 'None of our checks found a risk for your side. That is not a promise that the contract is safe, so read the list of clauses below.';
+    var bar = $('ar-count'); bar.innerHTML = ''; Object.keys(SEV).forEach(function (k) { if (!cnt[k]) return; var s = el('li', 's-' + k); s.appendChild(el('b', '', cnt[k])); s.appendChild(document.createTextNode(' ' + SEV[k])); bar.appendChild(s); });
+    $('ar-law-note').textContent = law ? (law === 1 ? 'One point needs' : law + ' points need') + ' a lawyer. We marked it with a comment but did not rewrite it, or it affects you personally.' : ''; show('ar-law-note', !!law);
+    show('ar-dl-box', !!r.changes.length); $('ar-dl').disabled = !on.length; $('ar-dl').textContent = 'Download the Word file (' + on.length + (on.length === 1 ? ' change)' : ' changes)');
+    $('ar-price').textContent = S.paid ? 'You have already paid for this contract. Download it again as often as you like.' : 'Uses 1 credit per contract.';
+    var note = $('ar-note'); if (first || !note.dataset.own) { note.value = r.note; delete note.dataset.own; } show('ar-note-box', !!on.length);
+    if (first) list1(); clauses();
+  }
+  function list1() {
+    var box = $('ar-list'); box.innerHTML = '';
+    S.res.changes.forEach(function (c) {
+      var li = el('li', 'ar-c'), h = el('div', 'ar-ch'), id = 'c-' + c.id.replace(/\W/g, '-'); h.appendChild(el('span', 'ar-s s-' + c.sev, SEV[c.sev])); h.appendChild(el('h3', '', c.title)); li.appendChild(h);
+      li.appendChild(el('p', 'ar-where', (c.kind === 'new' ? 'New clause: ' + c.clauseTitle : c.clauseTitle ? 'Clause: ' + c.clauseTitle : ''))); li.appendChild(el('p', 'ar-risk', c.risk)); if (c.note) li.appendChild(el('p', 'ar-tip', c.note));
+      if (c.kind === 'comment') { li.appendChild(el('p', 'ar-diff', c.before)); li.appendChild(el('p', 'ar-tip', 'This clause is too long or unusual to rewrite safely, so the Word file gets a comment only. Ask a lawyer for the wording.')); }
+      else li.appendChild(diff(c.before, c.kind === 'delete' || c.kind === 'deleteClause' ? '' : c.kind === 'after' ? c.before + ' ' + c.after : c.after));
+      var lab = el('label', 'ar-lab', 'Comment the other side will see'), ta = el('textarea'); ta.rows = 3; ta.id = id + '-t'; lab.htmlFor = ta.id; ta.value = c.say; ta.maxLength = 900; ta.addEventListener('input', function () { S.say[c.id] = ta.value; redo(); });
+      var f = el('div', 'ar-cf'), ck = el('label', 'ar-ck'), i = el('input'); i.type = 'checkbox'; i.checked = !c.off; i.addEventListener('change', function () { if (S.skip[c.id]) delete S.skip[c.id]; else S.skip[c.id] = true; li.classList.toggle('off', !i.checked); redo(); });
+      ck.appendChild(i); ck.appendChild(document.createTextNode(' Put this in the Word file')); f.appendChild(ck); f.appendChild(el('span', 'ar-t t-' + TIER[c.tier][0], TIER[c.tier][1])); li.appendChild(lab); li.appendChild(ta); li.appendChild(f); li.classList.toggle('off', c.off); box.appendChild(li);
+    });
+  }
+  var timer; function redo() { clearTimeout(timer); timer = setTimeout(function () { analyze(); paint(false); }, 150); }
+  function clauses() {
+    var W = { found: ['Risk found', 'found'], clear: ['No risk found', 'clear'], watch: ['Read it yourself: it puts a duty only on you or gives them wide freedom', 'watch'], unread: ['Not checked: we have no rule for this kind of clause', 'watch'] };
+    var ul = $('ar-clauses'); ul.innerHTML = ''; S.res.clauses.forEach(function (c) { var li = el('li', 'k-' + W[c.state][1]); li.appendChild(el('b', '', c.title)); li.appendChild(el('span', '', W[c.state][0])); ul.appendChild(li); });
+    var k = S.res.clauses.filter(function (c) { return c.state === 'watch' || c.state === 'unread'; }).length;
+    $('ar-cl-sum').textContent = k ? k + (k === 1 ? ' clause needs' : ' clauses need') + ' your own reading.' : 'Our rules covered every clause in this contract. Still read it once before you sign.';
+  }
+
+  /* ---------- the Word file ---------- */
+  function build() {
+    analyze(); var author = $('ar-author').value.trim() || S.res.me.replace(/^the /, '');
+    return VBDocx.open(S.buf.slice(0)).then(function (d) { d.apply(S.res.edits, { author: author.slice(0, 60), initials: author.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 3).toUpperCase(), date: new Date().toISOString().slice(0, 19) + 'Z' }); return d.save('blob'); });
+  }
+  function save(b) { var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = S.name.replace(/\.docx$/i, '') + ' - redlined.docx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); show('ar-done', true); }
+  $('ar-dl').addEventListener('click', function () {
+    var b = $('ar-dl'), run = S.run; if (b.disabled) return; b.disabled = true; msg(''); show('ar-done', false);
+    build().then(function (blob) {           // the file is ready before the credit is used
+      if (run !== S.run) return; if (S.paid) save(blob); else window.VBCharge(function () { S.paid = true; save(blob); paint(false); });
+    }).catch(function () { msg('We could not build the Word file, so no credit was used. Open the contract in Word, save a new copy, and try again.'); $('ar-err').scrollIntoView({ block: 'center' }); }).then(function () { b.disabled = false; });
+  });
+  $('ar-note').addEventListener('input', function () { this.dataset.own = '1'; });
+  $('ar-copy').addEventListener('click', function () { var t = $('ar-note'), b = this; function ok() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy the email'; }, 1800); } if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok, function () { t.select(); }); else { t.select(); document.execCommand('copy'); ok(); } });
+  $('ar-again').addEventListener('click', function () { S.run++; S.buf = null; show('ar-setup', false); show('ar-out', false); $('ar-file-name').textContent = ''; $('ar-drop').scrollIntoView({ block: 'center' }); });
+  window.VBRedlinerTest = { state: S, build: build };
+})();
