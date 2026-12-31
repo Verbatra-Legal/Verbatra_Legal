@@ -536,7 +536,7 @@ CTYPE.nda = { label:"Non-Disclosure Agreement (NDA)", sub:"Confidentiality for e
       pos:(r,st)=>r==="recipient"
         ? {pref:"Limited to information marked 'Confidential', plus oral disclosures confirmed in writing within "+P(st,15,30)+" days; everything else is unrestricted.",fb1:"Marked information plus anything a reasonable person would obviously treat as confidential.",fb2:"Broad definition, provided all standard exclusions are present.",esc:"A definition with no exclusions, or that sweeps in information we already hold or independently develop."}
         : r==="discloser"
-        ? {pref:"All information disclosed in any form, whether or not marked, including derived notes, analyses and the fact of discussions.",fb1:"All information disclosed, with marking required only for documents the recipient reasonably asks to be marked.",fb2:"All written information plus oral information confirmed in writing within 30 days.",esc:"Protection limited only to documents physically stamped 'Confidential' — loses everything said in meetings and calls."}
+        ? {pref:"All information disclosed in any form, whether or not marked, including derived notes, analyses and the fact of discussions.",fb1:"All information disclosed, with marking required only for documents the recipient reasonably asks to be marked.",fb2:"All written information plus oral information confirmed in writing within 30 days.",esc:"Protection limited only to documents physically stamped 'Confidential'; loses everything said in meetings and calls."}
         : {pref:"All information disclosed by either party in any form, with standard exclusions, and oral disclosures confirmed within 30 days.",fb1:"Broad mutual definition with a reasonable-person catch-all.",fb2:"Marked-or-confirmed information only, applied equally to both sides.",esc:"An asymmetric definition that protects one side far more than the other."} },
     { name:"Permitted Purpose & Use", why:"Narrow purpose stops the other side using your information for anything beyond the deal in front of you.",
       pos:(r,st)=>r==="recipient"
@@ -545,18 +545,18 @@ CTYPE.nda = { label:"Non-Disclosure Agreement (NDA)", sub:"Confidentiality for e
     { name:"Standard Exclusions", why:"The carve-outs that keep genuinely free information free (public domain, already known, independently developed, lawfully received).",
       pos:(r,st)=>r==="discloser"
         ? {pref:"The four standard exclusions only, each of which the recipient must prove with contemporaneous written evidence.",fb1:"The four standard exclusions with a reasonable evidentiary standard.",fb2:"Standard exclusions as customarily drafted.",esc:"Added exclusions that let the recipient escape protection through loosely-defined 'independent development'."}
-        : {pref:"All four standard exclusions, plus information that becomes public other than through our breach, with a reasonable evidence standard.",fb1:"The four standard exclusions as customarily drafted.",fb2:"The four standard exclusions with a contemporaneous-evidence requirement.",esc:"An NDA with no exclusions at all — we could breach merely by using knowledge we already had."} },
+        : {pref:"All four standard exclusions, plus information that becomes public other than through our breach, with a reasonable evidence standard.",fb1:"The four standard exclusions as customarily drafted.",fb2:"The four standard exclusions with a contemporaneous-evidence requirement.",esc:"An NDA with no exclusions at all; we could breach merely by using knowledge we already had."} },
     { name:"Term of Confidentiality Obligations", why:"How long the duty lasts after disclosure. Disclosers want long/indefinite; recipients want a fixed, finite tail.",
       pos:(r,st)=>r==="recipient"
         ? {pref:P(st,2,3)+" years from disclosure for all information, with trade secrets protected only for as long as they remain secret.",fb1:"3 years for general information; indefinite for trade secrets specifically identified as such.",fb2:"5 years for general information; indefinite for trade secrets.",esc:"Indefinite confidentiality applied to all information, not just trade secrets."}
         : r==="discloser"
         ? {pref:"Obligations continue for "+P(st,5,3)+" years after disclosure, and indefinitely for trade secrets.",fb1:"3 years for general information and indefinite for trade secrets.",fb2:"2 years for general information and indefinite for trade secrets.",esc:"A term under 1 year, or one that lets protection lapse on trade secrets while they are still secret."}
         : {pref:"3 years for general information, indefinite for trade secrets, applied equally.",fb1:"2–5 year range for general information with indefinite trade-secret protection.",fb2:"A fixed 2-year term with trade-secret carve-out.",esc:"Asymmetric terms, or no trade-secret carve-out."} },
-    { name:"Return & Destruction of Information", why:"What happens at the end — and whether backups and compliance copies are realistically carved out.",
+    { name:"Return & Destruction of Information", why:"What happens at the end, and whether backups and compliance copies are realistically carved out.",
       pos:(r,st)=>r==="recipient"
         ? {pref:P(st,30,21)+" days to return or destroy on written request, with an express carve-out for routine backups and one archival/compliance copy.",fb1:"Return/destroy within 30 days with a backup-retention carve-out.",fb2:"Prompt return/destruction with a reasonable backup carve-out.",esc:"A certified-destruction obligation with no backup or compliance-copy carve-out that IT cannot honestly meet."}
         : {pref:"Return or certified destruction within 15 days of request, including all copies and derivatives, backups to be overwritten in the ordinary cycle.",fb1:"Return/destruction within 30 days with certification on request.",fb2:"Return/destruction within a reasonable period, backups carved out.",esc:"No return or destruction obligation at all."} },
-    { name:"Permitted Disclosures (team, advisers, compelled)", why:"Lets the recipient share internally and comply with law without breaching — but on a controlled basis.",
+    { name:"Permitted Disclosures (team, advisers, compelled)", why:"Lets the recipient share internally and comply with law without breaching, but on a controlled basis.",
       pos:(r,st)=>r==="recipient"
         ? {pref:"Disclosure permitted to our group companies, employees, advisers and funders on a need-to-know basis, and as required by law or regulator with notice where lawful.",fb1:"Need-to-know internal + professional advisers, with compelled-disclosure carve-out.",fb2:"Named individuals plus a legal-compulsion carve-out.",esc:"No carve-out for legally compelled disclosure, exposing us to breach merely by obeying a court or regulator."}
         : {pref:"Disclosure only to named recipients bound by equivalent confidentiality, and for compelled disclosure only with prior notice and cooperation to seek protective relief.",fb1:"Need-to-know recipients under equivalent duties, with notice before any compelled disclosure.",fb2:"Need-to-know plus a legal-compulsion carve-out with notice where lawful.",esc:"Unrestricted onward disclosure to affiliates or advisers who are not themselves bound to confidentiality."} },
@@ -564,7 +564,7 @@ CTYPE.nda = { label:"Non-Disclosure Agreement (NDA)", sub:"Confidentiality for e
       pos:(r,st)=>r==="discloser"
         ? {pref:"No licence or rights granted by disclosure; information provided 'as is' with no warranty of accuracy or completeness.",fb1:"No implied licence; limited accuracy warranty only where expressly agreed.",fb2:"No licence; standard 'as is' position.",esc:"Any term implying a licence to use the information beyond the stated purpose, or an accuracy warranty on raw shared data."}
         : {pref:"No licence either way; each party relies on its own due diligence, with a basic good-faith accuracy acknowledgement.",fb1:"No implied licence; 'as is' accepted.",fb2:"Standard no-licence, no-warranty wording.",esc:"A clause granting the discloser rights over our feedback or derived materials."} },
-    { name:"Injunctive Relief & Remedies", why:"Breach of confidence is hard to compensate in damages, so injunctive relief is standard — but watch for automatic penalties.",
+    { name:"Injunctive Relief & Remedies", why:"Breach of confidence is hard to compensate in damages, so injunctive relief is standard, but watch for automatic penalties.",
       pos:(r,st)=>r==="discloser"
         ? {pref:"Either party may seek injunctive relief without proving actual damage and without posting a bond, in addition to damages.",fb1:"Injunctive relief available on the usual legal tests, in addition to damages.",fb2:"Standard acknowledgement that damages may be inadequate.",esc:"Removing injunctive relief entirely, leaving only a damages claim that cannot un-ring the bell."}
         : {pref:"Injunctive relief available to either party on the normal legal tests, with no pre-agreed penalty sums.",fb1:"Mutual injunctive relief without automatic penalties.",fb2:"Standard injunctive-relief acknowledgement.",esc:"Automatic or liquidated penalty amounts attached to any alleged breach, over and above injunctive relief."} },
@@ -572,7 +572,7 @@ CTYPE.nda = { label:"Non-Disclosure Agreement (NDA)", sub:"Confidentiality for e
       pos:(r,st)=>r==="recipient"
         ? {pref:"An express residuals clause: our people may use general knowledge, skills and know-how retained in unaided memory.",fb1:"Residuals clause limited to unaided memory and excluding deliberate memorisation.",fb2:"A narrow residuals carve-out for general professional skill only.",esc:"No residuals protection at all, so ordinary professional learning becomes a breach risk."}
         : {pref:"No residuals clause; all use of the information is governed strictly by this agreement.",fb1:"Residuals limited to genuinely unaided memory and never to trade secrets.",fb2:"Narrow residuals carve-out excluding trade secrets and identified confidential data.",esc:"A broad residuals clause that effectively licenses use of our confidential information through 'memory'."} },
-    { name:"Non-Solicitation (if bundled in)", why:"NDAs sometimes smuggle in a hiring or customer non-solicit — easy to miss and easy to over-reach.",
+    { name:"Non-Solicitation (if bundled in)", why:"NDAs sometimes smuggle in a hiring or customer non-solicit, easy to miss and easy to over-reach.",
       pos:(r,st)=>r==="recipient"
         ? {pref:"No non-solicit in an NDA; if required, limited to the specific deal team for "+P(st,6,12)+" months and excluding general advertisements and applicants.",fb1:"Non-solicit limited to the deal team for 12 months, general-advert carve-out included.",fb2:"Narrow non-solicit of named individuals for 12 months.",esc:"A company-wide, open-ended non-solicit or non-hire bundled into a confidentiality agreement."}
         : {pref:"Mutual non-solicit of the deal team for 12 months, with a general-advertisement carve-out.",fb1:"Non-solicit of the specific deal team for 6–12 months.",fb2:"Narrow, time-limited non-solicit of named individuals.",esc:"No time limit or industry-wide scope that is likely unenforceable and sours the relationship."} }
@@ -582,11 +582,11 @@ CTYPE.nda = { label:"Non-Disclosure Agreement (NDA)", sub:"Confidentiality for e
 CTYPE.msa = { label:"Master Service Agreement (MSA)", sub:"Framework for ongoing services under SOWs",
   roles:[{v:"customer",label:"We are the customer (buying services)"},{v:"supplier",label:"We are the supplier (providing services)"}],
   clauses:[
-    { name:"Limitation of Liability — Cap", why:"The single most negotiated term. The cap decides your maximum exposure if things go wrong.",
+    { name:"Limitation of Liability: Cap", why:"The single most negotiated term. The cap decides your maximum exposure if things go wrong.",
       pos:(r,st)=>r==="customer"
         ? {pref:"Supplier liability capped at the greater of "+P(st,"24","12")+" months' fees or a fixed sum, with confidentiality, data protection, IP indemnity and wilful misconduct fully uncapped.",fb1:"12 months' fees, with data/IP/confidentiality liability under a separate higher super-cap.",fb2:"12 months' fees as a single cap, with data and IP indemnities carved above it.",esc:"A cap below 12 months' fees, or one that also limits the supplier's data-breach and IP-infringement liability."}
         : {pref:"Our liability capped at "+P(st,"6","12")+" months' fees, mutual, excluding indirect and consequential loss, with no uncapped heads beyond those law will not allow us to exclude.",fb1:"12 months' fees, with a modest super-cap (e.g. 2x fees) for data breaches only.",fb2:"12 months' fees for general liability; data/IP indemnities capped at a defined multiple of fees.",esc:"Uncapped liability, or a data-protection/IP indemnity with no monetary ceiling at all."} },
-    { name:"Exclusion of Indirect & Consequential Loss", why:"Keeps each side off the hook for knock-on losses like lost profits — unless specifically allocated.",
+    { name:"Exclusion of Indirect & Consequential Loss", why:"Keeps each side off the hook for knock-on losses like lost profits, unless specifically allocated.",
       pos:(r,st)=>r==="customer"
         ? {pref:"Mutual exclusion of indirect loss, but with wasted expenditure, data-recovery costs and regulatory fines expressly recoverable as direct loss.",fb1:"Mutual exclusion with data-recovery and wasted-cost carve-outs.",fb2:"Standard mutual exclusion of indirect and consequential loss.",esc:"An exclusion so wide it captures our data-recovery costs and third-party claims as 'indirect'."}
         : {pref:"Broad mutual exclusion of indirect, consequential, special and punitive loss, including lost profits, revenue, goodwill and data.",fb1:"Mutual exclusion of indirect loss with a short, defined list of recoverable direct losses.",fb2:"Mutual exclusion with data-recovery cost carve-out only.",esc:"Lost profits or lost revenue made recoverable as direct loss, exposing us far beyond the cap."} },
@@ -644,7 +644,7 @@ CTYPE.saas = { label:"SaaS Subscription Agreement", sub:"Cloud/subscription soft
       pos:(r,st)=>r==="customer"
         ? {pref:"We own all customer data; on exit the provider returns it in a documented, machine-readable format free of charge and deletes its copies within "+P(st,"30","60")+" days with certification.",fb1:"Customer owns data; export in standard format at no cost, deletion within 60 days on request.",fb2:"Customer owns data; export available during the term and for 30 days after, deletion on request.",esc:"Provider claims rights over customer data, charges for export, or has no committed deletion timeline."}
         : {pref:"Customer owns its data; we provide standard export tooling during the term and for 30 days after, then delete per our retention policy, with aggregated/anonymised analytics retained.",fb1:"Customer owns data; export in our standard format for 30 days post-termination, deletion thereafter.",fb2:"Customer owns data; export and deletion on request within a defined window.",esc:"Bespoke export formats or deletion timelines our platform cannot support, or waiving our right to retain anonymised analytics."} },
-    { name:"Subprocessors & Hosting Region", why:"Who else touches the data and where it is hosted — notice and objection rights matter for compliance.",
+    { name:"Subprocessors & Hosting Region", why:"Who else touches the data and where it is hosted, notice and objection rights matter for compliance.",
       pos:(r,st)=>r==="customer"
         ? {pref:"Advance notice of any new subprocessor or hosting-region change with a right to object and terminate without penalty; full flow-down of obligations.",fb1:"Advance notice with an objection right; termination if we reasonably object and it is not resolved.",fb2:"Notice via a maintained subprocessor list with a reasonable objection window.",esc:"Subprocessors or region changes made with no notice, or data moved to a region incompatible with our compliance obligations."}
         : {pref:"We maintain a published subprocessor list and notify material changes via the platform; continued use constitutes acceptance; no individual veto.",fb1:"Published list with email notice of additions and a reasonable objection-then-discuss process.",fb2:"Notice of new subprocessors with an objection right exercisable by termination.",esc:"A per-customer veto over our subprocessors or hosting architecture that we cannot operationally honour."} },
@@ -652,7 +652,7 @@ CTYPE.saas = { label:"SaaS Subscription Agreement", sub:"Cloud/subscription soft
       pos:(r,st)=>r==="customer"
         ? {pref:"Fees fixed for the initial term; renewal increases capped at "+P(st,"3%","5%")+" or CPI if lower, with 60 days' notice before renewal.",fb1:"Renewal increases capped at CPI or a low single-digit percentage with 60 days' notice.",fb2:"Renewal increases capped at a defined percentage with 30–60 days' notice.",esc:"Uncapped renewal increases, or auto-renewal with no notice window to renegotiate or exit."}
         : {pref:"We may adjust fees on renewal with 30 days' notice; no cap beyond notice; non-renewal is the customer's remedy.",fb1:"Renewal increases capped at a reasonable percentage above CPI with notice.",fb2:"Renewal increases capped at CPI plus a margin, with 30–60 days' notice.",esc:"A hard multi-year price freeze that ignores our own rising infrastructure and support costs."} },
-    { name:"Suspension of Service", why:"When the provider can switch the service off — and whether the customer gets warning.",
+    { name:"Suspension of Service", why:"When the provider can switch the service off, and whether the customer gets warning.",
       pos:(r,st)=>r==="customer"
         ? {pref:"Suspension only for a genuine security threat or after notice and a cure period for non-payment, limited to the affected component, never for a good-faith payment dispute.",fb1:"Suspension on notice and cure for non-payment; immediate only for live security threats.",fb2:"Suspension after notice for material breach or non-payment, with prompt restoration on cure.",esc:"Suspension of the whole service, without notice, for minor or disputed issues."}
         : {pref:"We may suspend immediately for security risk, unlawful use or material non-payment, with notice where practicable, limited to what is necessary.",fb1:"Suspension on short notice for non-payment or material breach; immediate for security threats.",fb2:"Suspension after notice and a short cure period except for live security risks.",esc:"No ability to suspend for serious misuse or prolonged non-payment."} },
@@ -682,7 +682,7 @@ CTYPE.saas = { label:"SaaS Subscription Agreement", sub:"Cloud/subscription soft
 CTYPE.dpa = { label:"Data Processing Agreement (DPA)", sub:"Controller–processor data terms",
   roles:[{v:"controller",label:"We are the controller (our data)"},{v:"processor",label:"We are the processor (handling their data)"}],
   clauses:[
-    { name:"Processing Scope & Instructions", why:"Keeps the processor acting only on documented instructions — the line between processor and joint controller.",
+    { name:"Processing Scope & Instructions", why:"Keeps the processor acting only on documented instructions, the line between processor and joint controller.",
       pos:(r,st)=>r==="controller"
         ? {pref:"Processing strictly on our documented instructions only; the processor must flag any instruction it believes unlawful and must not process for its own purposes.",fb1:"Documented-instructions-only processing with a duty to flag unlawful instructions.",fb2:"Processing limited to documented instructions as set out in the agreement and schedules.",esc:"The processor reserving any right to determine purposes or means, which would make it a joint controller and shift liability to us."}
         : {pref:"Processing on documented instructions captured in the agreement and our standard configuration; out-of-scope instructions are chargeable change requests, and we may charge for instructions requiring new work.",fb1:"Documented-instructions processing with change-control for anything outside standard functionality.",fb2:"Processing on documented instructions with a duty to flag those we believe unlawful.",esc:"Open-ended obligation to follow any future instruction at no cost, regardless of feasibility."} },
@@ -696,13 +696,13 @@ CTYPE.dpa = { label:"Data Processing Agreement (DPA)", sub:"Controller–process
         : {pref:"Measures appropriate to the risk as described in our security documentation, which we may update provided overall protection is not materially reduced.",fb1:"Named standard we already hold, with measures appropriate to the risk.",fb2:"Specified baseline measures mapped to our certification, reviewed periodically.",esc:"A fixed, prescriptive measures list we cannot evolve, or bespoke controls outside our certified environment."} },
     { name:"Breach Notification Timeline", why:"How fast the processor must tell you, so your own regulatory clock does not run out.",
       pos:(r,st)=>r==="controller"
-        ? {pref:"Notification without undue delay and no later than "+P(st,"24","48")+" hours of becoming aware, with all information we need for our own regulatory notifications.",fb1:"Notification within 48 hours of awareness with defined information.",fb2:"Notification within 72 hours of awareness with reasonable detail.",esc:"No numeric deadline — our own 72-hour regulatory clock could expire before we even hear of the incident."}
+        ? {pref:"Notification without undue delay and no later than "+P(st,"24","48")+" hours of becoming aware, with all information we need for our own regulatory notifications.",fb1:"Notification within 48 hours of awareness with defined information.",fb2:"Notification within 72 hours of awareness with reasonable detail.",esc:"No numeric deadline; our own 72-hour regulatory clock could expire before we even hear of the incident."}
         : {pref:"Notification without undue delay after confirming a reportable breach, with information as it becomes available; initial notice need not be a full report.",fb1:"Notification within 72 hours of confirming a breach, with staged information.",fb2:"Notification within 48–72 hours of awareness with available detail.",esc:"A sub-24-hour hard deadline measured from first suspicion, which our triage cannot reliably meet."} },
-    { name:"Audit Rights", why:"How the controller verifies compliance — by certification, or full on-site audit.",
+    { name:"Audit Rights", why:"How the controller verifies compliance, by certification, or full on-site audit.",
       pos:(r,st)=>r==="controller"
         ? {pref:"Certification/report by default, plus a right to on-site audit annually and for-cause after any incident, at reasonable notice, with findings remediated at the processor's cost.",fb1:"Certification plus annual questionnaire and a for-cause on-site audit right.",fb2:"Certification-based assurance with a reserved for-cause audit right after incidents.",esc:"No audit right at all, or the processor able to refuse an audit even after a confirmed breach."}
         : {pref:"Audit satisfied by our current certifications and standard report; on-site audits only for cause, once a year maximum, on 30 days' notice and at the controller's cost.",fb1:"Certification plus report, with for-cause on-site audits on reasonable notice and cost-sharing.",fb2:"Certification-based assurance with limited for-cause on-site rights.",esc:"Unlimited or no-notice on-site audits, or audits by the controller's competitors without confidentiality controls."} },
-    { name:"International Transfer Mechanism", why:"The legal basis for moving data across borders — and keeping it valid as the law shifts.",
+    { name:"International Transfer Mechanism", why:"The legal basis for moving data across borders, and keeping it valid as the law shifts.",
       pos:(r,st)=>r==="controller"
         ? {pref:"The current valid mechanism (SCCs / IDTA / adequacy) expressly incorporated, a transfer-impact assessment on request, and a duty to adopt replacement mechanisms if one is invalidated.",fb1:"Current mechanism incorporated with a duty to notify and re-paper if it is invalidated.",fb2:"Valid mechanism referenced with a cooperation duty if the law changes.",esc:"Silence on the transfer mechanism where data leaves our jurisdiction, or reliance on an invalidated mechanism."}
         : {pref:"We incorporate the current standard mechanism for the regions we operate in and update it as guidance changes, without bespoke per-customer transfer terms.",fb1:"Current mechanism incorporated with cooperation to re-paper if invalidated.",fb2:"Standard mechanism with a duty to adopt a valid replacement on invalidation.",esc:"An obligation to localise data or adopt customer-specific transfer structures our architecture cannot support."} },
@@ -718,7 +718,7 @@ CTYPE.dpa = { label:"Data Processing Agreement (DPA)", sub:"Controller–process
       pos:(r,st)=>r==="controller"
         ? {pref:"Processor indemnifies us for losses, claims and regulatory fines caused by its breach of the DPA or applicable law, under a separate higher cap or uncapped for its own breach.",fb1:"Data-protection liability under a super-cap higher than the general commercial cap.",fb2:"Processor liable for its breach up to a defined multiple of fees, carved above general liability.",esc:"Data-protection liability folded into a low general cap, far below realistic fine exposure."}
         : {pref:"Our data-protection liability sits within the overall liability cap, each party liable for its own regulatory fines, no indemnity for the controller's own instructions.",fb1:"Data liability under a defined super-cap, each party bearing fines attributable to its own breach.",fb2:"Data liability carved to a defined multiple of fees, with fault-based allocation.",esc:"Uncapped exposure for regulatory fines, including those arising from the controller's own unlawful instructions."} },
-    { name:"Processing Details Schedule", why:"The annex that records categories of data, data subjects, purposes and retention — required by law and the first thing a regulator checks.",
+    { name:"Processing Details Schedule", why:"The annex that records categories of data, data subjects, purposes and retention, required by law and the first thing a regulator checks.",
       pos:(r,st)=>r==="controller"
         ? {pref:"A complete, accurate Annex setting out subject-matter, duration, nature, purpose, data types, data-subject categories and retention, which the processor must keep current.",fb1:"Complete processing annex maintained and updated on any material change.",fb2:"Processing annex completed at signing with a duty to update on material change.",esc:"A blank or boilerplate annex that would not satisfy a regulator asking for our processing records."}
         : {pref:"A processing annex drawn from our standard product description, updated via our change process, with the controller responsible for the accuracy of its own instructions.",fb1:"Standard processing annex kept current through our documentation.",fb2:"Processing annex completed at signing and updated on material change.",esc:"An obligation to bespoke-document each customer's processing in a non-standard format."} }
@@ -750,9 +750,9 @@ CTYPE.consultancy = { label:"Consultancy / Freelancer Agreement", sub:"Independe
         : {pref:"Liability capped at fees paid for the relevant deliverable, excluding indirect loss, and never personal where we contract through an entity.",fb1:"Cap at 3–6 months' fees excluding indirect loss.",fb2:"Cap at 6–12 months' fees excluding indirect loss.",esc:"Uncapped liability, particularly where contracting personally rather than through a company."} },
     { name:"Confidentiality & Non-Use", why:"Protects each side's information, with a carve-out for the consultant's general skill.",
       pos:(r,st)=>r==="consultant"
-        ? {pref:"Confidentiality with an express carve-out for our general skills, knowledge and experience, and a finite survival period.",fb1:"Confidentiality with a general-skills carve-out, 3-year survival.",fb2:"Confidentiality with a general-skills carve-out and defined survival.",esc:"No carve-out for general professional skill — read literally it can bar us from future work in the field."}
+        ? {pref:"Confidentiality with an express carve-out for our general skills, knowledge and experience, and a finite survival period.",fb1:"Confidentiality with a general-skills carve-out, 3-year survival.",fb2:"Confidentiality with a general-skills carve-out and defined survival.",esc:"No carve-out for general professional skill, read literally it can bar us from future work in the field."}
         : {pref:"Confidentiality covering our information, client lists and pricing, surviving "+P(st,"5","3")+" years and indefinitely for trade secrets.",fb1:"3-year survival with trade-secret carve-out.",fb2:"3-year survival for general information.",esc:"No survival after the engagement, or a definition excluding client lists and pricing."} },
-    { name:"Non-Solicit / Non-Compete", why:"Restrictions on the consultant working for competitors or poaching staff — enforceability varies by jurisdiction.",
+    { name:"Non-Solicit / Non-Compete", why:"Restrictions on the consultant working for competitors or poaching staff, enforceability varies by jurisdiction.",
       pos:(r,st)=>r==="client"
         ? {pref:"Non-solicit of our staff and clients for "+P(st,"12","6")+" months and a narrow non-compete limited to named competitors during the engagement, subject to local enforceability.",fb1:"12-month non-solicit of involved staff/clients, enforceable-scope non-compete only.",fb2:"6–12 month non-solicit of the specific engagement contacts.",esc:"Relying on a broad non-compete in a jurisdiction (e.g. India) where post-engagement non-competes are generally void."}
         : {pref:"No non-compete beyond the engagement; a narrow non-solicit of the specific client contacts only, with a general-advert carve-out.",fb1:"Non-solicit of named contacts for 6–12 months, no non-compete.",fb2:"Narrow non-solicit during and briefly after the engagement.",esc:"An industry-wide or open-ended non-compete that would stop us earning a living."} },
@@ -774,15 +774,15 @@ CTYPE.employment = { label:"Employment Agreement", sub:"Hiring terms and the emp
       pos:(r,st)=>r==="employer"
         ? {pref:P(st,"60","30")+"–90 days' notice from the employee, shorter or pay-in-lieu at our election, mutual in form.",fb1:"Mutual 60 days' notice with pay-in-lieu at our election.",fb2:"Mutual 30–60 days' notice.",esc:"A notice period so short it disrupts handover, or asymmetric in the employee's favour without reason."}
         : {pref:"Reasonable mutual notice (30–60 days) with pay in lieu, and garden leave paid in full.",fb1:"Mutual 30–60 days' notice.",fb2:"Mutual notice with pay-in-lieu either way.",esc:"A long lock-in requiring months of notice from us but little from the employer, or unpaid garden leave."} },
-    { name:"Restrictive Covenants", why:"Post-employment restrictions — frequently unenforceable if overbroad, especially in India.",
+    { name:"Restrictive Covenants", why:"Post-employment restrictions, frequently unenforceable if overbroad, especially in India.",
       pos:(r,st)=>r==="employer"
-        ? {pref:"Non-solicit of clients and staff for "+P(st,"12","6")+" months and confidentiality; non-compete only where locally enforceable and narrowly scoped.",fb1:"6–12 month non-solicit plus confidentiality, non-compete only where enforceable.",fb2:"Non-solicit of actual contacts for 6 months plus confidentiality.",esc:"Relying on a broad post-employment non-compete that is void under Section 27 of the Indian Contract Act (and similar laws) — false comfort."}
+        ? {pref:"Non-solicit of clients and staff for "+P(st,"12","6")+" months and confidentiality; non-compete only where locally enforceable and narrowly scoped.",fb1:"6–12 month non-solicit plus confidentiality, non-compete only where enforceable.",fb2:"Non-solicit of actual contacts for 6 months plus confidentiality.",esc:"Relying on a broad post-employment non-compete that is void under Section 27 of the Indian Contract Act (and similar laws); false comfort."}
         : {pref:"No post-employment non-compete; any non-solicit narrow, short and limited to people/clients we actually dealt with, with a general-skills carve-out.",fb1:"Short, narrow non-solicit only, no non-compete.",fb2:"Non-solicit of direct contacts for a limited period.",esc:"A broad non-compete or industry-wide restriction that would block us from working after we leave."} },
     { name:"IP / Inventions Assignment", why:"Who owns what the employee creates, and the carve-out for genuinely personal projects.",
       pos:(r,st)=>r==="employer"
         ? {pref:"Assignment of all work product created using our resources, in work time, or relating to our business, with a moral-rights waiver where permitted.",fb1:"Assignment of work relating to our business or made with our resources.",fb2:"Assignment of work product made in the course of employment.",esc:"No assignment clause, or one narrow enough to exclude work done on company time or systems."}
         : {pref:"Assignment limited to work actually done for the employer, with an express carve-out schedule for our pre-existing and unrelated personal projects.",fb1:"Assignment of in-scope work with a personal-projects carve-out.",fb2:"Assignment of work in the course of employment, personal projects disclosed and excluded.",esc:"A clause capturing everything we create at any time, including unrelated personal inventions."} },
-    { name:"Termination for Cause — Definition", why:"What counts as 'cause', and whether a warning and cure step is required.",
+    { name:"Termination for Cause: Definition", why:"What counts as 'cause', and whether a warning and cure step is required.",
       pos:(r,st)=>r==="employer"
         ? {pref:"A defined list (fraud, gross misconduct, material breach, serious policy breach), with summary dismissal for gross misconduct and a warning only for lesser matters.",fb1:"Defined cause list with warning-and-cure for anything short of gross misconduct.",fb2:"Defined cause with a fair process before dismissal.",esc:"An open-ended cause definition that invites wrongful-dismissal challenge."}
         : {pref:"A precise, exhaustive cause list, a written warning and cure opportunity for anything but proven gross misconduct, and a fair hearing.",fb1:"Defined cause with warning-and-cure and a right to respond.",fb2:"Defined cause list with a fair process.",esc:"A cause definition broad enough to cover ordinary performance issues with no warning or process."} },
@@ -800,11 +800,11 @@ CTYPE.employment = { label:"Employment Agreement", sub:"Hiring terms and the emp
 CTYPE.licence = { label:"Software Licence Agreement", sub:"On-prem / perpetual or term software licensing",
   roles:[{v:"licensee",label:"We are the licensee (using the software)"},{v:"licensor",label:"We are the licensor (owning the software)"}],
   clauses:[
-    { name:"Licence Scope & Grant", why:"What you are actually allowed to do with the software — users, sites, affiliates, purpose.",
+    { name:"Licence Scope & Grant", why:"What you are actually allowed to do with the software, users, sites, affiliates, purpose.",
       pos:(r,st)=>r==="licensee"
         ? {pref:"A perpetual (or long-term), worldwide, non-exclusive licence covering our group companies and our affiliates, for internal business use without seat micro-metering.",fb1:"Enterprise-wide licence covering named affiliates, internal use, reasonable user growth.",fb2:"Defined-user licence with a mechanism to add users at agreed rates.",esc:"A licence so narrow that ordinary growth, affiliate use or internal restructuring breaches it."}
         : {pref:"A non-exclusive, non-transferable licence to the named entity for the specified users/sites and purpose only, with no affiliate or group rights unless purchased.",fb1:"Named-entity licence with affiliate use available for additional fees.",fb2:"Enterprise licence for the named group with defined metrics.",esc:"A perpetual, fully transferable, group-wide licence granted for a single-entity price."} },
-    { name:"Licence Fees & True-Up", why:"How usage beyond the licence is charged — and protection from punitive audit bills.",
+    { name:"Licence Fees & True-Up", why:"How usage beyond the licence is charged, and protection from punitive audit bills.",
       pos:(r,st)=>r==="licensee"
         ? {pref:"True-up at the agreed unit price only, prospective, with no back-charges or penalties for inadvertent overuse corrected promptly.",fb1:"True-up at list-less-discount prospectively, grace for good-faith overuse.",fb2:"True-up at agreed rates with a short cure window before charges.",esc:"Retroactive list-price back-charges plus penalties and interest for any overuse found on audit."}
         : {pref:"Overuse charged at list price retroactively from first overuse, plus an audit-cost recovery where material under-licensing is found.",fb1:"Overuse charged at list price prospectively with audit-cost recovery for material findings.",fb2:"Overuse trued up at agreed rates with a short cure period.",esc:"A true-up mechanism so soft it removes any incentive to licence correctly."} },
@@ -816,7 +816,7 @@ CTYPE.licence = { label:"Software Licence Agreement", sub:"On-prem / perpetual o
       pos:(r,st)=>r==="licensee"
         ? {pref:"Maintenance including all updates, upgrades and security patches for the term, with defined support SLAs and a capped annual uplift.",fb1:"Updates and patches included with defined support and a capped maintenance uplift.",fb2:"Patches and minor updates included; major versions at a capped additional fee.",esc:"Security patches withheld unless a separate maintenance fee is paid, or uncapped maintenance increases."}
         : {pref:"Maintenance as a separately-priced subscription covering patches and minor updates; major versions and premium support charged separately; uplift at our discretion on notice.",fb1:"Maintenance subscription with patches/minor updates, major versions extra.",fb2:"Maintenance with patches and defined support, capped uplift.",esc:"An obligation to provide perpetual free upgrades and support with no maintenance revenue."} },
-    { name:"Source Code Escrow", why:"Protection if the licensor fails — access to source to keep business-critical software running.",
+    { name:"Source Code Escrow", why:"Protection if the licensor fails, access to source to keep business-critical software running.",
       pos:(r,st)=>r==="licensee"
         ? {pref:"Source and build instructions deposited in escrow, released on insolvency, abandonment or sustained support failure, with a licence to maintain.",fb1:"Escrow with release on insolvency or abandonment and a maintenance licence.",fb2:"Escrow available on request for business-critical deployments.",esc:"No escrow for software we cannot operate or maintain without the vendor."}
         : {pref:"No escrow for standard licences; where required, release limited to insolvency only, with verification at the licensee's cost.",fb1:"Escrow on insolvency/abandonment with verification cost-shared.",fb2:"Escrow with release on defined, narrow trigger events.",esc:"Broad release triggers (e.g. any support dispute) exposing our source code."} },
@@ -834,7 +834,7 @@ CTYPE.supply = { label:"Supply of Goods / Purchase Agreement", sub:"Buying or se
       pos:(r,st)=>r==="buyer"
         ? {pref:"A "+P(st,"15","10")+"-day inspection window with a right to reject non-conforming goods, at the seller's cost of return and replacement.",fb1:"10-day inspection and rejection right with seller-borne return costs.",fb2:"Reasonable inspection window with rejection for material non-conformity.",esc:"Deemed acceptance on delivery with no inspection, or rejection only for 'fundamental' defects."}
         : {pref:"A short defined inspection window (≤5 days), deemed acceptance thereafter, rejection only for material documented non-conformity.",fb1:"5–10 day inspection with deemed-acceptance backstop.",fb2:"Defined inspection window with rejection for material non-conformity.",esc:"Open-ended inspection or rejection for trivial or cosmetic issues after the goods are in use."} },
-    { name:"Title & Risk", why:"When ownership and the risk of loss pass — which also drives insurance responsibility.",
+    { name:"Title & Risk", why:"When ownership and the risk of loss pass, which also drives insurance responsibility.",
       pos:(r,st)=>r==="buyer"
         ? {pref:"Risk passes on delivery to our site and acceptance; title passes on delivery regardless of payment status for goods we have begun to use.",fb1:"Risk on delivery to site; title on delivery or payment, whichever first for used goods.",fb2:"Risk on delivery; title on payment with a licence to use pending payment.",esc:"Risk passing at the seller's dock while goods are in transit at our expense with no insurance."}
         : {pref:"Risk passes on dispatch (Ex Works/FCA); title retained until payment in full, with a retention-of-title and repossession right.",fb1:"Risk on delivery to carrier; title retained until payment.",fb2:"Risk on delivery to site; title on payment.",esc:"Title passing before payment with no retention-of-title protection against buyer insolvency."} },
@@ -876,7 +876,7 @@ CTYPE.reseller = { label:"Reseller / Channel / Distribution Agreement", sub:"App
       pos:(r,st)=>r==="principal"
         ? {pref:"A limited, revocable, non-transferable trademark licence for resale only, to our brand guidelines, with all goodwill vesting in us and no sub-branding.",fb1:"Limited brand licence to guidelines, goodwill to us, revocable on termination.",fb2:"Brand-use licence for resale under our guidelines.",esc:"The reseller acquiring rights in our marks, registering domains, or co-branding without control."}
         : {pref:"A clear licence to use the principal's marks for marketing and resale throughout the term, including a reasonable sell-off period after termination.",fb1:"Brand-use licence for the term with a short post-termination sell-off.",fb2:"Brand-use licence for resale during the term.",esc:"No right to reference the brand we are selling, or immediate cessation leaving us with unsellable stock."} },
-    { name:"Termination & Sell-Off / Compensation", why:"Exit terms — and whether the reseller is compensated or can clear stock.",
+    { name:"Termination & Sell-Off / Compensation", why:"Exit terms, and whether the reseller is compensated or can clear stock.",
       pos:(r,st)=>r==="principal"
         ? {pref:"Termination on notice or for breach, no goodwill/termination compensation, buy-back of stock at our option at cost.",fb1:"Termination on reasonable notice with optional stock buy-back, no compensation.",fb2:"Termination on notice with a defined sell-off period.",esc:"Statutory agency-style compensation applying, or an obligation to buy back all stock at full price."}
         : {pref:"Long termination notice, a sell-off period, buy-back of unsold stock at cost, and compensation where local law provides it.",fb1:"Reasonable notice, sell-off period and stock buy-back at cost.",fb2:"Notice period with a defined sell-off window.",esc:"Termination on short notice with no sell-off and no buy-back, stranding our investment and stock."} }
@@ -920,7 +920,7 @@ CTYPE.loan = { label:"Loan / Facility Agreement", sub:"Borrowing or lending mone
       pos:(r,st)=>r==="borrower"
         ? {pref:"Prepayment permitted at any time without penalty or break cost, with a repayment schedule and a grace period before default.",fb1:"Prepayment with minimal break costs and a defined grace period.",fb2:"Prepayment with reasonable notice and limited break costs.",esc:"Lock-in with heavy prepayment penalties and no grace period on scheduled payments."}
         : {pref:"Scheduled amortisation, prepayment only on notice with break costs and a prepayment fee, and no grace beyond a short cure period.",fb1:"Prepayment on notice with break costs; short cure period on defaults.",fb2:"Prepayment with reasonable notice and defined break costs.",esc:"Unrestricted penalty-free prepayment that destroys our expected return, with long grace periods."} },
-    { name:"Security & Guarantees", why:"What backs the loan — collateral and personal/corporate guarantees.",
+    { name:"Security & Guarantees", why:"What backs the loan, collateral and personal/corporate guarantees.",
       pos:(r,st)=>r==="borrower"
         ? {pref:"Security limited to specified assets, no personal guarantees from founders, and release of security on repayment within a short period.",fb1:"Defined asset security, corporate guarantee only, prompt release on repayment.",fb2:"Security over named assets with a reasonable release mechanism.",esc:"All-asset floating charges plus unlimited personal guarantees from founders for a corporate facility."}
         : {pref:"First-ranking security over key assets, a corporate guarantee and, for closely-held borrowers, a founder guarantee, with release only on full repayment.",fb1:"Security over principal assets plus guarantees, released on repayment.",fb2:"Defined security package with guarantees proportionate to risk.",esc:"An unsecured facility to a thinly-capitalised borrower with no guarantee or recourse."} },
@@ -954,7 +954,7 @@ CTYPE.sha = { label:"Shareholders' / Investment Agreement", sub:"Equity investme
       pos:(r,st)=>r==="company"
         ? {pref:"Vesting with meaningful credit for time already served, good-leaver treatment retaining vested shares, and bad-leaver only for serious cause.",fb1:"4-year vesting with past-service credit and good/bad-leaver distinction.",fb2:"Standard vesting with a fair leaver framework.",esc:"Full reverse-vesting from zero with all shares forfeitable, or bad-leaver triggered by ordinary departure."}
         : {pref:"4-year reverse vesting with a 1-year cliff, limited past-service credit, and bad-leaver forfeiture for cause or early voluntary exit.",fb1:"4-year vesting with a cliff and defined leaver rules.",fb2:"Vesting over 3–4 years with good/bad-leaver distinction.",esc:"Founders fully vested at close with no forfeiture if they walk away early."} },
-    { name:"Drag-Along & Tag-Along", why:"Rules for forcing or joining a sale — protecting both control and minority value.",
+    { name:"Drag-Along & Tag-Along", why:"Rules for forcing or joining a sale, protecting both control and minority value.",
       pos:(r,st)=>r==="company"
         ? {pref:"Tag-along for all holders on any founder/major sale, drag-along only with a board and majority-holder threshold including founders, at a fair price.",fb1:"Tag for minorities; drag needing a high consent threshold including founders.",fb2:"Balanced tag and drag with defined thresholds.",esc:"A drag exercisable by the investor alone to force a sale founders oppose at any price."}
         : {pref:"Drag-along on an investor-supported majority to deliver a clean exit, with tag-along rights for us on any founder sale.",fb1:"Drag on a defined majority including investor consent; tag for investors.",fb2:"Balanced drag and tag with investor protections.",esc:"No drag right, letting a minority block a value-maximising exit, or no tag leaving us behind on a founder sale."} }
@@ -983,7 +983,7 @@ REGIME.data_processing = { label:"Data Processing Terms", short:"Data Processing
   ] };
 
 /* India DPDPA */
-REGIME.dpdpa = { label:"India — Digital Personal Data Protection Act, 2023", short:"DPDPA (India)", region:["India"], appliesTo:["msa","saas","dpa","consultancy"],
+REGIME.dpdpa = { label:"India: Digital Personal Data Protection Act, 2023", short:"DPDPA (India)", region:["India"], appliesTo:["msa","saas","dpa","consultancy"],
   note:"Where personal data of individuals in India is processed. Roles are Data Fiduciary and Data Processor.",
   auto:(j,i)=>j==="india",
   clauses:[
@@ -995,18 +995,18 @@ REGIME.dpdpa = { label:"India — Digital Personal Data Protection Act, 2023", s
   ] };
 
 /* EU GDPR DPA */
-REGIME.gdpr_dpa = { label:"EU — GDPR (Article 28 Processor Terms)", short:"GDPR (EU)", region:["EU"], appliesTo:["msa","saas","dpa","consultancy"],
+REGIME.gdpr_dpa = { label:"EU: GDPR (Article 28 Processor Terms)", short:"GDPR (EU)", region:["EU"], appliesTo:["msa","saas","dpa","consultancy"],
   note:"Where personal data of individuals in the EU/EEA is processed. Article 28 mandates specific processor terms.",
   auto:(j,i)=>_isEU(j),
   clauses:[
-    { name:"Article 28 Mandatory Terms", why:"GDPR requires a defined set of processor obligations — missing any one makes the DPA non-compliant.", pref:"All Article 28(3) terms present: documented instructions, confidentiality, security, sub-processor control, data-subject assistance, deletion/return, audit, and breach notice.", fb1:"Full Article 28(3) term set with our standard positions.", fb2:"Article 28(3) terms as customarily drafted.", esc:"A DPA missing any Article 28(3) element — it will not satisfy a supervisory authority." },
+    { name:"Article 28 Mandatory Terms", why:"GDPR requires a defined set of processor obligations; missing any one makes the DPA non-compliant.", pref:"All Article 28(3) terms present: documented instructions, confidentiality, security, sub-processor control, data-subject assistance, deletion/return, audit, and breach notice.", fb1:"Full Article 28(3) term set with our standard positions.", fb2:"Article 28(3) terms as customarily drafted.", esc:"A DPA missing any Article 28(3) element; it will not satisfy a supervisory authority." },
     { name:"Breach Notification (72-hour chain)", why:"Your own 72-hour duty to the authority starts before you even hear from the processor.", pref:"Notification without undue delay and within 24–48 hours of awareness, with all Article 33 information.", fb1:"Notification within 48 hours with Article 33 detail as available.", fb2:"Notification without undue delay with staged information.", esc:"No numeric deadline, risking breach of our own 72-hour reporting duty." },
     { name:"International Transfers (SCCs / IDTA)", why:"Moving data outside the EEA needs a valid transfer mechanism that stays valid.", pref:"Current EU SCCs incorporated with a transfer-impact assessment and a duty to re-paper if invalidated.", fb1:"SCCs incorporated with a duty to adopt a valid replacement on invalidation.", fb2:"Valid transfer mechanism referenced with a cooperation duty.", esc:"Silence on transfers outside the EEA, or reliance on an invalidated mechanism." },
     { name:"Audit & Inspection Rights", why:"GDPR gives controllers audit rights over processors.", pref:"Certification/report by default plus a for-cause on-site audit right after incidents.", fb1:"Certification plus for-cause on-site audit on reasonable notice.", fb2:"Certification-based assurance with a reserved for-cause right.", esc:"No audit right, or a processor able to refuse audit after a confirmed breach." }
   ] };
 
 /* UK GDPR */
-REGIME.uk_gdpr = { label:"UK — UK GDPR & Data Protection Act 2018", short:"UK GDPR", region:["UK"], appliesTo:["msa","saas","dpa"],
+REGIME.uk_gdpr = { label:"UK: UK GDPR & Data Protection Act 2018", short:"UK GDPR", region:["UK"], appliesTo:["msa","saas","dpa"],
   note:"Where personal data of individuals in the UK is processed post-Brexit.",
   auto:(j,i)=>j==="uk",
   clauses:[
@@ -1016,7 +1016,7 @@ REGIME.uk_gdpr = { label:"UK — UK GDPR & Data Protection Act 2018", short:"UK 
   ] };
 
 /* US CCPA/CPRA */
-REGIME.ccpa = { label:"US — CCPA / CPRA (California)", short:"CCPA/CPRA (US)", region:["US"], appliesTo:["msa","saas","dpa"],
+REGIME.ccpa = { label:"US: CCPA / CPRA (California)", short:"CCPA/CPRA (US)", region:["US"], appliesTo:["msa","saas","dpa"],
   note:"Where personal information of California residents is processed. Vendor should be a 'service provider', not a third party.",
   auto:(j,i)=>_isUSA(j),
   clauses:[
@@ -1026,17 +1026,17 @@ REGIME.ccpa = { label:"US — CCPA / CPRA (California)", short:"CCPA/CPRA (US)",
   ] };
 
 /* US HIPAA */
-REGIME.hipaa = { label:"US — HIPAA (Protected Health Information)", short:"HIPAA (US)", region:["US"], appliesTo:["msa","saas","dpa"],
+REGIME.hipaa = { label:"US: HIPAA (Protected Health Information)", short:"HIPAA (US)", region:["US"], appliesTo:["msa","saas","dpa"],
   note:"Where US protected health information (PHI) is handled. A Business Associate Agreement (BAA) is mandatory.",
   auto:(j,i)=>_isUSA(j)&&i==="healthcare",
   clauses:[
-    { name:"Business Associate Agreement (BAA)", why:"HIPAA requires a BAA before any PHI is shared with a vendor.", pref:"A full BAA incorporated, with the vendor a Business Associate bound to the Security and Privacy Rules and no use of PHI beyond the BAA.", fb1:"BAA incorporated with standard HIPAA obligations.", fb2:"BAA referencing the Security and Privacy Rules.", esc:"PHI disclosed with no BAA in place — a HIPAA violation in itself." },
+    { name:"Business Associate Agreement (BAA)", why:"HIPAA requires a BAA before any PHI is shared with a vendor.", pref:"A full BAA incorporated, with the vendor a Business Associate bound to the Security and Privacy Rules and no use of PHI beyond the BAA.", fb1:"BAA incorporated with standard HIPAA obligations.", fb2:"BAA referencing the Security and Privacy Rules.", esc:"PHI disclosed with no BAA in place; a HIPAA violation in itself." },
     { name:"Safeguards & Breach Notification", why:"HIPAA mandates safeguards and prompt breach reporting up the chain.", pref:"Administrative, physical and technical safeguards per the Security Rule, with breach notice within 24–48 hours to support our reporting duties.", fb1:"Security Rule safeguards with breach notice within our deadlines.", fb2:"Defined safeguards with prompt breach notification.", esc:"No specified safeguards or a notification window that breaches the Breach Notification Rule." },
     { name:"Subcontractor Flow-Down", why:"Business Associates must bind their subcontractors to equivalent BAA terms.", pref:"All subcontractors handling PHI bound by equivalent BAA terms, with the vendor liable for their compliance.", fb1:"BAA flow-down to subcontractors with vendor responsibility.", fb2:"Flow-down of safeguards to subcontractors.", esc:"Subcontractors touching PHI with no BAA flow-down." }
   ] };
 
 /* US GLBA */
-REGIME.glba = { label:"US — GLBA Safeguards Rule (Financial)", short:"GLBA (US)", region:["US"], appliesTo:["msa","saas"],
+REGIME.glba = { label:"US: GLBA Safeguards Rule (Financial)", short:"GLBA (US)", region:["US"], appliesTo:["msa","saas"],
   note:"Where US consumer financial information is handled by a service provider to a financial institution.",
   auto:(j,i)=>_isUSA(j)&&i==="finance",
   clauses:[
@@ -1045,7 +1045,7 @@ REGIME.glba = { label:"US — GLBA Safeguards Rule (Financial)", short:"GLBA (US
   ] };
 
 /* EU DORA */
-REGIME.dora = { label:"EU — DORA (Digital Operational Resilience Act)", short:"DORA (EU)", region:["EU"], appliesTo:["msa","saas","dpa","licence"],
+REGIME.dora = { label:"EU: DORA (Digital Operational Resilience Act)", short:"DORA (EU)", region:["EU"], appliesTo:["msa","saas","dpa","licence"],
   note:"Where a financial entity engages an ICT third-party provider. Mandatory contractual provisions apply, stricter for critical/important functions.",
   auto:(j,i)=>(_isEU(j)||j==="uk"||j==="ireland")&&i==="finance",
   clauses:[
@@ -1058,7 +1058,7 @@ REGIME.dora = { label:"EU — DORA (Digital Operational Resilience Act)", short:
   ] };
 
 /* EU NIS2 */
-REGIME.nis2 = { label:"EU — NIS2 Directive (Cybersecurity)", short:"NIS2 (EU)", region:["EU"], appliesTo:["msa","saas"],
+REGIME.nis2 = { label:"EU: NIS2 Directive (Cybersecurity)", short:"NIS2 (EU)", region:["EU"], appliesTo:["msa","saas"],
   note:"Where you are an essential/important entity relying on ICT suppliers under NIS2 supply-chain security duties.",
   auto:(j,i)=>_isEU(j)&&["it","saas","telecom","energy","healthcare","finance","logistics"].indexOf(i)>=0,
   clauses:[
@@ -1068,7 +1068,7 @@ REGIME.nis2 = { label:"EU — NIS2 Directive (Cybersecurity)", short:"NIS2 (EU)"
   ] };
 
 /* EU AI Act */
-REGIME.eu_ai_act = { label:"EU — AI Act", short:"EU AI Act", region:["EU"], appliesTo:["msa","saas","licence"],
+REGIME.eu_ai_act = { label:"EU: AI Act", short:"EU AI Act", region:["EU"], appliesTo:["msa","saas","licence"],
   note:"Where an AI system is provided or deployed and EU AI Act obligations (risk classification, transparency) apply.",
   auto:(j,i)=>_isEU(j)&&["it","saas"].indexOf(i)>=0,
   clauses:[
@@ -1078,7 +1078,7 @@ REGIME.eu_ai_act = { label:"EU — AI Act", short:"EU AI Act", region:["EU"], ap
   ] };
 
 /* UK PRA/FCA outsourcing */
-REGIME.pra_fca = { label:"UK — PRA/FCA Outsourcing & Operational Resilience", short:"PRA/FCA (UK)", region:["UK"], appliesTo:["msa","saas"],
+REGIME.pra_fca = { label:"UK: PRA/FCA Outsourcing & Operational Resilience", short:"PRA/FCA (UK)", region:["UK"], appliesTo:["msa","saas"],
   note:"Where a UK-regulated financial firm outsources a material/important function (SS2/21 and FCA SYSC expectations).",
   auto:(j,i)=>j==="uk"&&i==="finance",
   clauses:[
@@ -1088,7 +1088,7 @@ REGIME.pra_fca = { label:"UK — PRA/FCA Outsourcing & Operational Resilience", 
   ] };
 
 /* Australia CPS 230 */
-REGIME.cps230 = { label:"Australia — APRA CPS 230 (Operational Risk)", short:"CPS 230 (AU)", region:["APAC"], appliesTo:["msa","saas"],
+REGIME.cps230 = { label:"Australia: APRA CPS 230 (Operational Risk)", short:"CPS 230 (AU)", region:["APAC"], appliesTo:["msa","saas"],
   note:"Where an APRA-regulated entity uses a material service provider under CPS 230.",
   auto:(j,i)=>j==="australia"&&i==="finance",
   clauses:[
@@ -1098,7 +1098,7 @@ REGIME.cps230 = { label:"Australia — APRA CPS 230 (Operational Risk)", short:"
   ] };
 
 /* Australia Privacy Act */
-REGIME.au_privacy = { label:"Australia — Privacy Act 1988 (APPs)", short:"AU Privacy", region:["APAC"], appliesTo:["msa","saas","dpa"],
+REGIME.au_privacy = { label:"Australia: Privacy Act 1988 (APPs)", short:"AU Privacy", region:["APAC"], appliesTo:["msa","saas","dpa"],
   note:"Where personal information of individuals in Australia is handled under the Australian Privacy Principles.",
   auto:(j,i)=>j==="australia",
   clauses:[
@@ -1108,7 +1108,7 @@ REGIME.au_privacy = { label:"Australia — Privacy Act 1988 (APPs)", short:"AU P
   ] };
 
 /* Singapore PDPA */
-REGIME.sg_pdpa = { label:"Singapore — PDPA 2012", short:"SG PDPA", region:["APAC"], appliesTo:["msa","saas","dpa"],
+REGIME.sg_pdpa = { label:"Singapore: PDPA 2012", short:"SG PDPA", region:["APAC"], appliesTo:["msa","saas","dpa"],
   note:"Where personal data of individuals in Singapore is processed; vendor acts as a data intermediary.",
   auto:(j,i)=>j==="singapore",
   clauses:[
@@ -1118,7 +1118,7 @@ REGIME.sg_pdpa = { label:"Singapore — PDPA 2012", short:"SG PDPA", region:["AP
   ] };
 
 /* Singapore MAS outsourcing */
-REGIME.mas = { label:"Singapore — MAS Outsourcing & TRM Guidelines", short:"MAS (SG)", region:["APAC"], appliesTo:["msa","saas"],
+REGIME.mas = { label:"Singapore: MAS Outsourcing & TRM Guidelines", short:"MAS (SG)", region:["APAC"], appliesTo:["msa","saas"],
   note:"Where a MAS-regulated financial institution outsources a material function (Outsourcing + Technology Risk Management).",
   auto:(j,i)=>j==="singapore"&&i==="finance",
   clauses:[
@@ -1128,7 +1128,7 @@ REGIME.mas = { label:"Singapore — MAS Outsourcing & TRM Guidelines", short:"MA
   ] };
 
 /* PCI-DSS */
-REGIME.pci_dss = { label:"Global — PCI-DSS (Payment Card Data)", short:"PCI-DSS", region:["Global"], appliesTo:["msa","saas","reseller"],
+REGIME.pci_dss = { label:"Global: PCI-DSS (Payment Card Data)", short:"PCI-DSS", region:["Global"], appliesTo:["msa","saas","reseller"],
   note:"Where cardholder data is stored, processed or transmitted by a service provider.",
   auto:(j,i)=>["finance","retail","hospitality"].indexOf(i)>=0,
   clauses:[
@@ -1138,7 +1138,7 @@ REGIME.pci_dss = { label:"Global — PCI-DSS (Payment Card Data)", short:"PCI-DS
   ] };
 
 /* ISO 27001 */
-REGIME.iso27001 = { label:"Global — ISO/IEC 27001 (Information Security)", short:"ISO 27001", region:["Global"], appliesTo:["msa","saas","dpa","licence"],
+REGIME.iso27001 = { label:"Global: ISO/IEC 27001 (Information Security)", short:"ISO 27001", region:["Global"], appliesTo:["msa","saas","dpa","licence"],
   note:"Where you require a vendor to evidence a certified information-security management system.",
   auto:(j,i)=>["it","saas","finance","healthcare","telecom","legal"].indexOf(i)>=0,
   clauses:[
@@ -1148,7 +1148,7 @@ REGIME.iso27001 = { label:"Global — ISO/IEC 27001 (Information Security)", sho
   ] };
 
 /* BCP / Operational Resilience */
-REGIME.bcp = { label:"Global — Business Continuity & Operational Resilience", short:"BCP / Resilience", region:["Global"], appliesTo:["msa","saas"],
+REGIME.bcp = { label:"Global: Business Continuity & Operational Resilience", short:"BCP / Resilience", region:["Global"], appliesTo:["msa","saas"],
   note:"Where continuity of a business-critical service matters, independent of a specific regulator.",
   auto:(j,i)=>["finance","it","saas","telecom","energy","healthcare","logistics"].indexOf(i)>=0,
   clauses:[
@@ -1277,7 +1277,7 @@ function buildDoc(){
   html+='</div>';
 
   if(!S.types.length){
-    $("doc").innerHTML='<div class="placeholder">Pick one or more contract types on the left to generate your playbook.<br><br>For each mandatory clause you will get your Preferred position, two ordered fallbacks and the point to walk away or escalate — flipped to your side of the deal.</div>';
+    $("doc").innerHTML='<div class="placeholder">Pick one or more contract types on the left to generate your playbook.<br><br>For each mandatory clause you will get your Preferred position, two ordered fallbacks and the point to walk away or escalate; flipped to your side of the deal.</div>';
     $("countPill").textContent="";
     return;
   }
@@ -1286,9 +1286,9 @@ function buildDoc(){
   html+='<h2 class="docsec">How to use this playbook</h2>';
   html+='<div class="clause" style="border-bottom:none">';
   html+='<div class="pos p1"><span class="plab">Preferred</span>The position to open with and hold if you can. It is the most favourable term your company should reasonably ask for in '+esc(stanceLabel.split(" (")[0].toLowerCase())+' mode.</div>';
-  html+='<div class="pos p2"><span class="plab">Fallback 1</span>The first concession — still comfortable. Move here only once the counterparty pushes back with a genuine reason.</div>';
+  html+='<div class="pos p2"><span class="plab">Fallback 1</span>The first concession, still comfortable. Move here only once the counterparty pushes back with a genuine reason.</div>';
   html+='<div class="pos p3"><span class="plab">Fallback 2</span>The last position you can accept at team level. Beyond this, the risk needs a conscious decision.</div>';
-  html+='<div class="pos pw"><span class="plab">Walk away</span>Do not agree past this at working level — escalate to Legal / the deal owner, or be prepared to walk. This is your red line.</div>';
+  html+='<div class="pos pw"><span class="plab">Walk away</span>Do not agree past this at working level; escalate to Legal / the deal owner, or be prepared to walk. This is your red line.</div>';
   html+='</div>';
 
   /* Clause sections per contract type */
@@ -1311,7 +1311,7 @@ function buildDoc(){
       const r=REGIME[k];
       /* only show if it applies to at least one selected type (or applies to all) */
       const relevant = r.appliesTo==="*" || S.types.some(tk=>r.appliesTo.indexOf(tk)>=0);
-      if(!relevant && r.appliesTo!=="*") { /* still show — user explicitly ticked it */ }
+      if(!relevant && r.appliesTo!=="*") { /* still show; user explicitly ticked it */ }
       html+='<h3 class="ctype">'+esc(r.label)+' <span class="regtag">Regime overlay</span></h3>';
       html+='<div class="roleline">'+esc(r.note)+' &nbsp;&middot;&nbsp; '+r.clauses.length+' mandatory clauses</div>';
       r.clauses.forEach(c=>{
@@ -1322,17 +1322,17 @@ function buildDoc(){
   }
 
   /* Escalation summary */
-  html+='<h2 class="docsec">Walk-away summary — do not cross without escalation</h2>';
+  html+='<h2 class="docsec">Walk-away summary: do not cross without escalation</h2>';
   html+='<table class="matrix"><tr><th>Clause</th><th>Red line</th></tr>';
   S.types.forEach(k=>{
     const t=CTYPE[k]; const role=S.roles[k]||t.roles[0].v; const j2=JUR[S.jur];
-    t.clauses.forEach(c=>{ const p=c.pos(role,S.stance,j2); html+='<tr><td>'+esc(t.label.split(" (")[0])+" — "+esc(c.name)+'</td><td>'+esc(p.esc)+'</td></tr>'; });
+    t.clauses.forEach(c=>{ const p=c.pos(role,S.stance,j2); html+='<tr><td>'+esc(t.label.split(" (")[0])+": "+esc(c.name)+'</td><td>'+esc(p.esc)+'</td></tr>'; });
   });
-  activeRegs.forEach(k=>{ REGIME[k].clauses.forEach(c=>{ html+='<tr><td>'+esc(REGIME[k].short)+" — "+esc(c.name)+'</td><td>'+esc(c.esc)+'</td></tr>'; }); });
+  activeRegs.forEach(k=>{ REGIME[k].clauses.forEach(c=>{ html+='<tr><td>'+esc(REGIME[k].short)+": "+esc(c.name)+'</td><td>'+esc(c.esc)+'</td></tr>'; }); });
   html+='</table>';
 
-  html+='<p class="stamp-note">This playbook sets out negotiating positions, not legal advice on any specific contract. Positions reflect common market practice for the selected contract types, your side of the deal, jurisdiction and regimes; they are a starting point to be reviewed and tuned by a qualified lawyer before you rely on them for a material, unusual or regulated deal. Regulatory regimes change — revisit the overlay clauses, and the governing law and data-protection references, at least annually.</p>';
-  html+='<div class="doccontrol"><span>Prepared by: '+esc(preparedBy)+'</span><span>Date: '+esc(dateStr)+'</span><span>Confidential — internal negotiation reference</span></div>';
+  html+='<p class="stamp-note">This playbook sets out negotiating positions, not legal advice on any specific contract. Positions reflect common market practice for the selected contract types, your side of the deal, jurisdiction and regimes; they are a starting point to be reviewed and tuned by a qualified lawyer before you rely on them for a material, unusual or regulated deal. Regulatory regimes change; revisit the overlay clauses, and the governing law and data-protection references, at least annually.</p>';
+  html+='<div class="doccontrol"><span>Prepared by: '+esc(preparedBy)+'</span><span>Date: '+esc(dateStr)+'</span><span>Confidential: internal negotiation reference</span></div>';
 
   $("doc").innerHTML=html;
   $("countPill").textContent=clauseCount+" clauses · "+S.types.length+" contract type"+(S.types.length>1?"s":"")+(activeRegs.length?(" · "+activeRegs.length+" regime"+(activeRegs.length>1?"s":"")):"");

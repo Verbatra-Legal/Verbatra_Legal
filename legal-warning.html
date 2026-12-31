@@ -508,6 +508,13 @@ let _pendingExport = null;
 
 const $ = id => document.getElementById(id);
 
+/* last pass over the wording: "on the 3rd day", "1 month" / "2 months", no double full stop after "Co." */
+function tidy(h){
+  return h.replace(/\b(on|from|since|dated|until) (\d{1,2}(?:st|nd|rd|th) day of )/g,'$1 the $2')
+    .replace(/(\S+) (day|week|month|year)\(s\)/g,function(_,n,u){return n+' '+u+(n==='1'?'':'s');})
+    .replace(/\b1 days' /g,"1 day's ").replace(/\b(within|of|for) 1 (day|month|year)s\b/g,'$1 1 $2')
+    .replace(/([A-Za-z\])])\.\.(?!\.)/g,'$1.');
+}
 function ordn(n){const s=["th","st","nd","rd"],x=n%100;return n+(s[(x-20)%10]||s[x]||s[0]);}
 function fmtDate(iso){
   if(!iso) return "[\u2022], 20[\u2022]";
@@ -522,7 +529,7 @@ function money(code, amt){return code+" "+Number(amt||0).toLocaleString("en-US")
 
 /* doc render wrapper, call render() to refresh */
 function _renderAll(){
-  $("doc").innerHTML = doc();
+  $("doc").innerHTML = tidy(doc());
 }
 function render(){ _renderAll(); }
 
@@ -640,7 +647,7 @@ function doc(){
   body += '<p>Dear '+or(v("toName"),"[Recipient]")+',</p>';
   body += '<p>This notice is sent on behalf of '+or(v("fromName"),"[Sender]")+', having its address at '+or(v("fromAddr"),"[address]")+' (hereinafter the <b>"Sender"</b>), and is addressed to you in your capacity as the responsible party.</p>';
   body += '<p>We have been instructed to bring to your attention the following:</p>';
-  body += '<p><b>1. Background.</b> '+or(v("facts"),"[Set out, in clear and dated terms, the facts giving rise to this notice.]")+(v("reference")?' This matter arises under and in connection with '+v("reference")+'.':'')+'</p>';
+  body += '<p><b>1. Background.</b> '+or(v("facts"),"[Set out, in clear and dated terms, the facts giving rise to this notice.]").trim().replace(/([^.!?:;\]])$/,'$1.')+(v("reference")?' This matter arises under and in connection with '+v("reference")+'.':'')+'</p>';
   body += '<p><b>2. The Sender\'s position.</b> The Sender considers your conduct to constitute '+natureMap[nature]+' and to cause it loss, damage and injury. The conduct is wrongful, must cease immediately, and must be remedied.</p>';
   body += '<p><b>3. Demand.</b> The Sender accordingly calls upon you, within '+dl+' days from the date of this notice, to do all of the following: '+or(v("demand"),"[set out the precise relief sought]")+'.';
   if(amt && Number(amt)>0) body += ' In addition, you are required to pay to the Sender the sum of '+curMoney(amt)+', representing the amount presently quantifiable.';
@@ -648,7 +655,7 @@ function doc(){
 
   if(chk("willEscalate")) body += '<p><b>4. Consequences of non-compliance.</b> If you fail to comply with this notice within the time prescribed, the Sender shall be constrained to institute appropriate civil and/or criminal proceedings against you before '+j.courts+', without further reference to you, and at your sole risk as to costs and consequences.</p>';
 
-  if(chk("reserveRights")) body += '<p><b>5. Reservation of rights.</b> Nothing in this notice shall be construed as a waiver of any right or remedy available to the Sender, all of which are expressly reserved.</p>';
+  if(chk("reserveRights")) body += '<p><b>'+(chk("willEscalate")?5:4)+'. Reservation of rights.</b> Nothing in this notice shall be construed as a waiver of any right or remedy available to the Sender, all of which are expressly reserved.</p>';
 
   body += '<p>This notice is sent without prejudice to all rights and remedies available to the Sender at law and in equity.</p>';
   body += '<p style="break-after:avoid;page-break-after:avoid">Yours faithfully,</p>';

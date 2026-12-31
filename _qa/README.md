@@ -1,6 +1,6 @@
 # Verbatra QA/QC
 
-**The twice-daily QA run follows `_qa/QA_PLAYBOOK.md`.**
+**The twice-daily QA run follows `_qa/QA_PLAYBOOK.md`. The tools QA (three times a day) follows `_qa/TOOLS_PLAYBOOK.md`.**
 
 **Read `_qa/STATE.md` first** — it is the current product state every automated run follows. Update it in the same commit as any product or structure change.
 
@@ -17,6 +17,8 @@ Run `bash _qa/run_all.sh` from the repo root. It runs:
 - `qc_chat.py`: the Ask Verbatra widget in a real browser against a mocked `chat` function: keyword suggestion card (tool + course chips) and its local fallback from /chat-catalog.json, topic chips, open, answer + source links (verbatra.com only), the conversation sent with follow-ups and kept across pages, New chat, busy/error/offline replies (not sent back as history), slow answers, XSS, phone layout, hidden in print, loaded once on every page
 - `qc_calculators.py`: every legal calculator, on phone and desktop, against the cases in `calculators.json` (dates worked out from the law)
 - `qc_coverage.py`: finds what QA does not test yet, using `coverage.json`; also old chatbot text, passed dates and what changed since `last_pass.json`. A report in run_all; the QA run uses `--strict` and `--supabase` (rows from `sql/inventory.sql`)
+- `qc_redliner_mix.js`: the same contracts with other names, titles, numbering and signatures must give the same redlines
+- `qc_tools.py` (one sample per tool here, four in the tools QA): every generator with other options and sample data, and the risk review on risky and fair contracts
 - `qc_scroll.py`: the mouse wheel moves the page at once (Arnav, 31 Dec 2026)
 - `qc_width.py`: every page fills the desktop screen at 1366, 1536 and 1920 px (Arnav, 31 Dec 2026)
 - `qc_practice.js`, `qc_practice.py`: redlining practice marking, 1,000 built contracts, no repeats, and the page in a browser

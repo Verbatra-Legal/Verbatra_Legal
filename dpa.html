@@ -517,6 +517,13 @@ let _pendingExport = null;
 
 const $ = id => document.getElementById(id);
 
+/* last pass over the wording: "on the 3rd day", "1 month" / "2 months", no double full stop after "Co." */
+function tidy(h){
+  return h.replace(/\b(on|from|since|dated|until) (\d{1,2}(?:st|nd|rd|th) day of )/g,'$1 the $2')
+    .replace(/(\S+) (day|week|month|year)\(s\)/g,function(_,n,u){return n+' '+u+(n==='1'?'':'s');})
+    .replace(/\b1 days' /g,"1 day's ").replace(/\b(within|of|for) 1 (day|month|year)s\b/g,'$1 1 $2')
+    .replace(/([A-Za-z\])])\.\.(?!\.)/g,'$1.');
+}
 function ordn(n){const s=["th","st","nd","rd"],x=n%100;return n+(s[(x-20)%10]||s[x]||s[0]);}
 function fmtDate(iso){
   if(!iso) return "[\u2022], 20[\u2022]";
@@ -531,7 +538,7 @@ function money(code, amt){return code+" "+Number(amt||0).toLocaleString("en-US")
 
 /* doc render wrapper, call render() to refresh */
 function _renderAll(){
-  $("doc").innerHTML = doc();
+  $("doc").innerHTML = tidy(doc());
 }
 function render(){ _renderAll(); }
 

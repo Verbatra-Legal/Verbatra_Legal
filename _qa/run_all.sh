@@ -80,6 +80,12 @@ echo; echo "== QC: Contract Negotiator and Redliner (rules, then the page in a b
 node "$QA_DIR/qc_redliner.js" | tail -12; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
 (cd /tmp && timeout 580 python3 "$QA_DIR/qc_redliner.py") 2>&1 | grep -E "FAIL|REDLINER PAGE|Error"; [ "${PIPESTATUS[0]}" = 0 ] || FAIL=1
 
+echo; echo "== QC: the redliner gives the same result for the same contract in other clothes (new seed every hour)"
+node "$QA_DIR/qc_redliner_mix.js" | cut -c1-500; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED: redliner mix"; FAIL=1; }
+
+echo; echo "== QC: every document tool with new sample data, and the risk review (one sample each; the tools QA runs more)"
+(cd /tmp && timeout 400 python3 -I "$QA_DIR/qc_tools.py" "$(($(date +%s) / 3600))" 1) 2>&1 | grep -E "^FAIL|^NOTE|^TOOLS|Error"; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED: tools"; FAIL=1; }
+
 echo; echo "== QC: legal calculators against dates worked out from the law"
 (cd /tmp && timeout 300 python3 -I "$QA_DIR/qc_calculators.py") 2>&1 | grep -E "^CALC|Error"; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STEP FAILED: calculators"; FAIL=1; }
 

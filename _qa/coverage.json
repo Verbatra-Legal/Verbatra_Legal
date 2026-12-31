@@ -11,7 +11,7 @@
   "nda.html": "qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
   "playbook.html": "qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
   "poa.html": "qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
-  "redline.html": "qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
+  "redline.html": "qc_tools.py, qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
   "rent.html": "qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
   "saledeed.html": "qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
   "section-138-notice.html": "qc3.py gate, qc_exports.py, qc_export_review.py, qc_billing.py",
@@ -50,7 +50,7 @@
   "verbatra-motion.js": "qc_scroll.py, qc3.py",
   "verbatra-practice*.js": "qc_practice.js, qc_practice.py",
   "verbatra-qr.js": "qc_upi.py",
-  "verbatra-redline*.js": "qc_redliner.js, qc_redliner.py",
+  "verbatra-redline*.js": "qc_redliner.js, qc_redliner_mix.js, qc_redliner.py, qc_tools.py",
   "verbatra-refer.js": "qc_refer.py",
   "verbatra-upi.js": "qc_upi.py",
   "verbatra-verify.js": "qc3.py"

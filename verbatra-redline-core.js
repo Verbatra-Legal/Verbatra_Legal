@@ -94,7 +94,7 @@
   function structure(paras) {
     var cl = [], cur = null, started = false, units = paras.map(function (p) {
       var s = split(p), b = s.body.trim(), u = { p: p.i, pre: s.pre, body: s.body, num: p.num, style: p.style, inTable: p.inTable };
-      u.heading = !!b && b.length < 90 && (/^heading/i.test(p.style || '') || (b.split(/\s+/).length <= 9 && !/[.;,:]$/.test(b) || (b.split(/\s+/).length <= 7 && /^[^.;,]+[.:]$/.test(b))) && /^[A-Z]/.test(b) && (p.num || s.pre || b === b.toUpperCase() || /^heading/i.test(p.style || '')) && !/\b(?:shall|will|may|must|is|are)\b/.test(b));
+      u.heading = !!b && b.length < 90 && !/^(?:now,? therefore|whereas|between|and|by and between)\b/i.test(b) && (/^heading/i.test(p.style || '') || (b.split(/\s+/).length <= 9 && !/[.;,:]$/.test(b) || (b.split(/\s+/).length <= 7 && /^[^.;,]+[.:]$/.test(b))) && /^[A-Z]/.test(b) && (p.num || s.pre || b === b.toUpperCase() || /^heading/i.test(p.style || '')) && !/\b(?:shall|will|may|must|is|are)\b/.test(b));
       u.sub = /^\s*\(?(?:[a-z]|[ivx]{1,5})[.)]/.test(s.pre) || /^[a-z(]/.test(b);
       var t = /^["\u201C]?([A-Z][^.:;"\u201C\u201D]{2,70})([.:])\s+(?=["\u201C(]?[A-Z(])/.exec(u.body);
       u.title = !u.heading && t && t[1].split(/\s+/).length <= 9 && !/\b(?:shall|will|may|must|is|are|hereby)\b/.test(t[1]) ? t[1] : '';
@@ -104,7 +104,8 @@
     if (bare.length > 2) bare.forEach(function (u) { u.heading = true; });
     units.forEach(function (u) {
       if (!u.body.trim()) return;
-      if (u.heading || (u.title && !u.sub) || (/^\s*\d{1,2}[.)]\s/.test(u.pre) && !u.sub) || (u.num && !u.sub && !(cur && cur.head !== null))) { cur = { title: u.heading ? u.body.trim().replace(/[.:]$/, '') : u.title, head: u.heading ? u.p : null, units: [] }; cl.push(cur); started = true; if (u.heading) return; }
+      if (u.heading || (u.title && !u.sub) || (/^\s*\d{1,2}[.)]\s/.test(u.pre) && !u.sub) || (u.num && !u.sub && !(cur && cur.head !== null && !cur.doc))) { cur = { title: u.heading ? u.body.trim().replace(/[.:]$/, '') : u.title, head: u.heading ? u.p : null, units: [] }; if (u.heading && !cl.length && !u.pre && !u.num) cur.doc = true;      // the title of the document
+        cl.push(cur); started = true; if (u.heading) return; }
       if (!cur) { cur = { title: '', head: null, units: [], intro: !started }; cl.push(cur); }
       cur.units.push(u);
     });
@@ -127,7 +128,15 @@
       .replace(/,?\s*(?:but )?(?:without|not) limit(?:ation|ed) ?(?:to\b)?/gi, function (x) { return /limitation|limited to/i.test(x) && /without limitation|but not limited to/i.test(x) ? '' : x; }).replace(/\b(Rs|No|Ltd|Pvt|Inc|Co)\./g, '$1').replace(/\b(clause|section|article)s? \d+(?:\.\d+)+/gi, '$1 N')      // rules read up to the next full stop, so other full stops go
       .replace(/\b(?:shall|will|is|are) not (?:be )?(?:entitled|authori[sz]ed|permitted|allowed) to\b|\bha(?:s|ve) no right to\b|\bshall have no right to\b/gi, 'may not')
       .replace(/\b(?:(?:shall|will) be|is|are) (?:entitled|authori[sz]ed|permitted|free|at liberty) to\b|\b(?:(?:shall|will) have|has|have|reserves?) the (?:sole |absolute |exclusive )?right to\b|\bmay (?:freely|also|at its (?:sole |absolute )?(?:discretion|option),?)(?= )/gi, 'may'); }
-    var N = norm(full), n = o.nums || {};
+    var END = /^(?:accepted and agreed|agreed and accepted|in witness|as witness|signed (?:by|for|and|in)|signature (?:page|block)|signatures?:?$|for and on behalf|for [^.,]{3,70}(?:limited|ltd\.?|llp|inc\.?|llc|corp\.?|plc|gmbh)$|authori[sz]ed signator|please sign|kindly sign|yours (?:sincerely|faithfully|truly)|sincerely|witness(?:es)?(?: \d)?\s*:?$|executed (?:by|as|on)|the parties have (?:signed|executed))/i, ATTACH = /^(?:exhibit|annex(?:ure)?|appendix|attachment|schedule|order form)\b[\s\-\u2013:.]*(?:[A-Z0-9]{1,4}\b.*)?$/i;
+    /* Signatures, exhibits and order forms come after the body. A new clause never goes there. */
+    var body = 0, stop = false;
+    st.clauses.forEach(function (c) {
+      var h = c.head !== null ? c.title : '';
+      if (body > 2 && (END.test(h) || (ATTACH.test(h) && !/^schedules?$/i.test(h)))) stop = true;
+      c.units.forEach(function (u) { var b = u.body.trim(); if (body > 2 && (END.test(b) && b.length < 400 || ATTACH.test(b) && b.length < 60 || /^(?:signature|signed|print name|name|by|designation|title|date(?: \([^)]*\))?)\s*:/i.test(b) && b.length < 90)) stop = true; u.out = stop; if (!stop && !c.intro) body++; });
+    });
+    var N = norm(st.units.filter(function (u) { return !u.out; }).map(function (u) { return u.pre + u.body; }).join('\n')), n = o.nums || {};
     var D = { n: N, has: function (re) { return re.test(N); }, level: level, role: o.role, law: o.law, city: (o.city || '').trim(),
       industry: o.industry || '' };
     /* The law that will govern: what the contract says, or the user's own country if the contract is silent or the user asks for it. */
@@ -175,7 +184,6 @@
       changes.push(c); return c;
     }
 
-    var END = /^(?:accepted and agreed|agreed and accepted|in witness|as witness|signed (?:by|for|and|in)|signature (?:page|block)|signatures?:?$|for and on behalf|for [^.,]{3,70}(?:limited|ltd\.?|llp|inc\.?|llc|corp\.?|plc|gmbh)$|authori[sz]ed signator|please sign|kindly sign|yours (?:sincerely|faithfully|truly)|sincerely|witness(?:es)?(?: \d)?\s*:?$|executed (?:by|as|on)|the parties have (?:signed|executed))/i, ATTACH = /^(?:exhibit|annex(?:ure)?|appendix|attachment|schedule|order form)\b[\s\-\u2013:.]*(?:[A-Z0-9]{1,4}\b.*)?$/i;
     var ITEM = /(^|[\s,;:])(\((?:[ivx]{1,5}|[a-z]|\d{1,2})\))\s/g;
     function items(t) {        // a list inside one sentence: "shall not: (i) copy ..., (ii) resell ..."
       var at = [], m; ITEM.lastIndex = 0; while ((m = ITEM.exec(t))) { at.push(m.index + m[1].length); ITEM.lastIndex = m.index + m[0].length - 1; }
@@ -278,15 +286,6 @@
       });
       if (dead && c.head !== null && !keepNum) edits.push({ p: c.head, remove: true });
       c.units.forEach(function (u) { if (u.comments && u.comments.length > 1) edits.forEach(function (e) { if (e.p === u.p && e.comment) e.comments = u.comments; }); });   // one Word comment for each point
-    });
-
-    /* Signatures, exhibits and order forms come after the body. A new clause never goes there. */
-    var body = 0, stop = false;
-    st.clauses.forEach(function (c) {
-      var h = c.head !== null ? c.title : '';
-      if (body > 2 && (END.test(h) || (ATTACH.test(h) && !/^schedules?$/i.test(h)))) stop = true;
-      c.units.forEach(function (u) { var b = u.body.trim(); if (body > 2 && (END.test(b) && b.length < 400 || ATTACH.test(b) && b.length < 60 || /^(?:signature|signed|print name|name|by|designation|title|date(?: \([^)]*\))?)\s*:/i.test(b) && b.length < 90)) stop = true; u.out = stop; });
-      if (!stop && !c.intro) body++;
     });
 
     /* ---------- clauses the contract does not have ---------- */
