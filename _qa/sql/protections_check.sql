@@ -28,7 +28,7 @@ select c.relname, c.relrowsecurity rls,
    from pg_policy p where p.polrelid=c.oid) policies
 from pg_class c join pg_namespace n on n.oid=c.relnamespace
 where n.nspname='public' and c.relkind='r' order by 1;
--- expected: kb_chunks, kb_admin, legal_openings_cache, referral_codes, referrals, referral_rewards, learner_answers -> rls=true, anon_priv/auth_priv null, no policies (service role only).
+-- expected: kb_chunks, kb_admin, legal_openings_cache, referral_codes, referrals, referral_rewards, learner_answers, newsletter_choices -> rls=true, anon_priv/auth_priv null, no policies (service role only).
 
 -- 3. RAG KB completeness: compare with the number of entries in kb-source.json (a JSON array)
 select count(*) kb_chunks, count(distinct source_url) kb_pages from public.kb_chunks;

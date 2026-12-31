@@ -20,7 +20,7 @@ def t(name, ok, d=""):
     global n; n += 1; print("%-74s %s %s" % (name, "PASS" if ok else "FAIL", "" if ok else str(d)[:300]))
     if not ok: bad.append(name)
 def ctx(b, new=True, signed=True, me=None, down=False, **k):
-    st = {"ref": [], "cert": [], "me": me or {"code": "ABCD234", "open": True, "available": [], "referrer_earned": False, "joined": 0, "qualified": 0, "asked": False}, "err": []}
+    st = {"ref": [], "cert": [], "me": me or {"code": "ABCD234", "open": True, "available": [], "referrer_earned": False, "joined": 0, "qualified": 0, "asked": False, "news": None}, "err": []}
     u, s = session(new); c = b.new_context(service_workers="block", accept_downloads=True, **k)
     if signed: c.add_init_script("if(!localStorage.getItem('sb-cgjlfxyhyesxrqvcvlyh-auth-token'))localStorage.setItem('sb-cgjlfxyhyesxrqvcvlyh-auth-token',%s)" % json.dumps(json.dumps(s)))
     def router(r):
@@ -34,6 +34,7 @@ def ctx(b, new=True, signed=True, me=None, down=False, **k):
                 if down: return r.fulfill(status=500, headers=h, json={"error": "server_error"})
                 st["ref"].append(body); a = body.get("action")
                 if a == "redeem": return r.fulfill(headers=h, json={"certificate": {"certificate_id": "VBT-2026-ND-QA2222", "name_on_certificate": body["name"], "course_title": "NDA Drafting Masterclass", "issued_at": "2026-12-31T00:00:00Z"}})
+                if a == "news": st["me"]["news"] = body["yes"]; return r.fulfill(headers=h, json={"ok": True})
                 if a == "answer": return r.fulfill(headers=h, json={"ok": True})
                 return r.fulfill(headers=h, json=st["me"])
             if "/functions/v1/certificate" in x:
@@ -61,7 +62,8 @@ with sync_playwright() as pw:
     shot(p, ".vbr", "a.png"); _, s = session(True)
     p.evaluate("s=>localStorage.setItem('sb-cgjlfxyhyesxrqvcvlyh-auth-token',s)", json.dumps(s)); p.goto(B + "/courses.html"); p.wait_for_timeout(1800)
     a = [x["action"] for x in st["ref"]]; t("2. after sign-in: join and group name sent once, then forgotten", a.count("join") == 1 and {"action": "answer", "tag": "amity-law"} in st["ref"] and p.evaluate("localStorage.getItem('vb_ref')") is None, st["ref"])
-    href = p.get_attribute(".vbr a.b.p", "href"); t("3. WhatsApp button carries the learner's own link", href.startswith("https://wa.me/?text=") and "ref%3DABCD234" in href, href)
+    href = p.get_attribute(".vbr a.b.p", "href"); t("3. weekly email is asked, never assumed", p.locator(".vbr-n [data-n='1']").count() == 1 and not any(x["action"] == "news" for x in st["ref"]))
+    t("3. WhatsApp button carries the learner's own link", href.startswith("https://wa.me/?text=") and "ref%3DABCD234" in href, href)
     t("3. no sideways scroll on a phone", p.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0); shot(p, ".vbr", "b.png"); t("3. no script errors", not st["err"], st["err"]); c.close()
     c, p, st = ctx(b, new=False, **PH); p.goto(B + "/courses.html?ref=ZZZZ999"); p.wait_for_timeout(1800); t("4. an existing learner is not sent as a new friend", not any(x["action"] == "join" for x in st["ref"]), st["ref"]); c.close()
     c, p, st = ctx(b, **PH); quiz(p, "course-nda-drafting-q1.html"); t("5. invite card and two questions after a passed quiz", p.locator(".vbr").count() == 2, p.locator(".vbr").count())
@@ -75,6 +77,11 @@ with sync_playwright() as pw:
     for lab, kw in (("no reward", {}), ("invite server down", {"down": True})):
         c, p, st = ctx(b, **PH, **kw); quiz(p, "course-nda-drafting-q2.html"); p.fill("#certName", "Asha Rao"); p.click("#certGen"); p.wait_for_timeout(2500)
         t("7. %s: normal price and payment" % lab, "499" in p.inner_text("#vbcPrice") and "order" in st["cert"], st["cert"]); c.close()
+    c, p, st = ctx(b, **PH); p.goto(B + "/courses.html"); p.wait_for_timeout(1800); shot(p, ".vbr-n", "f.png"); p.click(".vbr-n [data-n='1']"); p.wait_for_timeout(500)
+    t("10. weekly email: Yes is saved and confirmed", {"action": "news", "yes": True} in st["ref"] and "on the list" in p.inner_text(".vbr-n"), st["ref"])
+    p.goto(B + "/courses.html"); p.wait_for_timeout(1800); t("10. not asked again after an answer", p.locator(".vbr-n").count() == 0)
+    p.goto(B + "/account.html#profile"); p.wait_for_timeout(2200); shot(p, ".vbr-n", "g.png"); p.click(".vbr-n [data-n='0']"); p.wait_for_timeout(500)
+    t("10. My Account can stop it", st["ref"][-1] == {"action": "news", "yes": False} and "by email" in p.inner_text(".vbr-n"), st["ref"][-1]); t("10. no script errors", not st["err"], st["err"]); c.close()
     c, p, st = ctx(b, me=dict(R, open=False, available=[]), **PH); p.goto(B + "/courses.html"); p.wait_for_timeout(1800); t("8. offer closed: no invite card", p.locator(".vbr").count() == 0); c.close()
     c, p, st = ctx(b, me=R, viewport={"width": 1366, "height": 900}); p.goto(B + "/account.html#learning"); p.wait_for_timeout(2200); t("9. My Account shows the card", p.locator("#tab-learning .vbr").is_visible()); shot(p, "#tab-learning .vbr", "e.png"); t("9. no script errors", not st["err"], st["err"]); c.close(); b.close()
 print("INVITES: %d/%d passed" % (n - len(bad), n)); sys.exit(1 if bad else 0)

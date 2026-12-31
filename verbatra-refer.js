@@ -71,6 +71,25 @@
     return el;
   }
 
+  /* weekly email: only a Yes here puts a learner on the list. My Account shows the current choice and can change it. */
+  function news(d, always) {
+    if (!d || d.news === undefined || (!always && d.news !== null)) return null;
+    css(); var el = document.createElement('section'); el.className = 'vbr vbr-n'; el.setAttribute('aria-label', 'Weekly email');
+    function draw() {
+      el.innerHTML = d.news === true ? '<h3>Weekly email: on</h3><p>One practical contract skill a week, with news of Verbatra tools, courses and offers.</p><div class="row"><button type="button" class="b" data-n="0">Stop the emails</button></div>' :
+        '<h3>One contract skill a week, by email</h3><p>A clause to redline, how to explain your change, and news of Verbatra tools, courses and offers. You can stop at any time.</p><div class="row"><button type="button" class="b p" data-n="1">Yes, email me</button>' + (d.news === null ? '<button type="button" class="b" data-n="0">No thanks</button>' : '') + '</div><small><a href="/privacy.html">Privacy</a></small>';
+    }
+    draw();
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-n]'); if (!b) return; var yes = b.getAttribute('data-n') === '1'; b.disabled = true;
+      call({ action: 'news', yes: yes }).then(function (r) {
+        if (!r) { b.disabled = false; return; } d.news = yes;
+        if (always) draw(); else if (yes) el.innerHTML = '<p style="margin:0">You are on the list. You can change this in <a href="/account.html">My Account</a>.</p>'; else el.remove();
+      });
+    });
+    return el;
+  }
+
   /* arrived by an invite link */
   var signedIn = window.VBLearn && window.VBLearn.signedIn, ref = saved(), joined = Promise.resolve();
   if (!signedIn) {
@@ -101,12 +120,13 @@
     (window.VBLearn.sync ? window.VBLearn.sync() : Promise.resolve()).then(function () { return me(true); }).then(function (d) {
       if (!d) return; var c = card(d), at = res;
       if (c) { at.parentNode.insertBefore(c, at.nextSibling); at = c; }
-      if (!d.asked) at.parentNode.insertBefore(ask(), at.nextSibling);
+      var q = d.asked ? news(d) : ask(); if (q) at.parentNode.insertBefore(q, at.nextSibling);
     });
   }
   if (res && window.MutationObserver) { new MutationObserver(afterPass).observe(res, { attributes: true, attributeFilter: ['class'] }); afterPass(); }
   if (path === '/account' || path === '/courses') me().then(function (d) {
-    if (path === '/courses') { var h = document.querySelector('.courses-hero'), c = card(d); if (h && c) h.parentNode.insertBefore(c, h.nextSibling); return; }
+    if (path === '/courses') { var h = document.querySelector('.courses-hero'), c = card(d), m = news(d); if (h && m) h.parentNode.insertBefore(m, h.nextSibling); if (h && c) h.parentNode.insertBefore(c, h.nextSibling); return; }
+    var pf = document.getElementById('tab-profile'), w = news(d, true); if (pf && w) pf.appendChild(w);
     ['tab-learning', 'tab-certificates'].forEach(function (id) { var t = document.getElementById(id), c = card(d); if (t && c) t.appendChild(c); });
   });
 })();
