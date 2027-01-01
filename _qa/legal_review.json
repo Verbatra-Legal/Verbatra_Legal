@@ -22,5 +22,14 @@
  "blog-check-ai-case-citations.html": {
   "date": "2026-12-25",
   "note": "checked at publication"
+ },
+ "blog-dpdp-dpa-checklist.html": {
+  "date": "2027-01-01",
+  "note": "QA 11:43: DPDP Act ss.6(1), 6(4), 7, 8(5), 8(6), 10(2), 11-15, 16(1) and DPDP Rules 2025 r.1(4), 7(2) checked; Data Principal rights are ss.11-14 (s.15 is duties), the Act dates from 11 Aug 2023, breach report to the Board within 72 hours applies from 18 months after publication on 13 Nov 2025 (May 2027). Cut unverifiable first-person practice claims (team byline).",
+  "sources": [
+   "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf",
+   "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+   "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf"
+  ]
  }
 }

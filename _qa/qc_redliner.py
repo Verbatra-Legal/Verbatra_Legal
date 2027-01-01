@@ -148,7 +148,11 @@ with sync_playwright() as pw:
     upload(p, make("msa_fair", False), "deal.docx"); p.click("#ar-side [data-v=buy]"); t("R14. country taken from the contract", p.input_value("#ar-country") == "india" and p.is_hidden("#ar-law-box"))
     p.select_option("#ar-industry", "finance"); t("R15. industry says what it adds", "regulator" in p.inner_text("#ar-trade")); GO(p); t("R16. industry adds its clauses", p.locator(".ar-c").count() == 3 and "Reserve Bank" in p.evaluate("JSON.stringify(VBRedlinerTest.state.res.edits)"))
     upload(p, make("msa_fair", False), "deal.docx"); p.click("#ar-side [data-v=buy]"); p.select_option("#ar-industry", ""); p.select_option("#ar-country", "uk"); p.select_option("#ar-law", "mine"); GO(p); t("R17. asking for the law of my own country", "laws of England and Wales" in p.evaluate("JSON.stringify(VBRedlinerTest.state.res.edits)") and p.locator(".ar-c").count() == 1)
-    upload(p, make("emp_risky", False), "job.docx"); t("R18. industry is not asked where it does nothing", p.is_hidden("#ar-ind-box")); p.click("#ar-side [data-v=ee]"); GO(p); t("R19. fallback advice is shown and stays out of the file", p.locator(".ar-fall").count() > 3 and "If they refuse" not in p.evaluate("JSON.stringify(VBRedlinerTest.state.res.edits)"))
+    upload(p, make("emp_risky", False), "job.docx")
+    # the setup panel is already open from the last contract, so wait (up to 5 s) for the new file to be read before judging
+    try: p.wait_for_selector("#ar-ind-box", state="hidden", timeout=5000)
+    except Exception: pass
+    t("R18. industry is not asked where it does nothing", p.is_hidden("#ar-ind-box")); p.click("#ar-side [data-v=ee]"); GO(p); t("R19. fallback advice is shown and stays out of the file", p.locator(".ar-fall").count() > 3 and "If they refuse" not in p.evaluate("JSON.stringify(VBRedlinerTest.state.res.edits)"))
     t("R11. contract text never leaves the browser", not [s for s in SENT if "Confidential Information" in s[1] or "Service Provider" in s[1]], SENT[:2]); errs = [e for e in p.errs if "localStorage" not in e]; t("R12. no script errors", not errs, errs); c.close()
     c, p = ctx(True, 390, 844); p.goto(BASE + "/auto-redline.html"); p.wait_for_selector("#ar-drop"); p.click("#ar-sample"); p.wait_for_selector("#ar-setup:not([hidden])"); p.click("#ar-side [data-v=recv]")
     if SHOT: p.screenshot(path=SHOT + "/ph1.png", full_page=True)
