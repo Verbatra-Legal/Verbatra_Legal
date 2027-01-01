@@ -35,4 +35,4 @@ How many documents were tested, what was wrong, what was fixed and is live, what
 
 ## Open points
 - Section 138 notice: the form accepts a return memo dated before the cheque was presented, or a notice more than 30 days after the memo. Add a warning next to the date fields (not in the document).
-- Trademark letter: the heading says "Without Prejudice", which can stop the sender from relying on the letter in court. Arnav to decide whether to remove it.
+- Decided by Arnav on 1 Jan 2027: the trademark letter has no "Without Prejudice" heading (the sender must be able to rely on it in court). Its last paragraph still reserves all rights. Do not bring the heading back. The legal warning has the same heading: Arnav has not decided on that one.

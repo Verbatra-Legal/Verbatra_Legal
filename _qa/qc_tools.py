@@ -83,6 +83,7 @@ def read(who, t, info):
             if m: bad(who, "an address on two lines is joined without a comma", t[max(0, m.start() - 30):m.end() + 20])
     if not info["pick"].get("_adv", True) and re.search(r"\bmy Client\b|Under instructions from|the Client\b", t): bad(who, "speaks of a client although no advocate sends it")
     if re.search(r"\d\. \(hereinafter|[a-z\d]\. \((?:the|hereinafter) ", t) and not re.search(r"\b(?:Co|Ltd|Inc)\. \((?:the|hereinafter) ", t): bad(who, "a full stop in the middle of a sentence", re.search(r".{50}[a-z\d]\. \((?:the|hereinafter) .{10}", t))
+    if who.startswith("trademark") and (re.search(r"Without Prejudice \u00b7", t) or "without prejudice to all rights" not in t): bad(who, "no Without Prejudice heading, but the closing paragraph must reserve all rights (Arnav, 1 Jan 2027)")
     if len(t) < 1500: bad(who, "document is too short", len(t))
     jur = str(info["pick"].get("jur", "India"))
     if not re.search("India", jur) and not who.startswith(("playbook", "section-138")):

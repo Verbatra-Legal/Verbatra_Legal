@@ -616,7 +616,7 @@ function doc(){
   const dl = or(v("deadline"), "[\u2022]");
 
   let html = '<h1>Cease and Desist, Trademark Infringement</h1>';
-  html += '<div class="sub">Without Prejudice &middot; Governed by '+j.law+'</div>';
+  html += '<div class="sub">Governed by '+j.law+'</div>';
 
   html += '<p class="recital"><b>Date:</b> '+fmtDate(v("dateSent"))+'</p>';
   html += '<p class="recital"><b>To,</b><br>'+or(v("infName"),"[Infringer]")+'<br>'+or(v("infAddr"),"[address]").replace(/\n/g,"<br>")+'</p>';
