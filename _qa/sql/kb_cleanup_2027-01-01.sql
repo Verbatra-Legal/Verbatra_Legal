@@ -1,3 +1,4 @@
+-- DONE 1 Jan 2027 (Arnav ran it in the SQL editor after the 11:43 QA run): kb_chunks = 1152 = kb-source.json, 168 pages, ids 1092-1101 gone. Do NOT run again.
 -- Verbatra - Ask Verbatra KB cleanup (prepared by the QA run of 1 Jan 2027, 11:43 IST). Run ONCE in the Supabase SQL editor.
 -- After the reload of 1 Jan 2027 (entries 1127-1151), kb_chunks holds 1162 rows; kb-source.json has 1152 entries.
 -- These 10 ids are the OLD rows of blog-dpdp-dpa-checklist.html (its text was corrected the same day; 10 new rows were loaded).
