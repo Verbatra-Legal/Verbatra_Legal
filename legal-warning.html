@@ -665,7 +665,7 @@ function doc(){
   body += '<p style="margin-top:30px;break-after:avoid;page-break-after:avoid"><b>'+or(v("fromName"),"[Sender]")+'</b><br>'+or(v("fromAddr"),"[address]").replace(/\n/g,"<br>")+'</p>';
 
   let html = '<h1>Legal Warning Notice</h1>';
-  html += '<div class="sub">Without Prejudice &middot; Governed by '+j.law+'</div>';
+  html += '<div class="sub">Governed by '+j.law+'</div>';
   html += '<p class="recital"><b>Date:</b> '+fmtDate(v("dateSent"))+'</p>';
   html += '<p class="recital"><b>To:</b> '+or(v("toName"),"[Recipient name]")+'<br><b>Address:</b> '+or(v("toAddr"),"[Recipient address]").replace(/\n/g,"<br>")+'</p>';
   html += body;

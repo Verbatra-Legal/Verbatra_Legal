@@ -84,7 +84,10 @@ def read(who, t, info):
     if not info["pick"].get("_adv", True) and re.search(r"\bmy Client\b|Under instructions from|the Client\b", t): bad(who, "speaks of a client although no advocate sends it")
     if re.search(r"\d\. \(hereinafter|[a-z\d]\. \((?:the|hereinafter) ", t) and not re.search(r"\b(?:Co|Ltd|Inc)\. \((?:the|hereinafter) ", t): bad(who, "a full stop in the middle of a sentence", re.search(r".{50}[a-z\d]\. \((?:the|hereinafter) .{10}", t))
     if who.startswith("trademark") and (re.search(r"Without Prejudice \u00b7", t) or "without prejudice to all rights" not in t): bad(who, "no Without Prejudice heading, but the closing paragraph must reserve all rights (Arnav, 1 Jan 2027)")
-    if len(t) < 1500: bad(who, "document is too short", len(t))
+    # A legal warning is also a demand letter meant to be relied on, so it must not be headed "Without Prejudice" either (Arnav, 1 Jan 2027; Mills & Reeve, "Ten myths about WP privilege", Myth 2).
+    if who.startswith("legal-warning") and re.search(r"Without Prejudice", t): bad(who, "a legal warning is a demand letter and must not be headed Without Prejudice")
+    # a complete letter/deed always ends with a closing or a signature block; a doc that is both short AND has lost that is a broken render (removing the "Without Prejudice" label trims a complete minimal warning just under the old 1500 floor)
+    if len(t) < 1500 and not re.search(r"Yours faithfully|Yours sincerely|Signature|Signed (?:by|for)|IN WITNESS|Accepted (?:by|and)|Name & Signature|Witness \d", t): bad(who, "document is too short and has no closing", len(t))
     jur = str(info["pick"].get("jur", "India"))
     if not re.search("India", jur) and not who.startswith(("playbook", "section-138")):
         m = re.search(INDIA, t);  m and bad(who, "Indian law in a document for " + jur, t[max(0, m.start() - 80):m.end() + 40])
