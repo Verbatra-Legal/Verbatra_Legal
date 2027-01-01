@@ -465,6 +465,38 @@
     "https://www.pib.gov.in/PressReleasePage.aspx?Prid=2190014&reg=48&lang=2",
     "https://www.dcmsme.gov.in/msmed2006.pdf"
    ]
+  },
+  {
+   "slug": "whatsapp-email-evidence-section-63-certificate",
+   "file": "blog-whatsapp-email-evidence-section-63-certificate.html",
+   "title": "Proving a WhatsApp chat or email in court: the BSA section 63 certificate",
+   "ticker_title": "Proving a WhatsApp chat or email in court: the section 63 certificate",
+   "nav_label": "Section 63 BSA certificate",
+   "category": "Legal Tech",
+   "date": "2027-01-01",
+   "keywords": [
+    "section 63 BSA certificate electronic evidence",
+    "section 63 certificate",
+    "WhatsApp chat as evidence India",
+    "email as evidence in court India",
+    "Bharatiya Sakshya Adhiniyam electronic record",
+    "hash value certificate"
+   ],
+   "sections": [
+    "Why a screenshot alone is not enough",
+    "What section 63 asks for, in plain words",
+    "The certificate itself: Part A and Part B",
+    "What the Supreme Court said under the old section 65B",
+    "Preserve it now, before anyone disputes it",
+    "Mistakes that make a good chat hard to use",
+    "Where this fits with signed contracts"
+   ],
+   "summary": "How to prove a WhatsApp chat or email in an Indian court under section 63 of the BSA: Part A and Part B of the certificate, hash values and what to preserve today.",
+   "sources": [
+    "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf",
+    "https://api.sci.gov.in/supremecourt/2017/39058/39058_2017_34_1501_22897_Judgement_14-Jul-2020.pdf",
+    "https://digiscr.sci.gov.in/admin/judgement_file/judgement_pdf/2020/volume%207/Part%20I/Arjun%20Panditrao%20Khotkar%20_%20Kailash%20Kushanrao%20Gorantyal%20And%20Ors._1701334263.pdf"
+   ]
   }
  ],
  "courses": [
