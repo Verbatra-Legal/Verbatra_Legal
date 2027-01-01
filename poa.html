@@ -605,6 +605,10 @@ function _wireProtect(){
 }
 
 
+/* a company does not reside anywhere: it has an office */
+function isCo(id){return /\b(?:limited|ltd|llp|llc|l\.l\.c|inc|incorporated|corp|corporation|plc|gmbh|pvt|pte|sdn|bhd|fze|fzco|company)\b|\bco\.?$/i.test(v(id));}
+function seat(id){return isCo(id)?', having its office at ':', residing at ';}
+
 const S = { jur:"india" };
 function doc(){
   const j = JUR[S.jur];
@@ -619,13 +623,17 @@ function doc(){
   if(v("powers")) granted.push(v("powers"));
   if(granted.length===0) granted.push('<span style="color:#b89;font-style:italic">[Please tick at least one category above (financial, property, legal) or describe the specific powers in the box.]</span>');
 
-  C.push(['Appointment', 'I, '+or(v("prinName"),"[Principal name]")+', residing at '+or(v("prinAddr"),"[address]")+' (the <b>"Principal"</b>), hereby appoint '+or(v("attName"),"[Attorney name]")+', residing at '+or(v("attAddr"),"[address]")+(v("rel")?', my '+v("rel"):'')+' (the <b>"Attorney"</b>), to be my true and lawful attorney.']);
-  C.push(['Powers Granted', 'The Attorney is authorised, in my name and on my behalf, '+granted.join('; ')+'.'+(special?' These powers are limited strictly to the matters described above and to no other.':' These powers are general in nature and extend to all acts reasonably necessary to give effect to the above.')]);
-  C.push(['Ratification', 'I hereby agree to ratify and confirm all lawful acts done by the Attorney in exercise of the powers granted under this deed, and such acts shall be binding on me as if done by me personally.']);
+  /* a company grants as "the Principal", a person as "I" */
+  const co = isCo("prinName"), me = (t)=>co ? t.replace(/\bin my name and on my behalf\b/g,'in the name and on behalf of the Principal').replace(/\bon my behalf\b/g,'on behalf of the Principal').replace(/\brepresent me\b/g,'represent the Principal').replace(/\bbinding on me as if done by me personally\b/g,'binding on the Principal as if done by the Principal itself').replace(/\bby me\b/g,'by the Principal').replace(/\bmy\b/g,"the Principal's") : t;
+  const own = granted.length && v("powers") ? granted.pop() : null;      // the user's own words stay as typed
+  const list = granted.map(me).concat(own===null?[]:[own]);
+  C.push(['Appointment', (co?'':'I, ')+or(v("prinName"),"[Principal name]")+seat("prinName")+or(v("prinAddr"),"[address]")+' (the <b>"Principal"</b>), hereby '+(co?'appoints ':'appoint ')+or(v("attName"),"[Attorney name]")+seat("attName")+or(v("attAddr"),"[address]")+(v("rel")?(co?', its ':', my ')+v("rel"):'')+' (the <b>"Attorney"</b>), to be '+(co?'its':'my')+' true and lawful attorney.']);
+  C.push(['Powers Granted', me('The Attorney is authorised, in my name and on my behalf, ')+list.join('; ')+'.'+(special?' These powers are limited strictly to the matters described above and to no other.':' These powers are general in nature and extend to all acts reasonably necessary to give effect to the above.')]);
+  C.push(['Ratification', (co?'The Principal hereby agrees':'I hereby agree')+me(' to ratify and confirm all lawful acts done by the Attorney in exercise of the powers granted under this deed, and such acts shall be binding on me as if done by me personally.')]);
   if(chk("durable")) C.push(['Durability', 'This Power of Attorney is durable and shall not be revoked or affected by any subsequent incapacity or disability of the Principal, to the extent permitted by applicable law.']);
-  else C.push(['Duration', 'This Power of Attorney takes effect from '+fmtDate(v("startDate"))+' and remains in force until revoked by me in writing.']);
-  C.push(['Revocation', 'I reserve the right to revoke this Power of Attorney at any time by written notice to the Attorney. Such revocation does not affect anything lawfully done by the Attorney before receiving notice of revocation.']);
-  C.push(['Limitation', 'The Attorney shall act in good faith and in my best interests, shall not delegate these powers except as expressly permitted, and shall keep proper records of all acts done under this authority.']);
+  else C.push(['Duration', me('This Power of Attorney takes effect from '+fmtDate(v("startDate"))+' and remains in force until revoked by me in writing.')]);
+  C.push(['Revocation', (co?'The Principal reserves':'I reserve')+' the right to revoke this Power of Attorney at any time by written notice to the Attorney. Such revocation does not affect anything lawfully done by the Attorney before receiving notice of revocation.']);
+  C.push(['Limitation', me('The Attorney shall act in good faith and in my best interests, shall not delegate these powers except as expressly permitted, and shall keep proper records of all acts done under this authority.')]);
   C.push(['Governing Law', 'This deed is governed by '+j.law+' and shall be construed accordingly.']);
 
   let html = '<h1>'+(special?'Special Power of Attorney':'General Power of Attorney')+'</h1>';
@@ -634,10 +642,10 @@ function doc(){
   C.forEach((c,i)=>{ html += '<h3>'+(i+1)+'. '+c[0]+'</h3><p>'+c[1]+'</p>'; });
   if(j.stamp){
     let stampMsg = (j.stamp||'').replace('This Agreement','This Power of Attorney') + ' A Power of Attorney generally requires stamping and notarisation.';
-    if(includesProperty) stampMsg += ' Where this POA concerns immovable property, registration before the competent Sub-Registrar is typically mandatory under the Registration Act, 1908 (or local equivalent), and an unregistered POA cannot effectively transfer or create rights in immovable property.';
+    if(includesProperty) stampMsg += ' Where this POA concerns immovable property, registration before the competent Sub-Registrar is typically mandatory under the Registration Act, 1908 (or local equivalent), and a Power of Attorney, even a registered one, does not itself transfer title to immovable property: that needs a registered deed of conveyance.';
     html += '<p class="stamp-note">'+stampMsg+'</p>';
   }
-  html += '<div class="sig"><div class="block"><div style="font-weight:600;margin-bottom:10px">Signed by the Principal</div><div class="line"></div>'+or(v("prinName"),"[Principal]")+'<br><br><div class="line"></div>Date</div>';
+  html += '<div class="sig"><div class="block"><div style="font-weight:600;margin-bottom:10px">Signed '+(co?'for':'by')+' the Principal</div><div class="line"></div>'+or(v("prinName"),"[Principal]")+(co?'<br>By its authorised signatory':'')+'<br><br><div class="line"></div>Date</div>';
   html += '<div class="block"><div style="font-weight:600;margin-bottom:10px">Accepted by the Attorney</div><div class="line"></div>'+or(v("attName"),"[Attorney]")+'<br><br><div class="line"></div>Date</div></div>';
   html += '<div class="sig" style="margin-top:24px"><div class="block"><div style="font-weight:600;margin-bottom:10px">Witness 1</div><div class="line"></div>Name &amp; Signature</div><div class="block"><div style="font-weight:600;margin-bottom:10px">Witness 2</div><div class="line"></div>Name &amp; Signature</div></div>';
   return html;

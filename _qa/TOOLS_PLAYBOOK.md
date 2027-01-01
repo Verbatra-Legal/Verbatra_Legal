@@ -34,5 +34,7 @@ A NOTE "typed but never in the document" needs a look: a field that does nothing
 How many documents were tested, what was wrong, what was fixed and is live, what he must decide. Nothing found: one line. Never hide a check that could not run.
 
 ## Open points
-- Section 138 notice: the form accepts a return memo dated before the cheque was presented, or a notice more than 30 days after the memo. Add a warning next to the date fields (not in the document).
-- Decided by Arnav on 1 Jan 2027: the trademark letter has no "Without Prejudice" heading (the sender must be able to rely on it in court). Its last paragraph still reserves all rights. Do not bring the heading back. The legal warning has the same heading: Arnav has not decided on that one.
+- Section 138 notice: done on 31 Dec 2026 (the page warns about wrong dates, the notice does not).
+- Sale deed, "Part paid": the form has no field for the amount already paid, and the title passes although the balance is open. Reported to Arnav on 1 Jan 2027, his decision.
+- Power of attorney note and FAQ say that a POA for immovable property must be registered under the Registration Act, 1908. Section 17(1) does not name a POA (read on 1 Jan 2027); the courts differ for a POA to sell. Reported to Arnav, his decision.
+- Decided by Arnav on 1 Jan 2027: the trademark letter has no "Without Prejudice" heading (the sender must be able to rely on it in court). Its last paragraph still reserves all rights. Do not bring the heading back. The legal warning letter follows the same decision (Arnav, 1 Jan 2027).

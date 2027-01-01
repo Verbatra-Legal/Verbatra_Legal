@@ -57,6 +57,9 @@
     });
     return list;
   }
+  var MAKER = /^(?:artist|illustrator|writer|translator|composer|performer|photographer|videographer|designer|freelancer|contractor|consultant)$/i, HOUSE = /^(?:studio|agency|producer|publisher|organi[sz]er)$/i;
+  /* A contract can name a law that is not in our list ("the laws of the State of Oregon"). Then no law of the user's country is cited. */
+  function otherLaw(text) { var m = /\b(?:govern(?:ed|ing)|construed)\b[^.]{0,90}?\blaws? of ((?:the )?(?:(?:State|Province|Commonwealth|Republic|Kingdom|Canton|Emirate|Grand Duchy) of )?(?!(?:State|Province|Country|Territory|Land|Parties|Party|Court|Jurisdiction)\b)[A-Z][a-z]+(?: [A-Z][a-z]+)*)/.exec(text) || /\bgoverned by ((?!Applicable|Mandatory|Local|The)[A-Z][a-z]+) law\b/.exec(text); return m ? m[1] : ''; }
   function detect(paras) {
     var R = RULES(), LEX = R.lex, T = R.types, filled = paras.filter(function (p) { return p.text.trim(); });
     var all = plain(paras.map(function (p) { return p.text; }).join('\n')), top = plain(filled.slice(0, 3).map(function (p) { return p.text.slice(0, 160); }).join('\n')), head = plain(filled.slice(0, 12).map(function (p) { return p.text; }).join('\n'));
@@ -68,6 +71,8 @@
     /* an unusual title: the names of the two sides say what kind of contract it is */
     var named = function (re) { return found.some(function (t) { return re.test(t); }); };
     if (s[type] < 6 && !/\bshares\b|immovable|real estate|\bland\b/i.test(head)) { if (named(/^seller$/i) && named(/^(?:buyer|purchaser)$/i)) { type = 'supply'; s.supply += 6; } else if (named(/^(?:client|customer)$/i) && found.some(function (t) { return LEX.sell.test(t) && !/^(?:seller|licensor|manufacturer|supplier)$/i.test(t); })) { type = 'msa'; s.msa += 6; } }
+    /* goods that are only stored or carried are not bought: no seller and no buyer, but a depositor or shipper */
+    if (type === 'supply' && s.supply < 16 && named(/^(?:depositor|shipper)$/i) && !named(/^(?:seller|supplier|vendor|buyer|purchaser)$/i)) { type = 'msa'; s.msa = Math.max(s.msa, 6); }
     var sure = s[type] >= 6;
     if (!sure) type = 'any';
     /* the names that act in the contract: "X shall", "X may" */
@@ -85,10 +90,12 @@
     if (brands.length === 2 && type !== 'any' && type !== 'nda') { brands.sort(function (a, b) { return lead(b) - lead(a); }); PAIRS.forEach(function (y) { if (T[type].sides.some(function (x) { return x[0] === y[0]; }) && !roles[y[0]] && !roles[y[1]] && lead(brands[0]) !== lead(brands[1])) { roles[y[0]] = brands[0]; roles[y[1]] = brands[1]; } }); }
     Object.keys(T).forEach(function (k) { if (k === 'any') return; var a = T[k].sides[0][0], b = T[k].sides[1][0]; if (k !== type) return; [[a, b], [b, a]].forEach(function (y) {
       if (roles[y[0]] === roles[y[1]]) delete roles[y[0]]; if (roles[y[1]] && !roles[y[0]]) roles[y[0]] = pool.filter(function (t) { return t !== roles[y[1]]; })[0]; }); });
+    /* a studio or an agency that hires an artist is the customer, although it is a provider in other contracts */
+    if (!found.some(function (t) { return LEX.buy.test(t); })) { var maker = found.filter(function (t) { return MAKER.test(t); })[0], house = found.filter(function (t) { return HOUSE.test(t); })[0]; if (maker && house) { roles.sell = maker; roles.buy = house; } }
     var two = found.length > 1 ? found : pool; roles.a = two[0]; roles.b = two.filter(function (t) { return t !== two[0]; })[0];
     if (type === 'emp' && !roles.ee && n(/\byou\b/gi) > 5) roles.ee = 'you';
     var country = countryOf(all, R);
-    return { type: type, sure: sure, scores: s, terms: found, roles: roles, country: country, india: country === 'india' || (!country && /\bindian?\b|\bINR\b|\bRs\.?\s?\d|\u20B9|private limited|pvt\.? ltd/i.test(all)), mutual: /mutual|each party may disclose|either party may disclose|both parties (?:may|will) disclose/i.test(head) };
+    return { type: type, sure: sure, scores: s, terms: found, roles: roles, country: country, otherLaw: country ? '' : otherLaw(all), india: country === 'india' || (!country && !otherLaw(all) && /\bindian?\b|\bINR\b|\bRs\.?\s?\d|\u20B9|private limited|pvt\.? ltd/i.test(all)), mutual: /mutual|each party may disclose|either party may disclose|both parties (?:may|will) disclose/i.test(head) };
   }
   function countryOf(text, R) { return Object.keys(R.countries).filter(function (k) { return R.countries[k].re.test(text); })[0] || ''; }
 
@@ -129,7 +136,7 @@
     }
     var me = side(o.me), them = side(o.them), reMe = new RegExp('\\b' + me.re + '\\b(?!["\\u201D])', 'g'), reThem = new RegExp('\\b' + them.re + '\\b(?!["\\u201D])', 'g');
     function norm(t) { return plain(t).replace(reThem, '@them').replace(reMe, '@me')
-      .replace(/,?\s*(?:but )?(?:without|not) limit(?:ation|ed) ?(?:to\b)?/gi, function (x) { return /limitation|limited to/i.test(x) && /without limitation|but not limited to/i.test(x) ? '' : x; }).replace(/\b(Rs|No|Ltd|Pvt|Inc|Co)\./g, '$1').replace(/\b(clause|section|article)s? \d+(?:\.\d+)+/gi, '$1 N')      // rules read up to the next full stop, so other full stops go
+      .replace(/,?\s*(?:but )?(?:without|not) limit(?:ation|ed) ?(?:to\b)?/gi, function (x) { return /limitation|limited to/i.test(x) && /without limitation|but not limited to/i.test(x) ? '' : x; }).replace(/\b(?:end|cancel) (?=(?:this|these|the) (?:agreement|contract|terms|deed|engagement|commission|arrangement)\b)/gi, 'terminate ').replace(/\b(Rs|No|Ltd|Pvt|Inc|Co)\./g, '$1').replace(/\b(clause|section|article)s? \d+(?:\.\d+)+/gi, '$1 N')      // rules read up to the next full stop, so other full stops go
       .replace(/\b(?:shall|will|is|are) not (?:be )?(?:entitled|authori[sz]ed|permitted|allowed) to\b|\bha(?:s|ve) no right to\b|\bshall have no right to\b/gi, 'may not')
       .replace(/\b(?:(?:shall|will) be|is|are) (?:entitled|authori[sz]ed|permitted|free|at liberty) to\b|\b(?:(?:shall|will) have|has|have|reserves?) the (?:sole |absolute |exclusive )?right to\b|\bmay (?:freely|also|at its (?:sole |absolute )?(?:discretion|option),?)(?= )/gi, 'may'); }
     var END = /^(?:accepted and agreed|agreed and accepted|in witness|as witness|signed (?:by|for|and|in)|signature (?:page|block)|signatures?:?$|for and on behalf|for [^.,]{3,70}(?:limited|ltd\.?|llp|inc\.?|llc|corp\.?|plc|gmbh)$|authori[sz]ed signator|please sign|kindly sign|yours (?:sincerely|faithfully|truly)|sincerely|witness(?:es)?(?: \d)?\s*:?$|executed (?:by|as|on)|the parties have (?:signed|executed))/i, ATTACH = /^(?:exhibit|annex(?:ure)?|appendix|attachment|schedule|order form)\b[\s\-\u2013:.]*(?:[A-Z0-9]{1,4}\b.*)?$/i;
@@ -141,22 +148,23 @@
       c.units.forEach(function (u) { var b = u.body.trim(); if (body > 2 && (END.test(b) && b.length < 400 || ATTACH.test(b) && b.length < 60 || /^(?:signature|signed|print name|name|by|designation|title|date(?: \([^)]*\))?)\s*:/i.test(b) && b.length < 90)) stop = true; u.out = stop; if (!stop && !c.intro) body++; });
     });
     var N = norm(st.units.filter(function (u) { return !u.out; }).map(function (u) { return u.pre + u.body; }).join('\n')), n = o.nums || {};
-    var D = { n: N, has: function (re) { return re.test(N); }, level: level, role: o.role, law: o.law, city: (o.city || '').trim(),
+    var D = { n: N, ends: !/terminat/i.test(full), has: function (re) { return re.test(N); }, level: level, role: o.role, law: o.law, city: (o.city || '').trim(),
       industry: o.industry || '' };
     /* The law that will govern: what the contract says, or the user's own country if the contract is silent or the user asks for it. */
     var own = o.law === 'india' ? 'india' : o.country || '', named = countryOf(full, R), mine = (o.law === 'mine' || o.law === 'india') && own;
-    D.foreign = !!mine && named !== own; D.country = mine ? own : named || own; D.india = D.country === 'india'; D.own = own;
+    D.foreign = !!mine && named !== own; D.country = mine ? own : named || (otherLaw(full) ? '' : own); D.india = D.country === 'india'; D.own = own;
     var land = R.countries[D.country], WD = R.words[o.type] || [];
     var V = { years: n.years || [0, 5, 3, 2][level], capMonths: n.capMonths || 12, payDays: n.payDays || (o.role === 'sell' ? 30 : 30), pricePct: n.pricePct || (o.type === 'lease' ? 10 : 5) };
     if (o.role === 'disc') V.years = n.years || [0, 2, 3, 5][level];
     D.v = V; D.capAmount = n.capAmount || 0;
     var ME = me.name, TH = them.name, self = 'Agreement', most = 0, own2 = {}; (full.match(/\b[Tt]his (?:[A-Z][A-Za-z]+ ){0,2}(?:Agreement|Deed|Lease|Contract|Letter|Licen[cs]e|MSA|NDA|DPA)\b(?! (?:is |was |has been )?(?:made|entered|executed|dated|\())/g) || []).forEach(function (x) { x = x.slice(5); own2[x] = (own2[x] || 0) + 1; if (own2[x] > most) { most = own2[x]; self = x; } });
-    var theseTerms = self === 'Agreement' && !(most > 1) && (full.match(/\b[Tt]hese Terms\b/g) || []).length > 2;
+    var small = !/\bthese Terms\b/.test(full) && (full.match(/\bthese terms\b/gi) || []).length > 2 && !/\bthis agreement\b/i.test(full), theseTerms = small || self === 'Agreement' && !(most > 1) && (full.match(/\b[Tt]hese Terms\b/g) || []).length > 2;
     function fill(t, sent) {
       if (typeof t === 'function') t = t(D, sent); if (!t) return '';
       WD.forEach(function (w) { t = t.replace(w[0], w[1]); });
       if (self !== 'Agreement') t = t.replace(/\bthis Agreement\b/g, 'this ' + self).replace(/\bThis Agreement\b/g, 'This ' + self);
       if (theseTerms) t = t.replace(/\bthis Agreement ends\b/g, 'these Terms end').replace(/\bthis Agreement\b/g, 'these Terms').replace(/\bThis Agreement (is|does)\b/g, function (_, v) { return 'These Terms ' + (v === 'is' ? 'are' : 'do'); }).replace(/\bThis Agreement\b/g, 'These Terms');
+      if (small) t = t.replace(/\bthese Terms\b/g, 'these terms').replace(/\bThese Terms\b/g, 'These terms');
       var ld = R.countries[D.country] || {};
       t = t.replace(/\{law\}/g, ld.law || '').replace(/\{courts\}/g, D.city && D.country === D.own ? 'the courts at ' + D.city : ld.courts || '');
       return t.replace(/\{Me\}/g, cap(ME)).replace(/\{Them\}/g, cap(TH)).replace(/\{me\}/g, ME).replace(/\{them\}/g, TH).replace(/s's\b/g, "s'").replace(/\byou's\b/g, 'your').replace(/\bYou's\b/g, 'Your').replace(/\bthe (written |prior written )?consent of you\b/g, function (_, w) { return 'your ' + (w || '') + 'consent'; }).replace(/\b([Yy]ou) (resign|creat|leav|miss|agree|accept|need|owe|start|carr|cause|find|receive|keep|work)(e?s)\b/g, function (_, y, v, e) { return y + ' ' + v + (/^(?:creat|leav)$/.test(v) ? 'e' : ''); }).replace(/\b([Yy]ou) is\b/g, '$1 are').replace(/\b([Yy]ou) has\b/g, '$1 have').replace(/\b([Yy]ou) does\b/g, '$1 do')
@@ -244,7 +252,7 @@
                 var from = item ? item.from : 0, to = item ? item.to : s.cur.length, piece = s.cur.slice(from, to), mark = item ? /^\(\w+\)\s/.exec(piece)[0] : '';
                 next = s.cur.slice(0, from) + mark + 'intentionally omitted' + (/[;.,]?(?:\s+(?:and|or))?\s*$/.exec(piece) || [''])[0] + s.cur.slice(to); kind = 'edit';
               }
-              else if (!listy && !big && !viaIntro && !s.touched && r.to && fill(r.to, t)) { next = quotes(fill(r.to, t)); kind = 'edit'; lock = r.lock !== false; if (c.said[next]) { kind = 'delete'; next = ''; } else c.said[next] = 1; }
+              else if (!listy && !big && !viaIntro && !s.touched && r.to && fill(r.to, t)) { next = quotes(fill(r.to, t)); kind = 'edit'; lock = r.lock !== false; if (c.said[next] || (r.same && c.said[r.same])) { kind = 'delete'; next = ''; } else { c.said[next] = 1; if (r.same) c.said[r.same] = 1; } }
               else if (!listy && !big && !viaIntro && !s.touched && r.del) kind = 'delete';
               else if (r.del && listy && r.whole && r.whole.test(c.title)) kind = 'deleteClause';
               else {

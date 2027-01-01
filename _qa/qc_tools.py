@@ -39,6 +39,7 @@ FILL = r"""(a) => { const R = a.rnd, CO = a.co, WHO = a.who, TXT = a.txt; let r 
   const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
   document.querySelectorAll('input,textarea').forEach(el => { if (!vis(el) || el.readOnly || el.disabled || /checkbox|radio|file|button|submit|hidden/.test(el.type)) return; const L = label(el), k = (el.id + ' ' + el.name + ' ' + el.placeholder + ' ' + L).toLowerCase(), num = el.type === 'number'; let v;
     if (el.type === 'date') { v = /cheque|return|memo|birth|infring|incident|start of use|first/.test(k) ? day(-Math.floor(5 + rnd() * 20)) : day(Math.floor(1 + rnd() * 40)); if (el.max && v > el.max) v = el.max; if (el.min && v < el.min) v = el.min; }
+    else if (el.id === 'titleSource') v = 'by purchase under a sale deed dated 12 March 2010'; else if (el.id === 'rel') v = ['brother', 'daughter', 'business partner'][Math.floor(rnd() * 3)]; else if (el.id === 'powers') v = ['to collect rent and sign receipts', 'to operate the current account at HDFC Bank, Koramangala Branch'][Math.floor(rnd() * 2)];
     else if (/e-?mail/.test(k)) v = 'legal@zenithanalytics.in'; else if (/phone|mobile/.test(k)) v = '+91 98100 12345'; else if (/pin ?code|postal/.test(k)) v = '560001';
     else if (/cheque.*(no|number)|chq/.test(k)) v = '004512'; else if (/\bbank\b/.test(k) && !num) v = 'HDFC Bank, Koramangala Branch, Bengaluru';
     else if (num || /^\s*\d/.test(el.value)) { const old = parseFloat(String(el.value).replace(/,/g, '')) || 12, lo = el.min === '' ? 1 : +el.min, hi = el.max === '' ? 1e9 : +el.max; let x = /amount|fee|rent|price|salary|deposit|consideration|value|ctc|cap/.test(k) && !/%|percent|month|day|year/.test(k) ? [25000, 180000, 1250000, 47500][Math.floor(rnd() * 4)] : Math.max(1, Math.round(old * [1, 1, .5, 2][Math.floor(rnd() * 4)])); v = String(Math.min(hi, Math.max(lo, x))); if (!num && /,/.test(el.value)) v = (+v).toLocaleString('en-IN'); }
@@ -134,10 +135,23 @@ with sync_playwright() as pw:
             t, w = make("trademark-cease-desist", {"jur": j}); re.search(r"registered Mark(?:, \(b\)[^.]*,)? and \(%s\)" % ("c" if j == "india" else "b"), t) or bad("trademark-cease-desist", "the list of wrongs has no and", j)
         t, w = make("saledeed", {"encum": False}); re.search("free from all encumbrances", t) and bad("saledeed", "says free from encumbrances although the box is not ticked")
         t, w = make("saledeed", {}); ("free from all encumbrances" in t and "This Agreement" not in t) or bad("saledeed", "encumbrance warranty missing, or a deed called an agreement")
+        # 1 Jan 2027: a company does not "reside" and does not say "I"; a yearly increase in a tenancy of up to 12 months needs a renewal
+        t, w = make("rent", {"llName": "Kaveri Exports LLP", "tnName": "Priya Nair", "termMonths": "11"})
+        ("Kaveri Exports LLP, having its office at" in t and "Priya Nair, residing at" in t) or bad("rent", "a company resides at, or a person has an office")
+        ("If this tenancy is renewed or continues beyond twelve (12) months, the rent shall increase" in t) or bad("rent", "a yearly increase that can never apply in an 11-month term")
+        t, w = make("rent", {"termMonths": "36"}); ("without deduction. The rent shall increase by" in t) or bad("rent", "the yearly increase in a long lease changed")
+        on = {"financial": True, "property": True, "legal": True}
+        t, w = make("poa", dict(on, prinName="Kaveri Exports LLP", attName="Priya Nair", rel="finance manager"))
+        m = re.search(r"\bI\b|\b(?:my|me)\b|residing at [^.]*\(the \W?Principal", t); m and bad("poa", "a company speaks as a person", t[max(0, m.start() - 60):m.end() + 40])
+        ("its finance manager" in t and "By its authorised signatory" in t) or bad("poa", "the signature or relationship of a company")
+        t, w = make("poa", dict(on, durable=True, prinName="Rohan Mehta", attName="Priya Nair", rel="sister", powers="to collect my parcels"))
+        ("I, Rohan Mehta, residing at" in t and "my sister" in t and "binding on me as if done by me personally" in t and "subsequent incapacity" in t and "to collect my parcels" in t) or bad("poa", "the wording of a person changed")
+        t, w = make("poa", dict(on, jur="india")); ("even a registered one, does not itself transfer title" in t) or bad("poa", "must say that a power of attorney does not transfer title (Suraj Lamp, Supreme Court, 2011, para 13)")
+        t, w = make("saledeed", {"payStatus": "part"}); ("part of which the Seller has received and the balance of which is payable at registration, the Seller hereby sells" in t) or bad("saledeed", "the wording of a part payment")
         t, w = make("legal-notice", {"costsClause": True}); ("quantified at a reasonable" in t) and bad("legal-notice", "costs quantified at a reasonable amount")
     # Contract Risk Review
     p = c.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e)[:160])); score = {}
-    for f, ty in (("msa_vendor", "msa"), ("msa_fair", "msa"), ("nda_us_oneway", "nda"), ("nda_fair_mutual", "nda"), ("emp_risky", "employment"), ("emp_fair", "employment")):
+    for f, ty in (("msa_vendor", "msa"), ("msa_fair", "msa"), ("nda_us_oneway", "nda"), ("nda_fair_mutual", "nda"), ("emp_risky", "employment"), ("emp_fair", "employment"), ("x_warehousing_ae", "msa"), ("x_illustrator_us", "consultancy")):
         try:
             p.goto(BASE + "/redline.html"); p.wait_for_timeout(500); p.evaluate("(t) => pickType(t)", ty); p.evaluate("() => setMode('scanner')"); p.set_input_files("#fileInput", os.path.join(REPO, "_qa/redliner", f + ".txt")); p.wait_for_timeout(900); p.evaluate("() => runScan()"); p.wait_for_function("() => (S.scanFlags || []).length > 0", timeout=11000) if "fair" not in f else p.wait_for_timeout(9500)
             r = p.evaluate("""() => { const F = S.scanFlags || S.flags || []; return F.map(x => [x.sev || x.severity || '', x.title || x.name || x.id || '', (x.quote || x.text || x.match || '').toString().slice(0, 160)]); }"""); score[f] = r; count += 1
@@ -145,6 +159,11 @@ with sync_playwright() as pw:
         except Exception as e: bad("risk review " + f, "failed", str(e)[:200])
     for x, y in (("msa_vendor", "msa_fair"), ("nda_us_oneway", "nda_fair_mutual"), ("emp_risky", "emp_fair")):
         a, z = len(score.get(x, [])), len(score.get(y, [])); print("NOTE risk review: %s %d flags, %s %d flags" % (x, a, y, z)); (a > z) or bad("risk review", "the fair contract gets as many flags as the risky one", (x, a, y, z))
+    # 1 Jan 2027: one point is shown once, and a storage contract needs no clause on who owns the work
+    for f, want, never in (("x_warehousing_ae", "They can change the agreement alone|They can sell your goods", "No assignment restriction|amendments in writing|No IP ownership"), ("x_illustrator_us", "", "No IP assignment")):
+        got = " | ".join(x[1] for x in score.get(f, []))
+        for w in filter(None, want.split("|")): (w in got) or bad("risk review " + f, "missed: " + w, got)
+        for w in never.split("|"): (w in got) and bad("risk review " + f, "false alarm or said twice: " + w, got)
     if err: bad("risk review", "JavaScript error", err[:2])
     b.close()
 print("TOOLS: %s (seed %d, %d documents, texts in %s)" % ("ALL PASSED" if not fails else "%d FAILED" % len(fails), SEED, count, OUT)); sys.exit(1 if fails else 0)

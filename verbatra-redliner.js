@@ -67,7 +67,7 @@
   function fillSelect(id, map, first) { var s = $(id); s.appendChild(new Option(first, '')); Object.keys(map).map(function (k) { return [k, map[k].label || map[k][0]]; }).sort(function (a, b) { return a[0] === 'india' ? -1 : b[0] === 'india' ? 1 : a[1].localeCompare(b[1]); }).forEach(function (x) { s.appendChild(new Option(x[1], x[0])); }); }
   fillSelect('ar-country', K.countries, 'Not in this list'); fillSelect('ar-industry', K.industries, 'Other, or not sure'); if (P.industry) $('ar-industry').value = P.industry;
   function landNote() {        // say what the choice will do, and ask only when the contract names another country's law
-    var c = $('ar-country').value, d = S.det || {}, named = d.country && K.countries[d.country], L = K.countries[c];
+    var c = $('ar-country').value, d = S.det || {}, named = d.country ? K.countries[d.country] : d.otherLaw ? { law: 'the laws of ' + d.otherLaw } : null, L = K.countries[c];
     show('ar-law-box', !!(named && c && c !== d.country)); if ($('ar-law-box').hidden) $('ar-law').value = 'keep';
     $('ar-land').textContent = !c ? 'We will not mention the law of any country in your comments.' : named && c === d.country ? 'The contract already uses ' + L.law + '. Our comments will follow it.' : named ? 'The contract uses ' + named.law + '. Choose below what you want.' : 'The contract does not name a law. We will ask for ' + L.law + '.';
     show('ar-city-box', !!c && (!named || $('ar-law').value === 'mine'));

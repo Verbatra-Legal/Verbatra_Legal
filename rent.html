@@ -615,6 +615,10 @@ function _wireProtect(){
 }
 
 
+/* a company does not reside anywhere: it has an office */
+function isCo(id){return /\b(?:limited|ltd|llp|llc|l\.l\.c|inc|incorporated|corp|corporation|plc|gmbh|pvt|pte|sdn|bhd|fze|fzco|company)\b|\bco\.?$/i.test(v(id));}
+function seat(id){return isCo(id)?', having its office at ':', residing at ';}
+
 const S = { jur:"india" };
 function doc(){
   const j = JUR[S.jur];
@@ -623,7 +627,7 @@ function doc(){
   const C = [];
   C.push(['Demised Premises', 'The Landlord lets and the Tenant takes the property situated at '+or(v("paddr"),"[property address]")+' (the <b>"Premises"</b>), for use solely as '+(comm?'commercial premises for the Tenant\'s lawful business':'a private residence')+', together with the fixtures and fittings therein.']);
   C.push(['Term', 'This tenancy is for a term of '+or(v("termMonths"),"[\u2022]")+' months commencing on '+fmtDate(v("startDate"))+' (the <b>"Term"</b>), and may be renewed by mutual written agreement. Either party may terminate by giving '+or(v("notice"),"[\u2022]")+' month(s) written notice.']);
-  C.push(['Rent', 'The Tenant shall pay monthly rent of '+symMoney(rent)+', payable in advance on or before the '+or(v("dueDay"),"[\u2022]")+ordSuffix(v("dueDay"))+' day of each month, without deduction. The rent shall increase by '+or(v("escalation"),"[\u2022]")+'% on each anniversary of the commencement date.']);
+  C.push(['Rent', 'The Tenant shall pay monthly rent of '+symMoney(rent)+', payable in advance on or before the '+or(v("dueDay"),"[\u2022]")+ordSuffix(v("dueDay"))+' day of each month, without deduction. '+(+v("termMonths")>0&&+v("termMonths")<=12?'If this tenancy is renewed or continues beyond twelve (12) months, the':'The')+' rent shall increase by '+or(v("escalation"),"[\u2022]")+'% on each anniversary of the commencement date.']);
   C.push(['Security Deposit', 'The Tenant has paid the Landlord a refundable security deposit of '+symMoney(dep)+', to be held without interest and refunded within thirty (30) days of the Tenant vacating and handing over the Premises, less any lawful deductions for unpaid rent, damage beyond fair wear and tear, or unpaid charges.']);
   if(chk("utilities")) C.push(['Utilities &amp; Outgoings', 'The Tenant shall pay for electricity, water, gas, internet and other utility charges consumed at the Premises during the Term, together with any society or maintenance charges attributable to occupation, unless agreed otherwise in writing.']);
   C.push(['Use of Premises', 'The Tenant shall use the Premises only for the permitted use, keep them in good and clean condition, not cause nuisance to neighbours, and not make structural alterations without the Landlord\'s prior written consent.']);
@@ -642,8 +646,8 @@ function doc(){
   let html = '<h1>'+(comm?'Commercial Lease Agreement':'Residential Rent Agreement')+'</h1>';
   html += '<div class="sub">Governed by '+j.law+'</div>';
   html += '<p class="recital">This '+(comm?'Lease':'Rent')+' Agreement is made on '+fmtDate(v("startDate"))+' between:</p>';
-  html += '<p class="recital"><b>(1)</b> '+or(v("llName"),"[Landlord name]")+', residing at '+or(v("llAddr"),"[address]")+' (the <b>"Landlord"</b>); and</p>';
-  html += '<p class="recital"><b>(2)</b> '+or(v("tnName"),"[Tenant name]")+', residing at '+or(v("tnAddr"),"[address]")+' (the <b>"Tenant"</b>).</p>';
+  html += '<p class="recital"><b>(1)</b> '+or(v("llName"),"[Landlord name]")+seat("llName")+or(v("llAddr"),"[address]")+' (the <b>"Landlord"</b>); and</p>';
+  html += '<p class="recital"><b>(2)</b> '+or(v("tnName"),"[Tenant name]")+seat("tnName")+or(v("tnAddr"),"[address]")+' (the <b>"Tenant"</b>).</p>';
   C.forEach((c,i)=>{ html += '<h3>'+(i+1)+'. '+c[0]+'</h3><p>'+c[1]+'</p>'; });
   if(j.stamp) html += '<p class="stamp-note">'+j.stamp+' Rent and lease agreements commonly require stamping and, depending on the term and jurisdiction, registration.</p>';
   html += sig2(or(v("llName"),"[Landlord]"), "Landlord", or(v("tnName"),"[Tenant]"), "Tenant");
