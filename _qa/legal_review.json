@@ -31,5 +31,13 @@
    "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf"
   ]
+ },
+ "blog-legal-checklist-for-startups.html": {
+  "date": "2027-01-02",
+  "note": "QA 23:43 (the 11:43 run of 2 Jan left no record): DPDP Act s.8(2) (processor only under a valid contract) and s.5(1) (notice with or before a consent request) checked on the MeitY text; DPDP Rules 2025 notified Nov 2025 with an eighteen-month phased compliance period (PIB). Corrected: 'no longer optional / customers cannot legally use you' (s.8 obligations are still being phased in) and 'privacy policy and terms of use are legally required' (now the s.5(1) notice duty). Cut first-person practice claims and the unverifiable 'five times' cost figures (team byline). Added Sources and a not-legal-advice note. Title and description untouched.",
+  "sources": [
+   "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2"
+  ]
  }
 }

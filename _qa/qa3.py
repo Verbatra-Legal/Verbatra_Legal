@@ -342,9 +342,11 @@ check("32. documents print on paper (dark skin print fix, Word exports light)", 
 # 33 law that was wrong on the site once (22 Dec 2026, checked on the India Code text of the DPDP Act and the PIB release on
 # the Rules): s.16 is a negative list, not a whitelist; no Rs 10,000 crore cap; "deemed consent" is not a term of the Act;
 # the DPDP Rules were notified in Nov 2025. Rent (23 Dec 2026): registration is compulsory for a lease EXCEEDING one year
-# (s.17(1)(d) Registration Act), and an 11-month agreement still pays stamp duty. The employment-law course (rewritten 22 Dec 2026) must not cite the repealed labour Acts as current law.
+# (s.17(1)(d) Registration Act), and an 11-month agreement still pays stamp duty. Startup checklist blog (2 Jan 2027): a DPA is required by DPDP s.8(2)
+# (processor only under a valid contract) but the s.8 duties are still being phased in, so never "no longer optional / cannot
+# legally use you"; privacy notice = DPDP s.5(1), terms of use are not "legally required" for every product. The employment-law course (rewritten 22 Dec 2026) must not cite the repealed labour Acts as current law.
 bad=[]
-WRONG=re.compile(r"whitelist (?:of|model)|government's whitelist|countries approved for cross-border|10,000 crore:?</strong>|and Deemed Consent|given deemed consent|draft DPDP Rules|rules are final|still being finalised|once all Rules are notified|2012 Supreme Court judgment|term of more than 11 months are compulsorily|leases of 12 months or more|registration requirement and associated stamp duty", re.I)
+WRONG=re.compile(r"whitelist (?:of|model)|government's whitelist|countries approved for cross-border|10,000 crore:?</strong>|and Deemed Consent|given deemed consent|draft DPDP Rules|rules are final|still being finalised|once all Rules are notified|2012 Supreme Court judgment|term of more than 11 months are compulsorily|leases of 12 months or more|registration requirement and associated stamp duty|this is no longer optional\. Without a DPA|customers cannot legally use you|These are legally required, but they also signal", re.I)
 for f_ in sorted(glob.glob(os.path.join(REPO,"*.html"))):
     m_=WRONG.search(io.open(f_,encoding="utf-8").read())
     if m_: bad.append("%s: %r" % (os.path.basename(f_), m_.group(0)))
@@ -554,6 +556,23 @@ for u_ in re.findall(r"<loc>https://www\.verbatra\.com/([^<]*)</loc>", io.open(o
     _ti[t_]=f_
     if f_[:-5] in TOOLS and s_.count('class="vb-intro"')!=1: bad.append(f_+": public intro missing")
 check("42. SEO layer current, tools readable signed out, sitemap public pages only", bad[:8])
+
+# 43 No phone number on the site (Arnav, 2 Jan 2027, 66a3304 + 63ae16e): the founder's number was taken out of the
+# JSON-LD contactPoint, the contact / privacy / refund / terms pages and the Ask Verbatra KB. Contact is email + LinkedIn
+# only. Scans the published pages, scripts and data, the builders and templates in _content and the chat function
+# (SITE_FACTS), so no build or bot answer brings a number back. Separators (&nbsp;, spaces, dashes, brackets) are ignored.
+_SEP=re.compile(r"(&nbsp;|&#160;|\\u00a0|[\s\u00a0().-])")
+bad=[]
+_pf=glob.glob(REPO+"/*.html")+glob.glob(REPO+"/*.js")+glob.glob(REPO+"/*.json")
+for _d in ("py","html","json","txt"): _pf+=glob.glob(REPO+"/_content/**/*."+_d, recursive=True)
+_pf+=glob.glob(REPO+"/_supabase/functions/*/index.ts")
+for p in _pf:
+    s_=io.open(p,encoding="utf-8",errors="replace").read(); r_p=os.path.relpath(p,REPO)
+    if re.search(r"(\+91|0091)[6-9]\d{9}(?!\d)", _SEP.sub("",s_)): bad.append(r_p+": an Indian mobile number")
+    if re.search(r'"telephone"\s*:', s_): bad.append(r_p+": telephone in structured data")
+    if re.search(r'href="tel:', s_): bad.append(r_p+": tel: link")
+    if re.search(r"Phone\s*/\s*WhatsApp", s_, re.I): bad.append(r_p+": Phone / WhatsApp contact line")
+check("43. no phone number on the site, builders or chatbot (email + LinkedIn only)", bad[:8])
 
 print()
 print("="*60)
