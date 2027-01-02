@@ -432,5 +432,27 @@
     "status": "posted",
     "note": "Festival post, outranks the site-update queue. Legal points checked 1 Jan 2027: Copyright Act s.19(1) on copyright.gov.in Chapter IV and the India Code PDF a195714 (as on 15 Jun 2026); DPDP Act s.8(2) text, PIB 14 Nov 2025 (Rules, 18-month phase-in) and PIB MeitY Year End Review 22 Dec 2026 (remaining provisions from 13 May 2027). Unposted user-visible updates QUEUED for the next days, in priority order: (1) new course contract-lifecycle-management, 30 Dec, never posted; (2) new blog contract-register-template 052173b, 31 Dec; (3) new blog contract-playbook-template, 30 Dec; (4) Contract Negotiator and Redliner, the 15th tool, renamed and widened to 9 contract types, about 40 countries and 18 industries, e3e2999/8d5651b, 31 Dec; (5) invite offer, a verified certificate on us for friend and inviter, 63ffa1f, 31 Dec, open until 31 Jan 2027; (6) cheque bounce deadline calculator in the Section 138 guide 952183e and MSME payment-deadline calculator, 31 Dec; minor: weekly email opt-in, NDA Module 1 try-it boxes. Posted 1 Jan 2027 ~08:30 IST via Zapier, single call, returned PUBLISHED, public, with the image. Image passed qc_theme_images; qa3 ALL CHECKS PASSED.",
     "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7544598443630194688/"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "renewal-notice-clock",
+    "angle": "site update: new course 13 contract-lifecycle-management, Legal Tech track 3/5; Module 5 auto-renewal example, 12-month software plan 1 Apr 2026 to 31 Mar 2027 with 60 days' notice, window closes 30 Jan; notice habits; Limitation Act 1963 s.18 written signed acknowledgment before expiry starts a fresh period; 3-step timeline card + s.18 card",
+    "headline": "Renews 1 April. Notice due in January.",
+    "first_line": "Your software plan renews itself on 1 April.",
+    "link": "https://www.verbatra.com/course-contract-lifecycle-management.html",
+    "hashtags": [
+      "#LegalTech",
+      "#IndianLaw",
+      "#ContractManagement",
+      "#LegalOps",
+      "#InHouseCounsel",
+      "#ContractLaw",
+      "#Startups"
+    ],
+    "image": "social/2027-01-02-renewal-notice-clock.jpg",
+    "caption_file": "_content/social_template/cards/2027-01-02-renewal-notice-clock.txt",
+    "site_update": "new course 13 Contract Lifecycle Management for Small Legal Teams (30 Dec 2026, 04bf1fc)",
+    "status": "posting",
+    "note": "Top of the queue after the 1 Jan festival post. Legal points checked 2 Jan 2027 on the Limitation Act 1963, Tripura High Court copy thc.nic.in: s.3(1), s.18(1) acknowledgment before expiry, in writing, signed by the party, fresh period from signing; Sch. Art 55 three years. Live course landing and Module 5 fetched through pg_net: 200, title, badge line, Rs 499, Noida example, 60 days and section 18 present. Still QUEUED, in priority order: (1) blog contract-register-template 052173b, 31 Dec; (2) blog whatsapp-email-evidence-section-63-certificate df10261, 1 Jan; (3) blog contract-playbook-template, 30 Dec; (4) Contract Negotiator and Redliner rename and 9 types, 31 Dec; (5) invite offer, verified certificate on us, until 31 Jan 2027; (6) cheque bounce and MSME payment-deadline calculators, 31 Dec; minor: weekly email opt-in, NDA Module 1 try-it boxes. Tomorrow: the contract-register blog shares the contract-operations theme with today, so use a clearly different hook, e.g. the 12 starter columns or the stamp duty column."
   }
 ]
